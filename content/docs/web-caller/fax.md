@@ -80,7 +80,7 @@ The phone app has the same faxes under the **Voicemail** tab: switch between **V
 - The first scan on Android asks for the camera. If you refuse, the app says "The camera is off for NeoPBX" and offers **Open phone settings**, where you turn on Camera for NeoPBX.
 - An opened fax has **Answer by fax**, **Call** and **Share PDF**, which opens the phone's share sheet. Under the menu are **Download as PDF**, **Forward by mail…**, **Mark unread** and **Delete**. **Forward by mail…** follows your administrator's forwarding setting, as in the web caller.
 - A fax on its way shows its progress and **Stop fax**.
-- The app notifies you when a fax arrives, and when a fax you sent went out or why it did not. **Settings**, **Notifications**, **Faxes** turns this off.
+- The app notifies you when a fax arrives, and when a fax you sent went out or why it did not. In the phone app, **Settings**, **Notifications**, **Faxes** turns this off. In the desktop app it is **Settings**, **Fax**, **Notifications**.
 
 ![A received fax in the phone app](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-reader-3cc2699c.png "390x844")
 

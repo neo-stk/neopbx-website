@@ -16,32 +16,40 @@ Zum Telefonieren brauchst du eine Nebenstelle und ein eingerichtetes Web-Telefon
 
 ## Als Fax drucken {#print-to-fax}
 
-Die App bringt einen Drucker namens **NeoPBX Fax** mit. So faxt du aus jedem Programm, das drucken kann.
+Die neue NeoPBX-Desktop-App für Windows, macOS und Linux bringt den Drucker **NeoPBX Fax** mit. Auch mit der älteren App, die das Web-Telefon anzeigt, kannst du diesen Drucker nutzen.
 
 1. Druck und wähl den Drucker **NeoPBX Fax**. Wähl das Papier wie für einen Brief.
-2. Die App kommt nach vorn, mit dem Fax-Sendeformular des Web-Telefons und den gedruckten Seiten darin, egal welchen Reiter sie gerade zeigt. Ein Anruf läuft weiter.
-3. Prüf die Seiten. Wähl eine, um sie groß zu lesen.
-4. Gib die Faxnummer oder den Namen eines Kontakts ein und füg ein Deckblatt hinzu, wenn du eins willst.
-5. Wähl **2 Seiten senden**; die Schaltfläche zählt die Seiten.
+2. Ein kleines Faxfenster öffnet sich vorn mit der ersten Seite, auch wenn NeoPBX im Infobereich ist. Ein Anruf läuft weiter.
+3. Blättere mit den Pfeilen durch die Seiten. Gib die Faxnummer unter **An** ein, oder tipp einen Namen und wähl die Faxnummer eines Kontakts oder einen der letzten Empfänger. **Von** erscheint, wenn du von mehr als einer Faxleitung senden kannst.
+4. Wähl **Fax senden** oder drück Enter. Das Fenster zeigt, dass das Fax gesendet wird, und schließt sich, sobald es unterwegs ist. Fehlt die Nummer oder stimmt sie nicht, steht das unter **An**.
 
-Eine Benachrichtigung sagt, wann das Fax raus ist, oder warum es scheiterte und was du tun kannst. Wähl sie, um das Fax im Reiter **Fax** zu öffnen. Das Formular funktioniert wie unter [Ein Fax senden](/docs/web-caller/fax#send-a-fax).
+![Das Faxfenster mit der ersten gedruckten Seite, An und Von, hell und dunkel](https://img.rath.li/neodeskapp/neopbx/pr-1681/popup-4b0d9161.png "820x776")
 
-### Wenn sich das Formular nicht geöffnet hat {#when-the-sender-did-not-open}
+**Weitere Optionen** öffnet **Neues Fax** im Hauptfenster mit den Seiten, dem Empfänger und der Leitung. Dort kannst du auch ein Deckblatt hinzufügen. **Verwerfen** löscht den Ausdruck. In der älteren App kommt NeoPBX stattdessen mit **Neues Fax** und den gedruckten Seiten nach vorn.
 
-Nichts, was du druckst, wird von selbst gesendet, und nichts geht verloren, wenn das Formular zugeht:
+Eine Benachrichtigung sagt, wann das Fax raus ist, oder warum es scheiterte und was du tun kannst. Wähl sie, um das Fax im Reiter **Fax** zu öffnen. **Neues Fax** funktioniert wie unter [Ein Fax senden](/docs/web-caller/fax#send-a-fax).
 
-- Ein zweiter Ausdruck wartet, solange das Formular offen ist. Das Formular sagt „1 weiterer Ausdruck wartet“ und bietet **Seiten zu diesem Fax hinzufügen** für ein Dokument, das in Teilen gedruckt wurde.
-- Schließt du das Formular, warten seine Ausdrucke wieder.
-- Ausdrucke, die du gemacht hast, während die App geschlossen oder du abgemeldet warst, warten auch. Eine Benachrichtigung sagt, wie viele warten, etwa „2 Ausdrucke warten“, und warum, wenn die App es weiß: „Melde dich bei Fernhill IT an, um dieses Fax zu senden. Die Seiten bleiben hier.“ oder „Fernhill IT ist gerade nicht erreichbar.“ Das Menü im Infobereich nennt sie auch.
+### Wenn sich das Faxfenster nicht geöffnet hat {#when-the-sender-did-not-open}
+
+NeoPBX sendet deinen Ausdruck erst, wenn du **Fax senden** wählst. Bis dahin warten Ausdrucke unter **Fax**.
+
+- Wenn du das Faxfenster schließt oder Esc drückst, bleibt der Ausdruck unter **Fax**. **Öffnen** holt das Fenster dort zurück.
+- Ein zweiter Ausdruck wartet, solange das Fenster offen ist. Das Fenster sagt „Ein weiterer Ausdruck ist da“ und bietet **Seiten hinzufügen** für ein Dokument, das in Teilen gedruckt wurde. **Neues Fax** sagt „1 weiterer Ausdruck wartet“ und bietet **Seiten zu diesem Fax hinzufügen**.
+- Wenn du **Neues Fax** in der neuen App schließt, verwirfst du die Seiten dieses Faxes. Druck sie bei Bedarf erneut. In der älteren App warten die Ausdrucke nach dem Schließen wieder.
+- Hast du gedruckt, während die App geschlossen oder du abgemeldet warst? Öffne NeoPBX und melde dich an. Die App bietet dir die Ausdrucke an, statt sie von selbst zu öffnen. Auch im Menü im Infobereich siehst du, wie viele Ausdrucke warten.
 - Der Reiter **Fax** zeigt eine Zeile wie „2 Ausdrucke warten seit 08:15“ mit **Öffnen** und **Verwerfen**. **Verwerfen** fragt vorher.
 - Beendest du NeoPBX, während Ausdrucke warten, fragt die App vorher: **Zurück** behält sie, **Beenden und verwerfen** löscht sie.
 - Ausdrucke, die beim Abmelden noch warteten, bietet die App bei der nächsten Anmeldung in diesem Computerkonto an, auch wenn sich dort jemand anderes bei NeoPBX anmeldet.
 
-Wartende Ausdrucke bleiben nur, solange die App läuft. Ein Absturz, oder unter Windows und Linux das Herunterfahren oder Abmelden vom Computer, verliert sie ohne Meldung.
+![Das Faxfenster mit „Ein weiterer Ausdruck ist da“ und Seiten hinzufügen, hell und dunkel](https://img.rath.li/neodeskapp/neopbx/pr-1681/another-8926cc40.png "820x776")
+
+Ausdrucke, die NeoPBX schon übernommen hat, bleiben nur, solange die App läuft. Ein Absturz, oder unter Windows und Linux das Herunterfahren oder Abmelden vom Computer, verliert sie ohne Meldung. Ein Ausdruck, den du druckst, während NeoPBX geschlossen ist, wartet in der Druckwarteschlange des Computers, bis die App läuft.
 
 ### Den Drucker einrichten {#set-up-the-printer}
 
-Du brauchst ein Faxpostfach, aus dem du senden darfst, und eine Nebenstelle. Der Drucker erscheint, sobald du bei so einer Telefonanlage angemeldet bist. Unter **Einstellungen…** schaltest du den **Faxdrucker** aus. Es wird kein Treiber installiert. Unter Linux und macOS richtet ein Konto, das Drucker hinzufügen darf, ihn selbst ein; andere Konten und Windows fragen einmal nach einer Administratorin oder einem Administrator, über **Drucker einrichten** in den Einstellungen. Lässt sich der Drucker nicht wieder entfernen, sagen die Einstellungen das, und **Drucker entfernen** fragt einmal nach einer Administratorin oder einem Administrator. Jedes Konto eines Computers bekommt seinen eigenen Drucker, und kein anderes Konto kann darüber drucken.
+Melde dich an einer Telefonanlage an, an der du eine Nebenstelle und ein Faxpostfach hast, aus dem du senden darfst. Öffne in der neuen App die **Einstellungen**, auch über **Einstellungen…** im Menü im Infobereich. Wähl dort **Fax** oder tipp „Drucker“ in **Einstellungen durchsuchen**. **Faxdrucker** zeigt, ob der Drucker bereit ist, und schaltet ihn aus. Er ist standardmäßig eingeschaltet. Wenn du den Schalter nicht ändern kannst, hat deine Administration ihn möglicherweise festgelegt. **Benachrichtigungen** darunter schaltet die Fax-Benachrichtigungen ein oder aus.
+
+Die neue App richtet den Drucker selbst ein, wenn dein Konto bereits Drucker hinzufügen darf. Sonst sagt **Faxdrucker** das und bietet **Drucker einrichten** an: Eine Administratorin oder ein Admin bestätigt das einmal. Lässt sich der Drucker später nicht entfernen, wähl dort **Drucker entfernen**. Du musst keinen Treiber installieren.
 
 ## Im Terminal starten {#start-from-a-terminal}
 

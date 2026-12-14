@@ -76,6 +76,6 @@ Die Telefon-App hat dieselben Faxe im Reiter **Mailbox**: Oben schaltest du zwis
 - Beim ersten Scan unter Android fragt die App nach der Kamera. Lehnst du ab, sagt sie, dass die Kamera für NeoPBX ausgeschaltet ist, und bietet **Telefoneinstellungen öffnen** an, wo du die Kamera für NeoPBX einschaltest.
 - Ein geöffnetes Fax hat **Per Fax antworten**, **Anrufen** und **PDF teilen**, das die Teilen-Funktion des Telefons öffnet. Im Menü stehen **Als PDF herunterladen**, **Per Mail weiterleiten…**, **Als ungelesen markieren** und **Löschen**. **Per Mail weiterleiten…** folgt der Einstellung deiner Administration, wie im Web-Telefon.
 - Ein Fax unterwegs zeigt seinen Fortschritt und **Fax stoppen**.
-- Die App meldet, wenn ein Fax ankommt und wenn ein Fax, das du gesendet hast, raus ist oder warum nicht. **Einstellungen**, **Benachrichtigungen**, **Faxe** schaltet das ab.
+- Die App meldet, wenn ein Fax ankommt und wenn ein Fax, das du gesendet hast, raus ist oder warum nicht. In der Telefon-App schaltest du das unter **Einstellungen**, **Benachrichtigungen**, **Faxe** ab, in der Desktop-App unter **Einstellungen**, **Fax**, **Benachrichtigungen**.
 
 Mit der Desktop-App kannst du auch aus jedem Programm als Fax drucken; siehe [Als Fax drucken](/docs/web-caller/desktop-app#print-to-fax).
