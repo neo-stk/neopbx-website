@@ -35,7 +35,7 @@ NeoPBX sendet deinen Ausdruck erst, wenn du **Fax senden** wählst. Bis dahin wa
 
 - Wenn du das Faxfenster schließt oder Esc drückst, bleibt der Ausdruck unter **Fax**. **Öffnen** holt das Fenster dort zurück.
 - Ein zweiter Ausdruck wartet, solange das Fenster offen ist. Das Fenster sagt „Ein weiterer Ausdruck ist da“ und bietet **Seiten hinzufügen** für ein Dokument, das in Teilen gedruckt wurde. **Neues Fax** sagt „1 weiterer Ausdruck wartet“ und bietet **Seiten zu diesem Fax hinzufügen**.
-- Wenn du **Neues Fax** in der neuen App schließt, verwirfst du die Seiten dieses Faxes. Druck sie bei Bedarf erneut. In der älteren App warten die Ausdrucke nach dem Schließen wieder.
+- Auch wenn du **Neues Fax** schließt, ohne zu senden, bleibt der Ausdruck unter **Fax**, in der neuen wie in der älteren App. Nur **Verwerfen** oder ein gesendetes Fax entfernt ihn.
 - Hast du gedruckt, während die App geschlossen oder du abgemeldet warst? Öffne NeoPBX und melde dich an. Die App bietet dir die Ausdrucke an, statt sie von selbst zu öffnen. Auch im Menü im Infobereich siehst du, wie viele Ausdrucke warten.
 - Der Reiter **Fax** zeigt eine Zeile wie „2 Ausdrucke warten seit 08:15“ mit **Öffnen** und **Verwerfen**. **Verwerfen** fragt vorher.
 - Beendest du NeoPBX, während Ausdrucke warten, fragt die App vorher: **Zurück** behält sie, **Beenden und verwerfen** löscht sie.

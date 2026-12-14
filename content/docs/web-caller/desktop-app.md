@@ -36,7 +36,7 @@ NeoPBX never sends a printout until you choose **Send fax**. Printouts waiting t
 
 - Closing the fax window or pressing Esc keeps the printout in **Fax**. **Open** there brings the window back.
 - A second printout while the window is open waits. The window says "Another printout arrived" and offers **Add pages**, for a document printed in parts. **New fax** says "1 more printout waiting" and offers **Add its pages to this fax**.
-- Closing **New fax** in the new app discards the pages in that fax. Print them again if you need them. In the older app, closing puts them back among the waiting printouts.
+- Closing **New fax** without sending also keeps the printout in **Fax**, in the new and the older app. Only **Discard** or a sent fax removes it.
 - If you printed while the app was closed or you were signed out, open NeoPBX and sign in. The app offers those printouts instead of opening them. The tray menu also shows how many are waiting.
 - The **Fax** tab shows a row such as "2 printouts waiting since 08:15" with **Open** and **Discard**. **Discard** asks first.
 - Quitting NeoPBX while printouts wait asks first: **Go back** keeps them, **Quit and discard** deletes them.
