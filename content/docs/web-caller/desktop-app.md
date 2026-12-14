@@ -17,34 +17,40 @@ You need an extension and a working web caller to place or receive calls. Closin
 
 ## Print to fax
 
-The new NeoPBX desktop app for Windows, macOS and Linux includes **NeoPBX Fax**. You can also use this printer with the older app that shows the web caller.
+The new NeoPBX desktop app for Windows, macOS and Linux includes the printer **NeoPBX Fax**. You can also use this printer with the older app that shows the web caller.
 
 1. Print and pick the printer **NeoPBX Fax**. Choose the paper as for a letter.
-2. NeoPBX comes to the front and opens **New fax** with your printed pages. A call stays connected.
-3. Check the preview.
-4. Type the fax number or a contact's name, and add a cover page if you want one.
-5. Select **Send 2 pages**; the button counts the pages.
+2. A small fax window opens in front with the first page, also when NeoPBX is in the tray. A call stays connected.
+3. Turn the pages with the arrows. Type the fax number in **To**, or type a name and choose a contact's fax number or a recent recipient. **From** shows when you can send from more than one fax line.
+4. Choose **Send fax** or press Enter. The window says that the fax is being sent and closes once it is on its way. A missing or wrong number is explained under **To**.
 
-A notification says when the fax went out, or why it failed and what to do. Select it to open the fax in the **Fax** tab. The sender works as in [Send a fax](/docs/web-caller/fax#send-a-fax).
+![The fax window with the first printed page, To and From, in light and dark](https://img.rath.li/neodeskapp/neopbx/pr-1681/popup-4b0d9161.png "820x776")
 
-### When the sender did not open
+**More options** opens **New fax** in the main window with the pages, the recipient and the line, where you can also add a cover page. **Discard** deletes the printout. In the older app, NeoPBX comes to the front with **New fax** and the printed pages instead of the fax window.
 
-NeoPBX never sends a printout until you choose **Send**.
+A notification says when the fax went out, or why it failed and what to do. Select it to open the fax in the **Fax** tab. **New fax** works as in [Send a fax](/docs/web-caller/fax#send-a-fax).
 
-- A second printout while the sender is open waits. The sender says "1 more printout waiting" and offers **Add its pages to this fax**, for a document printed in parts.
+### When the fax window did not open {#when-the-sender-did-not-open}
+
+NeoPBX never sends a printout until you choose **Send fax**. Printouts waiting to be sent stay in **Fax**.
+
+- Closing the fax window or pressing Esc keeps the printout in **Fax**. **Open** there brings the window back.
+- A second printout while the window is open waits. The window says "Another printout arrived" and offers **Add pages**, for a document printed in parts. **New fax** says "1 more printout waiting" and offers **Add its pages to this fax**.
 - Closing **New fax** in the new app discards the pages in that fax. Print them again if you need them. In the older app, closing puts them back among the waiting printouts.
 - If you printed while the app was closed or you were signed out, open NeoPBX and sign in. The app offers those printouts instead of opening them. The tray menu also shows how many are waiting.
 - The **Fax** tab shows a row such as "2 printouts waiting since 08:15" with **Open** and **Discard**. **Discard** asks first.
 - Quitting NeoPBX while printouts wait asks first: **Go back** keeps them, **Quit and discard** deletes them.
 - Printouts kept when you signed out are offered at the next sign-in to this computer account, also when someone else signs in to NeoPBX there.
 
-Waiting printouts are kept only while the app runs. A crash, or shutting down or signing out of the computer on Windows or Linux, loses them without a message.
+![The fax window saying Another printout arrived, with Add pages, in light and dark](https://img.rath.li/neodeskapp/neopbx/pr-1681/another-8926cc40.png "820x776")
+
+Printouts that NeoPBX has taken are kept only while the app runs. A crash, or shutting down or signing out of the computer on Windows or Linux, loses them without a message. A printout made while NeoPBX is closed waits in the computer's print queue until the app runs.
 
 ### Set up the printer
 
-Sign in to a phone system where you have an extension and a fax box you can send from. Open **Settings → Fax → Fax printer** in the new app to see whether the printer is ready or turn it off. It is on by default. If you cannot change the switch, your administrator may have fixed it on or off.
+Sign in to a phone system where you have an extension and a fax box you can send from. In the new app, open **Settings** in the app or with **Settings…** in the tray menu, then choose **Fax**, or type "printer" in **Search settings**. **Fax printer** shows whether the printer is ready and turns it off. It is on by default. If you cannot change the switch, your administrator may have fixed it on or off. **Notifications** under it turns fax notifications on or off.
 
-On Windows, choose **Set up the printer** if Settings asks for an administrator. If Windows cannot remove it, choose **Remove the printer** there. On Linux and macOS the new app sets up the printer if your account can already add printers. Otherwise, ask your administrator for help. You do not need to install a driver.
+The new app sets up the printer by itself if your account can already add printers. Otherwise **Fax printer** says so and offers **Set up the printer**: an administrator confirms it once. If the printer cannot be removed later, choose **Remove the printer** there. You do not need to install a driver.
 
 ## Start from a terminal
 
