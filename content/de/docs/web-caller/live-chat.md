@@ -14,6 +14,8 @@ Ein Live-Chat-Widget bringt einen Chat-Knopf auf die Website deiner Firma. Besuc
 
 Das Widget folgt den Geschäftszeiten, die du wählst. Außerhalb davon und solange niemand da ist, zeigt es stattdessen ein Formular für eine Nachricht.
 
+![Das Chat-Widget mit einer Nachricht eines Besuchers und zwei angehängten Dateien](https://img.rath.li/neodeskapp/neopbx-website/live-chat/widget-files-e8282092.png "344x644")
+
 ## Besucher beantworten {#answer-visitors}
 
 Der Chat eines Besuchers erscheint im **Chat** bei den Agenten des Ziels, wie eine SMS-Unterhaltung. Übernimm ihn, antworte und markiere ihn als erledigt, wenn du fertig bist. Unter **Live-Chat** siehst du die Besucher des Widgets mit der Seite, auf der sie gerade sind.
