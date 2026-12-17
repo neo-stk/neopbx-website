@@ -1302,6 +1302,11 @@
 		"take-a-call-as-a-fax",
 		"in-the-phone-and-desktop-app"
 	],
+	"web-caller/live-chat": [
+		"add-a-widget",
+		"answer-visitors",
+		"files-from-visitors"
+	],
 	"web-caller/meetings": [
 		"enable-the-meeting-service",
 		"schedule-and-run-a-meeting",
