@@ -43,7 +43,7 @@ export interface HomeStrings {
 export const HOME: Record<string, Partial<HomeStrings>> = {
 	en: {
 		title: 'NeoPBX: a phone system you run yourself',
-		description: 'NeoPBX is a phone system you run yourself, with an API, a command line and a web console, on top of Asterisk. Open source under AGPL-3.0, in development.',
+		description: 'NeoPBX is a phone system you run yourself, with an API, a command line and a web console, on top of Asterisk. Open source under AGPL-3.0.',
 		heroTitle: 'A phone system you <span class="blue">run yourself</span>',
 		heroLead: 'NeoPBX runs on Asterisk. A development build has a web console, an API and a command line. The web caller and apps are planned.',
 		followOnGitHub: 'Follow on GitHub',

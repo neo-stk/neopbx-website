@@ -69,6 +69,9 @@ function newest(list: ApiRelease[], tag: RegExp): Release | null {
 	};
 }
 
+/** Whether a version is a full release: 1.0.0, but not 1.0.0-rc.1 and not none */
+export const isFullRelease = (version: string | null) => !!version && /^\d+\.\d+\.\d+$/.test(version);
+
 /** The server and desktop releases in a list of GitHub's releases */
 export function pickReleases(list: unknown[]): Releases {
 	const releases = list as ApiRelease[];
