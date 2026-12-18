@@ -41,7 +41,7 @@ import type { HomeStrings } from './src/home.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
 import { swatch } from './src/brand-shared.ts';
-import { releaseBlocks, blockHeadings, pickReleases, addSums, type Releases } from './src/release.ts';
+import { releaseBlocks, blockHeadings, pickReleases, addSums, isFullRelease, type Releases } from './src/release.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const at = (...p: string[]) => path.join(root, ...p);
@@ -761,6 +761,8 @@ async function build() {
 			continue;
 		}
 		const t = stringsOf(locale.code);
+		// The footer says "in development" until the first full release; a candidate is not one
+		if (isFullRelease(version)) t.footer = t.footerReleased;
 		const sections: Section[] = config.sections
 			.map((s) => ({ ...s, ...(locale.default ? {} : { description: undefined, ...t.sections?.[s.slug] }), items: inSidebarOrder(pages.filter((p) => p.section === s.slug)) }))
 			.filter((s) => s.items.length);

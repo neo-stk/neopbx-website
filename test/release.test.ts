@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { releaseBlocks, blockHeadings, pickReleases, addSums } from '../src/release.ts';
+import { releaseBlocks, blockHeadings, pickReleases, addSums, isFullRelease } from '../src/release.ts';
 
 const page = ['Intro', '::: release', '## Install {{VERSION}} {#install}', 'curl ...', ':::', '::: no-release', 'No release yet.', ':::', '```text', '::: release', '```', 'End'].join('\n');
 
@@ -49,4 +49,10 @@ test('a file without GitHub\'s digest takes its SHA-256 from the release\'s own 
 	assert.equal(r.server!.files[1].sha256, sha('b'));
 	addSums(r.desktop!, JSON.stringify({ files: [{ name: 'neopbx-desktop-1.0.0-linux-amd64.deb', sha256: sha('e') }] }), 'manifest');
 	assert.equal(r.desktop!.files[0].sha256, sha('e'));
+});
+
+test('only a full release ends "in development": a release candidate does not', () => {
+	assert.equal(isFullRelease('1.0.0'), true);
+	assert.equal(isFullRelease('1.0.0-rc.1'), false);
+	assert.equal(isFullRelease(null), false);
 });

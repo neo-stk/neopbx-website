@@ -65,6 +65,11 @@ interface Words {
 	/** {version} */
 	desktopLead: string;
 	unsigned: string;
+	/** {deb}, {number}, {version}: a candidate's version in the packages and in the app */
+	desktopVersions: string;
+	/** {number} is the release the candidate goes to; ends before the link to {updates} */
+	desktopCandidateUpdates: string;
+	desktopUpdates: string;
 	noDesktop: string;
 	packages: Record<'windows-x64.exe' | 'windows-x64.msi' | 'linux-amd64.deb' | 'linux-x86_64.rpm' | 'linux-x86_64.AppImage', string>;
 	checkTitle: string;
@@ -100,6 +105,9 @@ const WORDS: Record<string, Words> = {
 		desktopTitle: 'Desktop app',
 		desktopLead: 'NeoPBX for Windows and Linux, version {version}. It signs in to your server and rings with your calls.',
 		unsigned: 'The packages are not signed with a code signing certificate, so Windows and some Linux tools warn before they install them. Compare the SHA-256 below before you go on.',
+		desktopVersions: 'Inside the packages the version reads {deb} for deb and rpm and {number} on Windows. The app shows {version}.',
+		desktopCandidateUpdates: 'An installed candidate updates to {number} once it is out, and to the next candidate only on the update channel prerelease.',
+		desktopUpdates: 'Updates of the desktop app',
 		noDesktop: 'The desktop app has no release yet.',
 		packages: {
 			'windows-x64.exe': 'Windows, for one person',
@@ -138,6 +146,9 @@ const WORDS: Record<string, Words> = {
 		desktopTitle: 'Desktop-App',
 		desktopLead: 'NeoPBX für Windows und Linux, Version {version}. Sie meldet sich an deinem Server an und klingelt bei deinen Anrufen.',
 		unsigned: 'Die Pakete sind nicht mit einem Codesignatur-Zertifikat signiert, deshalb warnen Windows und manche Linux-Werkzeuge vor der Installation. Vergleiche vorher die SHA-256 unten.',
+		desktopVersions: 'In den Paketen heißt die Version {deb} bei deb und rpm und {number} unter Windows. Die App zeigt {version}.',
+		desktopCandidateUpdates: 'Ein installierter Kandidat aktualisiert sich auf {number}, sobald diese Version erscheint, und auf den nächsten Kandidaten nur im Update-Kanal prerelease.',
+		desktopUpdates: 'Updates der Desktop-App',
 		noDesktop: 'Die Desktop-App ist noch nicht veröffentlicht.',
 		packages: {
 			'windows-x64.exe': 'Windows, für eine Person',
@@ -205,6 +216,21 @@ function serverPart(c: DownloadContext, w: Words, r: Release | null, version: st
 	].join('\n');
 }
 
+/**
+ * A desktop candidate's lines: that it is one, its version as the packages carry it where
+ * that differs from the tag (deb and rpm X.Y.Z~rc.N, Windows numbers only), and how it updates.
+ */
+function candidateLines(c: DownloadContext, w: Words, r: Release): string[] {
+	if (!r.prerelease) return [];
+	const m = r.version.match(/^(\d+\.\d+\.\d+)-(.+)$/);
+	if (!m) return [`<p>${esc(w.releaseCandidate)}</p>`];
+	const [, number, pre] = m;
+	return [
+		`<p>${esc(w.releaseCandidate)}</p>`,
+		`<p>${esc(fill(w.desktopVersions, { deb: `${number}~${pre}`, number, version: r.version }))} ${esc(fill(w.desktopCandidateUpdates, { number }))} ${link(c.docs('/docs/web-caller/desktop-app#updates'), w.desktopUpdates)}</p>`
+	];
+}
+
 function desktopPart(c: DownloadContext, w: Words, r: Release | null): string {
 	const rows = r
 		? (Object.keys(w.packages) as (keyof Words['packages'])[])
@@ -215,6 +241,7 @@ function desktopPart(c: DownloadContext, w: Words, r: Release | null): string {
 	return [
 		`<h2 id="desktop">${esc(w.desktopTitle)}</h2>`,
 		`<p>${esc(fill(w.desktopLead, { version: r.version }))}</p>`,
+		...candidateLines(c, w, r),
 		`<p>${esc(w.unsigned)}</p>`,
 		fileTable(c, w, rows)
 	].join('\n');
