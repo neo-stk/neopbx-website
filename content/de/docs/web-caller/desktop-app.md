@@ -8,7 +8,7 @@ Die Desktop-App öffnet das Web-Telefon in einem eigenen Fenster unter Linux, ma
 
 ## App verbinden {#connect-the-app}
 
-1. Installiere die App für dein Betriebssystem. Entwicklungsstände findest du als Artefakte des [Desktop-Builds](https://github.com/neodeskapp/neopbx/actions). Die App nutzt denselben Server und dasselbe Konto wie das Web-Telefon.
+1. Installiere die App für dein System von der [Download-Seite](/download/): einen Installer oder ein MSI für Windows, ein deb, rpm oder AppImage für Linux. Die App nutzt denselben Server und dasselbe Konto wie das Web-Telefon.
 2. Gib beim ersten Start die Adresse der Konsole ein, etwa https://pbx.example.com. Die App öffnet das Web-Telefon. Melde dich an und erlaube den Mikrofonzugriff.
 3. Öffne im Menü im Infobereich **Einstellungen…**. Lege fest, ob die App mit der Anmeldung startet, Telefonlinks öffnet oder beim Klingeln eine Webseite aufruft.
 
@@ -60,4 +60,21 @@ Mit `--hidden` startet die App im Infobereich. Öffne unter Linux zum Beispiel d
 ./NeoPBX.AppImage --hidden
 ```
 
-Die Installationsdateien der Entwicklungsstände sind unsigniert. Die App hat noch keine automatischen Updates und kein MSI-Paket. Manche Wayland-Desktops unterstützen das globale Tastenkürzel nicht. Die Webseite für eingehende Anrufe kann schon beim Klingeln aufgehen.
+Manche Wayland-Desktops unterstützen das globale Tastenkürzel nicht. Die Webseite für eingehende Anrufe kann schon beim Klingeln aufgehen.
+
+## Updates {#updates}
+
+Die App sucht eine Minute nach dem Start und dann alle sechs Stunden nach einer neuen Version und prüft ihre Dateien mit dem Release-Schlüssel von NeoPBX. Sie installiert das Update, wenn du sie im Infobereich beendest oder in den **Einstellungen** **Version … installieren** wählst, nie während eines Anrufs oder während ein Fax übergeben wird.
+
+Ein Release-Kandidat wie 1.0.0-rc.1 aktualisiert sich auf seine Version, hier 1.0.0, sobald sie erscheint. Neuere Kandidaten bietet nur der Update-Kanal `prerelease` an. Den setzt eine Administratorin oder ein Administrator für alle Personen am Computer in der Richtliniendatei, ebenso das Abschalten der Updates:
+
+| System | Richtliniendatei |
+| --- | --- |
+| Windows | `%ProgramData%\NeoPBX\policy.json` |
+| Linux | `/etc/neopbx/policy.json` |
+
+```json
+{ "update_channel": "prerelease" }
+```
+
+`"update_channel": "stable"` nimmt nur Versionen ohne Kandidaten, `"updates": false` schaltet Updates ab. Die App liest die Datei nur, wenn sie einer Administratorin oder einem Administrator gehört.

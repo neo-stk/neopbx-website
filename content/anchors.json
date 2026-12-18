@@ -1293,7 +1293,8 @@
 		"start-from-a-terminal",
 		"print-to-fax",
 		"when-the-sender-did-not-open",
-		"set-up-the-printer"
+		"set-up-the-printer",
+		"updates"
 	],
 	"web-caller/fax": [
 		"read-a-fax",

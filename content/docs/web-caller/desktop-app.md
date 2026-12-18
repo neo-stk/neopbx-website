@@ -9,7 +9,7 @@ The desktop app runs the web caller in its own window on Linux, macOS or Windows
 
 ## Connect the app
 
-1. Use the installer for your platform. Development builds are available as artifacts from the [desktop build workflow](https://github.com/neodeskapp/neopbx/actions). The app uses the same server and account as the web caller.
+1. Install the app for your system from the [download page](/download/): an installer or MSI for Windows, a deb, rpm or AppImage for Linux. The app uses the same server and account as the web caller.
 2. On first start, enter the console address, for example https://pbx.example.com. The app opens the web caller. Sign in and allow microphone access.
 3. Open **Settings…** in the tray menu to choose whether the app starts at sign-in, opens phone links or launches a web page when a call rings.
 
@@ -61,4 +61,21 @@ Pass `--hidden` to an installed executable to start in the tray. For example, fr
 ./NeoPBX.AppImage --hidden
 ```
 
-The development installers are unsigned. The app has no automatic updates or MSI installer. Some Wayland desktops do not support the global shortcut. The incoming call web page can open when ringing starts.
+Some Wayland desktops do not support the global shortcut. The incoming call web page can open when ringing starts.
+
+## Updates {#updates}
+
+The app looks for a new release a minute after it starts and every six hours, and checks its files with the NeoPBX release key. It installs the update when you quit from the tray or choose **Install version …** in **Settings**, never during a call or while a fax is being handed over.
+
+A release candidate, such as 1.0.0-rc.1, updates to its release, here 1.0.0, once that is out. Only the update channel `prerelease` also offers newer candidates. An administrator sets it, or switches updates off, in the policy file for every person on the computer:
+
+| System | Policy file |
+| --- | --- |
+| Windows | `%ProgramData%\NeoPBX\policy.json` |
+| Linux | `/etc/neopbx/policy.json` |
+
+```json
+{ "update_channel": "prerelease" }
+```
+
+`"update_channel": "stable"` takes releases only, and `"updates": false` turns updates off. The app reads the file only when an administrator owns it.
