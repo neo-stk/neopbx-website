@@ -1269,6 +1269,8 @@
 		"sign-in-and-request-limits",
 		"asterisk-and-media"
 	],
+	"server/updates": [],
+	"server/vm-image": [],
 	"web-caller/calls": [
 		"make-or-answer-a-call",
 		"transfer-a-call"

@@ -58,6 +58,8 @@ export interface Page {
 	/** The line of the file where the body starts. */
 	bodyLine: number;
 	headings: Heading[];
+	/** The headings of "::: release" and "::: no-release" blocks, by text and id (src/release.ts) */
+	blockHeadings?: Set<string>;
 	links: string[];
 	html: string;
 	/** The link preview template, from front matter `og`; docs by default */

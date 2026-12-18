@@ -6,6 +6,17 @@ order: 10
 
 Verwende das native Installationsskript auf Debian oder Ubuntu mit amd64 oder arm64 und systemd. Das Skript lehnt eine vorhandene NeoPBX-Installation oder ein Asterisk aus der Distribution ab. Halte die benötigten [Ports](/docs/development/ports) frei.
 
+::: release
+## Eine Version installieren {#install-a-release}
+
+Lade den Installer der Version herunter und starte ihn mit `--native`. Er prüft die Signatur der Version, lädt dann die Server-Binärdatei, den Asterisk-Build und die Soundpakete, die diese Version festlegt, und prüft jede Datei.
+
+```bash
+curl -fsSLO https://github.com/neodeskapp/neopbx/releases/download/v{{VERSION}}/install.sh
+sudo bash install.sh --native --release {{VERSION}}
+```
+:::
+
 ## Aus einem Checkout installieren {#install-from-a-checkout}
 
 Führe diesen Befehl im Produkt-Checkout aus. Das Skript lädt das festgelegte Serverprogramm, das Asterisk-Archiv und die Soundpakete herunter und prüft ihre Prüfsummen.

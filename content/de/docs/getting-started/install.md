@@ -1,10 +1,40 @@
 ---
+::: release
+title: NeoPBX installieren
+description: Installiere eine Version von NeoPBX unter Linux mit Docker Compose, nativ oder als VM-Image, oder baue es aus einem Checkout.
+:::
+::: no-release
 title: Einen Entwicklungsstand installieren
 description: Baue NeoPBX aus einem Checkout und installiere es unter Linux mit Docker Compose.
+:::
 order: 1
 ---
 
-NeoPBX ist noch nicht veröffentlicht. Mit einem Entwicklungsstand kannst du [über Asterisk telefonieren](/docs/phone-system), das [Web-Telefon](/docs/web-caller) verwenden, [Tischtelefone provisionieren](/docs/server/provisioning), [Zertifikate verwalten](/docs/server/certificates) und [Sicherungen erstellen](/docs/server/backup). Die Konsole unterstützt auch Single Sign-on, Anmeldung über einen Verzeichnisdienst, Passkeys und Mailversand. Verwende den Entwicklungsstand zum Testen.
+::: release
+NeoPBX {{VERSION}} läuft unter Debian 12 oder 13 oder Ubuntu 22.04 oder 24.04, auf amd64 oder arm64. Gib vorher die [Ports von NeoPBX](/docs/development/ports) frei. Der Installer prüft die Signatur der Version und jede Datei, die er verwendet, bevor er etwas ändert, und bietet an, Docker zu installieren, wenn es fehlt.
+
+## Eine Version installieren {#install-a-release}
+
+Lade den Installer der Version herunter und starte ihn.
+
+```bash
+curl -fsSLO https://github.com/neodeskapp/neopbx/releases/download/v{{VERSION}}/install.sh
+sudo bash install.sh --release {{VERSION}}
+```
+
+Er legt NeoPBX in `/opt/neopbx` ab, startet den Server und Asterisk als zwei Container und nennt die Adresse der Konsole und wo die Passwortdatei des ersten Inhabers liegt. Weiter geht es mit der [ersten Anmeldung](/docs/getting-started/first-sign-in).
+
+Ohne Docker hilft die [native Installation](/docs/server/native-install). Für Proxmox VE, VMware, Hyper-V oder VirtualBox gibt es das [VM-Image](/docs/server/vm-image). Die [Download-Seite](/de/download/) nennt alle Wege mit den Dateien der neuesten Version.
+
+## Einen Entwicklungsstand installieren {#install-a-development-build}
+
+Ein Entwicklungsstand ist der Stand von main, zum Testen.
+:::
+
+::: no-release
+NeoPBX ist noch nicht veröffentlicht.
+:::
+Mit einem Entwicklungsstand kannst du [über Asterisk telefonieren](/docs/phone-system), das [Web-Telefon](/docs/web-caller) verwenden, [Tischtelefone provisionieren](/docs/server/provisioning), [Zertifikate verwalten](/docs/server/certificates) und [Sicherungen erstellen](/docs/server/backup). Die Konsole unterstützt auch Single Sign-on, Anmeldung über einen Verzeichnisdienst, Passkeys und Mailversand. Verwende den Entwicklungsstand zum Testen.
 
 Diese Seite verwendet Docker Compose. Du kannst NeoPBX auch [nativ unter Linux installieren](/docs/server/native-install) oder [mit dem Helm-Chart betreiben](/docs/server/kubernetes).
 

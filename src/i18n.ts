@@ -90,6 +90,8 @@ export interface Strings {
 	/** The header's and footer's links to the docs sections */
 	project: string;
 	development: string;
+	/** The header's link to the download page */
+	download: string;
 	note: string;
 	warning: string;
 	/** The copy button of a code block, its label for screen readers, and what it says after a copy */
@@ -179,6 +181,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		brand: 'Brand and logo',
 		project: 'The project',
 		development: 'Development',
+		download: 'Download',
 		note: 'Note',
 		warning: 'Warning',
 		copy: 'Copy',
@@ -252,6 +255,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		brand: 'Logo und Marke',
 		project: 'Das Projekt',
 		development: 'Entwicklung',
+		download: 'Download',
 		note: 'Hinweis',
 		warning: 'Achtung',
 		copy: 'Kopieren',

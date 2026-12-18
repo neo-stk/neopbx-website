@@ -27,7 +27,8 @@ import { render as renderPreview } from './src/og.ts';
 import type { OgData, OgTemplate } from './src/og.ts';
 import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
-import { formatBytes, dayKey, formatProblems } from './src/format.ts';
+import { formatBytes, formatDate, dayKey, formatProblems } from './src/format.ts';
+import { downloadPage, hasDownload } from './src/download.ts';
 import type { Locale, Strings } from './src/i18n.ts';
 import { checkVersion, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
@@ -40,6 +41,7 @@ import type { HomeStrings } from './src/home.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
 import { swatch } from './src/brand-shared.ts';
+import { releaseBlocks, blockHeadings, pickReleases, addSums, type Releases } from './src/release.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const at = (...p: string[]) => path.join(root, ...p);
@@ -165,27 +167,44 @@ function slugger() {
 }
 
 /**
+ * The newest server and desktop releases of NeoPBX with their files, from GitHub's API, or
+ * null when GitHub can't be reached. NP_RELEASES_FILE reads them from a file in the API's
+ * shape instead, to look at the pages for a release that is not out yet.
+ */
+async function loadReleases(): Promise<Releases | null> {
+	const file = process.env.NP_RELEASES_FILE?.trim();
+	if (file) return pickReleases(JSON.parse(read(file)) as unknown[]);
+	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
+	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+	try {
+		const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
+		if (!res.ok) return null;
+		const releases = pickReleases((await res.json()) as unknown[]);
+		// Files GitHub gave no SHA-256 for take theirs from the release's own signed list
+		for (const [r, list, format] of [
+			[releases.server, 'SHA256SUMS', 'sha256sums'],
+			[releases.desktop, 'manifest.json', 'manifest']
+		] as const) {
+			const sums = r?.files.find((f) => f.name === list);
+			if (!r || !sums || r.files.every((f) => f.sha256)) continue;
+			const got = await fetch(sums.url, { signal: AbortSignal.timeout(8000) }).catch(() => null);
+			if (got?.ok) addSums(r, await got.text(), format);
+		}
+		return releases;
+	} catch {
+		return null;
+	}
+}
+
+/**
  * The newest published release of NeoPBX, pre-releases included, or null while there is
  * none. NP_VERSION sets it by hand, "none" for no release. The VERSION file on main runs
  * ahead of the releases, so it is not what a visitor can install.
  */
-async function currentVersion(): Promise<string | null> {
+function currentVersion(releases: Releases | null): string | null {
 	const given = process.env.NP_VERSION?.trim();
 	if (given) return given === 'none' ? null : given.replace(/^v/, '');
-	try {
-		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
-		if (res.ok) {
-			const releases = (await res.json()) as { tag_name: string; draft: boolean; published_at: string | null }[];
-			const newest = releases
-				.filter((r) => !r.draft && r.published_at && /^v\d+\.\d+\.\d+/.test(r.tag_name))
-				.sort((a, b) => (a.published_at! < b.published_at! ? 1 : -1))[0];
-			return newest ? newest.tag_name.slice(1) : null;
-		}
-	} catch {
-		/* offline: use the version in the config */
-	}
+	if (releases) return releases.server?.version ?? null;
 	console.warn(`Could not read ${config.versionUrl}; building for ${config.version ? `version ${config.version}` : 'no release'} from site.config.ts. Set NP_VERSION to choose one.`);
 	return config.version;
 }
@@ -255,7 +274,8 @@ function loadPages(dir: string, locale: Locale, version: string | null): Page[] 
 	const pages: Page[] = [];
 	const add = (file: string, slug: string, section: string, parent?: string) => {
 		const rel = path.relative(root, file).replace(/\\/g, '/');
-		const raw = read(file);
+		const blockLines: string[] = [];
+		const raw = releaseBlocks(read(file), version !== null, (problem) => problems.push(`${rel}: ${problem}`), (line) => blockLines.push(line));
 		// {{VERSION}} is the newest release; while there is none, a page may not name it
 		if (!version && raw.includes('{{VERSION}}')) problems.push(`${rel}: names {{VERSION}}, but NeoPBX has no release yet`);
 		const source = version ? raw.replaceAll('{{VERSION}}', version) : raw;
@@ -271,6 +291,7 @@ function loadPages(dir: string, locale: Locale, version: string | null): Page[] 
 		pages.push({
 			file,
 			rel,
+			blockHeadings: blockHeadings(blockLines),
 			locale: locale.code,
 			slug,
 			section,
@@ -720,7 +741,8 @@ async function build() {
 	const started = Date.now();
 	problems.length = 0;
 	const searchSizes: string[] = [];
-	const version = await currentVersion();
+	const releases = await loadReleases();
+	const version = currentVersion(releases);
 	config.stars = await repoStars();
 
 	// Every language with docs files: the default from content/docs, the others from content/<code>/docs
@@ -773,6 +795,7 @@ async function build() {
 		offer('/docs/all/', site.locale);
 		if (hasBrand(site.locale.code)) for (const slug of BRAND_SLUGS) offer(brandPath(slug), site.locale);
 		if (hasSitePages(site.locale.code)) for (const slug of SITE_PAGES) offer(`/${slug}/`, site.locale);
+		if (hasDownload(site.locale.code)) offer('/download/', site.locale);
 		for (const s of site.sections) offer(`/docs/${s.slug}/`, site.locale);
 		for (const p of site.pages) offer(`/docs/${p.slug}/`, site.locale);
 	}
@@ -845,7 +868,7 @@ async function build() {
 				}
 				const target = p.replace(/\/$/, '');
 				// Pages of the www host that are not docs, such as the brand page
-				if (new RegExp(`^(/[a-z]{2})?/(brand(/[a-z-]+)?|${SITE_PAGES.join('|')})$`).test(target)) continue;
+				if (new RegExp(`^(/[a-z]{2})?/(brand(/[a-z-]+)?|download|${SITE_PAGES.join('|')})$`).test(target)) continue;
 				if (target === '' || target === '/docs' || main.sections.some((s) => `/docs/${s.slug}` === target)) continue;
 				if (p.endsWith('.md')) problems.push(`${page.rel}: link "${href}" should not end in .md`);
 				const to = own.get(target) ?? known.get(target);
@@ -894,6 +917,10 @@ async function build() {
 		preview(`${locale.prefix}/docs/all/`, t.allPages, { template: 'landing', title: t.allPages });
 		if (hasBrand(locale.code)) for (const b of brandPages(locale.code, locale.prefix, 0)) preview(`${locale.prefix}${b.path}`, b.title, { template: 'landing', title: b.title });
 		if (hasSitePages(locale.code)) for (const x of sitePages(locale.code, pageContext(locale))) preview(`${locale.prefix}/${x.slug}/`, x.previewTitle, { template: 'landing', title: x.previewTitle });
+		if (hasDownload(locale.code)) {
+			const d = downloadPage({ code: locale.code, docs: pageContext(locale).docs, repo: config.repo, releases, version, copy: { copy: '', copied: '', copyFailed: '', copyCode: '', codeBlock: '' }, size: String, date: String });
+			preview(`${locale.prefix}/download/`, d.title, { template: 'landing', title: d.previewTitle });
+		}
 		for (const s of site.sections) preview(`${locale.prefix}/docs/${s.slug}/`, s.label, { template: 'landing', title: s.label });
 		for (const page of site.pages) {
 			const template = (page.og ?? 'docs') as OgTemplate;
@@ -958,6 +985,21 @@ async function build() {
 		// The imprint and the website's privacy page
 		if (!hasSitePages(locale.code)) problems.push(`src/pages.ts: no pages for ${locale.label}`);
 		else for (const x of sitePages(locale.code, pageContext(locale))) write(out(`${x.slug}/index.html`), sitePage({ ...shared, slug: x.slug, title: x.title, fullTitle: x.pageTitle, description: x.description, main: x.main }));
+		// The download page: the newest release's install commands and files (src/download.ts)
+		if (!hasDownload(locale.code)) problems.push(`src/download.ts: no download page for ${locale.label}`);
+		else {
+			const d = downloadPage({
+				code: locale.code,
+				docs: pageContext(locale).docs,
+				repo: config.repo,
+				releases,
+				version,
+				copy: { copy: t.copy, copied: t.copied, copyFailed: t.copyFailed, copyCode: t.copyCode, codeBlock: t.codeBlock },
+				size: (bytes) => formatBytes(bytes, locale.code),
+				date: (iso) => formatDate(iso, locale.code)
+			});
+			write(out('download/index.html'), sitePage({ ...shared, slug: 'download', title: d.title, fullTitle: d.pageTitle, description: d.description, main: d.main }));
+		}
 		// The web server sends 404.html for an address that does not exist, on each host;
 		// another language's 404 page needs a rule of its own there, such as one for /de/
 		write(out('404.html'), notFoundPage(shared));
@@ -1129,6 +1171,7 @@ async function build() {
 			[`${site.locale.prefix}/docs/all/`, newest(site.pages.map((p) => p.updated))],
 			...brandPages(site.locale.code, site.locale.prefix, 0).map((b): [string, string] => [`${site.locale.prefix}${b.path}`, newest(b.sources.map((f) => updatedOf(at(f))))]),
 			...SITE_PAGES.map((slug): [string, string] => [`${site.locale.prefix}/${slug}/`, updatedOf(at('src/pages.ts'))]),
+			[`${site.locale.prefix}/download/`, releases?.server?.published ?? updatedOf(at('src/download.ts'))],
 			...site.sections.map((s): [string, string] => [`${site.locale.prefix}/docs/${s.slug}/`, newest(s.items.map((p) => p.updated))]),
 			...site.reading.map((p): [string, string] => [`${site.locale.prefix}/docs/${p.slug}/`, p.updated])
 		])
@@ -1205,7 +1248,9 @@ async function build() {
 	if (!problems.length && !process.env.DOCS_DIR && !process.env.CI) {
 		const next: Record<string, string[]> = { ...recorded };
 		// The API reference's pages follow content/openapi.json, so their ids are not kept
-		for (const page of main.pages.filter((p) => !p.generated)) next[page.slug] = [...new Set([...(recorded[page.slug] ?? []), ...page.headings.map((h) => h.id)])];
+		// A heading of a "::: release" or "::: no-release" block is not in every build, so it is not kept
+		const kept = (page: Page) => page.headings.filter((h) => !page.blockHeadings?.has(h.text) && !page.blockHeadings?.has(h.id));
+		for (const page of main.pages.filter((p) => !p.generated)) next[page.slug] = [...new Set([...(recorded[page.slug] ?? []), ...kept(page).map((h) => h.id)])];
 		const sorted = Object.fromEntries(Object.keys(next).sort().map((k) => [k, next[k]]));
 		const text = `${JSON.stringify(sorted, null, '\t')}\n`;
 		if (!fs.existsSync(anchorsFile) || read(anchorsFile) !== text) {
