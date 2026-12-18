@@ -8,7 +8,7 @@ Die Desktop-App öffnet das Web-Telefon in einem eigenen Fenster unter Linux, ma
 
 ## App verbinden {#connect-the-app}
 
-1. Installiere die App für dein System von der [Download-Seite](/download/): einen Installer oder ein MSI für Windows, ein deb, rpm oder AppImage für Linux. Die App nutzt denselben Server und dasselbe Konto wie das Web-Telefon.
+1. Installiere die App für dein System von der [Download-Seite](/de/download/): einen Installer oder ein MSI für Windows, ein deb, rpm oder AppImage für Linux. Die App nutzt denselben Server und dasselbe Konto wie das Web-Telefon.
 2. Gib beim ersten Start die Adresse der Konsole ein, etwa https://pbx.example.com. Die App öffnet das Web-Telefon. Melde dich an und erlaube den Mikrofonzugriff.
 3. Öffne im Menü im Infobereich **Einstellungen…**. Lege fest, ob die App mit der Anmeldung startet, Telefonlinks öffnet oder beim Klingeln eine Webseite aufruft.
 
