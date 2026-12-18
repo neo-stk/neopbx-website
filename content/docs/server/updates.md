@@ -31,6 +31,10 @@ sudo bash /opt/neopbx/neopbx-docker.sh rollback
 
 Choose **Install &lt;version&gt;** on the Updates page. The server hands the update to a system service, which downloads the release, checks it, swaps the server and goes back to the version before if the new one does not start. The VM image also updates its system packages and backs up the data first.
 
+## Calls during an update {#calls-during-an-update}
+
+An update restarts the server, not Asterisk, so calls in progress go on: calls on desk phones stay up, and calls in the web caller and the apps go on through the SIP keeper. Asterisk is replaced only while no call is up. With calls up, the VM image keeps its Asterisk build until the next update, and the Docker manager recreates Asterisk only when it can confirm there is no call. The confirmation on the Updates page says the same.
+
 ## Check a release {#check-a-release}
 
 Each release has `SHA256SUMS`, the SHA-256 of every file, and `SHA256SUMS.sig`, its signature with the NeoPBX release key. The installer and the server check both before they use a file. To check a download yourself, save the key as `release-key.pub`:
