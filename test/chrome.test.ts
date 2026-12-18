@@ -82,7 +82,7 @@ test('the header marks one entry, the one the page is under', () => {
 	assert.deepEqual(marked(header('en', { path: '/' })), []);
 });
 
-test('the header links the docs, the development section and the repository, and nothing that does not exist yet', () => {
+test('the header links the download page, the docs, the development section and the repository, and nothing that does not exist yet', () => {
 	const hrefs = [...row(header('en')).matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-	assert.deepEqual(hrefs, ['/docs/', '/docs/development/', config.repo]);
+	assert.deepEqual(hrefs, ['/download/', '/docs/', '/docs/development/', config.repo]);
 });

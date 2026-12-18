@@ -61,9 +61,10 @@ export function starCount(stars: number, code: string) {
 	return `${formatNumber(Math.floor(stars / 100) / 10, code, { maximumFractionDigits: 1 })}k`;
 }
 
-type Entry = 'docs' | 'development';
+type Entry = 'download' | 'docs' | 'development';
 /** The header's entries a page can be under, the most specific first */
 const SECTIONS: [string, Entry][] = [
+	['/download/', 'download'],
 	['/docs/development/', 'development'],
 	['/docs/', 'docs']
 ];
@@ -71,7 +72,7 @@ const SECTIONS: [string, Entry][] = [
 export const currentEntry = (pagePath: string | undefined): Entry | undefined => SECTIONS.find(([prefix]) => pagePath?.startsWith(prefix))?.[1];
 
 /**
- * The entries of the header, in their order: Docs and Development, then the GitHub
+ * The entries of the header, in their order: Download, Docs and Development, then the GitHub
  * button with the repository's stars, and the other languages. The entry the page is
  * under says so with aria-current.
  */
@@ -85,6 +86,7 @@ function entries(o: ChromeOptions) {
 		`${STAR_ICON}<span class="top-stars-count">${stars === undefined ? '' : starCount(stars, o.locale.code)}</span>` +
 		`<span class="vh">${stars === undefined ? '' : ` ${esc(stars === 1 ? o.t.star : o.t.stars)}`}</span></span>`;
 	return [
+		link('download', `${o.home}download/`, o.t.download),
 		link('docs', o.docs, o.t.docs),
 		link('development', `${o.docs}development/`, o.t.development),
 		`<a class="top-github" href="${esc(o.config.repo)}" rel="noopener"><span class="top-github-name">${GITHUB_ICON}GitHub</span>${starred}</a>`,

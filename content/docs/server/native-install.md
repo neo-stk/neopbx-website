@@ -7,6 +7,17 @@ icon: install_desktop
 
 Use the native installer on a Debian or Ubuntu amd64 or arm64 host with systemd. The installer refuses an existing NeoPBX install or a distribution-installed Asterisk. Reserve the [ports](/docs/development/ports) it needs.
 
+::: release
+## Install a release {#install-a-release}
+
+Download the installer of the release and run it with `--native`. It checks the release's signature, then downloads the server binary, the Asterisk build and the sound packs that release pins and checks each one.
+
+```bash
+curl -fsSLO https://github.com/neodeskapp/neopbx/releases/download/v{{VERSION}}/install.sh
+sudo bash install.sh --native --release {{VERSION}}
+```
+:::
+
 ## Install from a checkout
 
 Run this from the product checkout. It downloads the server binary, Asterisk tarball and sound packs selected by the installer's pins and checks their digests.

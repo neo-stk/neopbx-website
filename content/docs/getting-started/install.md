@@ -1,12 +1,42 @@
 ---
+::: release
+title: Install NeoPBX
+description: Install a release of NeoPBX on Linux with Docker Compose, natively or as a VM image, or build it from a checkout.
+:::
+::: no-release
 title: Install a development build
 description: Build NeoPBX from a checkout and install it on Linux with Docker Compose.
+:::
 order: 1
 icon: install_desktop
 related: /docs/getting-started/first-sign-in, /docs/development/ports
 ---
 
-NeoPBX has no release yet. A development build can run [calls through Asterisk](/docs/phone-system), the [web caller](/docs/web-caller), [desk phone provisioning](/docs/server/provisioning), [certificate management](/docs/server/certificates) and [backups](/docs/server/backup). The console also supports single sign-on, directory sign-in, passkeys and mail. Use the build for testing.
+::: release
+NeoPBX {{VERSION}} installs on Debian 12 or 13 or Ubuntu 22.04 or 24.04, on amd64 or arm64. Free up the [ports used by NeoPBX](/docs/development/ports) first. The installer checks the release's signature and every file it uses before it changes anything, and offers to install Docker when it is missing.
+
+## Install a release {#install-a-release}
+
+Download the installer of the release and run it.
+
+```bash
+curl -fsSLO https://github.com/neodeskapp/neopbx/releases/download/v{{VERSION}}/install.sh
+sudo bash install.sh --release {{VERSION}}
+```
+
+It puts NeoPBX into `/opt/neopbx`, starts the server and Asterisk as two containers and prints the console address and the location of the first owner's password file. Continue with [First sign-in](/docs/getting-started/first-sign-in).
+
+To run NeoPBX without Docker, see the [native installation](/docs/server/native-install). For Proxmox VE, VMware, Hyper-V or VirtualBox there is the [VM image](/docs/server/vm-image). The [download page](/download/) lists every way with the newest release's files.
+
+## Install a development build {#install-a-development-build}
+
+A development build is the state of main, for testing.
+:::
+
+::: no-release
+NeoPBX has no release yet.
+:::
+A development build can run [calls through Asterisk](/docs/phone-system), the [web caller](/docs/web-caller), [desk phone provisioning](/docs/server/provisioning), [certificate management](/docs/server/certificates) and [backups](/docs/server/backup). The console also supports single sign-on, directory sign-in, passkeys and mail. Use the build for testing.
 
 This page uses Docker Compose. You can also [install natively on Linux](/docs/server/native-install) or [use the Helm chart](/docs/server/kubernetes).
 
