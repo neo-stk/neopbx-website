@@ -15,13 +15,13 @@ The newest release is {{VERSION}}. The server looks for new releases itself and 
 
 ## Docker
 
-The Updates page shows the command. Run it on the host:
+The Updates page shows the command with the release on offer. For {{VERSION}}, run on the host:
 
 ```bash
-sudo bash /opt/neopbx/neopbx-docker.sh update
+sudo bash /opt/neopbx/neopbx-docker.sh update --release {{VERSION}}
 ```
 
-The manager backs up the data and takes the new images. It replaces Asterisk only when no call is up. To go back to the version before:
+The manager checks the release's files with the release key it holds, backs up the data and takes the new images. It replaces Asterisk only when no call is up. To go back to the version before:
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh rollback

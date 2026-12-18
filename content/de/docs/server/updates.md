@@ -13,13 +13,13 @@ Die neueste Version ist {{VERSION}}. Der Server sucht selbst nach neuen Versione
 
 ## Docker {#docker}
 
-Die Updates-Seite zeigt den Befehl. Führe ihn auf dem Host aus:
+Die Updates-Seite zeigt den Befehl mit der angebotenen Version. Für {{VERSION}} führst du auf dem Host aus:
 
 ```bash
-sudo bash /opt/neopbx/neopbx-docker.sh update
+sudo bash /opt/neopbx/neopbx-docker.sh update --release {{VERSION}}
 ```
 
-Das Verwaltungsskript sichert die Daten und holt die neuen Images. Asterisk ersetzt es nur, wenn kein Anruf läuft. Zurück zur Version davor:
+Das Verwaltungsskript prüft die Dateien der Version mit dem Release-Schlüssel, den es hat, sichert die Daten und holt die neuen Images. Asterisk ersetzt es nur, wenn kein Anruf läuft. Zurück zur Version davor:
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh rollback
