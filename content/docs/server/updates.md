@@ -15,13 +15,26 @@ The newest release is {{VERSION}}. The server looks for new releases itself and 
 
 ## Docker
 
-The Updates page shows the command with the release on offer. For {{VERSION}}, run on the host:
+### In the browser
+
+On a Linux host with systemd, `neopbx-docker.sh` installs and enables the host units `neopbx-docker-update.path` and `neopbx-docker-update.service` on install and update, and removes them on uninstall. With the host unit active, the Updates page shows **Install &lt;version&gt;** instead of a shell command, tracks live progress across the container restart and offers **Go back to &lt;version&gt;** after an update.
+
+The container never mounts `/var/run/docker.sock`. Instead, the server writes the request to `request.json` inside `updates/` on the existing `/var/lib/neopbx` bind mount (`<data-root>/neopbx/updates/request.json` on the host, where `<data-root>` defaults to `/opt/neopbx/data`). That triggers `neopbx-docker-update.path`, which starts `neopbx-docker-update.service` to run `neopbx-docker.sh run-update-request` on the host.
+
+The host service validates the request strictly and runs the manager script:
+
+- **Install &lt;version&gt;:** runs `neopbx-docker.sh update --release <version> --yes`. It checks `SHA256SUMS.sig` against the host's release key and verifies the image digests, backs up the data before replacing the server container, reports live progress across the restart and rolls back automatically if the new server fails its health check. Asterisk is recreated only when no call is up, so active calls stay up.
+- **Go back to &lt;version&gt;:** runs `neopbx-docker.sh rollback --yes`. It restores the previous server image and the database backup from before the last update. Everything changed since that update is lost, and calls in progress end.
+
+### From the host and custom Compose
+
+Without systemd on the host, the installer skips the host update units cleanly. On a host without systemd, in a custom Docker Compose setup without `neopbx-docker.sh` or on an older install that has not yet been updated to a release with the update service, the Updates page shows the command to run instead. For {{VERSION}}, run on the host:
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh update --release {{VERSION}}
 ```
 
-The manager checks the release's files with the release key it holds, backs up the data and takes the new images. It replaces Asterisk only when no call is up. To go back to the version before:
+The manager checks the release's files with the release key it holds, backs up the data and takes the new images. On a systemd host, updating once with this command also installs and enables `neopbx-docker-update.path` and `neopbx-docker-update.service` for future browser updates. It replaces Asterisk only when no call is up. To go back to the version before from the host:
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh rollback
@@ -30,6 +43,10 @@ sudo bash /opt/neopbx/neopbx-docker.sh rollback
 ## The native install and the VM image
 
 Choose **Install &lt;version&gt;** on the Updates page. The server hands the update to a system service, which downloads the release, checks it, swaps the server and goes back to the version before if the new one does not start. The VM image also updates its system packages and backs up the data first.
+
+## Kubernetes
+
+A [Kubernetes installation](/docs/server/kubernetes) does not update from the console. Update it from the host with Helm and your values file. Updates that replace the Pod interrupt active calls.
 
 ## Calls during an update {#calls-during-an-update}
 
