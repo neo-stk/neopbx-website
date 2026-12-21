@@ -13,7 +13,7 @@ Use the native installer on a Debian or Ubuntu amd64 or arm64 host with systemd.
 Download the installer of the release and run it with `--native`. It checks the release's signature, then downloads the server binary, the Asterisk build and the sound packs that release pins and checks each one.
 
 ```bash
-curl -fsSLO https://github.com/neodeskapp/neopbx/releases/download/v{{VERSION}}/install.sh
+curl -fsSLO https://github.com/neo-stk/neopbx/releases/download/v{{VERSION}}/install.sh
 sudo bash install.sh --native --release {{VERSION}}
 ```
 :::
@@ -48,4 +48,4 @@ Use the native manager to see both services, their health and Asterisk's active 
 sudo bash /opt/neopbx/neopbx.sh status
 ```
 
-The manager also supports start, stop, logs, update and rollback. It normally waits for a quiet Asterisk before replacing it. The SQLite update path keeps a copy of the database from before the update. For PostgreSQL, [take a backup](/docs/server/backup) before updating. See the [native install instructions](https://github.com/neodeskapp/neopbx/blob/main/docs/install.md#update-and-rollback) for rollback behaviour.
+The manager also supports start, stop, logs, update and rollback. It normally waits for a quiet Asterisk before replacing it. The SQLite update path keeps a copy of the database from before the update. For PostgreSQL, [take a backup](/docs/server/backup) before updating. See the [native install instructions](https://github.com/neo-stk/neopbx/blob/main/docs/install.md#update-and-rollback) for rollback behaviour.

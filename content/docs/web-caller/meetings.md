@@ -11,7 +11,7 @@ Use a meeting link to talk with colleagues or guests in the browser. People can 
 
 ## Enable the meeting service
 
-For Docker, set `NEOPBX_MEETINGS=on` and set `COMPOSE_PROFILES=meetings`. NeoPBX uses LiveKit for browser media, LiveKit SIP for dial-in and dial-out, and LiveKit Egress for recording. Enable telephone access with `NEOPBX_MEETINGS_DIAL_IN=on` or recording with `NEOPBX_MEETINGS_RECORDING=on` along with the corresponding Compose profiles `meetings-dial-in` or `meetings-recording`. The [meeting installation settings](https://github.com/neodeskapp/neopbx/blob/main/docs/meetings.md#the-compose-install) list the services and ports.
+For Docker, set `NEOPBX_MEETINGS=on` and set `COMPOSE_PROFILES=meetings`. NeoPBX uses LiveKit for browser media, LiveKit SIP for dial-in and dial-out, and LiveKit Egress for recording. Enable telephone access with `NEOPBX_MEETINGS_DIAL_IN=on` or recording with `NEOPBX_MEETINGS_RECORDING=on` along with the corresponding Compose profiles `meetings-dial-in` or `meetings-recording`. The [meeting installation settings](https://github.com/neo-stk/neopbx/blob/main/docs/meetings.md#the-compose-install) list the services and ports.
 
 With the meeting service off, you can schedule a meeting, but people cannot join. Open the LiveKit media ports for browsers, usually UDP 50000 to 50999 and TCP 7881. For invitations by email, configure [mail](/docs/server/mail) and the console's public address.
 

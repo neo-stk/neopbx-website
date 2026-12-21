@@ -8,17 +8,17 @@ const config: SiteConfig = {
 	// Where the docs are on production. A build for another host keeps them under /docs
 	// there (beta.neopbx.org/docs/...); DOCS_URL overrides it.
 	docsUrl: 'https://docs.neopbx.org',
-	repo: 'https://github.com/neodeskapp/neopbx',
+	repo: 'https://github.com/neo-stk/neopbx',
 	// For the home page's structured data: the license text
 	license: 'https://www.gnu.org/licenses/agpl-3.0.html',
 	// The current NeoPBX version is the newest published release, read at build time
 	// (NP_VERSION overrides it, "none" for no release). This one is used, with a warning,
 	// when GitHub cannot be reached; null means there is no release yet.
-	versionUrl: 'https://api.github.com/repos/neodeskapp/neopbx/releases?per_page=30',
+	versionUrl: 'https://api.github.com/repos/neo-stk/neopbx/releases?per_page=30',
 	version: null,
 	// "Edit on GitHub" appears on docs pages once this points at the folder that holds
 	// content/docs in a repository
-	editBase: 'https://github.com/neodeskapp/neopbx-website/edit/main/content/docs',
+	editBase: 'https://github.com/neo-stk/neopbx-website/edit/main/content/docs',
 	// AI crawlers that robots.txt on neopbx.org names as allowed, next to the allow-all,
 	// as each vendor's own crawler page spells them. Other hosts, such as the beta,
 	// get the allow-all only, and every page there says noindex.

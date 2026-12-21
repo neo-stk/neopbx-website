@@ -14,7 +14,7 @@ Verwende einen amd64- oder arm64-Node mit fester Adresse. Setze `nodeHostname` a
 
 Setze bei Bedarf Image-Repository oder Tag auf Builds aus dem Checkout. Verwende einen Namespace, der das Host-Netz erlaubt, und lege das im Chart hinterlegte Secret für den Inhaber an. Trage Node, SIP-Netz und Speicher in deine eigene Values-Datei ein. SQLite verwendet standardmäßig das Volume. Alternativ kannst du ein Secret mit einer PostgreSQL-Verbindung angeben.
 
-Führe den Befehl im Produkt-Checkout aus und speichere deine Helm-Einstellungen als pbx-values.yaml. Die [Einrichtungsanleitung des Charts](https://github.com/neodeskapp/neopbx/blob/main/docs/kubernetes.md#install) nennt die Befehle für den Namespace und das Secret des Inhabers.
+Führe den Befehl im Produkt-Checkout aus und speichere deine Helm-Einstellungen als pbx-values.yaml. Die [Einrichtungsanleitung des Charts](https://github.com/neo-stk/neopbx/blob/main/docs/kubernetes.md#install) nennt die Befehle für den Namespace und das Secret des Inhabers.
 
 ```bash
 helm upgrade --install neopbx ./deploy/helm/neopbx -n neopbx -f pbx-values.yaml --wait

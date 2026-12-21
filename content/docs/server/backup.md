@@ -29,4 +29,4 @@ The Docker manager can include the host's environment file when you set a passph
 sudo bash /opt/neopbx/neopbx-docker.sh backup --passphrase-file <passphrase-file>
 ```
 
-See the [backups command reference](/docs/command-line/reference/backups) for remote commands or the [server's backup instructions](https://github.com/neodeskapp/neopbx/blob/main/docs/backup.md#on-the-server) for local restore commands.
+See the [backups command reference](/docs/command-line/reference/backups) for remote commands or the [server's backup instructions](https://github.com/neo-stk/neopbx/blob/main/docs/backup.md#on-the-server) for local restore commands.

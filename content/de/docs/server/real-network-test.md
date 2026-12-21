@@ -8,7 +8,7 @@ Der Test im echten Netz prüft einen registrierten Trunk auf einem eigenen Tests
 
 ## Einen Test-Trunk einrichten {#configure-a-test-trunk}
 
-Verwende einen Test-Trunk, der Anrufe machen und annehmen kann. Hinterlege seine eigenen Rufnummern, ein Testziel und die zu übermittelnde Nummer im internationalen Format. Der Test braucht eine eigene API-Token-Datei und eine Einstellungsdatei, die nur der Serverbenutzer lesen kann. Die Einstellungsdatei liegt standardmäßig unter realnet/settings.json im Datenverzeichnis. Die vollständige Einrichtung steht bei den [Einstellungen und Token-Berechtigungen](https://github.com/neodeskapp/neopbx/blob/main/docs/real-network-test.md#the-settings-file).
+Verwende einen Test-Trunk, der Anrufe machen und annehmen kann. Hinterlege seine eigenen Rufnummern, ein Testziel und die zu übermittelnde Nummer im internationalen Format. Der Test braucht eine eigene API-Token-Datei und eine Einstellungsdatei, die nur der Serverbenutzer lesen kann. Die Einstellungsdatei liegt standardmäßig unter realnet/settings.json im Datenverzeichnis. Die vollständige Einrichtung steht bei den [Einstellungen und Token-Berechtigungen](https://github.com/neo-stk/neopbx/blob/main/docs/real-network-test.md#the-settings-file).
 
 Der Test legt vorübergehend Nebenstellen und eine Regel an und ändert das Ziel der Testrufnummer. Anschließend stellt er die Einstellungen wieder her und entfernt seine Einträge. Jeder echte Anruf zählt gegen die eingestellte Tagesgrenze. Der Test wählt nur erlaubte Ziele. Die Nummern 110 und 112 prüft er mit einem Testlauf ohne Anruf.
 

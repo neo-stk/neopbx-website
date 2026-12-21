@@ -6,9 +6,9 @@ order: 1
 
 NeoPBX ist freie Software unter der GNU Affero General Public License,
 Version 3 oder jeder späteren Version (AGPL-3.0). Die
-[Datei LICENSE](https://github.com/neodeskapp/neopbx/blob/main/LICENSE) im
+[Datei LICENSE](https://github.com/neo-stk/neopbx/blob/main/LICENSE) im
 Repository enthält den vollen Text, und
-[NOTICE.md](https://github.com/neodeskapp/neopbx/blob/main/NOTICE.md) enthält
+[NOTICE.md](https://github.com/neo-stk/neopbx/blob/main/NOTICE.md) enthält
 die Hinweise, die diese Seite zusammenfasst. Wo sie von dieser Seite abweichen,
 gelten die Dateien. Nichts davon ist Rechtsberatung.
 
@@ -19,7 +19,7 @@ gelten die Dateien. Nichts davon ist Rechtsberatung.
   dass du deine Änderungen den Menschen zugänglich machst, die diesen Dienst
   nutzen.
 - Die Lizenz gilt für den Code im Repository
-  [neodeskapp/neopbx](https://github.com/neodeskapp/neopbx).
+  [neo-stk/neopbx](https://github.com/neo-stk/neopbx).
 
 ## Enterprise-Funktionen und Lizenzschlüssel {#enterprise-features-and-licence-keys}
 
@@ -36,24 +36,24 @@ und kein Server kann eine Funktion öffnen, die einen braucht.
 ## Name und Logo {#name-and-logo}
 
 Der Name NeoPBX und sein Logo fallen nicht unter die AGPL-3.0. Die
-[Markenrichtlinie](https://github.com/neodeskapp/neopbx/blob/main/TRADEMARKS.md) sagt, wofür du sie verwenden darfst: Ein unverändertes
+[Markenrichtlinie](https://github.com/neo-stk/neopbx/blob/main/TRADEMARKS.md) sagt, wofür du sie verwenden darfst: Ein unverändertes
 offizielles Release behält den Namen, eine veränderte Version braucht einen
 anderen Namen und ein anderes Logo.
 
 ## Beiträge {#contributions}
 
 Mitwirkende behalten das Urheberrecht an ihren Beiträgen und unterschreiben eine
-[Mitwirkendenvereinbarung (Contributor License Agreement)](https://github.com/neodeskapp/cla/blob/main/CLA.md), damit ihre
+[Mitwirkendenvereinbarung (Contributor License Agreement)](https://github.com/neo-stk/cla/blob/main/CLA.md), damit ihre
 Arbeit auch unter anderen Bedingungen als der AGPL-3.0 lizenziert werden kann.
 Ein Bot fragt beim ersten Pull Request nach der Unterschrift; eine Unterschrift
-gilt für alle Repositorys der Organisation neodeskapp.
-[CONTRIBUTING.md](https://github.com/neodeskapp/neopbx/blob/main/CONTRIBUTING.md)
+gilt für alle Repositorys der Organisation neo-stk.
+[CONTRIBUTING.md](https://github.com/neo-stk/neopbx/blob/main/CONTRIBUTING.md)
 beschreibt die Schritte.
 
 ## Code aus NeoDesk {#code-taken-from-neodesk}
 
 Teile von NeoPBX sind Kopien von Code aus
-[NeoDesk](https://github.com/neodeskapp/neodesk), das ebenfalls unter der
+[NeoDesk](https://github.com/neo-stk/neodesk), das ebenfalls unter der
 AGPL-3.0 steht. Jeder Ordner mit kopiertem Code hat eine `UPSTREAM.md`, die den
 Commit von NeoDesk nennt, aus dem er stammt, und was geändert wurde. NOTICE.md
 nennt, woher der Code von NeoDesk selbst kommt und wer das Urheberrecht daran

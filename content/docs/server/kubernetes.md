@@ -15,7 +15,7 @@ Use an amd64 or arm64 node with a stable address. Set `nodeHostname` to its host
 
 Set the image repositories or tags to builds from the checkout if the target node needs them. Use a namespace that permits host networking and create the owner Secret referenced by the chart. Set the node, SIP network and storage in your own values file. SQLite uses the volume by default. You can point the chart at a PostgreSQL connection Secret instead.
 
-Run this from the product checkout, with your Helm settings saved as pbx-values.yaml. The [chart setup instructions](https://github.com/neodeskapp/neopbx/blob/main/docs/kubernetes.md#install) give the commands to create the namespace and owner Secret.
+Run this from the product checkout, with your Helm settings saved as pbx-values.yaml. The [chart setup instructions](https://github.com/neo-stk/neopbx/blob/main/docs/kubernetes.md#install) give the commands to create the namespace and owner Secret.
 
 ```bash
 helm upgrade --install neopbx ./deploy/helm/neopbx -n neopbx -f pbx-values.yaml --wait

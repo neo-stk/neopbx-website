@@ -3,7 +3,7 @@
 // tokens and components in the dark and the light theme. The element styles are the
 // brand page's (brand.css, "Interface elements"); what only these pages need is in
 // docs.css under "Design previews". The values follow the shared UI kit
-// (neodeskapp/ui: src/lib/styles/tokens.css and the components in src/lib/ui), which
+// (neo-stk/ui: src/lib/styles/tokens.css and the components in src/lib/ui), which
 // NeoPBX loads as web-ui/kit.
 
 import { esc, pair } from './brand-shared.ts';

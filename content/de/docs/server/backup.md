@@ -28,4 +28,4 @@ Das Docker-Verwaltungsskript kann die Umgebungsdatei des Hosts einbeziehen, wenn
 sudo bash /opt/neopbx/neopbx-docker.sh backup --passphrase-file <passphrase-file>
 ```
 
-Für Befehle über die API siehe die [Befehlsreferenz für Sicherungen](/docs/command-line/reference/backups). Lokale Befehle zur Wiederherstellung stehen in den [Sicherungsanweisungen des Servers](https://github.com/neodeskapp/neopbx/blob/main/docs/backup.md#on-the-server).
+Für Befehle über die API siehe die [Befehlsreferenz für Sicherungen](/docs/command-line/reference/backups). Lokale Befehle zur Wiederherstellung stehen in den [Sicherungsanweisungen des Servers](https://github.com/neo-stk/neopbx/blob/main/docs/backup.md#on-the-server).

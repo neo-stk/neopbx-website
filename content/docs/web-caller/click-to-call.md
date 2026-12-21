@@ -9,7 +9,7 @@ The browser extension turns phone numbers on allowed sites into links. Selecting
 
 ## Install and pair the extension
 
-1. Use the Chromium or Firefox build from the [extension build workflow](https://github.com/neodeskapp/neopbx/actions). Load it through the browser's developer options. Firefox needs version 128 or later. Store releases are pending.
+1. Use the Chromium or Firefox build from the [extension build workflow](https://github.com/neo-stk/neopbx/actions). Load it through the browser's developer options. Firefox needs version 128 or later. Store releases are pending.
 2. Open the extension's settings, enter your console address and allow the browser to reach it. The extension shows an eight-letter code and opens **Click to call**.
 3. Sign in with an account that has an extension. Enter the **Code**, select **Continue**, check the browser and source address and choose **Approve**. A pairing request lasts ten minutes.
 4. Enable an individual site in the extension and accept its browser permission. From that site you can select a phone number link or highlight a number and use the extension's context menu. The extension also has a number field and recent calls.

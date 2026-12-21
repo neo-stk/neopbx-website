@@ -12,7 +12,7 @@ Verwende das native Installationsskript auf Debian oder Ubuntu mit amd64 oder ar
 Lade den Installer der Version herunter und starte ihn mit `--native`. Er prüft die Signatur der Version, lädt dann die Server-Binärdatei, den Asterisk-Build und die Soundpakete, die diese Version festlegt, und prüft jede Datei.
 
 ```bash
-curl -fsSLO https://github.com/neodeskapp/neopbx/releases/download/v{{VERSION}}/install.sh
+curl -fsSLO https://github.com/neo-stk/neopbx/releases/download/v{{VERSION}}/install.sh
 sudo bash install.sh --native --release {{VERSION}}
 ```
 :::
@@ -47,4 +47,4 @@ Das native Verwaltungsskript zeigt beide Dienste, ihren Zustand und laufende Anr
 sudo bash /opt/neopbx/neopbx.sh status
 ```
 
-Das Skript kann die Dienste auch starten, stoppen, aktualisieren, ein Rollback durchführen und Protokolle anzeigen. Es tauscht Asterisk normalerweise nur aus, wenn keine Gespräche laufen. Bei SQLite behält es vor dem Update eine Kopie der Datenbank. [Sichere PostgreSQL](/docs/server/backup) vor einer Aktualisierung. Die [Anleitung zur nativen Installation](https://github.com/neodeskapp/neopbx/blob/main/docs/install.md#update-and-rollback) beschreibt das Rollback.
+Das Skript kann die Dienste auch starten, stoppen, aktualisieren, ein Rollback durchführen und Protokolle anzeigen. Es tauscht Asterisk normalerweise nur aus, wenn keine Gespräche laufen. Bei SQLite behält es vor dem Update eine Kopie der Datenbank. [Sichere PostgreSQL](/docs/server/backup) vor einer Aktualisierung. Die [Anleitung zur nativen Installation](https://github.com/neo-stk/neopbx/blob/main/docs/install.md#update-and-rollback) beschreibt das Rollback.

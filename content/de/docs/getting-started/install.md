@@ -18,7 +18,7 @@ NeoPBX {{VERSION}} läuft unter Debian 12 oder 13 oder Ubuntu 22.04 oder 24.04, 
 Lade den Installer der Version herunter und starte ihn.
 
 ```bash
-curl -fsSLO https://github.com/neodeskapp/neopbx/releases/download/v{{VERSION}}/install.sh
+curl -fsSLO https://github.com/neo-stk/neopbx/releases/download/v{{VERSION}}/install.sh
 sudo bash install.sh --release {{VERSION}}
 ```
 
@@ -49,7 +49,7 @@ Baue die Images auf einem Rechner mit Docker. Der Zielhost braucht Docker Engine
 Klone das Produkt-Repository und wechsle in den Checkout.
 
 ```bash
-git clone https://github.com/neodeskapp/neopbx.git
+git clone https://github.com/neo-stk/neopbx.git
 ```
 
 ```bash
@@ -59,7 +59,7 @@ cd neopbx
 Baue das Server-Image mit dem Tag aus dem Checkout.
 
 ```bash
-docker build -f docker/Dockerfile -t "ghcr.io/neodeskapp/neopbx:$(cat VERSION)" .
+docker build -f docker/Dockerfile -t "ghcr.io/neo-stk/neopbx:$(cat VERSION)" .
 ```
 
 Hole in derselben Shell das passende Asterisk-Image. Das Skript nutzt eine lokale Kopie, lädt das Image herunter oder baut es aus dem Quellcode.
@@ -75,7 +75,7 @@ mkdir -p images
 ```
 
 ```bash
-docker save -o images/server.tar "ghcr.io/neodeskapp/neopbx:$(cat VERSION)"
+docker save -o images/server.tar "ghcr.io/neo-stk/neopbx:$(cat VERSION)"
 ```
 
 ```bash
