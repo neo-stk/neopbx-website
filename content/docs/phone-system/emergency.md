@@ -13,6 +13,8 @@ Open **Call rules** → **Emergency calls**. Under **The server's emergency rout
 
 NeoPBX tries the department's selected trunk first, then the server's selected trunk, then other enabled trunks. Among the remaining trunks, it tries those that can carry the configured caller ID first. A failed attempt can move the call to the next trunk, even if the previous one returned busy or refused the call.
 
+An emergency call also leaves a trunk that only rings. After 30 seconds without an answer, NeoPBX tries the next trunk. Change the time with **Ring time per line in seconds** on the Emergency calls page, from 15 to 120 seconds. An answer is never cut off, also one that arrives as the time runs out. The call does not end while a trunk that only rang is left: once every trunk has been tried, it goes back to the ones it left, in their order, and the last of them rings without the 30-second limit. A trunk that refused the call or failed is not tried again. The failsafe below works the same way.
+
 The first caller ID set at device, extension, department or server level takes precedence, in that order. If none is set, NeoPBX uses each attempted trunk's main number. A fallback trunk that cannot carry the configured caller ID can present its own number.
 
 ## Check the route without calling

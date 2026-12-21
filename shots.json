@@ -705,12 +705,202 @@
         },
         {
           "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "text=When someone calls"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "wait": 400
         }
       ],
       "viewport": {
-        "width": 1440,
+        "width": 1280,
         "height": 860
-      }
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-flows-step",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "text=When someone calls"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "text=Ask for 4 to 10 digits"
+        },
+        {
+          "waitFor": "text=Fewest digits"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-flows-add",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "text=When someone calls"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "button[aria-label^=\"Add step after\"]"
+        },
+        {
+          "waitFor": "text=What should happen?"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-flows-try",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "text=When someone calls"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "role=button[name=\"Try it\"]"
+        },
+        {
+          "waitFor": "role=button[name=\"Run\"]"
+        },
+        {
+          "fill": [
+            "[role=dialog] textarea >> nth=0",
+            "4711"
+          ]
+        },
+        {
+          "fill": [
+            "[role=dialog] textarea >> nth=1",
+            "{\"state\":\"shipped\"}"
+          ]
+        },
+        {
+          "click": "role=button[name=\"Run\"]"
+        },
+        {
+          "waitFor": "text=What the caller hears"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 1500
+      },
+      "scale": 2,
+      "clip": "[role=dialog]"
+    },
+    {
+      "name": "docs-flows-map",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "text=When someone calls"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "role=tab[name=\"Map\"]"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "scale": 2
     },
     {
       "name": "docs-chat",

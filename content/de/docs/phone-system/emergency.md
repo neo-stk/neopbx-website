@@ -12,6 +12,8 @@ Wenn unter **Einstellungen** → **Telefonie** Deutschland ausgewählt ist, erke
 
 NeoPBX versucht zuerst den gewählten Trunk der Abteilung, dann den gewählten Trunk des Servers und dann weitere eingeschaltete Trunks. Unter diesen weiteren Trunks kommen zuerst die, die die eingestellte Rufnummer übermitteln können. Schlägt ein Versuch fehl, kann NeoPBX den nächsten Trunk versuchen, auch nach einem Besetztzeichen oder einer Ablehnung.
 
+Ein Notruf verlässt außerdem einen Trunk, auf dem es nur klingelt. Nach 30 Sekunden ohne Antwort versucht NeoPBX den nächsten Trunk. Die Zeit stellst du auf der Seite Notrufe unter **Klingelzeit pro Leitung in Sekunden** ein, von 15 bis 120 Sekunden. Eine Antwort wird nie abgeschnitten, auch nicht, wenn sie erst am Ende der Zeit kommt. Der Anruf endet nicht, solange ein Trunk übrig ist, auf dem es nur geklingelt hat: Wenn alle Trunks versucht wurden, geht er zu den Trunks zurück, die er verlassen hat, in derselben Reihenfolge, und auf dem letzten klingelt es ohne die Grenze von 30 Sekunden. Ein Trunk, der den Anruf abgelehnt hat oder ausgefallen ist, wird nicht noch einmal versucht. Der Ausweichweg unten verhält sich genauso.
+
 Für die Rufnummer gilt der erste eingetragene Wert in dieser Reihenfolge: Gerät, Nebenstelle, Abteilung, Server. Ist keiner eingetragen, verwendet NeoPBX die Hauptnummer des jeweiligen Trunks. Kann ein Ersatztrunk die eingestellte Rufnummer nicht übermitteln, kann er seine eigene Nummer anzeigen.
 
 ## Den Notrufweg ohne Anruf prüfen {#check-the-route-without-calling}
