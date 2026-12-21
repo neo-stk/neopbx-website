@@ -8,7 +8,7 @@ Die Browser-Erweiterung macht Rufnummern auf freigegebenen Webseiten zu Links. K
 
 ## Erweiterung installieren und koppeln {#install-and-pair-the-extension}
 
-1. Verwende den Chromium- oder Firefox-Build aus dem [Build der Erweiterung](https://github.com/neodeskapp/neopbx/actions). Lade ihn über die Entwickleroptionen deines Browsers. Für Firefox brauchst du mindestens Version 128. Die Veröffentlichung in den Browser-Stores steht noch aus.
+1. Verwende den Chromium- oder Firefox-Build aus dem [Build der Erweiterung](https://github.com/neo-stk/neopbx/actions). Lade ihn über die Entwickleroptionen deines Browsers. Für Firefox brauchst du mindestens Version 128. Die Veröffentlichung in den Browser-Stores steht noch aus.
 2. Öffne die Einstellungen der Erweiterung, gib die Adresse deiner Konsole ein und erlaube dem Browser den Zugriff. Die Erweiterung zeigt einen Code aus acht Buchstaben und öffnet **Klicken zum Anrufen**.
 3. Melde dich mit einem Konto an, das eine Nebenstelle hat. Gib den **Code** ein und wähle **Weiter**. Kontrolliere Browser und Absenderadresse und wähle **Erlauben**. Die Kopplungsanfrage gilt zehn Minuten.
 4. Schalte in der Erweiterung eine Webseite frei und erlaube den Zugriff im Browser. Dort kannst du auf eine verlinkte Rufnummer klicken oder eine Nummer markieren und über das Kontextmenü der Erweiterung anrufen. In der Erweiterung findest du auch ein Wählfeld und die letzten Anrufe.

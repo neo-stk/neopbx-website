@@ -10,7 +10,7 @@ order: 6
 
 ## Meeting-Dienst einschalten {#enable-the-meeting-service}
 
-Setze für Docker `NEOPBX_MEETINGS=on` und trage `COMPOSE_PROFILES=meetings` ein. NeoPBX nutzt LiveKit für den Browser, LiveKit SIP für die Telefoneinwahl und Anrufe aus dem Meeting und LiveKit Egress für Aufzeichnungen. Für den Telefonzugang brauchst du `NEOPBX_MEETINGS_DIAL_IN=on` und das Profil `meetings-dial-in`. Für Aufzeichnungen setzt du `NEOPBX_MEETINGS_RECORDING=on` und ergänzt das Profil `meetings-recording`. Die [Installationsanleitung für Meetings](https://github.com/neodeskapp/neopbx/blob/main/docs/meetings.md#the-compose-install) nennt die Dienste und Ports.
+Setze für Docker `NEOPBX_MEETINGS=on` und trage `COMPOSE_PROFILES=meetings` ein. NeoPBX nutzt LiveKit für den Browser, LiveKit SIP für die Telefoneinwahl und Anrufe aus dem Meeting und LiveKit Egress für Aufzeichnungen. Für den Telefonzugang brauchst du `NEOPBX_MEETINGS_DIAL_IN=on` und das Profil `meetings-dial-in`. Für Aufzeichnungen setzt du `NEOPBX_MEETINGS_RECORDING=on` und ergänzt das Profil `meetings-recording`. Die [Installationsanleitung für Meetings](https://github.com/neo-stk/neopbx/blob/main/docs/meetings.md#the-compose-install) nennt die Dienste und Ports.
 
 Auch bei ausgeschaltetem Dienst kannst du ein Meeting planen. Beitreten können Teilnehmer erst, wenn der Dienst läuft. Gib die LiveKit-Medienports für Browser frei, normalerweise UDP 50000 bis 50999 und TCP 7881. Für Einladungen per E-Mail brauchst du [Mailversand](/docs/server/mail) und die öffentliche Adresse der Konsole.
 

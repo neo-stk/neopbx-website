@@ -1,7 +1,7 @@
 # Upstream
 
 This site generator is a copy of NeoDesk's website generator from
-[neodeskapp/website](https://github.com/neodeskapp/website) at commit
+[neo-stk/website](https://github.com/neo-stk/website) at commit
 `29ae7ca` ("docs: show the Windows notification of an unattended session from
 NeoDesk Companion #134"). It was copied once and is not kept in sync; a later
 diff against that commit shows what moved.
@@ -50,7 +50,7 @@ layout as they were, icons, writing and accessibility adapted to NeoPBX.
 ## Changed
 
 - Names, hosts and repositories: NeoPBX, neopbx.org, docs.neopbx.org,
-  beta.neopbx.org, neodeskapp/neopbx and neodeskapp/neopbx-website.
+  beta.neopbx.org, neo-stk/neopbx and neo-stk/neopbx-website.
   Environment variables start with `NP_` instead of `ND_`.
 - The version check: no page may name a version newer than the newest release
   (it was: every mention must equal the build's version), and while NeoPBX has
@@ -58,13 +58,13 @@ layout as they were, icons, writing and accessibility adapted to NeoPBX.
   download address and offer only once there is a release.
 - The API reference describes one API under `/api` with `npt_` tokens instead
   of NeoDesk's console and server APIs. `openapi-sync.ts` and
-  `cli-reference.ts` read a checkout of neodeskapp/neopbx and do nothing while
+  `cli-reference.ts` read a checkout of neo-stk/neopbx and do nothing while
   the product has no OpenAPI file or clidocs yet. The `command-line` section is
   configured and stays hidden until it has pages.
 - `shots.ts` does nothing while `shots.json` names no shots.
 - The landing page is new: what NeoPBX is and will be, its state and the link
   to the repository. The header has Docs, Development and GitHub.
-- The brand page shows the NeoPBX logo files from neodeskapp/branding, with the
+- The brand page shows the NeoPBX logo files from neo-stk/branding, with the
   one-colour versions, and checks the logo colours' contrast.
 - The imprint and the privacy page name neopbx.org; the privacy page drops the
   statistics, which this site does not run.

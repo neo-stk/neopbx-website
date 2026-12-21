@@ -11,24 +11,24 @@ development build](/docs/getting-started/install). Keep it off real calls.
 
 ## Where the work happens
 
-- [neodeskapp/neopbx](https://github.com/neodeskapp/neopbx): the code. Every
+- [neo-stk/neopbx](https://github.com/neo-stk/neopbx): the code. Every
   change is a pull request against `main`, and every pull request runs the
   checks before it is merged.
-- [CHANGELOG.md](https://github.com/neodeskapp/neopbx/blob/main/CHANGELOG.md):
+- [CHANGELOG.md](https://github.com/neo-stk/neopbx/blob/main/CHANGELOG.md):
   what changed, in the repository.
-- [neodeskapp/neopbx-website](https://github.com/neodeskapp/neopbx-website):
+- [neo-stk/neopbx-website](https://github.com/neo-stk/neopbx-website):
   this website and its docs.
 
 ## Hear about the first release
 
-On the [repository's page](https://github.com/neodeskapp/neopbx), choose
+On the [repository's page](https://github.com/neo-stk/neopbx), choose
 **Watch**, then **Custom**, tick **Releases** and choose **Apply**. GitHub then
 tells you when a release is published.
 
 ## Report a problem
 
 Open an issue in
-[the repository's issues](https://github.com/neodeskapp/neopbx/issues). Say
+[the repository's issues](https://github.com/neo-stk/neopbx/issues). Say
 what you did, what you expected and what happened, and leave out passwords,
 keys and addresses.
 

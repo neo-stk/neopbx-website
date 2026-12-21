@@ -1080,7 +1080,7 @@ async function build() {
 			name: config.name,
 			url: `${SITE_URL}/`,
 			logo: `${SITE_URL}/img/neopbx-app-icon-512.png`,
-			sameAs: ['https://github.com/neodeskapp']
+			sameAs: ['https://github.com/neo-stk']
 		};
 		const software = {
 			'@context': 'https://schema.org',

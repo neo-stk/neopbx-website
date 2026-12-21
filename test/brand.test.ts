@@ -1,5 +1,5 @@
 // Tests of the brand page: it offers every logo file there is, and only those, and the
-// logo files are the owner's files from neodeskapp/branding as they are.   npm test
+// logo files are the owner's files from neo-stk/branding as they are.   npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

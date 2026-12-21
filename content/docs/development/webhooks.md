@@ -15,7 +15,7 @@ A webhook sends selected NeoPBX events to an HTTP endpoint. Use one to tell anot
 2. Select the event types and enable the webhook. If your receiver is on a private network, add its address range to the allowed networks.
 3. Select **Add** and copy the signing secret to the receiver. The console shows it once. In the row menu choose **Send test**, then inspect the delivery log. Find event payload examples on the **API** page.
 
-Your receiver should verify the signature against the raw request, process each event ID once and return a successful HTTP status promptly. The [webhook protocol](/docs/development/api-reference/webhooks) lists the API routes. The [signature instructions](https://github.com/neodeskapp/neopbx/blob/main/docs/webhooks.md#checking-the-signature) show the headers and signed bytes.
+Your receiver should verify the signature against the raw request, process each event ID once and return a successful HTTP status promptly. The [webhook protocol](/docs/development/api-reference/webhooks) lists the API routes. The [signature instructions](https://github.com/neo-stk/neopbx/blob/main/docs/webhooks.md#checking-the-signature) show the headers and signed bytes.
 
 ## Check failed deliveries
 

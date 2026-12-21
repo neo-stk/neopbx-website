@@ -14,7 +14,7 @@ Ein Webhook schickt ausgewählte NeoPBX-Ereignisse an einen HTTP-Endpunkt. So er
 2. Wähle die Ereignisse aus und schalte den Webhook ein. Liegt der Empfänger in einem privaten Netz, nimm seinen Adressbereich in die erlaubten Netze auf.
 3. Wähle **Hinzufügen** und kopiere den Signaturschlüssel zum Empfänger. Die Konsole zeigt ihn nur einmal. Wähle im Zeilenmenü **Test senden** und prüfe das Zustellprotokoll. Auf der Seite **API** findest du Beispiele für den Inhalt der Ereignisse.
 
-Prüfe am Empfänger die Signatur anhand der unveränderten Anfrage. Verarbeite jede Ereignis-ID nur einmal und antworte zügig mit einem erfolgreichen HTTP-Status. Die [Webhook-Referenz](/docs/development/api-reference/webhooks) listet die API-Routen. Die [Anleitung zur Signaturprüfung](https://github.com/neodeskapp/neopbx/blob/main/docs/webhooks.md#checking-the-signature) zeigt die Header und die signierten Daten.
+Prüfe am Empfänger die Signatur anhand der unveränderten Anfrage. Verarbeite jede Ereignis-ID nur einmal und antworte zügig mit einem erfolgreichen HTTP-Status. Die [Webhook-Referenz](/docs/development/api-reference/webhooks) listet die API-Routen. Die [Anleitung zur Signaturprüfung](https://github.com/neo-stk/neopbx/blob/main/docs/webhooks.md#checking-the-signature) zeigt die Header und die signierten Daten.
 
 ## Fehlgeschlagene Zustellungen prüfen {#check-failed-deliveries}
 

@@ -30,7 +30,7 @@ if (ref) {
 	}
 } else {
 	if (!fs.existsSync(path.join(checkout, 'neopbx-server', 'go.mod'))) {
-		console.error(`${checkout} has no neopbx-server/go.mod: give the folder of a checkout of neodeskapp/neopbx`);
+		console.error(`${checkout} has no neopbx-server/go.mod: give the folder of a checkout of neo-stk/neopbx`);
 		process.exit(2);
 	}
 	if (!fs.existsSync(from)) {

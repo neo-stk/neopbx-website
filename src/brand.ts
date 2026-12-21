@@ -1,6 +1,6 @@
 // The brand page, /brand/, in English and German: the NeoPBX logo files, how to place
 // them, what not to do, the colours and the font. The rules come from the README files
-// of neodeskapp/branding (the top one and neopbx/); what they do not say is not on the
+// of neo-stk/branding (the top one and neopbx/); what they do not say is not on the
 // page. The logo files in public/brand/files/ are the owner's artwork, copied unchanged
 // from neopbx/svg and neopbx/png of that repository; the wrong uses are drawn with CSS
 // on the real files, never by editing them.
@@ -29,7 +29,7 @@ export interface BrandPage {
 	sources: string[];
 }
 
-/** The logo's colours, from the README at the top of neodeskapp/branding */
+/** The logo's colours, from the README at the top of neo-stk/branding */
 const COLOURS = {
 	dark: { square: '#58a6ff', circle: '#a3e635', overlap: '#3fd0c4', wordmark: '#e4e7e7', background: '#141616' },
 	light: { square: '#1f6feb', circle: '#4d8f06', overlap: '#0f9e96', wordmark: '#1b1e1f', background: '#ffffff' }

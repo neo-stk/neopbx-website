@@ -1,6 +1,6 @@
 # NeoPBX website and docs
 
-The website for [NeoPBX](https://github.com/neodeskapp/neopbx): the landing page
+The website for [NeoPBX](https://github.com/neo-stk/neopbx): the landing page
 on neopbx.org and the documentation on docs.neopbx.org, with a preview of main
 on beta.neopbx.org. `npm run build` turns this folder into static files in
 `dist/`, which any web server can host.
@@ -55,7 +55,7 @@ src/site.css         fonts, colours and base styles
 src/docs.css         the docs layout
 src/docs.js          search, copy buttons, "On this page", the sidebar panel on phones
 public/              copied to dist/ as is (web fonts, images, favicon)
-public/brand/files/  the NeoPBX logo files, copied unchanged from neodeskapp/branding
+public/brand/files/  the NeoPBX logo files, copied unchanged from neo-stk/branding
 fonts/               the TrueType fonts the build itself uses, not served
 site.config.ts       site address, repository, sections and their order
 build.ts             the generator
@@ -77,7 +77,7 @@ a11y-test.ts         checks accessibility in a headless browser: axe-core, keybo
 
 ## The version
 
-The build reads the newest published release of neodeskapp/neopbx from the
+The build reads the newest published release of neo-stk/neopbx from the
 GitHub API, pre-releases included (`GITHUB_TOKEN` raises the rate limit).
 While there is none, the site is built for "no release": the docs index says
 no version, the home page's structured data has no version, download or
@@ -132,7 +132,7 @@ A new section needs a folder under `content/docs` and an entry in
 `/brand/` and `/de/brand/` on the www host show the NeoPBX logo files, the
 one-colour versions, clear space and size, what not to do, the colours and
 the font. The text is in `src/brand.ts` and comes from the README files of
-[neodeskapp/branding](https://github.com/neodeskapp/branding); what they do
+[neo-stk/branding](https://github.com/neo-stk/branding); what they do
 not say is not on the page.
 
 The files in `public/brand/files/` are the owner's artwork as it is: copy new
@@ -221,7 +221,7 @@ on.
 node cli-reference.ts ../neopbx
 ```
 
-Given a checkout of neodeskapp/neopbx, the script runs clidocs there
+Given a checkout of neo-stk/neopbx, the script runs clidocs there
 (`go run ./cmd/clidocs` with the checkout's `VERSION`) and writes
 `content/docs/command-line/reference.md`, one page per command group under
 `content/docs/command-line/reference/` and `routes-left-out.md`, and the same
@@ -467,7 +467,7 @@ Screenshots come from a running NeoPBX console and are in
    NP_URL=<console-address> NP_ADMIN_PASSWORD_FILE=<file> node shots.ts <name>
    ```
 
-   Use the product's [test stack](https://github.com/neodeskapp/neopbx/blob/main/docs/test-stack.md)
+   Use the product's [test stack](https://github.com/neo-stk/neopbx/blob/main/docs/test-stack.md)
    with Fernhill IT data. Set the address to that instance's URL and point
    `NP_ADMIN_PASSWORD_FILE` at `e2e_password` in its secrets folder. The
    default account is `e2e_owner`; `NP_ADMIN_USER` selects another account.

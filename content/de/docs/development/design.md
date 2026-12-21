@@ -6,11 +6,11 @@ order: 1
 
 Diese Seiten sind für alle, die an der Web-Konsole, am Web-Telefon oder an den
 Apps von NeoPBX arbeiten. NeoPBX und NeoDesk teilen sich eine Web-Oberfläche,
-[neodeskapp/ui](https://github.com/neodeskapp/ui), damit beide Produkte gleich
+[neo-stk/ui](https://github.com/neo-stk/ui), damit beide Produkte gleich
 aussehen und sich gleich bedienen lassen. NeoPBX lädt sie als Git-Submodul
 `web-ui/kit`: die Tokens stehen in `web-ui/kit/src/lib/styles/tokens.css`, die
 Komponenten in `web-ui/kit/src/lib/ui/`. Eine Änderung daran kommt zuerst in
-neodeskapp/ui, danach zieht NeoPBX das Submodul nach. Das Logo und seine Farben stehen auf der Seite
+neo-stk/ui, danach zieht NeoPBX das Submodul nach. Das Logo und seine Farben stehen auf der Seite
 [Logo und Marke](/de/brand/).
 
 - [Design-Tokens](/docs/development/design/tokens): Farben, Schrift, Abstände,

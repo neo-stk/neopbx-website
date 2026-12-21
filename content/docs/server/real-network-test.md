@@ -9,7 +9,7 @@ The real-network test checks a registered trunk on a dedicated test server. It c
 
 ## Configure a test trunk
 
-Use a test trunk that can make and take calls. Configure the trunk's own DIDs, a test destination and the caller ID to present in international form. The runner needs its own API token file and settings file, readable only by the server's user. The settings file is realnet/settings.json under the data directory by default. See the [settings and token permissions](https://github.com/neodeskapp/neopbx/blob/main/docs/real-network-test.md#the-settings-file) for the full setup.
+Use a test trunk that can make and take calls. Configure the trunk's own DIDs, a test destination and the caller ID to present in international form. The runner needs its own API token file and settings file, readable only by the server's user. The settings file is realnet/settings.json under the data directory by default. See the [settings and token permissions](https://github.com/neo-stk/neopbx/blob/main/docs/real-network-test.md#the-settings-file) for the full setup.
 
 The runner adds temporary test extensions and a rule, changes the test number's destination, then restores the settings and removes what it added. Every real call counts against the configured daily cap. The test only dials allowed destinations and checks 110 and 112 through a dry run.
 

@@ -8,10 +8,10 @@ icon: palette
 
 These pages are for people who work on NeoPBX's web console, its web caller
 or its apps. NeoPBX and NeoDesk share one web UI,
-[neodeskapp/ui](https://github.com/neodeskapp/ui), so both products look and
+[neo-stk/ui](https://github.com/neo-stk/ui), so both products look and
 work the same. NeoPBX loads it as the git submodule `web-ui/kit`: the tokens
 are in `web-ui/kit/src/lib/styles/tokens.css` and the components in
-`web-ui/kit/src/lib/ui/`. A change to them goes into neodeskapp/ui first, then
+`web-ui/kit/src/lib/ui/`. A change to them goes into neo-stk/ui first, then
 NeoPBX moves the submodule. The logo and its colours are on the
 [brand page](/brand/).
 
