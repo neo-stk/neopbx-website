@@ -14,7 +14,7 @@ A bridge connects the internal number plans of two phone systems. People dial a 
 3. Choose the dialing prefix and the numbers the remote system may reach. Save and copy the pairing code. Keep it private because it can contain a password.
 4. On the second server open **Bridges** and choose **Pair with a code…**. Paste the code, set that server's prefix and choose which of its numbers to expose. Save and check the link state before dialing over it.
 
-NeoPBX treats bridge calls as internal calls. Incoming calls can reach only the exposed numbers and their permitted department. You can cap simultaneous calls. Emergency calls use the emergency route, and the bridge rejects loops.
+NeoPBX treats bridge calls as internal calls. Incoming calls can reach only the exposed numbers and their permitted department. A bridge without exposed numbers reaches only extensions, ring groups, queues, IVR menus and call flows. Every other kind of number, such as paging groups, shared voicemail boxes or conference rooms, is reached only when its number is listed. You can cap simultaneous calls. Emergency calls use the emergency route, and the bridge rejects loops.
 
 ## Permissions and command line
 

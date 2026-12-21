@@ -13,7 +13,7 @@ Eine Brücke verbindet die internen Rufnummernpläne zweier Telefonanlagen. Wer 
 3. Lege die Vorwahl fest und gib die Rufnummern frei, die der andere Server erreichen darf. Speichere und kopiere den Kopplungscode. Gib ihn nur an die zuständige Person weiter, denn er kann ein Passwort enthalten.
 4. Öffne auf dem zweiten Server **Brücken** und wähle **Mit Code koppeln…**. Füge den Code ein, lege die Vorwahl dieses Servers fest und gib die gewünschten Rufnummern frei. Speichere und prüfe den Zustand der Verbindung, bevor du über die Brücke anrufst.
 
-NeoPBX behandelt Anrufe über die Brücke als interne Gespräche. Eingehende Anrufe erreichen nur freigegebene Nummern in der erlaubten Abteilung. Du kannst gleichzeitige Anrufe begrenzen. Notrufe nehmen den Notrufweg. Rufschleifen weist die Brücke ab.
+NeoPBX behandelt Anrufe über die Brücke als interne Gespräche. Eingehende Anrufe erreichen nur freigegebene Nummern in der erlaubten Abteilung. Eine Brücke ohne freigegebene Nummern erreicht nur Nebenstellen, Ringgruppen, Warteschlangen, Sprachmenüs und Anrufabläufe. Jede andere Art von Nummer, etwa Durchsagegruppen, gemeinsame Mailboxen oder Konferenzräume, erreicht die Gegenseite nur, wenn die Nummer in der Liste steht. Du kannst gleichzeitige Anrufe begrenzen. Notrufe nehmen den Notrufweg. Rufschleifen weist die Brücke ab.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
