@@ -1027,7 +1027,12 @@
 	"phone-system/call-flows": [
 		"build-a-flow",
 		"publish-for-callers",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"read-a-flow",
+		"try-it-before-it-is-live",
+		"the-map",
+		"turn-a-voice-menu-into-a-flow",
+		"secrets-import-and-export"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
@@ -1036,6 +1041,13 @@
 	"phone-system/conference-rooms": [
 		"set-up-a-room",
 		"run-the-conference",
+		"permissions-and-command-line"
+	],
+	"phone-system/discord": [
+		"what-you-need",
+		"set-up-the-bot",
+		"add-a-channel",
+		"what-callers-hear-and-press",
 		"permissions-and-command-line"
 	],
 	"phone-system/emergency": [
