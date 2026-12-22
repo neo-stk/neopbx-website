@@ -18,6 +18,19 @@ seoTitle: Single Sign-on und Verzeichnisdienst - NeoPBX-Doku
 
 Du kannst mehrere Anbieter verbinden. Jeder aktive Anbieter hat seine eigene Schaltfläche. Aktiviere **Auch beim Anbieter abmelden**, wenn die Abmeldung dort weitergehen soll und der Anbieter das unterstützt. Solange Konten mit einem Anbieter verknüpft sind, kannst du ihn nicht entfernen.
 
+## Anmeldungen beenden, wenn sich jemand beim Anbieter abmeldet {#end-sign-ins-when-people-sign-out-at-the-provider}
+
+Ein gespeicherter Anbieter zeigt seine **Back-Channel-Logout-URI**. Trage sie beim Identitätsanbieter als Back-Channel-Logout-Adresse des Clients ein. Meldet sich eine Person dort ab oder beendet ein Administrator dort ihre Sitzungen, sagt der Anbieter es NeoPBX. Die Browser und Apps, in denen sich die Person über ihn angemeldet hat, werden dann auch hier abgemeldet. NeoPBX prüft bei jeder dieser Nachrichten die Signatur des Anbieters und ignoriert alles andere. Auch wenn nur bestimmte Netze die Konsole öffnen dürfen, kommt der Anbieter durch.
+
+Keycloak und authentik schicken diese Nachrichten. Microsoft Entra ID schickt keine.
+
+Zwei Einstellungen gelten für Personen, die gehen, ohne sich abzumelden:
+
+- **Beim Anbieter nach jeder Person fragen alle (Stunden)**: So oft fragt NeoPBX den Anbieter, ob sich jede Person noch anmelden darf, und meldet ab, wer es nicht mehr darf. Das gilt für alle, die sich danach anmelden, und der Anbieter muss diesem Client Offline-Zugriff (`offline_access`) erlauben. Das Konto bleibt bestehen: Wessen Zugang beim Anbieter nur abgelaufen ist, meldet sich wieder an.
+- **Wieder beim Anbieter anmelden nach (Tagen)**: Passkeys, Sitzungen, Apps und API-Tokens eines Kontos stoppen, bis sich die Person wieder beim Anbieter anmeldet. Dafür braucht es nichts vom Anbieter.
+
+Bei 0 sind beide aus. Eine Abmeldung beim Anbieter stoppt auch Passkeys und API-Tokens nur, wenn die zweite gesetzt ist.
+
 ## Symbol für die Anmeldeschaltfläche hinzufügen {#add-an-icon-to-a-sign-in-button}
 
 Öffne unter **Single Sign-on** einen gespeicherten Anbieter. Wähle neben dem Namen der Schaltfläche eine PNG-, WebP- oder SVG-Datei. Sie darf höchstens 131.072 Byte groß sein. Vorschau und Anmeldeschaltfläche ändern sich sofort. Mit **Symbol entfernen…** und einer Bestätigung löschst du das Symbol.
@@ -39,6 +52,24 @@ neopbx oidc set-icon 1 --file icon.svg
 
 Benutzer geben ihren Benutzernamen und ihr Passwort aus dem Verzeichnisdienst im normalen Anmeldeformular ein. Sperren und Authenticator-Codes von NeoPBX gelten wie bei der lokalen Anmeldung. Wer über die Schaltfläche eines Anbieters einsteigt, folgt dessen Regeln zum zweiten Faktor. Wenn eine Änderung eine erneute Bestätigung verlangt, kann sich ein Anbieterkonto erneut beim Anbieter anmelden.
 
+## Verzeichniskonten aktuell halten {#keep-directory-accounts-up-to-date}
+
+Ohne Abgleich folgen Name, E-Mail-Adresse und Rollen einer Person dem Verzeichnis nur, wenn sie sich anmeldet. Setze unter **Verzeichnisdienst**, **Konten und Rollen** den Wert **Konten aus dem Verzeichnis abgleichen alle (Stunden)**, damit NeoPBX alle regelmäßig aktualisiert. Schalte **Konten schon vor der ersten Anmeldung anlegen** ein, wenn Personen schon vorher in NeoPBX stehen sollen, etwa um ihnen eine Nebenstelle zu geben. Der Abgleich legt dann für jede Person, die der **Benutzerfilter** findet, ein Konto an.
+
+Der Abgleich durchsucht das Verzeichnis mit dem Dienstkonto. Er braucht deshalb eine **Basis-DN** und geht nicht mit einer **DN für direkte Bindung**. Das Dienstkonto muss die Gruppen lesen dürfen.
+
+![Die Einstellungen des Verzeichnisabgleichs, darunter Jetzt abgleichen](shot:directory-sync)
+
+**Jetzt abgleichen…** zeigt zuerst, wie viele Konten sich ändern würden, und beginnt nach deiner Bestätigung. Der Abgleich deaktiviert und löscht nie ein Konto und ändert nie ein lokales Konto. Er ändert gar nichts, wenn:
+
+- das Verzeichnis nicht antwortet oder die Suche ablehnt
+- das Verzeichnis niemanden findet oder so viele verknüpfte Konten fehlen, wie **Zurückhalten ab (%)** sagt
+- sich die Rollen von so vielen Konten auf einmal ändern würden. Hast du die Gruppenzuordnung mit Absicht geändert, nimm **Jetzt abgleichen…** und bestätige.
+
+Die Einstellungen sagen, was der letzte Abgleich getan hat oder warum er zurückgehalten hat. Hält er zurück, bekommen die Administratoren eine Benachrichtigung.
+
+Wer das Verzeichnis verlässt, wird durch eine eigene Prüfung alle 15 Minuten gefunden. Sie deaktiviert das Konto.
+
 ## Geschützte Änderungen bestätigen {#confirm-protected-changes}
 
 Manche Änderungen, etwa unter **Einstellungen > Server** oder bei den Anmeldeeinstellungen, verlangen zuerst eine Bestätigung, dass du es bist. Wer ein Passwort hat, gibt es noch einmal ein. Wer sich über einen Anbieter anmeldet, bestätigt dort: **Weiter** öffnet ein Fenster, in dem der Anbieter die Person anmeldet, und die Änderung wird gespeichert, sobald der Anbieter bestätigt. Die Änderung bleibt so lange auf der Seite. Scheitert die Bestätigung, sagt der Dialog warum und bietet **Erneut versuchen** an.
@@ -56,6 +87,8 @@ Eine Person kann auch einen [Passkey](/docs/administration/passkeys) hinzufügen
 ## Konten und Rollen {#accounts-and-roles}
 
 Schalte **Konten bei der Anmeldung anlegen** ein, wenn NeoPBX neue Konten aus dem Anbieter oder Verzeichnisdienst anlegen soll. Ein vorhandenes Konto mit demselben Benutzernamen behält seine eigene Anmeldemethode. Mit **Konten über die E-Mail-Adresse verknüpfen** kannst du lokale Konten zu einem OpenID-Connect-Anbieter umziehen. Eine bestätigte Adresse muss dazu zu genau einem lokalen Konto passen. Dessen lokales Passwort endet. Konten mit Systemrollen sind ausgenommen.
+
+Um ein einzelnes Konto von Hand umzuziehen, öffne die Person und wähle **Anmeldeweg ändern…**. Das Konto meldet sich dann bei einem Anbieter, mit dem Passwort des Verzeichnisses oder wieder mit einem Passwort in NeoPBX an. Für einen Anbieter gibst du dessen ID der Person ein, den Claim `sub`. Zeigt dein Anbieter sie nicht, lass die Person einmal versuchen, sich anzumelden: Im **Audit-Log** steht die ID dann im Eintrag der abgelehnten Anmeldung. Die Person wird überall abgemeldet, ihr Passwort, ihre Passkeys, ihr zweiter Faktor und ihre API-Tokens funktionieren nicht mehr, und sie bekommt eine Mail. Du brauchst die Berechtigung, Konten in allen Abteilungen zu bearbeiten. Ein aktiver Inhaber behält immer ein Passwort in NeoPBX, damit jemand hineinkommt, wenn der Anbieter oder das Verzeichnis ausfällt.
 
 Lege Standardabteilung und Standardrolle für Personen fest, auf deren Gruppen keine Regel passt. Wähle in der **Gruppenzuordnung** die Gruppe und die Rolle, die sie vergibt. Abteilungsrollen brauchen auch eine Abteilung. Regeln für Anbieter verwenden die Gruppennamen aus dem eingestellten **Gruppen-Claim**. LDAP-Regeln können mit Gruppenname, CN oder voller DN abgleichen.
 

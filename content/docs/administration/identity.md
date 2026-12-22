@@ -19,6 +19,19 @@ Open **Settings** to connect an OpenID Connect provider under **Single sign-on**
 
 You can connect more than one provider. Each enabled provider has its own button. To have sign-out continue at the provider, enable **Sign out at the provider too** when the provider supports it. A provider with accounts still linked to it cannot be removed.
 
+## End sign-ins when people sign out at the provider
+
+A saved provider shows its **Back-channel logout URI**. Register it at your identity provider as the client's back-channel logout address. When a person signs out there, or an administrator ends their sessions there, the provider tells NeoPBX, and the browsers and apps that person signed in through it are signed out here too. NeoPBX checks the provider's signature on every such message and ignores anything else. A console that only certain networks may open still hears the provider.
+
+Keycloak and authentik send these messages. Microsoft Entra ID does not.
+
+Two settings cover people who leave without signing out:
+
+- **Ask the provider about each person every (hours)**: NeoPBX asks the provider this often whether each person may still sign in, and signs out whoever may not. It works for everyone who signs in after you set it, and the provider has to allow offline access (`offline_access`) for this client. Their account stays, so someone whose access at the provider only ran out signs in again.
+- **Sign in at the provider again after (days)**: passkeys, sessions, apps and API tokens of an account stop until the person signs in at the provider again. This needs nothing from the provider.
+
+Both are off at 0. A sign-out at the provider also stops passkeys and API tokens only when the second one is set.
+
 ## Add an icon to a sign-in button
 
 Open a saved provider under **Single sign-on**. Choose a PNG, WebP or SVG file next to the button name. The limit is 131,072 bytes. The preview and sign-in button update immediately. To clear it, select **Remove icon…** and confirm.
@@ -40,6 +53,24 @@ neopbx oidc set-icon 1 --file icon.svg
 
 People enter their directory username and password in the regular sign-in form. The same lockout rules and NeoPBX authenticator codes apply as with local sign-in. People who use a provider button follow the provider's second-factor rules instead. When a change needs fresh proof of identity, a provider account can reauthenticate with that provider.
 
+## Keep directory accounts up to date
+
+Without a sync, a person's name, mail address and roles follow the directory only when that person signs in. Under **Directory**, **Accounts and roles**, set **Update accounts from the directory every (hours)** to update everyone on a schedule. Turn on **Create accounts ahead of the first sign-in** if people should be in NeoPBX before they sign in, for example to give them an extension. The sync then makes an account for every person the **User filter** finds.
+
+The sync searches the directory with the service account, so it needs a **Base DN** and doesn't work with a **Direct bind DN**. The service account must be able to read the groups.
+
+![The settings of the directory sync, with Sync now below them](shot:directory-sync)
+
+**Sync now** first shows how many accounts would change, and starts once you confirm. The sync never disables or deletes an account, and never changes a local account. It changes nothing at all when:
+
+- the directory doesn't answer or refuses the search
+- the directory finds nobody, or misses as many linked accounts as **Hold back from (%)** says
+- the roles of that many accounts would change at once. If you changed the group map on purpose, use **Sync now** and confirm.
+
+The settings say what the last sync did or why it held back, and administrators get a notification when it holds back.
+
+People who leave the directory are found by a check of their own every 15 minutes, which disables their accounts.
+
 ## Confirm protected changes
 
 Some changes, such as **Settings > Server** or the sign-in settings, ask people to confirm it is them first. People with a password type it again. People who sign in through a provider confirm there: **Continue** opens a window where the provider signs them in, and the change is saved once the provider confirms. The change stays on the page meanwhile. When the confirmation fails, the dialog says why and offers **Try again**.
@@ -57,6 +88,8 @@ A person can also add a [passkey](/docs/administration/passkeys) and confirm wit
 ## Accounts and roles
 
 Turn on **Create accounts at sign-in** if you want to add new accounts from the provider or directory. An existing account with the same username keeps its own sign-in method. To move local accounts to an OpenID Connect provider, **Link accounts by e-mail address** can link a verified address to a single matching local account. This ends its local password. Accounts with system roles are exempt.
+
+To move one account by hand, open the person and choose **Change sign-in method…**. The account can sign in at a provider, with the directory's password, or with a password in NeoPBX again. For a provider, enter its ID of the person, the `sub` claim. If your provider doesn't show it, let the person try to sign in once: the **Audit log** then has the ID in the entry of the refused sign-in. The person is signed out everywhere, their password, passkeys, second factor and API tokens stop working, and they get a mail. You need the permission to edit accounts in every department. One active owner always keeps a password in NeoPBX, so someone can sign in when the provider or the directory is down.
 
 Set a default department and role for people whose groups don't match a rule. In the **Group map**, pick the group and the role it gives. Department roles also need a department. Provider rules use group names from the configured **Groups claim**. LDAP rules can match by group name, CN or full DN.
 

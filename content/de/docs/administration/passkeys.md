@@ -23,3 +23,9 @@ Ein Administrator kann unter **Einstellungen** und **Anmeldung** die Option **Nu
 ## Schlüssel verwalten {#manage-your-keys}
 
 Mit dem Menü unter **Passkeys** kannst du einen Schlüssel umbenennen oder entfernen. Wenn du die Authenticator-App entfernst, bleiben deine Passkeys erhalten. Verlangt der Server einen zweiten Faktor, behalte für Konten mit Passwort mindestens einen Anmeldefaktor.
+
+## Passkey einer anderen Person entfernen {#remove-another-persons-passkey}
+
+Hat jemand ein Telefon oder einen Sicherheitsschlüssel verloren, öffne die Person unter **Personen** und gehe zu **Passkeys**. Die Liste zeigt jeden Schlüssel mit seiner Art und der letzten Nutzung. Wähle neben dem verlorenen **Entfernen…** und bestätige, dass du es bist. Die anderen Schlüssel funktionieren weiter, und angemeldete Browser und Apps bleiben angemeldet. War auf dem Gerät eine Sitzung offen, beende sie unter **Angemeldete Browser**.
+
+Ist der Schlüssel der einzige Weg, auf dem sich die Person anmeldet, sagt der Dialog es dir. Erstelle ihr danach einen Passwortlink. Du brauchst die Berechtigung, Konten in allen Abteilungen der Person zu bearbeiten.

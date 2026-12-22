@@ -251,6 +251,21 @@
       ]
     },
     {
+      "name": "directory-sync",
+      "path": "/settings?tab=directory",
+      "steps": [
+        {
+          "waitFor": "#ldap-host"
+        },
+        {
+          "click": "details#ldap-more > summary"
+        },
+        {
+          "scroll": "#ldap-sync-hours"
+        }
+      ]
+    },
+    {
       "name": "passkeys",
       "path": "/account#passkeys",
       "steps": [
