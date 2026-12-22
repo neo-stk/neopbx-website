@@ -11,7 +11,7 @@ Use recording rules to capture calls automatically or let the people on a call s
 
 ## Choose which calls to record
 
-1. Open **Recording rules** and select **Add rule**. Under **Applies to**, pick an extension, queue, trunk, department or the whole server. Choose a direction under **Calls**.
+1. Open **Recording rules** and select **Add rule**. Under **Applies to**, pick an extension, queue, trunk, department, [conference room](/docs/phone-system/conference-rooms#record-a-conference) or the whole server. Choose a direction under **Calls**.
 2. Set **Recording** to **Always**, **On demand** or **Never**. Under **Before the recording**, choose **Notice** or **Notice with objection** if callers should hear a prompt. With objection enabled, set **Key to object**.
 3. Set how long the rule keeps recordings and whether **The parties may pause and stop it**. Select **Save rule**.
 

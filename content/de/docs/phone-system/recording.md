@@ -10,7 +10,7 @@ Mit Aufzeichnungsregeln zeichnest du Gespräche automatisch auf oder lässt die 
 
 ## Gespräche für die Aufzeichnung auswählen {#choose-which-calls-to-record}
 
-1. Öffne **Aufzeichnungsregeln** und wähle **Regel hinzufügen**. Wähle unter **Gilt für** eine Nebenstelle, Warteschlange, einen Trunk, eine Abteilung oder den ganzen Server. Wähle unter **Gespräche** die Anrufrichtung.
+1. Öffne **Aufzeichnungsregeln** und wähle **Regel hinzufügen**. Wähle unter **Gilt für** eine Nebenstelle, Warteschlange, einen Trunk, eine Abteilung, einen [Konferenzraum](/docs/phone-system/conference-rooms#record-a-conference) oder den ganzen Server. Wähle unter **Gespräche** die Anrufrichtung.
 2. Stelle **Aufzeichnung** auf **Immer**, **Auf Wunsch** oder **Nie**. Sollen Anrufer eine Ansage hören, wähle unter **Vor der Aufzeichnung** die Option **Hinweis** oder **Hinweis mit Widerspruch**. Lege im zweiten Fall die **Taste zum Widersprechen** fest.
 3. Lege die Aufbewahrung fest. Entscheide, ob **Die Beteiligten dürfen sie anhalten und beenden** gelten soll. Wähle **Regel speichern**.
 
