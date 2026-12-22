@@ -30,7 +30,7 @@ Only a person or an outside number can join, not a menu, a queue or a mailbox. C
 - **Transfer** sends the call to a person or number. When someone on the call has a second call, the same sheet can connect the two other people and take that person out of both.
 - **Merge** under **More** joins two calls of the same person into one call of three.
 
-Controlling a colleague's call needs `call.control` in the department of the call and in the colleague's. An emergency call can only be held, transferred or merged by the people on it.
+Controlling a colleague's call needs `call.control` in the department of the call and in the colleague's. An emergency call can only be held, transferred, merged, parked, recorded, sent tones or ended by the people on it. A colleague's call to a help line can only be ended.
 
 ## Settings for hold and transfers
 

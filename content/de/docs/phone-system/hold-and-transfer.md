@@ -29,7 +29,7 @@ Hinzufügen kannst du nur eine Person oder eine externe Nummer, kein Menü, kein
 - **Weiterleiten** schickt das Gespräch an eine Person oder Nummer. Hat jemand im Gespräch noch ein zweites, kannst du dort auch die beiden anderen Personen verbinden. Wer beide Gespräche hatte, verlässt sie dann.
 - **Zusammenführen** unter **Mehr** macht aus zwei Gesprächen derselben Person ein Dreiergespräch.
 
-Für das Gespräch einer anderen Person brauchst du `call.control` in der Abteilung des Gesprächs und in der Abteilung der Person. Einen Notruf können nur die Beteiligten selbst halten, weiterleiten oder zusammenführen.
+Für das Gespräch einer anderen Person brauchst du `call.control` in der Abteilung des Gesprächs und in der Abteilung der Person. Einen Notruf können nur die Beteiligten selbst halten, weiterleiten, zusammenführen, parken, aufzeichnen, mit Tönen bedienen oder beenden. Das Gespräch einer anderen Person mit einem Hilfetelefon kannst du nur beenden.
 
 ## Einstellungen für Halten und Weiterleiten {#settings-for-hold-and-transfers}
 
