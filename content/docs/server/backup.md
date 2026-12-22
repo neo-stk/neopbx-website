@@ -28,7 +28,7 @@ To move to a new server or recover a lost one, add the target under **Targets** 
 
 ![Backups on a target](shot:server-target-backups)
 
-NeoPBX checks the version, the passphrase and the free disk space before it fetches the file. After five wrong passphrases you wait 15 minutes. A backup marked **No signature** was made before NeoPBX signed its backups, or was changed on the target. Restore it only if you trust everyone who can write there.
+NeoPBX checks the version, the passphrase and the free disk space before it fetches the file. After five wrong passphrases you wait 15 minutes. A backup marked **No signature** was made before NeoPBX signed its backups, or was changed on the target. Restore it only if you trust everyone who can write there. To restore it, type its name, or its id when it has none.
 
 A backup without keys from another server is not in the list. Download it, upload it here and enter the old server's secret.
 

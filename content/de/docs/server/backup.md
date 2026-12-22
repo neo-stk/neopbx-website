@@ -27,7 +27,7 @@ Für den Umzug auf einen neuen Server oder nach dem Verlust eines Servers fügst
 
 ![Sicherungen auf einem Ziel](shot:server-target-backups)
 
-NeoPBX prüft die Version, die Passphrase und den freien Speicherplatz, bevor es die Datei holt. Nach fünf falschen Passphrasen wartest du 15 Minuten. Eine Sicherung mit dem Hinweis **Keine Signatur** stammt aus der Zeit, bevor NeoPBX Sicherungen signiert hat, oder wurde auf dem Ziel verändert. Stelle sie nur wieder her, wenn du allen vertraust, die dort schreiben können.
+NeoPBX prüft die Version, die Passphrase und den freien Speicherplatz, bevor es die Datei holt. Nach fünf falschen Passphrasen wartest du 15 Minuten. Eine Sicherung mit dem Hinweis **Keine Signatur** stammt aus der Zeit, bevor NeoPBX Sicherungen signiert hat, oder wurde auf dem Ziel verändert. Stelle sie nur wieder her, wenn du allen vertraust, die dort schreiben können. Um sie wiederherzustellen, tippst du ihren Namen ein, oder ihre ID, wenn sie keinen hat.
 
 Eine Sicherung ohne Schlüssel von einem anderen Server steht nicht in der Liste. Lade sie herunter, lade sie hier hoch und gib das Geheimnis des alten Servers ein.
 
