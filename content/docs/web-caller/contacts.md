@@ -18,3 +18,17 @@ Select **Add contact** and enter a person's name or a company and at least one n
 ## Import or export contacts
 
 Open **Personal** or **Company** and select **Import…**. Choose a UTF-8 vCard file or a CSV file with a header row. The importer accepts the NeoPBX and 3CX CSV column names. You can import up to 1,000 contacts per file. NeoPBX skips duplicate numbers in that book and reports any rows it could not import. You can export the book as CSV or vCard.
+
+## Manage the company phonebooks
+
+If you may change a company phonebook, open **People** in the console and choose **Phonebook**. Search the contacts of all departments or pick one department. Select a row to change the contact, or tick several and choose **Delete…** to remove them together. **More** has the import and export.
+
+![The phonebook page with the contacts of two departments](shot:phonebook-console)
+
+## Recognise callers whose number arrives in another form
+
+Some lines send a caller's number incomplete or with another country code, so no contact matches it. Under **More**, open **Phonebook settings** and set **Recognise callers by** to the last 5 to 15 digits. NeoPBX still looks for the whole number first. If different numbers end in the same digits, it shows no name. The same settings choose whether lists are sorted by last name, first name or company. They apply to the whole server and need the permission to change server settings.
+
+## Hide an extension from colleagues
+
+Turn on **Hide in the phonebook** in an extension's settings, for example for a lift phone or a test device. Colleagues no longer find it in the web caller, the phone app or a new chat. It can still be called, and administrators still see it.

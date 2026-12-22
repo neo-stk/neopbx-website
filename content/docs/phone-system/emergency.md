@@ -5,7 +5,7 @@ order: 5
 icon: warning
 ---
 
-With Germany selected under **Settings** → **Calling**, NeoPBX recognises 110 and 112, including the forms with an outside-line zero. It sends the emergency number itself. Emergency calls bypass ordinary outbound rules, block lists, refused ranges, call limits, registration checks and extension call restrictions.
+With Germany selected under **Settings** → **Calling**, NeoPBX recognises 110 and 112, including the forms with an outside-line zero. It sends the emergency number itself. [Countries](/docs/phone-system/countries) lists the emergency numbers of every other country a server can be in. Emergency calls bypass ordinary outbound rules, block lists, refused ranges, call limits, registration checks and extension call restrictions.
 
 ## Set the emergency route
 
@@ -16,6 +16,8 @@ NeoPBX tries the department's selected trunk first, then the server's selected t
 An emergency call also leaves a trunk that only rings. After 30 seconds without an answer, NeoPBX tries the next trunk. Change the time with **Ring time per line in seconds** on the Emergency calls page, from 15 to 120 seconds. An answer is never cut off, also one that arrives as the time runs out. The call does not end while a trunk that only rang is left: once every trunk has been tried, it goes back to the ones it left, in their order, and the last of them rings without the 30-second limit. A trunk that refused the call or failed is not tried again. The failsafe below works the same way.
 
 The first caller ID set at device, extension, department or server level takes precedence, in that order. If none is set, NeoPBX uses each attempted trunk's main number. A fallback trunk that cannot carry the configured caller ID can present its own number.
+
+For an hour after an emergency call, outside calls ring through do not disturb, because the emergency service may be calling back. [Statuses and forwarding](/docs/phone-system/statuses#after-an-emergency-call) says for whom.
 
 ## Check the route without calling
 

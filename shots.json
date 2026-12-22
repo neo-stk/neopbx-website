@@ -539,6 +539,15 @@
       }
     },
     {
+      "name": "phonebook-console",
+      "path": "/admin/people/phonebook",
+      "steps": [
+        {
+          "waitFor": "text=Fernhill Supplies"
+        }
+      ]
+    },
+    {
       "name": "web-caller-contacts",
       "path": "/phone/contacts",
       "steps": [
@@ -2206,7 +2215,7 @@
       ],
       "viewport": {
         "width": 1280,
-        "height": 800
+        "height": 1160
       },
       "scale": 2,
       "steps": [
@@ -2221,6 +2230,12 @@
         },
         {
           "waitFor": ".change-several-sheet"
+        },
+        {
+          "select": ["role=combobox[name=\"Forwarding of the status\"]", "Away"]
+        },
+        {
+          "select": ["role=group[name=\"When nobody answers\"] >> role=combobox", "Voicemail"]
         }
       ]
     },
@@ -2308,7 +2323,7 @@
       ],
       "viewport": {
         "width": 1280,
-        "height": 800
+        "height": 1160
       },
       "scale": 2,
       "steps": [
@@ -2323,6 +2338,12 @@
         },
         {
           "waitFor": ".change-several-sheet"
+        },
+        {
+          "select": ["role=combobox[name=\"Weiterleitung für den Status\"]", "Abwesend"]
+        },
+        {
+          "select": ["role=group[name=\"Wenn niemand antwortet\"] >> role=combobox", "Mailbox"]
         }
       ]
     },
@@ -2394,6 +2415,40 @@
         {
           "wait": 400
         }
+      ]
+    },
+    {
+      "name": "live-call-controls",
+      "path": "/supervisor/live",
+      "api": [
+        ["PATCH", "/api/me", { "language": "en" }],
+        ["POST", "/api/calls", { "number": "212", "extension_id": "2" }],
+        ["POST", "/api/calls", { "number": "203", "extension_id": "2" }]
+      ],
+      "viewport": { "width": 1440, "height": 900 },
+      "scale": 2,
+      "clip": { "x": 300, "y": 225, "width": 720, "height": 390 },
+      "steps": [
+        { "waitFor": ".call-card >> text=\"Jonas Weber with Lukas Meyer\"" },
+        { "click": "role=button[name=\"More\"] >> nth=0" },
+        { "wait": 400 }
+      ]
+    },
+    {
+      "name": "live-call-controls-de",
+      "path": "/supervisor/live",
+      "api": [
+        ["PATCH", "/api/me", { "language": "de" }],
+        ["POST", "/api/calls", { "number": "212", "extension_id": "2" }],
+        ["POST", "/api/calls", { "number": "203", "extension_id": "2" }]
+      ],
+      "viewport": { "width": 1440, "height": 900 },
+      "scale": 2,
+      "clip": { "x": 300, "y": 225, "width": 720, "height": 390 },
+      "steps": [
+        { "waitFor": ".call-card >> text=\"Jonas Weber mit Lukas Meyer\"" },
+        { "click": "role=button[name=\"Mehr\"] >> nth=0" },
+        { "wait": 400 }
       ]
     }
   ]
