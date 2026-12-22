@@ -10,9 +10,15 @@ Ausgehende Regeln prüfen die gewählte Nummer und wählen einen Trunk. Die Reih
 
 ## Eine ausgehende Regel hinzufügen {#add-an-outbound-rule}
 
-Öffne **Anrufregeln**, wähle **Ausgehend** und dann **Ausgehende Regel hinzufügen**. Grenze die Regel nach Vorwahl, Nummernlänge, anrufender Nebenstelle oder Abteilung ein. Vor dem Senden kannst du Ziffern am Anfang der gewählten Nummer entfernen und eine Vorwahl ergänzen. Wähle bis zu fünf Trunks in der gewünschten Reihenfolge.
+Öffne **Anrufregeln**, wähle **Ausgehend** und dann **Ausgehende Regel hinzufügen**. Grenze die Regel nach Vorwahl, Nummernlänge, anrufender Nebenstelle oder Abteilung ein. Vor dem Senden kannst du Ziffern am Anfang der gewählten Nummer entfernen und eine Vorwahl ergänzen. Wähle bis zu fünf Trunks oder [Brücken](/docs/phone-system/bridges) in der gewünschten Reihenfolge.
 
 NeoPBX verwendet die erste passende Regel mit einem geeigneten Trunk. Ein ausgeschalteter Trunk, ein Trunk ohne ausgehende Anrufe oder ohne Freigabe für die Abteilung wird übersprungen. Bleibt in einer Regel kein Trunk übrig, prüft NeoPBX die nächste. Beim Anruf prüft NeoPBX auch Registrierung und Anrufgrenzen. Bei einem Anbieterausfall kann NeoPBX den nächsten Trunk versuchen. Ist die Nummer besetzt oder lehnt sie den Anruf ab, endet der Versuch.
+
+## Die angezeigte Rufnummer wählen {#choose-the-number-people-see}
+
+**Angezeigte Rufnummer** legt für eine Regel fest, was ihre Anrufe zeigen: die Nummer der Nebenstelle, die Hauptnummer des Trunks, der den Anruf nimmt, oder eine der Nummern auf den Trunks der Regel. Ein Trunk ohne die gewählte Nummer zeigt seine Hauptnummer. NeoPBX zeigt nie eine Nummer, die deine Trunks nicht haben. Die Regel hat Vorrang vor einer Nummer, die jemand im Web-Telefon auswählt. Für Notrufe und Anrufe bei Hilfetelefonen gilt sie nie.
+
+![Eine ausgehende Regel mit ihren Trunks und der angezeigten Rufnummer](shot:calling-outbound-rule)
 
 ## Eine Nummer ausprobieren {#try-a-number}
 

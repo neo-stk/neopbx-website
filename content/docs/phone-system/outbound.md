@@ -11,9 +11,15 @@ Outbound rules match the number someone dialled and choose a trunk. The order of
 
 ## Add an outbound rule
 
-Open **Call rules**, choose **Outbound** and select **Add outbound rule**. Match by prefix, number length, originating extension or department. You can remove digits from the beginning of the dialled number and add a prefix before sending it. Choose up to five trunks in the order NeoPBX should try them.
+Open **Call rules**, choose **Outbound** and select **Add outbound rule**. Match by prefix, number length, originating extension or department. You can remove digits from the beginning of the dialled number and add a prefix before sending it. Choose up to five trunks or [bridges](/docs/phone-system/bridges) in the order NeoPBX should try them.
 
 NeoPBX uses the first matching rule with an eligible trunk. It can skip a trunk that is off, has outbound calling switched off or is unavailable to the department. If every trunk on a rule is skipped, it checks the next rule. At call time NeoPBX also checks registration and call limits. A provider failure can move a call to the next trunk. A busy number or a refusal ends the attempt.
+
+## Choose the number people see
+
+**Number shown** in a rule decides what its calls show: the extension's own number, the main number of the trunk that takes the call, or one of the numbers on the rule's trunks. A trunk that doesn't have the chosen number shows its main number. NeoPBX never shows a number your trunks don't have. The rule wins over a number someone picks in the web caller. Emergency calls and calls to help lines never follow it.
+
+![An outbound rule with its trunks and the number it shows](shot:calling-outbound-rule)
 
 ## Try a number
 

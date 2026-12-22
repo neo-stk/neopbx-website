@@ -1027,7 +1027,8 @@
 	],
 	"phone-system/bridges": [
 		"connect-two-systems",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"send-outside-calls-over-a-bridge"
 	],
 	"phone-system/call-flows": [
 		"build-a-flow",
@@ -1123,7 +1124,8 @@
 	],
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",
-		"ask-before-transferring"
+		"ask-before-transferring",
+		"take-your-call-on-another-phone"
 	],
 	"phone-system/hot-desking": [
 		"share-a-phone",
@@ -1142,7 +1144,8 @@
 	"phone-system/outbound": [
 		"add-an-outbound-rule",
 		"try-a-number",
-		"block-calls-and-refuse-ranges"
+		"block-calls-and-refuse-ranges",
+		"choose-the-number-people-see"
 	],
 	"phone-system/paging": [
 		"set-up-a-paging-group",

@@ -14,7 +14,15 @@ A bridge connects the internal number plans of two phone systems. People dial a 
 3. Choose the dialing prefix and the numbers the remote system may reach. Save and copy the pairing code. Keep it private because it can contain a password.
 4. On the second server open **Bridges** and choose **Pair with a code…**. Paste the code, set that server's prefix and choose which of its numbers to expose. Save and check the link state before dialing over it.
 
-NeoPBX treats bridge calls as internal calls. Incoming calls can reach only the exposed numbers and their permitted department. A bridge without exposed numbers reaches only extensions, ring groups, queues, IVR menus and call flows. Every other kind of number, such as paging groups, shared voicemail boxes or conference rooms, is reached only when its number is listed. You can cap simultaneous calls. Emergency calls use the emergency route, and the bridge rejects loops.
+NeoPBX treats calls to the other side's numbers as internal calls. Incoming calls can reach only the exposed numbers and their permitted department. A bridge without exposed numbers reaches only extensions, ring groups, queues, IVR menus and call flows. Every other kind of number, such as paging groups, shared voicemail boxes or conference rooms, is reached only when its number is listed. You can cap simultaneous calls. Emergency calls use the emergency route, and the bridge rejects loops.
+
+## Send outside calls over a bridge
+
+An [outbound rule](/docs/phone-system/outbound) can name a bridge next to your trunks, for example as the last way out when your own provider fails. The other server then places the call and shows one of its own numbers. If it can't take the call, NeoPBX tries the next trunk of the rule.
+
+The other server has to allow this. Its administrator edits the bridge there and turns on **Let the other side call outside numbers over this server's trunks**. It is off by default because those calls are billed there. That server's outbound rules, blocked numbers and call limits apply to them, and the whole bridge counts as one caller for the limits.
+
+Emergency calls and calls to help lines never cross a bridge. They need a trunk on the server where the caller is.
 
 ## Permissions and command line
 
