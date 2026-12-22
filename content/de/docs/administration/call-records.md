@@ -20,13 +20,13 @@ Ausgegeben werden nur Anrufe, die enden, während die Ausgabe an ist. Wählst du
 
 ## Dateien auf dem Server {#files-on-the-server}
 
-Die Dateien liegen in dem Ordner, den die Seite zeigt, im Datenordner des Servers. Erreicht die Datei die eingestellte Größe, beginnt eine neue, und die volle trägt die Uhrzeit im Namen. Erreichen alle Dateien zusammen den **Platz für alle Dateien**, werden die ältesten gelöscht. Eine CSV-Datei beginnt mit den Feldnamen.
+Die Dateien liegen in dem Ordner, den die Seite zeigt, im Datenordner des Servers. Erreicht die Datei die eingestellte Größe, beginnt eine neue, und die volle trägt die Uhrzeit im Namen. Erreichen alle Dateien zusammen den **Platz für alle Dateien**, werden die ältesten gelöscht. Bis dahin bleiben die Dateien, auch länger, als die Anrufliste ihre Anrufe behält. Eine CSV-Datei beginnt mit den Feldnamen.
 
 Ein Programm, das die Dateien abholt, darf sie jederzeit verschieben oder löschen.
 
 ## Eine TCP-Adresse {#a-tcp-address}
 
-NeoPBX verbindet sich mit der Adresse und sendet eine Zeile je Anruf. Die Verbindung nutzt TLS, und der Server prüft das Zertifikat. Stammt das Zertifikat deines Ziels von einer eigenen Zertifizierungsstelle, füge deren Zertifikat unter **Eigene Zertifizierungsstelle (PEM)** ein.
+NeoPBX verbindet sich mit der Adresse und sendet eine Zeile je Anruf. Die Adresse kann nur ein angemeldeter Administrator ändern, ein API-Token nicht. Die Verbindung nutzt TLS, und der Server prüft das Zertifikat. Stammt das Zertifikat deines Ziels von einer eigenen Zertifizierungsstelle, füge deren Zertifikat unter **Eigene Zertifizierungsstelle (PEM)** ein.
 
 Ohne TLS gehen Datensätze nur an den Server selbst. Mit **Unverschlüsselt an einen anderen Rechner senden** erlaubst du es auch für andere Rechner. Wer auf dem Weg mitliest, sieht dann, wer mit wem telefoniert hat.
 

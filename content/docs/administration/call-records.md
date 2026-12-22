@@ -21,13 +21,13 @@ Only calls that end while the output is on go out. With a **Department** chosen,
 
 ## Files on the server
 
-Files are in the folder the page shows, inside the server's data folder. One file starts anew when it reaches the size you set, and the full one keeps its time in the name. When all files together reach **Space for all files**, the oldest are deleted. A CSV file begins with the field names.
+Files are in the folder the page shows, inside the server's data folder. One file starts anew when it reaches the size you set, and the full one keeps its time in the name. When all files together reach **Space for all files**, the oldest are deleted. Until then the files stay, also longer than the call log keeps its calls. A CSV file begins with the field names.
 
 A program that collects the files may move or delete them at any time.
 
 ## A TCP address
 
-NeoPBX connects to the address and sends one line per call. The connection uses TLS and the server checks the certificate. If your target has a certificate of your own authority, paste that authority's certificate into **Own certificate authority (PEM)**.
+NeoPBX connects to the address and sends one line per call. Only a signed-in administrator can change the address; an API token can't. The connection uses TLS and the server checks the certificate. If your target has a certificate of your own authority, paste that authority's certificate into **Own certificate authority (PEM)**.
 
 Without TLS, records go to the server itself only. To send them unencrypted to another machine, turn on **Send unencrypted to another machine**. Everyone on the way can then read who called whom.
 
