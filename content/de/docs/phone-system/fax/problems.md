@@ -31,6 +31,7 @@ NeoPBX versucht ein Fax von selbst noch einmal, wenn der Grund vorübergehen kan
 | Niemand hat abgenommen. | Ja | Prüf, ob das Faxgerät des Empfängers an ist. |
 | Die Nummer war nicht erreichbar. | Ja | Prüf die Nummer. |
 | Kein Trunk konnte den Anruf übernehmen. | Ja | Jede Leitung hat den Anruf abgelehnt. Prüf die [Trunks](/docs/phone-system/trunks). |
+| Ein Anruflimit der Nebenstelle des Absenders ist erreicht. | Ja | Der Absender hatte zu viele Anrufe nach draußen gleichzeitig oder für heute keine Minuten mehr. Warte, oder lass einen Administrator das Limit unter **Sicherheit**, **Anrufgrenzen** erhöhen. |
 | Unter der Nummer hat kein Faxgerät geantwortet. | Nein | Ein Mensch oder ein Sprachmenü hat abgehoben. Frag den Empfänger nach seiner Faxnummer. |
 | Die Faxgeräte konnten sich nicht einigen, wie sie senden. | Ja | Kommt es wieder, schalte T.38 aus oder senke die höchste Geschwindigkeit in den [Faxeinstellungen](/docs/phone-system/fax/settings). |
 | Die Verbindung brach bei Seite 3 ab. | Ja | Die Seiten davor sind durchgegangen. Sende es noch einmal, wenn auch ein späterer Versuch scheitert. |

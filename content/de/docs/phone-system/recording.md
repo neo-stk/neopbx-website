@@ -18,7 +18,7 @@ Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Tr
 
 ## Aufzeichnungen abspielen und aufbewahren {#play-and-keep-recordings}
 
-Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Für mehrere hakst du sie an: **Herunterladen** packt sie in eine ZIP-Datei (bis etwa 2 GB), **Löschen…** löscht sie nach einer Rückfrage. Sind alle Zeilen einer Seite angehakt, löscht **Alle passenden löschen…** alles, worauf Suche und Filter passen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
+Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Für mehrere hakst du sie an: **Herunterladen** packt sie in eine ZIP-Datei (bis etwa 2 GB), **Löschen…** löscht sie nach einer Rückfrage. Sind alle Zeilen einer Seite angehakt, löscht **Alle passenden löschen…** alles, worauf Suche und Filter passen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf. Mit einer Aufzeichnung wird auch ihre Kopie im Archiv gelöscht; lässt die sich nicht entfernen, bleibt die Aufzeichnung, und NeoPBX sagt es dir. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
 
 ## Eine Mail bei neuen Aufzeichnungen bekommen {#get-a-mail-about-new-recordings}
 

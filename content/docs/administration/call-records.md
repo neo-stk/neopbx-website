@@ -21,7 +21,9 @@ Only calls that end while the output is on go out. With a **Department** chosen,
 
 ## Files on the server
 
-Files are in the folder the page shows, inside the server's data folder. One file starts anew when it reaches the size you set, and the full one keeps its time in the name. When all files together reach **Space for all files**, the oldest are deleted. Until then the files stay, also longer than the call log keeps its calls. A CSV file begins with the field names.
+Files are in the folder the page shows, inside the server's data folder. One file starts anew when it reaches the size you set, about once a day, and after a restart of the server. The finished one has the time of its last call in the name. A CSV file begins with the field names.
+
+A record stays in the files as long as the call journal keeps the call (365 days unless you change it under **Settings**, **Calling**). If your billing needs the records longer, enter the days under **Keep records for**; 0 follows the journal. A file is deleted once all its calls are past that time, so a record can stay up to a day longer than its call. When all files together reach **Space for all files**, the oldest are deleted earlier.
 
 A program that collects the files may move or delete them at any time.
 
