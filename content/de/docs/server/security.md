@@ -12,6 +12,8 @@ order: 13
 2. Prüfe eine Adresse gegen die Liste, um den zutreffenden Eintrag zu sehen. Wenn du nur eine Quelle sperren willst, nimm deren einzelne Adresse.
 3. Lege unter **Automatische Sperren** die Grenzwerte und die Sperrdauer für Konsole und SIP fest. Unter **Ereignisse** siehst du die Sperren. Unter **Feeds** kannst du eine Adressliste hinterlegen, die regelmäßig abgerufen wird.
 
+Um viele Einträge auf einmal zu entfernen, hakst du sie an und wählst **Entfernen…**. Willst du eine Art von Sperren ganz aufräumen, etwa falsche SIP-Passwörter, wählst du sie als Quelle und dann **Alle entfernen**. NeoPBX lehnt ab, was dich selbst aussperren würde.
+
 Der Server prüft die Quelladresse des Konsolen- und SIP-Verkehrs, den er verarbeitet. Wenn du einen Reverse-Proxy einsetzt, hinterlege [vertrauenswürdige Proxys](/docs/server/settings#listener-storage-and-console), damit die Konsole die tatsächliche Clientadresse erkennt. Erlaubte Adressen haben Vorrang vor gesperrten. NeoPBX verhindert, dass du deine aktuelle Adresse aussperrst. Laufende Gespräche können weitergehen. Den Medienverkehr schützt weiterhin deine Netzwerk-Firewall.
 
 ## Externe Anrufe begrenzen {#limit-outside-calls}

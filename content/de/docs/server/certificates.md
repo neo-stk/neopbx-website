@@ -25,6 +25,12 @@ Leite den öffentlichen DNS-Namen, etwa pbx.example.com, auf den Server. Das Doc
 
 Wähle für ACME HTTP-01 oder TLS-ALPN-01 und mach den passenden Port für die Zertifizierungsstelle erreichbar. Probiere die Einrichtung zuerst mit dem Staging-Verzeichnis aus, bevor du im regulären Verzeichnis von Let's Encrypt bestellst.
 
+## Erneuerung und Warnungen {#renewal-and-warnings}
+
+NeoPBX erneuert ein ACME-Zertifikat selbst. Sagt das Verzeichnis, wann erneuert werden soll, wie bei Let's Encrypt, richtet sich NeoPBX danach, auch wenn Zertifikate vorzeitig ersetzt werden müssen. Sonst erneuert es, wenn noch ein Drittel der Laufzeit übrig ist.
+
+Ein Zertifikat, das bald abläuft, steht unter **Admin** → **Start**. Inhaber und Systemadministratoren bekommen außerdem 21 Tage, 7 Tage und 1 Tag vor dem Ende eine Mail und noch eine, wenn es abgelaufen ist. Die erste Warnung stellst du in den Zertifikatseinstellungen ein. Die Zertifizierungsstelle deiner Verzeichnisverbindung überwacht NeoPBX genauso.
+
 ## Reverse Proxy oder SIP über TLS verwenden {#use-a-reverse-proxy-or-sip-over-tls}
 
 Wenn ein Proxy HTTPS beendet, setze `NEOPBX_HTTPS=off` und leite den Proxy an den HTTP-Listener weiter. Reiche WebSocket-Upgrades für das Web-Telefon durch. Hinterlege die vertrauenswürdigen Proxy-Adressen und trage als öffentliche Konsolenadresse die HTTPS-Adresse ein, die andere verwenden.

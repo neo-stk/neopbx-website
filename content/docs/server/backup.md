@@ -19,6 +19,21 @@ Under **Targets**, add a writable server folder, an SFTP destination or S3-compa
 
 Choose the backup from the list or select **Upload backup…**. In the backup's menu choose the restore action and enter the passphrase if required. NeoPBX verifies the file and makes a safety backup before replacing data on a server with accounts. The console restore restarts the server. Everyone signs in again using the accounts and passwords in the backup.
 
+### Restore from a target
+
+To move to a new server or recover a lost one, add the target under **Targets** and choose **Restore from here…** in its menu. The list shows the backups this server can open and how each one opens:
+
+- **Opens with this server's key**: this server made it, without a passphrase.
+- **Opens with its passphrase**: it holds its keys, so it also restores on another server.
+
+![Backups on a target](shot:server-target-backups)
+
+NeoPBX checks the version, the passphrase and the free disk space before it fetches the file. After five wrong passphrases you wait 15 minutes. A backup marked **No signature** was made before NeoPBX signed its backups, or was changed on the target. Restore it only if you trust everyone who can write there.
+
+A backup without keys from another server is not in the list. Download it, upload it here and enter the old server's secret.
+
+### What a restore needs
+
 Restore SQLite into SQLite and PostgreSQL into PostgreSQL. Moving an unencrypted backup without keys to a different machine requires the old server secret to read stored credentials. A backed-up settings file is saved separately for comparison so the destination machine keeps its current paths and network settings.
 
 ## Back up a Docker installation with its settings
