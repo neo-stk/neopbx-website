@@ -42,6 +42,6 @@ Every number works as people dial it: alone, after an outside-line 0, and with t
 - **Poland**: 984 to 987 and 991 to 999 are emergency numbers.
 - **Netherlands**: use `#31#` to hide your number, not `*31*`. The refused range 0900 also holds the police's number for no emergency, 0900-8844.
 - **Liechtenstein**: dial 0 and the Swiss number for Switzerland. Swiss 0900, 0901 and 0906 numbers are refused.
-- **United States**: dial ten digits with or without the 1, and 011 for other countries. 911 also works after a 9. Calls to 900 numbers, 411 and Caribbean area codes are refused until you remove the range under **Outgoing rules** → **Refused ranges**.
+- **United States**: dial ten digits with or without the 1, and 011 for other countries. 911 also works after a 9. Calls to 900 numbers, 411 and Caribbean area codes are refused until you remove the range under **Outgoing rules** → **Refused ranges**. NeoPBX does not yet send the notice on site or the dispatchable location that US rules for multi-line phone systems (47 CFR 9.16) ask for with a 911 call.
 
 Before you rely on it, ask your provider how to test emergency calls on your line. **Try an emergency call** on the Emergency calls page shows the route without calling.

@@ -41,6 +41,6 @@ Jede Nummer funktioniert so, wie Menschen sie wählen: allein, nach einer Amtsnu
 - **Polen**: 984 bis 987 und 991 bis 999 sind Notrufnummern.
 - **Niederlande**: Unterdrücke deine Rufnummer mit `#31#`, nicht mit `*31*`. Der gesperrte Bereich 0900 enthält auch die Nummer der Polizei ohne Notfall, 0900-8844.
 - **Liechtenstein**: Wähle 0 und die Schweizer Nummer für die Schweiz. Schweizer 0900-, 0901- und 0906-Nummern sind gesperrt.
-- **Vereinigte Staaten**: Wähle zehn Ziffern mit oder ohne die 1, und 011 für andere Länder. 911 geht auch nach einer 9. Anrufe zu 900er-Nummern, 411 und Vorwahlen in der Karibik werden abgelehnt, bis du den Bereich unter **Ausgehende Regeln** → **Abgelehnte Bereiche** entfernst.
+- **Vereinigte Staaten**: Wähle zehn Ziffern mit oder ohne die 1, und 011 für andere Länder. 911 geht auch nach einer 9. Anrufe zu 900er-Nummern, 411 und Vorwahlen in der Karibik werden abgelehnt, bis du den Bereich unter **Ausgehende Regeln** → **Abgelehnte Bereiche** entfernst. NeoPBX sendet bei einem Anruf an 911 noch nicht die Meldung vor Ort und den genauen Standort, die die US-Regeln für Telefonanlagen (47 CFR 9.16) verlangen.
 
 Frag deinen Anbieter, wie du Notrufe auf deiner Leitung testen kannst, bevor du dich darauf verlässt. **Notruf ausprobieren** auf der Seite Notrufe zeigt den Weg ohne Anruf.
