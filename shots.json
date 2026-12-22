@@ -325,6 +325,39 @@
       ]
     },
     {
+      "name": "calling-outbound-rule",
+      "path": "/call-rules?tab=outbound",
+      "steps": [
+        {
+          "click": "role=button[name=\"Add outbound rule\"]"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "fill": ["role=dialog >> role=textbox[name=/^Name/]", "Calls to Hamburg"]
+        },
+        {
+          "fill": ["role=dialog >> role=textbox[name=/^Starts with/]", "040"]
+        },
+        {
+          "select": ["role=dialog >> role=combobox[name=\"Trunk to add\"]", "Hamburg office (bridge)"]
+        },
+        {
+          "click": "role=dialog >> role=button[name=\"Add trunk\"]"
+        },
+        {
+          "select": ["role=dialog >> role=combobox[name=\"Number shown\"]", "The trunk's main number"]
+        },
+        {
+          "scroll": "role=dialog >> role=combobox[name=\"Number shown\"]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
       "name": "calling-outbound",
       "path": "/call-rules?tab=outbound",
       "steps": [
