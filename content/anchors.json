@@ -1028,7 +1028,8 @@
 	"phone-system/bridges": [
 		"connect-two-systems",
 		"permissions-and-command-line",
-		"send-outside-calls-over-a-bridge"
+		"send-outside-calls-over-a-bridge",
+		"show-who-is-free-on-the-other-server"
 	],
 	"phone-system/call-flows": [
 		"build-a-flow",

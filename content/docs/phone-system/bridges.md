@@ -24,6 +24,19 @@ The other server has to allow this. Its administrator edits the bridge there and
 
 Emergency calls and calls to help lines never cross a bridge. They need a trunk on the server where the caller is.
 
+## Show who is free on the other server
+
+A key on a phone can show whether a colleague on the other server is free, ringing or busy, and call them. It works between two NeoPBX servers.
+
+1. On the colleague's server, edit the bridge and turn on **Show the other side who is free, ringing or busy**. It is off by default.
+2. On your server, open the keys of your phone, add a key of the kind **Extension of another server** and enter the number with the bridge's prefix, such as 95201.
+
+The other side sees only extensions it can call over the bridge, and only these three states. Names, statuses and calls stay on the server. Do not disturb shows as busy, and a phone that is switched off shows as free. Each server decides for its own extensions.
+
+An extension with **Hide in the phonebook** turned on is not shown to the other side. To show it anyway, add its number on its own under **Numbers the other side reaches**, such as 200-299,250.
+
+If the key shows the extension as not available, the other server does not share it or the link is down. On many desk phones the lamp then looks the same as for a free extension.
+
 ## Permissions and command line
 
 Use `trunk.view` to see bridges in scope. To manage them, you need `trunk.edit` across all departments. The console asks you to verify your identity before it shows the pairing code.
