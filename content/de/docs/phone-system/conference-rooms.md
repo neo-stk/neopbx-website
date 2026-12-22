@@ -32,7 +32,7 @@ Wer angerufen wurde und nicht im Raum ist, bleibt mit dem Grund in der Liste, zu
 
 Öffne den Raum, wähle **Bearbeiten** und lege fest, wann er öffnet. Füge unter **Personen beim Öffnen anrufen** bis zu 50 Nebenstellen und Telefonnummern hinzu. Der Raum ruft sie zu dieser Zeit alle einmal an. Lege eine neue Öffnungszeit fest, um sie wieder anzurufen.
 
-Hast du die Liste oder die Öffnungszeit zuletzt geändert, sind es deine Anrufe. Darfst du den Raum nicht mehr ändern, ist dein Konto gesperrt oder gehört deine Nebenstelle jemand anderem, wird niemand angerufen. Der Grund steht im Audit-Log. Eine Nebenstelle kann anfangs drei externe Gespräche gleichzeitig führen. Erhöhe dieses Limit für eine längere Liste von Telefonnummern.
+Hast du die Liste oder die Öffnungszeit zuletzt geändert, sind es deine Anrufe. Darfst du den Raum nicht mehr ändern, ist dein Konto gesperrt oder gehört deine Nebenstelle jemand anderem, wird niemand angerufen. Der Grund steht auf der Seite des Raums und im Audit-Log. Eine Nebenstelle kann anfangs drei externe Gespräche gleichzeitig führen. Erhöhe dieses Limit für eine längere Liste von Telefonnummern.
 
 Mit **Grenzen** auf der Seite der Räume legst du fest, wie viele Personen Zeitpläne in 24 Stunden anrufen dürfen. Voreingestellt sind 100.
 

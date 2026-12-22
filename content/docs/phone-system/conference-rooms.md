@@ -33,7 +33,7 @@ People who were called and are not in the room stay in the list with the reason,
 
 Open the room, select **Edit** and set when it opens. Under **Call people when it opens** add up to 50 extensions and phone numbers. The room calls all of them at that time, once. Set a new opening time to call them again.
 
-The calls are yours if you were the last to change the list or the opening time. If you lose the right to change the room, your account is disabled or your extension goes to someone else, nobody is called, and the audit log says why. By default an extension can have three outside calls at once, so raise that limit for a longer list of phone numbers.
+The calls are yours if you were the last to change the list or the opening time. If you lose the right to change the room, your account is disabled or your extension goes to someone else, nobody is called, and the room's page and the audit log say why. By default an extension can have three outside calls at once, so raise that limit for a longer list of phone numbers.
 
 **Limits** on the rooms page sets how many people schedules may call in 24 hours, 100 to begin with.
 
