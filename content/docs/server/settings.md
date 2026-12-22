@@ -100,3 +100,7 @@ The table shows server defaults. For true and false settings, you can use `on` a
 | `NEOPBX_RTP_PORT_END` | `10999` | Last UDP port for RTP. |
 | `NEOPBX_EXTERNAL_ADDRESS` | Empty | Public address or hostname for phones outside the local networks. |
 | `NEOPBX_LOCAL_NETWORKS` | Empty | Comma-separated CIDR networks for phones that reach Asterisk directly. |
+
+## The clock
+
+Call records, certificates and sign-in codes need the right time. NeoPBX compares the server's clock with a time server every hour. A clock that is more than two seconds off shows on **Admin** → **Home** and is mailed to owners and system admins. Under **Settings** → **Backup and updates** → **More system settings** you see the last check.

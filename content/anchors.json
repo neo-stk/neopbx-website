@@ -1265,12 +1265,15 @@
 	"server/backup": [
 		"make-and-schedule-backups",
 		"restore-a-backup",
-		"back-up-a-docker-installation-with-its-settings"
+		"back-up-a-docker-installation-with-its-settings",
+		"restore-from-a-target",
+		"what-a-restore-needs"
 	],
 	"server/certificates": [
 		"choose-a-source",
 		"enable-direct-https",
-		"use-a-reverse-proxy-or-sip-over-tls"
+		"use-a-reverse-proxy-or-sip-over-tls",
+		"renewal-and-warnings"
 	],
 	"server/docker-maintenance": [
 		"check-the-containers",
@@ -1325,7 +1328,8 @@
 		"listener-storage-and-console",
 		"language-time-and-metrics",
 		"sign-in-and-request-limits",
-		"asterisk-and-media"
+		"asterisk-and-media",
+		"the-clock"
 	],
 	"server/updates": [],
 	"server/vm-image": [],
