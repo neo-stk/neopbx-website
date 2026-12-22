@@ -1301,7 +1301,8 @@
 		"use-sound-packs",
 		"replace-an-announcement",
 		"music-on-hold",
-		"add-your-own-announcement"
+		"add-your-own-announcement",
+		"choose-who-speaks-with-a-prompt-set"
 	],
 	"server/provisioning": [
 		"assign-a-phone-and-get-its-url",

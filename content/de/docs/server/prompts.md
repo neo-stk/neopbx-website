@@ -24,9 +24,32 @@ Auf der Kommandozeile zeigt sie `neopbx announcements list`.
 
 ## Eine mitgelieferte Ansage ersetzen {#replace-an-announcement}
 
-Mit den [Ansagebefehlen](/docs/command-line/reference/prompts) kannst du Ansagen auflisten, anhören, hochladen und wiederherstellen. Mit den [Befehlen für Ansagensätze](/docs/command-line/reference/prompt-sets) verwaltest du die Sätze. Die API bietet dieselben Funktionen. Eine Aufnahme in einem Satz ersetzt einen Ton in einer Sprache. NeoPBX akzeptiert WAV oder MP3 und wandelt die Datei für Asterisk um. Beim Zurücksetzen spielt wieder die Datei aus dem Paket.
+Ein Ansagensatz enthält deine eigenen Aufnahmen von dem, was NeoPBX sagt. Alles, was du nicht aufnimmst, spricht weiter die Stimme aus dem Soundpaket.
 
-Für die [digitale Rezeption](/docs/phone-system/receptionists) kannst du auf der Seite des Menüs auch eine Begrüßung als WAV oder MP3 hochladen und den Ansagensatz wählen, mit dem das Menü spricht.
+1. Öffne **Eingehende Anrufe**, **Ansagen und Musik**. Wähle unter **Ansagensätze** **Ansagensatz hinzufügen** und gib ihm einen Namen, zum Beispiel Abendstimme.
+2. Such eine Ansage nach ihrem Wortlaut, Thema oder ihrer Sprache und wähle sie aus.
+3. Wähle **Aufnehmen** und dann das Mikrofon oder dein Telefon, oder wähle eine WAV- oder MP3-Datei. Die Aufnahme läuft ab dem nächsten Anruf.
+
+![Ein Ansagensatz mit eigenen Aufnahmen und Ansagen aus dem Soundpaket](shot:prompt-set)
+
+Bei der Aufnahme per Telefon klingelt deine eigene Nebenstelle. Sprich nach dem Ton und drück dann # oder leg auf. Hör dir die Aufnahme auf der Seite an und wähle **Speichern**. Bis dahin hören Anrufer die alte Ansage. Du brauchst eine Nebenstelle mit einem Telefon, das online ist. Ansagen und die Begrüßungen der [digitalen Rezeption](/docs/phone-system/receptionists) haben denselben Knopf **Aufnehmen**.
+
+Mit **Aufnahme entfernen** spricht wieder das Soundpaket.
+
+Auf der Kommandozeile gibt es dafür die [Ansagebefehle](/docs/command-line/reference/prompts) und die [Befehle für Ansagensätze](/docs/command-line/reference/prompt-sets).
+
+## Festlegen, wer mit einem Ansagensatz spricht {#choose-who-speaks-with-a-prompt-set}
+
+Wähle den **Ansagensatz** in den Einstellungen einer Abteilung, einer Warteschlange, einer digitalen Rezeption oder einer Nebenstelle. Was Anrufer hören, bestimmt der erste Eintrag, der einen Satz hat:
+
+1. die Warteschlange oder das Menü der Rezeption
+2. die Nebenstelle, für ihre Voicemail und das, was die Person selbst hört
+3. die Abteilung
+4. der Satz **Standard**
+
+Mit mehreren Firmen spricht ein Satz nur für die Firma, zu der er gehört. Hat eine Firma keinen gewählt, laufen die Soundpakete.
+
+Löschst du einen Satz, der in Gebrauch ist, spricht der nächste in der Liste.
 
 ## Wartemusik {#music-on-hold}
 
