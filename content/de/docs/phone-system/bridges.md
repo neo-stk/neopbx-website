@@ -32,7 +32,9 @@ Eine Taste am Telefon kann zeigen, ob jemand auf dem anderen Server frei ist, ge
 
 Die andere Seite sieht nur Nebenstellen, die sie über die Brücke anrufen kann, und nur diese drei Zustände. Namen, Status und Anrufe bleiben auf dem Server. „Nicht stören“ erscheint als besetzt, ein ausgeschaltetes Telefon als frei. Jeder Server entscheidet für seine eigenen Nebenstellen.
 
-Zeigt die Taste die Nebenstelle als nicht verfügbar, gibt der andere Server sie nicht frei oder die Verbindung steht nicht.
+Eine Nebenstelle, bei der **Im Telefonbuch verbergen** eingeschaltet ist, sieht die andere Seite nicht. Soll sie sie doch sehen, trag ihre Nummer einzeln unter **Nummern, die die andere Seite erreicht** ein, etwa 200-299,250.
+
+Zeigt die Taste die Nebenstelle als nicht verfügbar, gibt der andere Server sie nicht frei oder die Verbindung steht nicht. Bei vielen Tischtelefonen sieht die Lampe dann genauso aus wie bei einer freien Nebenstelle.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 

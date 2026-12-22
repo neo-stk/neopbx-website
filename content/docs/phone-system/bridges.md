@@ -33,7 +33,9 @@ A key on a phone can show whether a colleague on the other server is free, ringi
 
 The other side sees only extensions it can call over the bridge, and only these three states. Names, statuses and calls stay on the server. Do not disturb shows as busy, and a phone that is switched off shows as free. Each server decides for its own extensions.
 
-If the key shows the extension as not available, the other server does not share it or the link is down.
+An extension with **Hide in the phonebook** turned on is not shown to the other side. To show it anyway, add its number on its own under **Numbers the other side reaches**, such as 200-299,250.
+
+If the key shows the extension as not available, the other server does not share it or the link is down. On many desk phones the lamp then looks the same as for a free extension.
 
 ## Permissions and command line
 
