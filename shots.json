@@ -2073,6 +2073,210 @@
         "width": 1120,
         "height": 510
       }
+    },
+    {
+      "name": "change-extensions",
+      "path": "/admin/devices/rooms?link=all",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "role=checkbox[name=\"Select 210\"]"
+        },
+        {
+          "click": "role=checkbox[name=\"Select 211\"]"
+        },
+        {
+          "click": ".act-change-several"
+        },
+        {
+          "waitFor": ".change-several-sheet"
+        }
+      ]
+    },
+    {
+      "name": "import-numbers",
+      "path": "/admin/incoming-calls",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": ".more-actions"
+        },
+        {
+          "click": ".act-import"
+        },
+        {
+          "upload": [
+            ".import-sheet input[type=file]",
+            "shots-files/numbers.csv"
+          ]
+        },
+        {
+          "waitFor": ".import-sheet table"
+        }
+      ]
+    },
+    {
+      "name": "change-people",
+      "path": "/admin/people",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "role=checkbox[name=\"Select Ada Kim\"]"
+        },
+        {
+          "click": "role=checkbox[name=\"Select Ben Schulz\"]"
+        },
+        {
+          "click": ".act-change-several"
+        },
+        {
+          "waitFor": ".change-people-sheet"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "name": "change-extensions-de",
+      "path": "/admin/devices/rooms?link=all",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "role=checkbox[name=\"210 auswählen\"]"
+        },
+        {
+          "click": "role=checkbox[name=\"211 auswählen\"]"
+        },
+        {
+          "click": ".act-change-several"
+        },
+        {
+          "waitFor": ".change-several-sheet"
+        }
+      ]
+    },
+    {
+      "name": "import-numbers-de",
+      "path": "/admin/incoming-calls",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": ".more-actions"
+        },
+        {
+          "click": ".act-import"
+        },
+        {
+          "upload": [
+            ".import-sheet input[type=file]",
+            "shots-files/numbers.csv"
+          ]
+        },
+        {
+          "waitFor": ".import-sheet table"
+        }
+      ]
+    },
+    {
+      "name": "change-people-de",
+      "path": "/admin/people",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "role=checkbox[name=\"Ada Kim auswählen\"]"
+        },
+        {
+          "click": "role=checkbox[name=\"Ben Schulz auswählen\"]"
+        },
+        {
+          "click": ".act-change-several"
+        },
+        {
+          "waitFor": ".change-people-sheet"
+        },
+        {
+          "wait": 400
+        }
+      ]
     }
   ]
 }

@@ -13,6 +13,10 @@ Each outside number, also called a DID, belongs to a trunk and a department. Its
 
 Open **Numbers** and select **Add numbers**. Choose the trunk and department. You can add one number or a consecutive range of up to 1,000 numbers. Set a destination, such as an extension, ring group, queue or digital receptionist.
 
+To add a list from your provider, choose **Import CSV…** under **More**. The first row names the columns: `number`, `name`, `trunk`, `department` and `destination`. Trunk and department are names, and the destination is an internal number. Rows without a trunk or department take the ones you choose in the sheet. The preview shows what will happen to each row before anything is added.
+
+![The preview of a number import with two rows left out](shot:import-numbers)
+
 If the number has [office hours](/docs/phone-system/office-hours), the schedule can send calls elsewhere when the office is closed, on a break or on a holiday.
 
 ## Route by caller

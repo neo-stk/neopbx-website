@@ -12,6 +12,10 @@ Jede externe Rufnummer, auch DID genannt, gehört zu einem Trunk und einer Abtei
 
 Öffne **Rufnummern** und wähle **Nummern hinzufügen**. Wähle Trunk und Abteilung. Du kannst eine Nummer oder einen zusammenhängenden Bereich mit bis zu 1.000 Nummern hinzufügen. Lege ein Ziel fest, etwa eine Nebenstelle, Ringgruppe, Warteschlange oder die digitale Rezeption.
 
+Eine Liste deines Anbieters fügst du unter **Mehr** mit **CSV importieren…** hinzu. Die erste Zeile nennt die Spalten: `number`, `name`, `trunk`, `department` und `destination`. Trunk und Abteilung stehen dort mit Namen, das Ziel ist eine interne Nummer. Zeilen ohne Trunk oder Abteilung bekommen die, die du in der Seitenleiste wählst. Die Vorschau zeigt für jede Zeile, was passiert, bevor etwas hinzugefügt wird.
+
+![Die Vorschau eines Imports, bei dem zwei Zeilen außen vor bleiben](shot:import-numbers-de)
+
 Wenn für die Rufnummer [Geschäftszeiten](/docs/phone-system/office-hours) gelten, kann der Zeitplan Anrufe außerhalb der Öffnungszeiten, während einer Pause oder an einem Feiertag umleiten.
 
 ## Anrufe nach Anrufer weiterleiten {#route-by-caller}
