@@ -25,6 +25,28 @@ neopbx phones models
 
 In der Konfigurationsvorschau siehst du ausgelassene Einstellungen. Wenn das Telefon es unterstützt, kannst du einen neuen Abruf oder Neustart anstoßen.
 
+## Ein im Netz gefundenes Telefon hinzufügen {#add-a-phone-found-on-the-network}
+
+Ist in den **Provisioning-Einstellungen** **Auf SIP PnP antworten** eingeschaltet, zeigt **Im Netz gefunden** die Telefone, die in den letzten 24 Stunden nach ihrer Adresse gefragt haben. **Telefon hinzufügen** trägt Modell und MAC-Adresse ein. Bevor du es hinzufügst, bekommt ein Telefon nichts, denn im Netz kann sich jeder als Telefon melden. Den Reiter siehst du mit einer Rolle für alle Abteilungen.
+
+![Im Netz gefundene Telefone, eines davon ist schon hinzugefügt](shot:docs-phones-found)
+
+SIP PnP kann nicht lauschen, solange Asterisk auf demselben Host läuft und den UDP-Port 5060 belegt, wie in der Standardinstallation. Die Seite sagt dir das. Nimm dort DHCP-Option 66.
+
+## Firmware, Telefonbuch und Protokollserver einstellen {#set-firmware-phone-book-and-log-server}
+
+Öffne ein Telefon und wähle **Bearbeiten**, dann **Weitere Einstellungen**. Dort steht, was NeoPBX für das Modell schreiben kann.
+
+| Einstellung | Was du wissen solltest |
+|---|---|
+| Nebenstellentaste während eines Gesprächs | Verbindet sofort oder ruft erst an. Die Provisioning-Einstellungen legen es für alle Telefone fest. |
+| Adresse des Telefonbuchs | Ein entferntes Telefonbuch im Format des Herstellers. Sein eigenes Telefonbuch liefert NeoPBX noch nicht an Tischtelefone. |
+| Adresse der Firmware | Auf diesem Server, oder über https beim Hersteller des Telefons oder bei einem Host unter **Firmware-Hosts** in den Einstellungen der Provisionierung. Das Telefon installiert, was es dort findet. |
+| Protokollserver | Muss in den Netzen des Servers liegen, denn das Protokoll enthält die angerufenen Nummern. **Protokollserver außerhalb des Netzes erlauben** in den Provisioning-Einstellungen hebt das auf. |
+| Durchsagegruppen | Pro Zeile eine Multicast-Adresse mit Port, dann ein Name. |
+
+Ein Telefon, das NeoPBX einrichtet, holt neue Tasten, sobald du sie speicherst.
+
 ## Anbieter und Firmware prüfen {#check-the-vendor-and-firmware}
 
 | Anbieter | Was du am Telefon prüfen solltest |
