@@ -13,17 +13,27 @@ NeoPBX installs packs at startup from the directory set by `NEOPBX_SOUND_PACKS_D
 
 For a spoken message, NeoPBX looks for a language that has all the sounds it needs. It considers the call, extension, department and server languages as applicable, then English. A caller who selects a language in a menu can hear later prompts in that language.
 
-## Replace an announcement
+## Add your own announcement
+
+Open **Incoming calls**, **Announcements and music** and select **Add announcement**. Give it a name, such as Stocktaking, and upload a WAV or MP3 file of up to 20 MB or 10 minutes. The first recording plays for all languages. Open the announcement to add a recording for a single language.
+
+![Announcements with their languages and what plays them](shot:announcements)
+
+Pick the announcement by its name in a [queue](/docs/phone-system/queues), a [digital receptionist](/docs/phone-system/receptionists), a [call flow](/docs/phone-system/call-flows) or for a [holiday](/docs/phone-system/office-hours). You cannot delete an announcement while one of them plays it. An announcement belongs to a department. In multi-company mode only that company can use it.
+
+On the command line, `neopbx announcements list` shows them.
+
+## Replace a built-in prompt {#replace-an-announcement}
 
 Use the [prompts commands](/docs/command-line/reference/prompts) to list and listen to sounds and to upload or revert a recording. Use [prompt set commands](/docs/command-line/reference/prompt-sets) to manage sets. The prompt API offers the same operations. A recording in a set replaces one sound for one language. NeoPBX accepts WAV or MP3 and converts the upload for Asterisk. Reverting the sound uses the pack again.
 
-For a [digital receptionist](/docs/phone-system/receptionists), you can also upload a WAV greeting on the menu's own page.
+For a [digital receptionist](/docs/phone-system/receptionists), you can also upload a WAV or MP3 greeting on the menu's own page and choose the prompt set the menu speaks with.
 
 ## Music on hold
 
 The default hold class uses the installed music pack. Without it, NeoPBX writes a soft chime. Queues can choose a music class. Keep NeoPBX's media folder available to Asterisk at the same path so it can play the files.
 
-Open **Music on hold** and select **Add class**. Give the class a name and choose the play order. Open it, select **Add a file** and upload a WAV or MP3. You can listen to or reorder the files in the same sheet. Assign the class as the server default, to a department, or by name in a queue. When an extension puts a call on hold, its department's class takes precedence over the server default.
+Under **Announcements and music**, select **Add class**. Give the class a name and choose the play order. Open it, select **Add a file** and upload a WAV or MP3. You can listen to or reorder the files in the same sheet. Assign the class as the server default, to a department, or by name in a queue. When an extension puts a call on hold, its department's class takes precedence over the server default.
 
 ![Music classes and the department choices that use them](shot:docs-music)
 

@@ -350,19 +350,31 @@
           "waitFor": "role=dialog"
         },
         {
-          "fill": ["role=dialog >> role=textbox[name=/^Name/]", "Calls to Hamburg"]
+          "fill": [
+            "role=dialog >> role=textbox[name=/^Name/]",
+            "Calls to Hamburg"
+          ]
         },
         {
-          "fill": ["role=dialog >> role=textbox[name=/^Starts with/]", "040"]
+          "fill": [
+            "role=dialog >> role=textbox[name=/^Starts with/]",
+            "040"
+          ]
         },
         {
-          "select": ["role=dialog >> role=combobox[name=\"Trunk to add\"]", "Hamburg office (bridge)"]
+          "select": [
+            "role=dialog >> role=combobox[name=\"Trunk to add\"]",
+            "Hamburg office (bridge)"
+          ]
         },
         {
           "click": "role=dialog >> role=button[name=\"Add trunk\"]"
         },
         {
-          "select": ["role=dialog >> role=combobox[name=\"Number shown\"]", "The trunk's main number"]
+          "select": [
+            "role=dialog >> role=combobox[name=\"Number shown\"]",
+            "The trunk's main number"
+          ]
         },
         {
           "scroll": "role=dialog >> role=combobox[name=\"Number shown\"]"
@@ -675,6 +687,64 @@
         },
         {
           "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "announcements",
+      "path": "/admin/incoming-calls/announcements",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": ".announcement-table tbody tr"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "forwarding-office-hours",
+      "path": "/phone/status",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": ".add-exception"
+        },
+        {
+          "waitFor": ".exception-sheet"
+        },
+        {
+          "select": [
+            ".exception-when",
+            "Outside office hours"
+          ]
+        },
+        {
+          "select": [
+            ".exception-sheet .target-kind",
+            "Queue"
+          ]
+        },
+        {
+          "select": [
+            ".exception-sheet .target-place",
+            "700 Support line"
+          ]
+        },
+        {
+          "click": ".exception-sheet .rebound"
+        },
+        {
+          "wait": 400
         }
       ]
     },
