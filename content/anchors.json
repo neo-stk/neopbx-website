@@ -1289,7 +1289,9 @@
 	],
 	"server/provisioning": [
 		"assign-a-phone-and-get-its-url",
-		"check-the-vendor-and-firmware"
+		"check-the-vendor-and-firmware",
+		"add-a-phone-found-on-the-network",
+		"set-firmware-phone-book-and-log-server"
 	],
 	"server/real-network-test": [
 		"configure-a-test-trunk",

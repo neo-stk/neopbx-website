@@ -26,6 +26,28 @@ neopbx phones models
 
 Check the configuration preview for settings a model omits. Use resync or reboot when the phone supports it.
 
+## Add a phone found on the network
+
+With **Answer SIP PnP** on in the **Provisioning settings**, **Found on the network** lists the phones that asked for their address in the last 24 hours. **Add phone** fills in the model and MAC address. A phone gets nothing before you add it, since anyone on the network can announce one. The tab needs a role for every department.
+
+![Phones found on the network, one of them added already](shot:docs-phones-found)
+
+SIP PnP cannot listen while Asterisk runs on the same host and holds UDP port 5060, as in the standard installation. The page tells you so. Use DHCP option 66 there.
+
+## Set firmware, phone book and log server
+
+Open a phone and select **Edit**, then **More settings**. It shows what NeoPBX can write for the model.
+
+| Setting | What to know |
+|---|---|
+| Extension key pressed during a call | Transfers at once, or calls first. The provisioning settings hold the choice for every phone. |
+| Phone book address | A remote phone book in the vendor's format. NeoPBX does not serve its own phonebook to desk phones yet. |
+| Firmware address | An https address, or one on this server. The phone installs what it finds there. |
+| Log server | Has to be in the server's networks, because a phone's log holds the numbers it calls. **Allow log servers outside the network** in the provisioning settings lifts that. |
+| Paging groups | One multicast address with its port per line, then a name. |
+
+A phone NeoPBX sets up fetches new keys as soon as you save them.
+
 ## Check the vendor and firmware
 
 | Vendor | What to check on your phone |
