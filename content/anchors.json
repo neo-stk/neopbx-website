@@ -1195,7 +1195,9 @@
 	"phone-system/trunks": [
 		"use-a-provider-template",
 		"set-up-a-generic-trunk",
-		"check-registration"
+		"check-registration",
+		"add-one-line-per-number-block",
+		"register-a-whole-number-block-at-once"
 	],
 	"phone-system/voicemail": [
 		"set-up-a-mailbox",
