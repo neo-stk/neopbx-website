@@ -7,6 +7,14 @@
 		"find-an-entry",
 		"access-and-retention"
 	],
+	"administration/call-records": [
+		"set-it-up",
+		"files-on-the-server",
+		"a-tcp-address",
+		"when-the-target-does-not-answer",
+		"calls-to-help-lines",
+		"permissions-and-command-line"
+	],
 	"administration/console": [
 		"search",
 		"language-and-theme",
@@ -46,7 +54,9 @@
 	],
 	"administration/reports": [
 		"run-and-export-a-report",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"see-how-good-calls-sounded",
+		"filter-by-rule-or-tag"
 	],
 	"administration/roles": [
 		"built-in-roles",
