@@ -21,7 +21,9 @@ Open **Settings**, then **Network**, to set SIP ports and the UDP range for audi
 
 ![The network settings for SIP, audio and video, and NAT](shot:call-network)
 
-Saving writes the new configuration. RTP range changes take effect after a reload for new calls. SIP transport and NAT changes require an Asterisk restart. See [Certificates and HTTPS](/docs/server/certificates#use-a-reverse-proxy-or-sip-over-tls) for the SIP TLS listener and its certificate.
+SIP and audio run over IPv4. To let phones reach the server over IPv6 too, open **More network settings** and set **SIP and audio over IPv6** to **On**, or to **On when the server has a public IPv6 address**. A line uses IPv6 only when its host or outbound proxy is an IPv6 address. The setting is refused while `NEOPBX_SIP_BIND` limits SIP to one address.
+
+Saving writes the new configuration. RTP range changes take effect after a reload for new calls. SIP transport, IPv6 and NAT changes require an Asterisk restart. See [Certificates and HTTPS](/docs/server/certificates#use-a-reverse-proxy-or-sip-over-tls) for the SIP TLS listener and its certificate.
 
 ## Apply or restart
 

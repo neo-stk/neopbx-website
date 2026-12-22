@@ -10,7 +10,7 @@ Ein SIP-Trunk verbindet NeoPBX für Anrufe aus dem öffentlichen Telefonnetz und
 
 ## Eine Anbietervorlage verwenden {#use-a-provider-template}
 
-Öffne **SIP-Trunks** und wähle **Trunk hinzufügen**. Wähle Land und Produkt des Anbieters. Wähle die Variante aus deinem Vertrag, etwa mit Registrierung oder Verbindung per IP-Adresse. Fülle die Felder aus, die für diese Variante angezeigt werden. Trage eine Rufnummer pro Zeile ein. Die erste wird die Hauptnummer des Trunks.
+Öffne **Leitungen** und wähle **Anbieter hinzufügen**. Wähle Land und Produkt des Anbieters. Wähle die Variante aus deinem Vertrag, etwa mit Registrierung oder Verbindung per IP-Adresse. Fülle die Felder aus, die für diese Variante angezeigt werden. Trage eine Rufnummer pro Zeile ein. Die erste wird die Hauptnummer des Trunks.
 
 Im deutschen Katalog gibt es Vorlagen für diese Produkte:
 
@@ -26,9 +26,19 @@ Im deutschen Katalog gibt es Vorlagen für diese Produkte:
 | fonial | SIP-Trunking |
 | M-net | SIP-Trunk Basic und Premium |
 
+## Eine Leitung pro Rufnummernblock anlegen {#add-one-line-per-number-block}
+
+Bei Plusnet IPfonie Extended hat jeder Block mit 10, 100 oder 1000 Rufnummern einen eigenen SIP-Login. Gib das SIP-Passwort einmal ein und danach für jeden Block die erste Rufnummer, die letzte Rufnummer und den SIP-Benutzernamen. NeoPBX legt pro Block eine Leitung an.
+
+Nimm alle diese Leitungen in eine Regel für ausgehende Anrufe auf. Ein Anruf geht dann über die Leitung, zu der die Rufnummer des Anrufers gehört.
+
+## Einen ganzen Rufnummernblock auf einmal registrieren {#register-a-whole-number-block-at-once}
+
+Manche Anbieter nehmen eine einzige Registrierung für alle Rufnummern eines Blocks an, wie RFC 6140 es beschreibt. Wähle für Telekom DeutschlandLAN die Variante **Alle Rufnummern in einer Registrierung**. Bei einer Leitung, die du selbst einrichtest, schalte **Alle Rufnummern auf einmal registrieren** ein, wenn der Anbieter RFC 6140 oder den Parameter `bnc` verlangt. Lass es sonst aus, denn andere Anbieter lehnen eine solche Registrierung ab.
+
 ## Einen allgemeinen Trunk einrichten {#set-up-a-generic-trunk}
 
-Wähle **Allgemeiner SIP-Trunk**, wenn es für dein Produkt oder deine Variante keine Vorlage gibt. Frage den Anbieter nach Registrar oder Gegenstelle, Transport, Anmeldedaten und einem eventuellen ausgehenden Proxy. Verwende getrennte Felder für Benutzername und Authentifizierung, wenn der Anbieter beide Werte vorgibt. Übernimm die Vorgaben für Rufnummernanzeige, Nummernformate, DTMF und Codecs. Kläre, wo der Anbieter die gewählte Nummer übermittelt, damit NeoPBX sie einer eingehenden Rufnummer zuordnen kann.
+Wähle **Mein Anbieter ist nicht dabei**, wenn es für dein Produkt oder deine Variante keine Vorlage gibt. Frage den Anbieter nach Registrar oder Gegenstelle, Transport, Anmeldedaten und einem eventuellen ausgehenden Proxy. Verwende getrennte Felder für Benutzername und Authentifizierung, wenn der Anbieter beide Werte vorgibt. Übernimm die Vorgaben für Rufnummernanzeige, Nummernformate, DTMF und Codecs. Kläre, wo der Anbieter die gewählte Nummer übermittelt, damit NeoPBX sie einer eingehenden Rufnummer zuordnen kann.
 
 Falls der Trunk sich registriert, prüfe zuerst die Registrierung. Rufe dann eine eigene Rufnummer an, um den eingehenden Anrufweg zu prüfen. Kontrolliere die angezeigte Rufnummer mit einem Anruf zwischen Nummern, die du selbst verwaltest. Die Befehle dafür stehen unter [Test im echten Netz](/docs/server/real-network-test).
 

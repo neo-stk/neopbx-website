@@ -19,7 +19,9 @@ NeoPBX schreibt die Konfiguration für Asterisk und verbindet sich auf demselben
 
 ![Die Netzwerkeinstellungen für SIP, Audio und Video sowie NAT](shot:call-network)
 
-Beim Speichern schreibt NeoPBX die neue Konfiguration. Änderungen am RTP-Bereich wirken nach dem Neuladen für neue Anrufe. Änderungen an SIP-Transporten und NAT brauchen einen Neustart von Asterisk. Die Einstellungen für den SIP-TLS-Listener und sein Zertifikat stehen unter [Zertifikate und HTTPS](/docs/server/certificates#use-a-reverse-proxy-or-sip-over-tls).
+SIP und Ton laufen über IPv4. Damit Telefone den Server auch über IPv6 erreichen, öffne **Weitere Netzwerkeinstellungen** und stelle **SIP und Ton über IPv6** auf **An** oder auf **An, wenn der Server eine öffentliche IPv6-Adresse hat**. Eine Leitung nutzt IPv6 nur, wenn ihr Host oder ihr ausgehender Proxy eine IPv6-Adresse ist. Solange `NEOPBX_SIP_BIND` SIP auf eine Adresse beschränkt, lässt sich die Einstellung nicht einschalten.
+
+Beim Speichern schreibt NeoPBX die neue Konfiguration. Änderungen am RTP-Bereich wirken nach dem Neuladen für neue Anrufe. Änderungen an SIP-Transporten, IPv6 und NAT brauchen einen Neustart von Asterisk. Die Einstellungen für den SIP-TLS-Listener und sein Zertifikat stehen unter [Zertifikate und HTTPS](/docs/server/certificates#use-a-reverse-proxy-or-sip-over-tls).
 
 ## Konfiguration anwenden oder neu starten {#apply-or-restart}
 
