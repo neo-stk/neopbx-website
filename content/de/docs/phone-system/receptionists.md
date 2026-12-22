@@ -16,7 +16,7 @@ Lege für jede Taste fest, was sie auslöst. Eine Taste kann an ein Ziel weiterl
 
 ## Anrufer nach Namen wählen lassen {#let-callers-dial-by-name}
 
-Gib einer Taste die Aktion **Nach Namen wählen** und lass das Menü die passende Ansage dazu sprechen. Der Anrufer buchstabiert den Vor- oder Nachnamen auf den Zifferntasten, mindestens drei Buchstaben. Passt eine Person, klingelt ihre Nebenstelle. Passen mehrere, hört der Anrufer sie nacheinander, lässt sich mit 1 verbinden und hört mit 2 die nächste. `*` führt zurück ins Menü.
+Gib einer Taste die Aktion **Nach Namen wählen** und lass das Menü die passende Ansage dazu sprechen. Der Anrufer buchstabiert den Vor- oder Nachnamen auf den Zifferntasten, mindestens drei Buchstaben. Passt eine Person, klingelt ihre Nebenstelle. Passen mehrere, hört der Anrufer sie nacheinander, lässt sich mit 1 verbinden und hört mit 2 die nächste. `*` führt zurück ins Menü. Ein Anrufer kann pro Anruf nach zehn Namen suchen. Ein Menü mit dieser Aktion verrät jedem Anrufer, wer bei euch arbeitet: Schalte **Im Telefonbuch verbergen** für alle ein, die nicht gefunden werden sollen. Kolleginnen und Kollegen, die das Menü anrufen, hören keine Feiertagsansage.
 
 Zu hören ist der Name, den die Person für ihre [Mailbox](/docs/phone-system/voicemail) aufgenommen hat, sonst die Nummer der Nebenstelle. Wer im Telefonbuch ausgeblendet ist, wird nie gefunden.
 

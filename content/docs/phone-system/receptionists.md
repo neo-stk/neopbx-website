@@ -17,7 +17,7 @@ Under the keys, choose what each one does. A key can send the call to a destinat
 
 ## Let callers dial by name
 
-Give a key the action **Dial by name** and let the menu say **To find someone by name, press the key**. The caller spells the first or last name on the keypad, starting with three letters. If one person fits, their extension rings. If several fit, the caller hears them one after another, presses 1 to be connected and 2 for the next. `*` leads back to the menu.
+Give a key the action **Dial by name** and let the menu say **To find someone by name, press the key**. The caller spells the first or last name on the keypad, starting with three letters. If one person fits, their extension rings. If several fit, the caller hears them one after another, presses 1 to be connected and 2 for the next. `*` leads back to the menu. A caller can look for ten names per call. A menu with dial by name tells any caller who works there, so turn on **Hide in the phonebook** for people who should not be found. Colleagues who call the menu do not hear a holiday announcement.
 
 Callers hear the name each person recorded for their [voicemail](/docs/phone-system/voicemail), or the extension number without one. People with **Hide in the phonebook** on their extension are never found.
 
