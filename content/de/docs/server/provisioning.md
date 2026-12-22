@@ -41,7 +41,7 @@ SIP PnP kann nicht lauschen, solange Asterisk auf demselben Host läuft und den 
 |---|---|
 | Nebenstellentaste während eines Gesprächs | Verbindet sofort oder ruft erst an. Die Provisioning-Einstellungen legen es für alle Telefone fest. |
 | Adresse des Telefonbuchs | Ein entferntes Telefonbuch im Format des Herstellers. Sein eigenes Telefonbuch liefert NeoPBX noch nicht an Tischtelefone. |
-| Adresse der Firmware | Eine https-Adresse oder eine auf diesem Server. Das Telefon installiert, was es dort findet. |
+| Adresse der Firmware | Auf diesem Server, oder über https beim Hersteller des Telefons oder bei einem Host unter **Firmware-Hosts** in den Einstellungen der Provisionierung. Das Telefon installiert, was es dort findet. |
 | Protokollserver | Muss in den Netzen des Servers liegen, denn das Protokoll enthält die angerufenen Nummern. **Protokollserver außerhalb des Netzes erlauben** in den Provisioning-Einstellungen hebt das auf. |
 | Durchsagegruppen | Pro Zeile eine Multicast-Adresse mit Port, dann ein Name. |
 

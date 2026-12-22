@@ -42,7 +42,7 @@ Open a phone and select **Edit**, then **More settings**. It shows what NeoPBX c
 |---|---|
 | Extension key pressed during a call | Transfers at once, or calls first. The provisioning settings hold the choice for every phone. |
 | Phone book address | A remote phone book in the vendor's format. NeoPBX does not serve its own phonebook to desk phones yet. |
-| Firmware address | An https address, or one on this server. The phone installs what it finds there. |
+| Firmware address | On this server, or over https at the phone's maker or a host under **Firmware hosts** in the provisioning settings. The phone installs what it finds there. |
 | Log server | Has to be in the server's networks, because a phone's log holds the numbers it calls. **Allow log servers outside the network** in the provisioning settings lifts that. |
 | Paging groups | One multicast address with its port per line, then a name. |
 
