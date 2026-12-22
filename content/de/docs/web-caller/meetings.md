@@ -20,7 +20,7 @@ Auch bei ausgeschaltetem Dienst kannst du ein Meeting planen. Beitreten können 
 2. Teile den Link und Kenncode oder verschicke Einladungen aus dem Meeting. Teilnehmer öffnen den Link, prüfen Kamera und Mikrofon und wählen **Beitreten**. Ist die Lobby eingeschaltet, lässt die Moderation sie herein.
 3. Im Raum lässt du über die Teilnehmerliste Personen herein, schaltest sie stumm oder entfernst sie. Die Moderation kann das Meeting sperren oder für alle beenden. Ist eine Aufnahme möglich und läuft sie, sehen Teilnehmer einen Hinweis.
 
-Für den Telefonzugang richtest du eine Nummer oder eingehende Regel mit dem Ziel für die Meeting-Einwahl der Abteilung ein. Hinterlege die Einwahlnummer für Einladungen. Anrufer geben die Meetingnummer und bei Bedarf den Kenncode ein. Ist die Lobby aktiv, warten sie dort. Die Aufzeichnung erzeugt eine MP4-Datei mit eigener Aufbewahrungsfrist. Sie kann kein Archivziel für Gesprächsaufzeichnungen nutzen.
+Für den Telefonzugang richtest du eine Nummer oder eingehende Regel mit dem Ziel für die Meeting-Einwahl der Abteilung ein. Hinterlege die Einwahlnummer für Einladungen. Anrufer geben die Meetingnummer und bei Bedarf den Kenncode ein. Ist die Lobby aktiv, warten sie dort. Die Aufzeichnung erzeugt eine MP4-Datei mit eigener Aufbewahrungsfrist. Sie kann kein Archivziel für Gesprächsaufzeichnungen nutzen. Notrufnummern und Hilfetelefone lassen sich nicht in ein Meeting rufen.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 

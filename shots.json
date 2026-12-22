@@ -2418,6 +2418,44 @@
       ]
     },
     {
+      "name": "conference-room",
+      "path": "/admin/devices/conferences/1",
+      "api": [
+        ["PATCH", "/api/me", { "language": "en" }],
+        ["POST", "/api/recording-rules", { "name": "Weekly team call", "applies_to": "conference_room", "target_id": "1", "mode": "on_demand" }],
+        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "1", "role": "moderator" }],
+        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "2" }],
+        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "4" }],
+        ["POST", "/api/conference-rooms/1/participants", { "number": "+493023125990", "name": "Dana Winter" }]
+      ],
+      "steps": [
+        { "waitFor": "text=Lukas Meyer" },
+        { "wait": 8000 },
+        { "click": "role=button[name=\"Record\"]" },
+        { "wait": 5000 }
+      ],
+      "after": [["POST", "/api/conference-rooms/1/end"]]
+    },
+    {
+      "name": "conference-room-de",
+      "path": "/admin/devices/conferences/1",
+      "api": [
+        ["PATCH", "/api/me", { "language": "de" }],
+        ["POST", "/api/recording-rules", { "name": "Weekly team call", "applies_to": "conference_room", "target_id": "1", "mode": "on_demand" }],
+        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "1", "role": "moderator" }],
+        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "2" }],
+        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "4" }],
+        ["POST", "/api/conference-rooms/1/participants", { "number": "+493023125990", "name": "Dana Winter" }]
+      ],
+      "steps": [
+        { "waitFor": "text=Lukas Meyer" },
+        { "wait": 8000 },
+        { "click": "role=button[name=\"Aufnehmen\"]" },
+        { "wait": 5000 }
+      ],
+      "after": [["POST", "/api/conference-rooms/1/end"]]
+    },
+    {
       "name": "live-call-controls",
       "path": "/supervisor/live",
       "api": [
