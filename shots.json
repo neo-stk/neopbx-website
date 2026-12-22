@@ -614,6 +614,47 @@
       ]
     },
     {
+      "name": "call-records",
+      "path": "/admin/settings/logs",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "#call-records summary"
+        },
+        {
+          "waitFor": "#call-records form"
+        },
+        {
+          "select": [
+            "#call-records form select >> nth=0",
+            "A TCP address"
+          ]
+        },
+        {
+          "fill": [
+            "#call-records form input:not([type=checkbox]) >> nth=0",
+            "billing.example.com"
+          ]
+        },
+        {
+          "fill": [
+            "#call-records form input[type=number] >> nth=0",
+            "6514"
+          ]
+        },
+        {
+          "scroll": "#call-records"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
       "name": "voicemail-archive",
       "path": "/admin/incoming-calls/voicemail?tab=settings",
       "viewport": {
