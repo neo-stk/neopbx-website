@@ -25,3 +25,9 @@ An administrator can disable passwordless sign-in with **Sign in with a passkey 
 ## Manage your keys
 
 Use the menu in **Passkeys** to rename or remove a key. Removing an authenticator app leaves your passkeys in place. If the server requires a second factor, keep at least one sign-in factor on password-based accounts.
+
+## Remove another person's passkey
+
+When someone loses a phone or a security key, open the person under **People** and find **Passkeys**. The list shows each key with its kind and when it was last used. Select **Remove…** next to the lost one and confirm it is you. The other keys keep working, and browsers and apps that are signed in stay signed in; end those under **Signed-in browsers** if the device had one open.
+
+If the key is the only way the person signs in, the dialog says so. Make them a password link afterwards. You need the permission to edit accounts in all of the person's departments.

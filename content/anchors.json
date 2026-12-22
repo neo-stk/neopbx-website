@@ -26,12 +26,15 @@
 		"connect-an-ldap-directory",
 		"accounts-and-roles",
 		"add-an-icon-to-a-sign-in-button",
-		"confirm-protected-changes"
+		"confirm-protected-changes",
+		"end-sign-ins-when-people-sign-out-at-the-provider",
+		"keep-directory-accounts-up-to-date"
 	],
 	"administration/passkeys": [
 		"add-a-passkey",
 		"sign-in-with-a-passkey",
-		"manage-your-keys"
+		"manage-your-keys",
+		"remove-another-persons-passkey"
 	],
 	"administration/provider-check": [
 		"what-neopbx-asks-for",
