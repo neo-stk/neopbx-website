@@ -13,11 +13,13 @@ A schedule tells an incoming number, a call rule or a digital receptionist where
 
 Open **Office hours** and select **Add office hours**. Pick a department and, if needed, a time zone. Leave the time zone blank to use the department's or the server's. On the schedule's page, add working hours and breaks for each weekday. Split an overnight range at midnight.
 
-Add your own holidays, including consecutive or yearly dates, or choose public holiday sets. The catalog includes Germany and its federal states, Austria, Switzerland, France, the Netherlands, England and Wales, and US federal holidays. Add local holidays that your chosen set does not include.
+Add your own holidays, including consecutive or yearly dates, or choose public holiday sets. The catalog includes Germany and its federal states, Austria, Switzerland, France, the Netherlands, England and Wales, and US federal holidays. Add local holidays that your chosen set does not include. A holiday of your own can name an [announcement](/docs/server/prompts#add-your-own-announcement), which a digital receptionist plays before the call goes on.
 
 ## Send calls by the schedule
 
 Select the schedule on a number, inbound rule or [digital receptionist](/docs/phone-system/receptionists). Set the closed destination and optionally separate destinations for breaks and holidays. If those are empty, they use the closed destination. An inbound rule with no applicable destination outside hours is skipped. A receptionist with no applicable destination outside hours still plays its menu.
+
+Mark a schedule as its department's own office hours and people can use it for their [forwarding exceptions and their status](/docs/phone-system/statuses#follow-the-office-hours).
 
 ## Open or close by hand
 

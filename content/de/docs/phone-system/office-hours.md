@@ -12,11 +12,13 @@ Ein Zeitplan bestimmt, wohin eine Rufnummer, eine eingehende Regel oder die digi
 
 Öffne **Bürozeiten** und wähle **Geschäftszeiten hinzufügen**. Wähle eine Abteilung und bei Bedarf eine Zeitzone. Bleibt die Zeitzone leer, gilt die der Abteilung oder des Servers. Trage auf der Seite des Zeitplans die Arbeitszeiten und Pausen je Wochentag ein. Teile Zeiten, die über Mitternacht reichen, in zwei Bereiche auf.
 
-Ergänze eigene Feiertage, auch für mehrere Tage am Stück oder jedes Jahr, oder wähle gesetzliche Feiertage aus. Der Katalog umfasst Deutschland und seine Bundesländer, Österreich, die Schweiz, Frankreich, die Niederlande, England und Wales sowie US-Bundesfeiertage. Ergänze lokale Feiertage, die in deiner Auswahl fehlen.
+Ergänze eigene Feiertage, auch für mehrere Tage am Stück oder jedes Jahr, oder wähle gesetzliche Feiertage aus. Der Katalog umfasst Deutschland und seine Bundesländer, Österreich, die Schweiz, Frankreich, die Niederlande, England und Wales sowie US-Bundesfeiertage. Ergänze lokale Feiertage, die in deiner Auswahl fehlen. Ein eigener Feiertag kann eine [Ansage](/docs/server/prompts#add-your-own-announcement) haben, die die digitale Rezeption abspielt, bevor der Anruf weitergeht.
 
 ## Anrufe nach Zeitplan weiterleiten {#send-calls-by-the-schedule}
 
 Wähle den Zeitplan bei einer Rufnummer, einer eingehenden Regel oder der [digitalen Rezeption](/docs/phone-system/receptionists). Lege das Ziel für geschlossene Zeiten fest und bei Bedarf eigene Ziele für Pausen und Feiertage. Bleiben sie leer, gilt das Ziel für geschlossene Zeiten. Fehlt bei einer eingehenden Regel außerhalb der Öffnungszeiten ein passendes Ziel, wird sie übersprungen. Eine digitale Rezeption spielt in diesem Fall ihr Menü ab.
+
+Ist ein Zeitplan als der ihrer Abteilung markiert, richten sich auf Wunsch auch [Ausnahmen und Status](/docs/phone-system/statuses#follow-the-office-hours) der Nebenstellen danach.
 
 ## Von Hand öffnen oder schließen {#open-or-close-by-hand}
 

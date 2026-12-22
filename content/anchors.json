@@ -1175,7 +1175,8 @@
 	"phone-system/receptionists": [
 		"set-up-a-menu",
 		"route-calls-to-the-menu",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"let-callers-dial-by-name"
 	],
 	"phone-system/recording": [
 		"choose-which-calls-to-record",
@@ -1189,7 +1190,8 @@
 	"phone-system/statuses": [
 		"decide-what-rings",
 		"set-forwarding-and-exceptions",
-		"after-an-emergency-call"
+		"after-an-emergency-call",
+		"follow-the-office-hours"
 	],
 	"phone-system/supervision": [
 		"assign-a-queue-supervisor",
@@ -1277,7 +1279,8 @@
 	"server/prompts": [
 		"use-sound-packs",
 		"replace-an-announcement",
-		"music-on-hold"
+		"music-on-hold",
+		"add-your-own-announcement"
 	],
 	"server/provisioning": [
 		"assign-a-phone-and-get-its-url",
