@@ -29,7 +29,7 @@ Dial `*97` on your own phone and press 5. The menu says your status. Press 1 for
 
 An administrator can let the menu of a mailbox call any number. Open the mailbox's **Settings** and turn on **Call any number from the dial-in menu**. It is off by default and not available for shared mailboxes. Press 6 in the menu, enter the number and press the pound key.
 
-The call uses the extension's rights, outbound rules, limits and caller ID, and counts for the extension. A caller from outside needs a PIN of at least six digits.
+The call uses the extension's rights, outbound rules, limits and caller ID, and counts for the extension. A caller from outside needs a PIN of at least six digits. Whoever knows the PIN can call any number at your cost, and the person called sees the extension's number. After wrong PINs the mailbox is locked; each further lockout lasts twice as long, up to a day.
 
 From outside, the menu calls no emergency numbers and no help lines. Hang up and dial the emergency number directly. On a phone of your NeoPBX, an emergency number entered in the menu goes out as an emergency call.
 
@@ -47,7 +47,7 @@ The copies are plain WAV files. The messages stay on the server. When a copy fai
 
 ## Delete every message
 
-In the same settings, select **Delete all messages…**, tick **Delete them for good** and confirm. This deletes every message in every mailbox you manage, with its copy in the archive. Greetings and settings stay.
+In the same settings, select **Delete all messages…**, tick **Delete them for good** and confirm with your password. It works only in the console, not from the command line or with an API token. This deletes every message in every mailbox you manage, with its copy in the archive. Greetings and settings stay.
 
 ## Permissions and command line
 

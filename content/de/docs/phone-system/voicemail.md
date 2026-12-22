@@ -28,7 +28,7 @@ Wähle `*97` an deinem eigenen Telefon und drücke die 5. Das Menü nennt deinen
 
 Ein Administrator kann erlauben, dass das Menü einer Mailbox jede Nummer anruft. Öffne die **Einstellungen** der Mailbox und aktiviere **Aus dem Telefonmenü jede Nummer anrufen**. Die Option ist ab Werk aus und gilt nicht für geteilte Mailboxen. Drücke im Menü die 6, gib die Nummer ein und drücke die Rautetaste.
 
-Der Anruf nutzt die Rechte, ausgehenden Regeln, Grenzen und die Rufnummer der Nebenstelle und zählt für sie. Wer von außen anruft, braucht eine PIN mit mindestens sechs Ziffern.
+Der Anruf nutzt die Rechte, ausgehenden Regeln, Grenzen und die Rufnummer der Nebenstelle und zählt für sie. Wer von außen anruft, braucht eine PIN mit mindestens sechs Ziffern. Wer die PIN kennt, kann auf deine Kosten jede Nummer anrufen, und die angerufene Person sieht die Nummer der Nebenstelle. Nach falschen PINs wird die Mailbox gesperrt; jede weitere Sperre dauert doppelt so lang, höchstens einen Tag.
 
 Von außen ruft das Menü keine Notrufnummern und keine Hilfetelefone an. Leg auf und wähle die Notrufnummer direkt. An einem Telefon deines NeoPBX geht eine im Menü eingegebene Notrufnummer als Notruf raus.
 
@@ -46,7 +46,7 @@ Die Kopien sind einfache WAV-Dateien. Die Nachrichten bleiben auf dem Server. Sc
 
 ## Alle Nachrichten löschen {#delete-every-message}
 
-Wähle in denselben Einstellungen **Alle Nachrichten löschen…**, setze den Haken bei **Endgültig löschen** und bestätige. Das löscht jede Nachricht in jeder Mailbox, die du verwaltest, mit ihrer Kopie im Archiv. Ansagen und Einstellungen bleiben.
+Wähle in denselben Einstellungen **Alle Nachrichten löschen…**, setze den Haken bei **Endgültig löschen** und bestätige mit deinem Passwort. Das geht nur in der Konsole, nicht über die Kommandozeile oder mit einem API-Token. Das löscht jede Nachricht in jeder Mailbox, die du verwaltest, mit ihrer Kopie im Archiv. Ansagen und Einstellungen bleiben.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
