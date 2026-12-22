@@ -12,6 +12,8 @@ Melde dich über HTTPS bei NeoPBX an und wähle im Kontomenü **Telefon**. Dein 
 
 Gib unter **Nummer oder Name** eine Nummer ein oder suche nach einem Kollegen oder Kontakt. Wähle **Anrufen**. Erlaube dem Browser den Zugriff auf dein Mikrofon, wenn er danach fragt. Ist das Telefon in einem anderen Tab geöffnet, klingeln Anrufe dort. Wähle **Telefon hier nutzen**, sobald in diesem Tab kein Gespräch mehr läuft.
 
+Ist ein weiteres Gerät von dir verbunden, klingelt mit **Anrufen von** zuerst dieses Gerät und wählt, sobald du abhebst. Unter **Angezeigte Nummer** wählst du eine der Nummern, die du bei externen Anrufen zeigen darfst. Legt eine [ausgehende Regel](/docs/phone-system/outbound) die Nummer für deinen Anruf fest, steht im Wählfeld stattdessen, welche die Gegenseite sieht. Notrufe ignorieren beides.
+
 Wähle bei einem eingehenden Anruf **Annehmen** oder **Ablehnen**. Wenn du einen zweiten Anruf annimmst, wird der erste gehalten. Im Gespräch kannst du das Mikrofon stummschalten, den Anruf halten oder über die Tastatur Töne senden. Der **Verlauf** zeigt Anrufe deiner eigenen Nebenstelle. Verpasste Anrufer kannst du von dort zurückrufen.
 
 ## Einen Anruf weiterleiten {#transfer-a-call}

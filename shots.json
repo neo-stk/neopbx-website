@@ -527,6 +527,15 @@
       }
     },
     {
+      "name": "phonebook-console",
+      "path": "/admin/people/phonebook",
+      "steps": [
+        {
+          "waitFor": "text=Fernhill Supplies"
+        }
+      ]
+    },
+    {
       "name": "web-caller-contacts",
       "path": "/phone/contacts",
       "steps": [

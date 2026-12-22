@@ -1188,7 +1188,8 @@
 	],
 	"phone-system/statuses": [
 		"decide-what-rings",
-		"set-forwarding-and-exceptions"
+		"set-forwarding-and-exceptions",
+		"after-an-emergency-call"
 	],
 	"phone-system/supervision": [
 		"assign-a-queue-supervisor",
@@ -1317,7 +1318,10 @@
 	],
 	"web-caller/contacts": [
 		"choose-a-phonebook",
-		"import-or-export-contacts"
+		"import-or-export-contacts",
+		"manage-the-company-phonebooks",
+		"recognise-callers-whose-number-arrives-in-another-form",
+		"hide-an-extension-from-colleagues"
 	],
 	"web-caller/desktop-app": [
 		"connect-the-app",
