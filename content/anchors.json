@@ -1145,7 +1145,8 @@
 		"settings",
 		"limits",
 		"who-may-do-what",
-		"forwarding-by-mail"
+		"forwarding-by-mail",
+		"copy-faxes-to-a-backup-target"
 	],
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",
