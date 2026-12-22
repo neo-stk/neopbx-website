@@ -1182,7 +1182,8 @@
 	"phone-system/recording": [
 		"choose-which-calls-to-record",
 		"play-and-keep-recordings",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"get-a-mail-about-new-recordings"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",
@@ -1213,7 +1214,11 @@
 	"phone-system/voicemail": [
 		"set-up-a-mailbox",
 		"listen-to-messages",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"change-your-status-by-phone",
+		"call-out-from-the-voicemail-menu",
+		"copy-messages-to-a-backup-target",
+		"delete-every-message"
 	],
 	"project/follow-the-work": [
 		"where-the-work-happens",

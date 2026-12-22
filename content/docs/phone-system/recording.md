@@ -21,6 +21,10 @@ A rule for a specific extension takes precedence over one for a queue, trunk, de
 
 Open **Recordings** and select a call to play or download its audio. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days. If storage is full or below its free-space reserve, new recordings stop.
 
+## Get a mail about new recordings
+
+Open **Admin**, **People**, edit the extension and turn on **Mail about new recordings**. Its person then gets a mail about each new recording of their calls, with who talked, when and for how long. The link leads to the recording in the console, after the sign-in. The mail never carries the audio. It needs [mail](/docs/server/mail) to be set up, and is off by default.
+
 ## Permissions and command line
 
 Each extension can play and download its own call recordings. Use `recording.view` and `recording.delete` for access and deletion in the departments they cover. Changing rules needs `recording.edit`. Trunk and server rules require that permission from a system role. Server defaults need `server.config`.

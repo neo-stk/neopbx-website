@@ -20,6 +20,10 @@ Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Tr
 
 Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
 
+## Eine Mail bei neuen Aufzeichnungen bekommen {#get-a-mail-about-new-recordings}
+
+Öffne **Admin**, **Personen**, bearbeite die Nebenstelle und aktiviere **Mail bei neuen Aufzeichnungen**. Die Person bekommt dann bei jeder neuen Aufzeichnung ihrer Gespräche eine Mail: wer gesprochen hat, wann und wie lange. Der Link führt nach der Anmeldung zur Aufzeichnung in der Konsole. Die Audiodatei ist nie in der Mail. Dafür muss der [Mailversand](/docs/server/mail) eingerichtet sein. Ab Werk ist die Option aus.
+
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
 Jede Nebenstelle kann ihre eigenen Gesprächsaufzeichnungen abspielen und herunterladen. Für Zugriff und Löschung in einer Abteilung brauchst du `recording.view` bzw. `recording.delete`. Regeln änderst du mit `recording.edit`. Für Trunk- und Serverregeln muss die Berechtigung aus einer Systemrolle kommen. Für Servervorgaben brauchst du `server.config`.

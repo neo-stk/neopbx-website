@@ -12,7 +12,7 @@ Each extension has a mailbox. Use a shared mailbox when several people need to l
 ## Set up a mailbox
 
 1. Open **Voicemail** and select your **Mailbox**. In **Settings**, turn on **Callers can leave messages**. Turn on **Take calls nobody answers** to use the mailbox as the fallback for unanswered calls.
-2. Open **Greetings**. For **Not available** or **On a call**, choose **Upload…** or **Record by phone**. To replace both greetings for a holiday, record **For a while**, then turn on **Play the temporary greeting** in **Settings**.
+2. Open **Greetings**. For **Not available** or **On a call**, choose **Upload…**, **Record with the microphone…** or **Record by phone**. The microphone needs a console opened over HTTPS: select **Start recording**, speak, select **Stop**, listen to it and select **Save**. To replace both greetings for a holiday, record **For a while**, then turn on **Play the temporary greeting** in **Settings**.
 3. For a shared mailbox, open **Mailboxes** and select **Add shared mailbox**. Set a free **Number**, choose the **Department** and add extensions under **Who listens to it**. Pick the mailbox as the **Voicemail** destination on a number, inbound rule, menu or forwarding rule.
 
 ## Listen to messages
@@ -21,9 +21,37 @@ In **Voicemail**, open **Messages** and select a row to play it. Playing marks i
 
 Callers hear the greeting and record after the tone. They can skip the greeting with the pound key or use the star key to reach the configured operator. A full mailbox stops accepting messages. If [mail](/docs/server/mail) is configured, **Mail about new messages** can send a link or the audio. Oversized attachments go as links.
 
+## Change your status by phone
+
+Dial `*97` on your own phone and press 5. The menu says your status. Press 1 for available, 2 for away, 3 for do not disturb, 4 or 5 for your two own statuses. The next call follows the new status. The menu offers this only on your own phone, so nobody who knows your PIN can change your status from elsewhere.
+
+## Call out from the voicemail menu
+
+An administrator can let the menu of a mailbox call any number. Open the mailbox's **Settings** and turn on **Call any number from the dial-in menu**. It is off by default and not available for shared mailboxes. Press 6 in the menu, enter the number and press the pound key.
+
+The call uses the extension's rights, outbound rules, limits and caller ID, and counts for the extension. A caller from outside needs a PIN of at least six digits.
+
+From outside, the menu calls no emergency numbers and no help lines. Hang up and dial the emergency number directly. On a phone of your NeoPBX, an emergency number entered in the menu goes out as an emergency call.
+
+## Copy messages to a backup target
+
+NeoPBX can copy messages to a folder, an SFTP server or S3 storage. Set up a target under [Backup](/docs/server/backup) first.
+
+1. Open **Admin**, **Incoming calls**, **Shared voicemail**, **Settings**. Under **Archive**, pick the target in **Archive to**.
+2. Set **Archive after (days)**. With 0, each message is copied within the hour.
+3. Decide whether to **Keep the copies when messages get too old**. When it is off, a copy is deleted with its message. A message somebody deletes always takes its copy with it.
+
+![The voicemail archive in the console](shot:voicemail-archive)
+
+The copies are plain WAV files. The messages stay on the server. When a copy fails, NeoPBX tries again every hour, and Admin home and this page show the error.
+
+## Delete every message
+
+In the same settings, select **Delete all messages…**, tick **Delete them for good** and confirm. This deletes every message in every mailbox you manage, with its copy in the archive. Greetings and settings stay.
+
 ## Permissions and command line
 
-Owners and the extensions assigned to shared boxes can listen to their messages. The `voicemail.view` permission opens **Mailboxes** for the departments it covers. Use `voicemail.edit` to manage shared boxes and `server.config` to change retention, quotas and PIN requirements.
+Owners and the extensions assigned to shared boxes can listen to their messages. The `voicemail.view` permission opens **Mailboxes** for the departments it covers. Use `voicemail.edit` to manage shared boxes and `server.config` to change retention, quotas, PIN requirements and the archive. Picking the archive target also needs `backup.view`.
 
 List the mailboxes your token can use with the [voicemail commands](/docs/command-line/reference/voicemail).
 

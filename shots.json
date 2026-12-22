@@ -614,6 +614,32 @@
       ]
     },
     {
+      "name": "voicemail-archive",
+      "path": "/admin/incoming-calls/voicemail?tab=settings",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "select": [
+            "#vm-srv-archive-target select",
+            "Fernhill NAS"
+          ]
+        },
+        {
+          "waitFor": "#vm-srv-archive-keep"
+        },
+        {
+          "scroll": "#vm-srv-archive-keep"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
       "name": "docs-mailboxes",
       "path": "/voicemail/boxes",
       "steps": [
