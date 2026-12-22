@@ -19,7 +19,7 @@ A login at a second phone ends the first. Emergency calls keep the phone's own e
 
 ## While nobody is signed in
 
-A phone nobody is signed in to rings for its home extension and calls emergency numbers only. To let it call what its home extension may call, open the phone's **Settings…** on the **Hot desking** page and change **While nobody is logged in**. Phones shared before this setting existed can still call.
+A phone nobody is signed in to rings for its home extension and calls emergency numbers only. To let it call what its home extension may call, open the phone's **Settings…** on the **Hot desking** page and change **While nobody is logged in**. Phones you shared before the update that brought this setting can still call: set each of them to **Emergency calls only** there.
 
 ## What a phone shows after a login
 

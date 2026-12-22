@@ -56,7 +56,7 @@ Add the DECT manager as the phone: Yealink W75DM, W80DM or W90DM. The bases belo
 2. Enter the handset's **IPUI**, the 10 letters and digits of its DECT hardware. You find them on the handset under **OK**, **Status**, **Handset**.
 3. Put the manager into registration mode, or register the handset on the manager under the same number if you left the IPUI out.
 
-The manager then accepts exactly these handsets, and each one rings for its extension wherever it is in range of a base.
+The manager then accepts exactly these handsets, and each one rings for its extension wherever it is in range of a base. A handset you remove, or whose IPUI you clear, is dropped the next time the manager fetches its settings.
 
 ![A handset of a DECT manager with its extension and IPUI](shot:dect-handset)
 

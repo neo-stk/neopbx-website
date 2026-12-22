@@ -13,7 +13,7 @@ A door station rings like any other phone. The people you list for it can open i
 
 1. Give the door station an extension without a person: open **Admin**, **Devices**, **Rooms and doors** and select **Add**. Add a SIP device to it and sign the station in with its login, or set it up as a phone when the [supported phones](/docs/server/provisioning) list the model.
 2. On the extension's page, select **Make this a door station**. In **Code that opens the door**, enter the code set on the station.
-3. Under **Who may open it**, add the people. Nobody else can open the door, administrators included.
+3. Under **Who may open it**, add the people. Nobody else can open the door, administrators included. The right belongs to the extension: whoever has it next can open the door too.
 4. Select **Save**.
 
 ![Who may open the front door, its key and its camera](shot:door-settings)
@@ -25,6 +25,7 @@ NeoPBX stores the code encrypted and never shows it again. It is in no log, and 
 Answer the call first. Then press **Open the door** in the web caller, the desktop app or the phone app. On a desk phone, press the pound key, or the key you set under **Key to press in the call**.
 
 - The door opens only for the person on the call. Someone who is listed but not on the call cannot open it.
+- You can't open a door while the call is on hold.
 - Keys pressed by anyone on the call never reach the station, so somebody who knows the code cannot type it in.
 - A person can open a door once every three seconds and six times a minute.
 - With **Also from the person's mobile** on, the key works on a mobile too when the call went on to it. It is off by default, because a phone number alone does not prove who is calling.
@@ -51,4 +52,6 @@ If the door stays shut, open **More** and send the code as **SIP INFO** instead.
 
 ## Permissions
 
-You need `extension.view` to see a door's settings and `extension.edit` to change them. In multi-company mode you can only list people of the door's own company.
+You need `extension.view` to see a door and `door.edit` to set one up, change it or remove it. By default only the owner and the system administrator have `door.edit`, because it decides who gets into the building. Changing extensions with `extension.edit` is not enough. Someone without `door.edit` does not see the camera's address. The owner can give the right to another role under [Roles](/docs/administration/roles).
+
+In multi-company mode you can only list people of the door's own company.

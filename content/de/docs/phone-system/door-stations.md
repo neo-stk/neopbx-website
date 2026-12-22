@@ -12,7 +12,7 @@ Eine Türstation klingelt wie jedes andere Telefon. Wen du für sie einträgst, 
 
 1. Gib der Türstation eine Nebenstelle ohne Person: Öffne **Admin**, **Geräte**, **Räume und Türen** und wähle **Hinzufügen**. Lege dort ein SIP-Gerät an und melde die Station mit dessen Zugangsdaten an. Steht das Modell unter den [unterstützten Telefonen](/docs/server/provisioning), richte sie als Telefon ein.
 2. Wähle auf der Seite der Nebenstelle **Zur Türstation machen**. Trage unter **Code, der die Tür öffnet** den Code ein, der an der Station eingestellt ist.
-3. Füge unter **Wer sie öffnen darf** die Personen hinzu. Sonst kann niemand die Tür öffnen, auch kein Administrator.
+3. Füge unter **Wer sie öffnen darf** die Personen hinzu. Sonst kann niemand die Tür öffnen, auch kein Administrator. Das Recht gehört zur Nebenstelle: Wer sie als Nächstes bekommt, kann die Tür ebenfalls öffnen.
 4. Wähle **Speichern**.
 
 ![Wer die Haustür öffnen darf, ihre Taste und ihre Kamera](shot:door-settings)
@@ -24,6 +24,7 @@ NeoPBX speichert den Code verschlüsselt und zeigt ihn nie wieder an. Er steht i
 Nimm zuerst den Anruf an. Wähle dann im Web-Telefon, in der Desktop-App oder in der Telefon-App **Tür öffnen**. Am Tischtelefon drückst du die Rautetaste oder die Taste, die du unter **Taste im Gespräch** festgelegt hast.
 
 - Die Tür öffnet nur, wer selbst im Gespräch ist. Eingetragen zu sein reicht nicht.
+- Solange der Anruf gehalten wird, kannst du die Tür nicht öffnen.
 - Tasten, die jemand im Gespräch drückt, kommen nie bei der Station an. Auch wer den Code kennt, kann ihn also nicht eintippen.
 - Eine Person kann eine Tür alle drei Sekunden und sechsmal pro Minute öffnen.
 - Mit **Auch vom Handy der Person** wirkt die Taste auch am Handy, wenn der Anruf dorthin weitergeleitet wurde. Das ist zunächst aus, denn eine Rufnummer allein beweist nicht, wer anruft.
@@ -50,4 +51,6 @@ Bleibt die Tür zu, öffne **Mehr** und lass den Code stattdessen als **SIP INFO
 
 ## Berechtigungen {#permissions}
 
-Zum Ansehen einer Tür brauchst du `extension.view`, zum Ändern `extension.edit`. Im Mehrfirmenbetrieb kannst du nur Personen aus der Firma der Tür eintragen.
+Zum Ansehen einer Tür brauchst du `extension.view`, zum Einrichten, Ändern und Entfernen `door.edit`. Dieses Recht haben zunächst nur der Eigentümer und der Systemadministrator, denn es entscheidet, wer ins Gebäude kommt. Mit `extension.edit` kannst du Nebenstellen ändern, aber keine Türen. Wer `door.edit` nicht hat, sieht die Adresse der Kamera nicht. Der Eigentümer kann das Recht unter [Rollen](/docs/administration/roles) einer anderen Rolle geben.
+
+Im Mehrfirmenbetrieb kannst du nur Personen aus der Firma der Tür eintragen.

@@ -18,7 +18,7 @@ Eine Anmeldung am zweiten Telefon meldet das erste ab. Bei Notrufen gilt weiterh
 
 ## Solange niemand angemeldet ist {#while-nobody-is-signed-in}
 
-Ein Telefon, an dem niemand angemeldet ist, klingelt für seine eigene Nebenstelle und ruft nur Notrufnummern an. Soll es alles anrufen, was seine Nebenstelle darf, öffne auf der Seite **Hot Desking** seine **Einstellungen…** und ändere **Solange niemand angemeldet ist**. Telefone, die du vor dieser Einstellung geteilt hast, können weiterhin anrufen.
+Ein Telefon, an dem niemand angemeldet ist, klingelt für seine eigene Nebenstelle und ruft nur Notrufnummern an. Soll es alles anrufen, was seine Nebenstelle darf, öffne auf der Seite **Hot Desking** seine **Einstellungen…** und ändere **Solange niemand angemeldet ist**. Telefone, die du vor dem Update mit dieser Einstellung geteilt hast, können weiterhin anrufen: Stelle sie dort einzeln auf **Nur Notrufe**.
 
 ## Was ein Telefon nach der Anmeldung zeigt {#what-a-phone-shows-after-a-login}
 
