@@ -1050,6 +1050,10 @@
 		"run-the-conference",
 		"permissions-and-command-line"
 	],
+	"phone-system/countries": [
+		"emergency-numbers-and-their-sources",
+		"what-is-different-in-a-country"
+	],
 	"phone-system/discord": [
 		"what-you-need",
 		"set-up-the-bot",
@@ -1126,7 +1130,10 @@
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",
 		"ask-before-transferring",
-		"take-your-call-on-another-phone"
+		"take-your-call-on-another-phone",
+		"add-someone-to-your-call",
+		"control-calls-on-the-live-board",
+		"settings-for-hold-and-transfers"
 	],
 	"phone-system/hot-desking": [
 		"share-a-phone",
@@ -1182,7 +1189,8 @@
 	],
 	"phone-system/statuses": [
 		"decide-what-rings",
-		"set-forwarding-and-exceptions"
+		"set-forwarding-and-exceptions",
+		"after-an-emergency-call"
 	],
 	"phone-system/supervision": [
 		"assign-a-queue-supervisor",
@@ -1311,7 +1319,10 @@
 	],
 	"web-caller/contacts": [
 		"choose-a-phonebook",
-		"import-or-export-contacts"
+		"import-or-export-contacts",
+		"manage-the-company-phonebooks",
+		"recognise-callers-whose-number-arrives-in-another-form",
+		"hide-an-extension-from-colleagues"
 	],
 	"web-caller/desktop-app": [
 		"connect-the-app",

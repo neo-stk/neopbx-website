@@ -4,7 +4,7 @@ description: Richte Notruf-Trunk und Notruf-Rufnummer ein und prüfe den Notrufw
 order: 5
 ---
 
-Wenn unter **Einstellungen** → **Telefonie** Deutschland ausgewählt ist, erkennt NeoPBX 110 und 112 auch mit vorangestellter Amtsnull. Es sendet die Notrufnummer selbst. Notrufe umgehen die üblichen ausgehenden Regeln, Sperrlisten, abgelehnten Bereiche, Anrufgrenzen, Registrierungsprüfungen und Anrufbeschränkungen der Nebenstelle.
+Wenn unter **Einstellungen** → **Telefonie** Deutschland ausgewählt ist, erkennt NeoPBX 110 und 112 auch mit vorangestellter Amtsnull. Es sendet die Notrufnummer selbst. Unter [Länder](/docs/phone-system/countries) stehen die Notrufnummern aller anderen Länder, in denen ein Server stehen kann. Notrufe umgehen die üblichen ausgehenden Regeln, Sperrlisten, abgelehnten Bereiche, Anrufgrenzen, Registrierungsprüfungen und Anrufbeschränkungen der Nebenstelle.
 
 ## Den Notrufweg einrichten {#set-the-emergency-route}
 
@@ -15,6 +15,8 @@ NeoPBX versucht zuerst den gewählten Trunk der Abteilung, dann den gewählten T
 Ein Notruf verlässt außerdem einen Trunk, auf dem es nur klingelt. Nach 30 Sekunden ohne Antwort versucht NeoPBX den nächsten Trunk. Die Zeit stellst du auf der Seite Notrufe unter **Klingelzeit pro Leitung in Sekunden** ein, von 15 bis 120 Sekunden. Eine Antwort wird nie abgeschnitten, auch nicht, wenn sie erst am Ende der Zeit kommt. Der Anruf endet nicht, solange ein Trunk übrig ist, auf dem es nur geklingelt hat: Wenn alle Trunks versucht wurden, geht er zu den Trunks zurück, die er verlassen hat, in derselben Reihenfolge, und auf dem letzten klingelt es ohne die Grenze von 30 Sekunden. Ein Trunk, der den Anruf abgelehnt hat oder ausgefallen ist, wird nicht noch einmal versucht. Der Ausweichweg unten verhält sich genauso.
 
 Für die Rufnummer gilt der erste eingetragene Wert in dieser Reihenfolge: Gerät, Nebenstelle, Abteilung, Server. Ist keiner eingetragen, verwendet NeoPBX die Hauptnummer des jeweiligen Trunks. Kann ein Ersatztrunk die eingestellte Rufnummer nicht übermitteln, kann er seine eigene Nummer anzeigen.
+
+Bis eine Stunde nach einem Notruf klingeln Anrufe von außen trotz „Bitte nicht stören“, weil die Leitstelle zurückrufen könnte. Für wen das gilt, steht unter [Status und Weiterleitung](/docs/phone-system/statuses#after-an-emergency-call).
 
 ## Den Notrufweg ohne Anruf prüfen {#check-the-route-without-calling}
 

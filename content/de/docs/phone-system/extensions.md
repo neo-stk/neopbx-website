@@ -40,6 +40,8 @@ neopbx extensions import --file users.csv
 
 Wähle die Nebenstellen in der Liste aus und dann **Ändern…**. Du kannst die Abteilung setzen, sie ein- oder ausschalten und externe Anrufe, die gezeigte Rufnummer und die Klingelzeit ändern. Felder mit **Keine Änderung** bleiben, wie sie sind. Passt die Änderung zu einer Nebenstelle nicht, nennt NeoPBX sie und ändert keine.
 
+Wohin Anrufe gehen, änderst du unter **Weiterleitung für den Status**: Wähle einen Status und lege fest, was passiert, wenn niemand antwortet, die Person besetzt ist oder kein Gerät online ist. **Mailbox** heißt hier die eigene Mailbox jeder Nebenstelle. Unter **Mailbox-Ansage** gibst du allen eine Kopie der Ansage einer Nebenstelle oder wieder die Standardansage. Dafür brauchst du `voicemail.edit`.
+
 ![Zwei ausgewählte Nebenstellen und die Seitenleiste, die beide zusammen ändert](shot:change-extensions-de)
 
 ## Eine freie Nummer finden {#find-a-free-number}
