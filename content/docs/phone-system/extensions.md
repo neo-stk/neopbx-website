@@ -41,6 +41,8 @@ neopbx extensions import --file users.csv
 
 Select the extensions in the list and choose **Change…**. You can set the department, switch them on or off, and change outside calls, whether they show their number and the ring time. Fields left at **No change** stay as they are. If one extension can't take the change, NeoPBX names it and changes none of them.
 
+To change where calls go, pick a status under **Forwarding of the status** and set what happens when nobody answers, when the person is busy or when no device is online. **Voicemail** means each extension's own mailbox. Under **Voicemail greeting**, give all of them a copy of the greeting one extension has, or go back to the default prompt. You need `voicemail.edit` for that.
+
 ![Two extensions selected and the sheet that changes them together](shot:change-extensions)
 
 ## Find a free number

@@ -1125,7 +1125,10 @@
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",
 		"ask-before-transferring",
-		"take-your-call-on-another-phone"
+		"take-your-call-on-another-phone",
+		"add-someone-to-your-call",
+		"control-calls-on-the-live-board",
+		"settings-for-hold-and-transfers"
 	],
 	"phone-system/hot-desking": [
 		"share-a-phone",
