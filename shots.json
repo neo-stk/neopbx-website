@@ -584,6 +584,26 @@
       ]
     },
     {
+      "name": "server-target-backups",
+      "path": "/settings?tab=backups",
+      "steps": [
+        {
+          "waitFor": "role=heading[name=\"Targets\"]"
+        },
+        {
+          "click": "role=button[name=\"Actions for Offsite\"]"
+        },
+        {
+          "click": "role=menuitem[name=/^Restore from here/]"
+        },
+        {
+          "waitFor": "text=Opens with its passphrase"
+        }
+      ],
+      "scale": 2,
+      "clip": "[role=dialog]"
+    },
+    {
       "name": "server-backups",
       "path": "/settings?tab=backups",
       "steps": [

@@ -13,6 +13,8 @@ Use the address list to allow trusted networks or block abusive sources. Automat
 2. Check an address against the list to see which entry applies. Start with an exact address when you only need to block one source.
 3. Under **Automatic blocks**, set the thresholds and block duration for the console and SIP. Review blocks under **Events**. Under **Feeds**, you can add a list of addresses to refresh automatically.
 
+To remove many entries at once, tick them and select **Remove…**. To clear out one kind of block, such as wrong SIP passwords, choose it as the source and select **Remove all**. NeoPBX refuses a removal that would shut you out.
+
 The server checks the source address of console traffic and SIP traffic it handles. With a reverse proxy, set [trusted proxies](/docs/server/settings#listener-storage-and-console) so the console sees the actual client. Allow entries take precedence over block entries. NeoPBX keeps an administrator from blocking their current address. Existing calls can finish. Media traffic still needs your network firewall.
 
 ## Limit outside calls

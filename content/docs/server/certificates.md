@@ -26,6 +26,12 @@ Point DNS for your public name, such as pbx.example.com, at the server. The Dock
 
 For ACME, choose HTTP-01 or TLS-ALPN-01 and make the corresponding port reachable by the certificate authority. Use the staging directory to check setup before ordering from Let's Encrypt's live directory.
 
+## Renewal and warnings
+
+NeoPBX renews an ACME certificate by itself. If the directory says when to renew, as Let's Encrypt does, NeoPBX follows it, also when certificates must be replaced early. Otherwise it renews with a third of the time left.
+
+A certificate that ends soon shows on **Admin** → **Home**. Owners and system admins also get a mail 21 days, 7 days and 1 day before the end, and once it has ended. Set the first warning in the certificate settings. NeoPBX watches the certificate authority of your directory connection the same way.
+
 ## Use a reverse proxy or SIP over TLS
 
 If a proxy terminates HTTPS, set `NEOPBX_HTTPS=off`, point the proxy at the plain HTTP listener, and pass WebSocket upgrades for the web caller. Configure trusted proxy addresses and set the public console address to the HTTPS address people use.

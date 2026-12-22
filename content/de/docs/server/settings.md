@@ -98,3 +98,7 @@ Die Tabelle zeigt die Standardwerte des Servers. Für Ein und Aus kannst du `on`
 | `NEOPBX_RTP_PORT_END` | `10999` | Letzter UDP-Port für RTP. |
 | `NEOPBX_EXTERNAL_ADDRESS` | Leer | Öffentliche Adresse oder Hostname für Telefone außerhalb der lokalen Netze. |
 | `NEOPBX_LOCAL_NETWORKS` | Leer | Kommagetrennte CIDR-Netze für Telefone, die Asterisk direkt erreichen. |
+
+## Die Uhr {#the-clock}
+
+Anruflisten, Zertifikate und Anmeldecodes brauchen die richtige Zeit. NeoPBX vergleicht die Uhr des Servers jede Stunde mit einem Zeitserver. Weicht sie mehr als zwei Sekunden ab, steht das unter **Admin** → **Start**, und Inhaber und Systemadministratoren bekommen eine Mail. Die letzte Prüfung siehst du unter **Einstellungen** → **Sicherung und Updates** → **Weitere Systemeinstellungen**.
