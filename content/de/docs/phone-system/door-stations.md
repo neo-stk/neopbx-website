@@ -12,7 +12,7 @@ Eine Türstation klingelt wie jedes andere Telefon. Wen du für sie einträgst, 
 
 1. Gib der Türstation eine Nebenstelle ohne Person: Öffne **Admin**, **Geräte**, **Räume und Türen** und wähle **Hinzufügen**. Lege dort ein SIP-Gerät an und melde die Station mit dessen Zugangsdaten an. Steht das Modell unter den [unterstützten Telefonen](/docs/server/provisioning), richte sie als Telefon ein.
 2. Wähle auf der Seite der Nebenstelle **Zur Türstation machen**. Trage unter **Code, der die Tür öffnet** den Code ein, der an der Station eingestellt ist.
-3. Füge unter **Wer sie öffnen darf** die Personen hinzu. Sonst kann niemand die Tür öffnen, auch kein Administrator. Das Recht gehört zur Nebenstelle: Wer sie als Nächstes bekommt, kann die Tür ebenfalls öffnen.
+3. Füge unter **Wer sie öffnen darf** die Personen hinzu. Sonst kann niemand die Tür öffnen, auch kein Administrator. Das Recht gehört zur Nebenstelle: Wer sie als Nächstes von jemandem mit `door.edit` bekommt, kann die Tür ebenfalls öffnen.
 4. Wähle **Speichern**.
 
 ![Wer die Haustür öffnen darf, ihre Taste und ihre Kamera](shot:door-settings)
@@ -52,5 +52,16 @@ Bleibt die Tür zu, öffne **Mehr** und lass den Code stattdessen als **SIP INFO
 ## Berechtigungen {#permissions}
 
 Zum Ansehen einer Tür brauchst du `extension.view`, zum Einrichten, Ändern und Entfernen `door.edit`. Dieses Recht haben zunächst nur Inhaber und Systemadmin, denn es entscheidet, wer ins Gebäude kommt. Mit `extension.edit` kannst du Nebenstellen ändern, aber keine Türen. Wer `door.edit` nicht hat, sieht die Adresse der Kamera nicht. Ein Inhaber kann das Recht unter [Rollen](/docs/administration/roles) einer anderen Rolle geben.
+
+`door.edit` brauchst du auch, um eine Nebenstelle von der Liste einer Tür weiterzugeben:
+
+- sie einer Person geben, auch dir selbst
+- ein Telefon für sie einrichten oder ihre SIP-Zugangsdaten anzeigen oder erneuern
+- sie für jemanden an einem geteilten Telefon anmelden oder ihre PIN festlegen
+- das Handy oder die Weiterleitung der Person ändern, solange bei der Tür **Auch vom Handy der Person** eingeschaltet ist
+
+Auch ein Manager, der für diese Personen Telefone einrichtet, braucht dieses Recht. Was Personen für sich selbst tun, etwa die eigene PIN festlegen, geht wie bisher.
+
+Ist das Konto der Person deaktiviert, öffnet die Nebenstelle nichts, bis es wieder aktiv ist. Wird das Konto gelöscht oder der Person die Nebenstelle entzogen, bleibt sie auf der Liste, öffnet aber nichts. Gib sie jemandem oder wähle **Bearbeiten** und speichere die Tür, damit sie die Tür wieder öffnet.
 
 Im Mehrfirmenbetrieb kannst du nur Personen aus der Firma der Tür eintragen.
