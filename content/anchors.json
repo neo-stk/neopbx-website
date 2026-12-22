@@ -1047,7 +1047,10 @@
 	"phone-system/conference-rooms": [
 		"set-up-a-room",
 		"run-the-conference",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"call-people-into-the-room",
+		"call-a-list-of-people-when-the-room-opens",
+		"record-a-conference"
 	],
 	"phone-system/countries": [
 		"emergency-numbers-and-their-sources",
@@ -1198,7 +1201,8 @@
 	],
 	"phone-system/switchboard": [
 		"take-or-transfer-a-call",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"set-someones-status"
 	],
 	"phone-system/trunks": [
 		"use-a-provider-template",

@@ -46,6 +46,8 @@ interface Shot {
 	scale?: number;
 	/** API requests made as the signed-in account before the page opens: [method, path, body?] */
 	api?: [string, string, unknown?][];
+	/** API requests after the picture, so the other theme starts from the same state */
+	after?: [string, string, unknown?][];
 	/** Only this element goes into the picture, with pad CSS pixels around it, or this box of the page */
 	clip?: string | Box;
 	pad?: number;
@@ -287,6 +289,7 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 		await page.screenshot({ animations: 'disabled', path: file });
 	}
 	await page.close();
+	if (shot.after?.length) await callApi(context, shot.after);
 	console.log('wrote', path.relative(root, file));
 }
 

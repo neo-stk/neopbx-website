@@ -13,15 +13,41 @@ A conference room gives a group call an internal number. You can also route an i
 2. Set a participant PIN, a moderator PIN or both. Add moderator extensions if they should join as moderators without a PIN.
 3. Choose when the room opens and closes, whether participants wait for a moderator and what they hear when someone joins or leaves. Save the room.
 
-Share the number and participant PIN. If the room waits for a moderator, callers hear music until one joins. Outside the open times they hear that the room is closed. A room can hold up to 200 participants.
+Share the number and participant PIN. If the room waits for a moderator, callers hear music until one joins. Outside the open times they hear that the room is closed. A room can hold up to 200 participants. **Limits** on the rooms page lowers that for every room of the server.
 
 ## Run the conference
 
-Open the room to see who is speaking. A moderator can mute people, remove them, lock the room, call an internal extension into it or end it for everyone. Audio rooms cannot record the conference or dial an outside number into it. For browser video see [Video meetings](/docs/web-caller/meetings).
+Open the room to see who is speaking. A moderator can mute people, remove them, lock the room, call people into it, record it or end it for everyone. For browser video see [Video meetings](/docs/web-caller/meetings).
+
+![A conference room with three people in it, one more ringing, and a recording running](shot:conference-room)
+
+## Call people into the room
+
+Select **Call someone in** and choose an extension, or type a phone number. An extension joins as soon as someone answers. Whoever answers at a phone number presses 1 to join, so a mailbox never ends up in the conference.
+
+A phone number is called as if you dialled it yourself. Your outbound rules and call limits apply, your caller ID shows, and the call appears in your call log. You need an extension of your own for it. Emergency numbers and help lines cannot be called into a room.
+
+People who were called and are not in the room stay in the list with the reason, such as **Busy** or **No answer**. Select **Call again** to try once more, or **Stop calling** while their phone rings.
+
+## Call a list of people when the room opens
+
+Open the room, select **Edit** and set when it opens. Under **Call people when it opens** add up to 50 extensions and phone numbers. The room calls all of them at that time, once. Set a new opening time to call them again.
+
+The calls are yours if you were the last to change the list or the opening time. If you lose the right to change the room, your account is disabled or your extension goes to someone else, nobody is called, and the audit log says why. By default an extension can have three outside calls at once, so raise that limit for a longer list of phone numbers.
+
+**Limits** on the rooms page sets how many people schedules may call in 24 hours, 100 to begin with.
+
+## Record a conference
+
+A room is recorded only if a recording rule says so. Add a rule under **Recording and speech** in the settings, choose **A conference room** under **Applies to** and pick the room. With **Always** the recording runs while two or more people talk. With **On demand** a moderator starts it with **Record** and ends it with **Stop recording**.
+
+Everyone hears the rule's notice before the recording starts. Whoever joins later hears it before they enter. If the rule lets people object with a key and someone does, nothing is recorded while they are in the room. The same holds for people whose own rule keeps others from recording them.
+
+Only people with `recording.view` in the room's department can play or download the recording. Having been in the conference is not enough.
 
 ## Permissions and command line
 
-Use `conference.view` to see rooms and `conference.edit` to set them up. The room's moderator extensions and people with `conference.moderate` in the room's department can run it from the console.
+Use `conference.view` to see rooms and `conference.edit` to set them up. The room's moderator extensions and people with `conference.moderate` in the room's department can run it from the console. Changing the limits needs `server.config`.
 
 List rooms with the [conference commands](/docs/command-line/reference/conferences).
 
