@@ -7,7 +7,7 @@ icon: tune
 
 The fax settings are under **Settings**, **Mail and fax** in the console, or `neopbx fax settings` and `neopbx fax settings-set`. Changing them needs `server.config`.
 
-On top are what admins change: **New numbers take faxes**, **Forwarding by mail**, **Keep faxes for days** and **Cover page text**. **Mail to fax** and **Advanced** are closed; the head of **Advanced** names every setting in it that is not at its default.
+On top are what admins change: **New numbers take faxes**, **Forwarding by mail**, **Keep faxes for days**, **Cover page text** and the [archive](#copy-faxes-to-a-backup-target). **Mail to fax** and **Advanced** are closed; the head of **Advanced** names every setting in it that is not at its default.
 
 ![The fax settings](shot:docs-fax-settings)
 
@@ -56,6 +56,24 @@ neopbx fax settings-set --forward domains --forward-domains fernhill.example
 ```
 
 A fax larger than about 10 MB does not go by mail. An admin signed in as another person cannot forward in their name.
+
+## Copy faxes to a backup target
+
+NeoPBX can copy the PDF of every fax received or sent to a folder, an SFTP server or S3 storage. Add a target under [Backup](/docs/server/backup) first.
+
+1. Open **Settings**, **Mail and fax**. Under **Archive**, pick the target in **Archive to**.
+2. Set **Archive after (days)**. With 0, each fax is copied within the hour.
+3. Decide whether to **Keep the copies when faxes get too old**. When it is off, a copy is deleted with its fax once **Keep faxes for days** is over. When it is on, the copy stays, and a fax waits on the server until it has its copy. A fax somebody deletes always takes its copy with it.
+
+![The fax archive in the console](shot:fax-archive)
+
+The copies are plain PDF files, so give only people who may read every fax access to the target. Their names tell the time, the direction and the fax box, not the numbers. The faxes stay on the server. A fax that failed is not copied. When a copy fails, NeoPBX tries again every hour, and Admin home and this page show the error.
+
+Changing the archive needs `server.config`; picking the target also needs `backup.view`. With the command line, `3` being the target's id:
+
+```bash
+neopbx fax settings-set --archive-target-id 3 --archive-after-days 7 --archive-keep true
+```
 
 ## Limits
 

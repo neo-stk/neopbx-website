@@ -2164,6 +2164,76 @@
       "pad": 12
     },
     {
+      "name": "fax-archive",
+      "path": "/admin/settings/mail",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "select": [
+            "#fax-archive-target select",
+            "Fernhill NAS"
+          ]
+        },
+        {
+          "waitFor": "#fax-archive-keep"
+        },
+        {
+          "scroll": "#fax-archive-keep"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "name": "fax-archive-de",
+      "path": "/admin/settings/mail",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "select": [
+            "#fax-archive-target select",
+            "Fernhill NAS"
+          ]
+        },
+        {
+          "waitFor": "#fax-archive-keep"
+        },
+        {
+          "scroll": "#fax-archive-keep"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
       "name": "docs-fax-boxes",
       "path": "/supervisor/calls/faxes?tab=boxes",
       "api": [
