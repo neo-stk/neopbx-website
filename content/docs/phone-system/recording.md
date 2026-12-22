@@ -19,7 +19,7 @@ A rule for a specific extension takes precedence over one for a queue, trunk, de
 
 ## Play and keep recordings
 
-Open **Recordings** and select a call to play or download its audio. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days. If storage is full or below its free-space reserve, new recordings stop.
+Open **Recordings** and select a call to play or download its audio. To act on several, tick them: **Download** puts them into one ZIP file (up to about 2 GB) and **Delete…** deletes them after asking. With every row of a page ticked, **Delete all matching…** deletes everything your search and filters match. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days. If storage is full or below its free-space reserve, new recordings stop.
 
 ## Get a mail about new recordings
 
