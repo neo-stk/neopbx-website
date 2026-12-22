@@ -5,7 +5,7 @@ order: 19
 icon: devices
 ---
 
-Hot desking lets several people use the same physical phone. While someone is signed in, the phone makes and receives calls as their extension.
+Hot desking lets several people use the same physical phone. While someone is signed in, the phone rings for them, calls as their extension and shows their name and keys.
 
 ![Shared desk phones and who is signed in to them](shot:docs-hot-desking)
 
@@ -15,7 +15,24 @@ Hot desking lets several people use the same physical phone. While someone is si
 2. Select **Who may log in…**. Turn on **May log in at shared phones** for the extensions that should use shared phones. Ask each person to set a **PIN for shared phones** on **My status**.
 3. At the phone, dial the hot desking code and the extension, for example `*77*201`. Enter the PIN followed by the pound key. To log out, dial `*77*` by itself while signed in.
 
-When no one is signed in, the phone uses its home extension. A new login at a second phone ends the first. Emergency calls keep the phone's own emergency caller ID. The phone's provisioned keys stay with its original profile. Web and app devices cannot be shared.
+A login at a second phone ends the first. Emergency calls keep the phone's own emergency caller ID. Web and app devices cannot be shared.
+
+## While nobody is signed in
+
+A phone nobody is signed in to rings for its home extension and calls emergency numbers only. To let it call what its home extension may call, open the phone's **Settings…** on the **Hot desking** page and change **While nobody is logged in**. Phones shared before this setting existed can still call.
+
+## What a phone shows after a login
+
+This needs a phone that [NeoPBX sets up](/docs/server/provisioning). It fetches its new settings a few seconds after each login and logout.
+
+- The line shows the person's extension and name, in their language.
+- The keys are those of the person's own desk phone. Without one, they are the favourites from the web caller.
+- One key says **Log out**. While nobody is signed in it says **Log in**.
+- Nothing of the previous person stays on the keys.
+
+Yealink and Grandstream phones keep no list of calls while they are shared. Other phones keep theirs, and the phone's page warns you about it: clear the list on the phone.
+
+The phone signs in to NeoPBX with its own login, so it never holds a person's password.
 
 ## Permissions and command line
 

@@ -48,6 +48,18 @@ Open a phone and select **Edit**, then **More settings**. It shows what NeoPBX c
 
 A phone NeoPBX sets up fetches new keys as soon as you save them.
 
+## Set up a DECT system with several bases
+
+Add the DECT manager as the phone: Yealink W75DM, W80DM or W90DM. The bases belong to the manager and get no entry of their own.
+
+1. On the manager's page, under **Handsets**, select **Give an extension** for each handset.
+2. Enter the handset's **IPUI**, the 10 letters and digits of its DECT hardware. You find them on the handset under **OK**, **Status**, **Handset**.
+3. Put the manager into registration mode, or register the handset on the manager under the same number if you left the IPUI out.
+
+The manager then accepts exactly these handsets, and each one rings for its extension wherever it is in range of a base.
+
+![A handset of a DECT manager with its extension and IPUI](shot:dect-handset)
+
 ## Check the vendor and firmware
 
 | Vendor | What to check on your phone |
