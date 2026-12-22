@@ -66,7 +66,7 @@ NeoPBX kann das PDF jedes empfangenen und gesendeten Faxes in einen Ordner, auf 
 
 ![Das Faxarchiv in der Konsole](shot:fax-archive-de)
 
-Die Kopien sind einfache PDF-Dateien. Gib deshalb nur Personen Zugriff auf das Ziel, die alle Faxe lesen dürfen. Die Namen nennen Zeit, Richtung und Faxpostfach, nicht die Nummern. Die Faxe bleiben auf dem Server. Ein gescheitertes Fax wird nicht kopiert. Schlägt eine Kopie fehl, versucht NeoPBX es jede Stunde erneut. Den Fehler zeigen die Admin-Startseite und diese Seite.
+Die Kopien sind einfache PDF-Dateien. Gib deshalb nur Personen Zugriff auf das Ziel, die alle Faxe lesen dürfen. Bei mehreren Firmen auf einem Server gehen die Faxe aller Firmen auf das eine Ziel. Kopien bleiben auf einem Ziel, das du löschst. Die Namen nennen Zeit, Richtung und Faxpostfach, nicht die Nummern. Die Faxe bleiben auf dem Server. Ein gescheitertes Fax wird nicht kopiert. Schlägt eine Kopie fehl, versucht NeoPBX es jede Stunde erneut. Den Fehler zeigen die Admin-Startseite und diese Seite.
 
 Das Archiv ändern braucht `server.config`; das Ziel zu wählen braucht außerdem `backup.view`. Mit der Kommandozeile, `3` ist hier die ID des Ziels:
 

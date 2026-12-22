@@ -67,7 +67,7 @@ NeoPBX can copy the PDF of every fax received or sent to a folder, an SFTP serve
 
 ![The fax archive in the console](shot:fax-archive)
 
-The copies are plain PDF files, so give only people who may read every fax access to the target. Their names tell the time, the direction and the fax box, not the numbers. The faxes stay on the server. A fax that failed is not copied. When a copy fails, NeoPBX tries again every hour, and Admin home and this page show the error.
+The copies are plain PDF files, so give only people who may read every fax access to the target. With several companies on one server, the faxes of all of them go to the one target. Copies stay on a target you delete. Their names tell the time, the direction and the fax box, not the numbers. The faxes stay on the server. A fax that failed is not copied. When a copy fails, NeoPBX tries again every hour, and Admin home and this page show the error.
 
 Changing the archive needs `server.config`; picking the target also needs `backup.view`. With the command line, `3` being the target's id:
 
