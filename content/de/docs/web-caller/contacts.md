@@ -17,3 +17,17 @@ Wähle **Kontakt hinzufügen**. Gib einen Namen oder eine Firma und mindestens e
 ## Kontakte importieren oder exportieren {#import-or-export-contacts}
 
 Öffne **Persönlich** oder **Firma** und wähle **Importieren…**. Wähle eine vCard-Datei in UTF-8 oder eine CSV-Datei mit Kopfzeile. Der Import akzeptiert die CSV-Spaltennamen von NeoPBX und 3CX. Pro Datei kannst du bis zu 1.000 Kontakte importieren. NeoPBX lässt Nummern aus, die schon in diesem Telefonbuch stehen, und meldet Zeilen, die es nicht importieren konnte. Du kannst das Telefonbuch als CSV oder vCard exportieren.
+
+## Firmentelefonbücher verwalten {#manage-the-company-phonebooks}
+
+Darfst du ein Firmentelefonbuch ändern, öffne in der Konsole **Personen** und wähle **Telefonbuch**. Durchsuche die Kontakte aller Abteilungen oder wähle eine Abteilung. Klicke auf eine Zeile, um den Kontakt zu ändern, oder hake mehrere an und lösche sie zusammen mit **Löschen…**. Unter **Mehr** findest du Import und Export.
+
+![Die Telefonbuchseite mit den Kontakten zweier Abteilungen](shot:phonebook-console)
+
+## Anrufer erkennen, deren Nummer anders ankommt {#recognise-callers-whose-number-arrives-in-another-form}
+
+Manche Leitungen übermitteln die Nummer unvollständig oder mit anderer Landesvorwahl. Dann passt kein Kontakt dazu. Öffne unter **Mehr** die **Telefonbuch-Einstellungen** und stelle **Anrufer erkennen an** auf die letzten 5 bis 15 Ziffern. NeoPBX sucht weiterhin zuerst nach der ganzen Nummer. Enden verschiedene Nummern auf dieselben Ziffern, zeigt es keinen Namen. In denselben Einstellungen legst du fest, ob Listen nach Nachname, Vorname oder Firma sortiert sind. Sie gelten für den ganzen Server. Du brauchst dafür das Recht, Servereinstellungen zu ändern.
+
+## Eine Nebenstelle vor Kollegen verbergen {#hide-an-extension-from-colleagues}
+
+Schalte in den Einstellungen einer Nebenstelle **Im Telefonbuch verbergen** ein, zum Beispiel für ein Aufzugtelefon oder ein Testgerät. Kollegen finden sie dann weder im Web-Telefon noch in der Telefon-App oder bei einem neuen Chat. Anrufen lässt sie sich weiterhin, und Administratoren sehen sie nach wie vor.

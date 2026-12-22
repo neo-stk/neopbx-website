@@ -13,6 +13,8 @@ Sign in to NeoPBX over HTTPS and select **Phone** in the account menu. Your acco
 
 In **Number or name**, enter a number or search for a colleague or contact. Select **Call**. Let the browser use your microphone when it asks. If another tab already has the phone open, calls ring there. Select **Use the phone here** to take over once that tab has no active call.
 
+With another connected device, **Call from** lets that device ring first and dial once you pick it up. **Number shown** offers the numbers you may show on outside calls. If an [outbound rule](/docs/phone-system/outbound) sets the number for the call you are about to make, the dial pad says which one the other side will see instead. Emergency calls ignore both choices.
+
 For an incoming call, select **Answer** or **Decline**. Answering a second call puts the first on hold. During a call you can mute your microphone, hold the call or use the keypad to send tones. **History** lists calls to and from your own extension, including missed calls that you can call back.
 
 ## Transfer a call

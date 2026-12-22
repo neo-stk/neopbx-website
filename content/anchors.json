@@ -1308,7 +1308,10 @@
 	],
 	"web-caller/contacts": [
 		"choose-a-phonebook",
-		"import-or-export-contacts"
+		"import-or-export-contacts",
+		"manage-the-company-phonebooks",
+		"recognise-callers-whose-number-arrives-in-another-form",
+		"hide-an-extension-from-colleagues"
 	],
 	"web-caller/desktop-app": [
 		"connect-the-app",
