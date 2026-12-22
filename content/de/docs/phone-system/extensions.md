@@ -24,6 +24,24 @@ Der Dialog zeigt das Passwort beim Anlegen des Geräts einmal an. Schließe ihn 
 
 Prüfe nach der Anmeldung am Telefon den Registrierungsstatus auf der Seite der Nebenstelle. Kann NeoPBX den Status von Asterisk nicht abfragen, zeigt es ihn als unbekannt an. Die automatische Einrichtung findest du unter [Tischtelefone provisionieren](/docs/server/provisioning).
 
+## Nebenstellen aus einer CSV-Datei importieren {#import-extensions-from-a-csv-file}
+
+Öffne **Geräte** und dann **Räume und Türen**. Wähle unter **Mehr** den Punkt **CSV importieren…** und dann die Datei. NeoPBX liest die Spalten des Benutzer-Exports von 3CX: `Number`, `FirstName`, `LastName`, `EmailAddress`, `OutboundCallerID`, `DID`, `Department` und `Disabled`. Eine E-Mail-Adresse verknüpft die Nebenstelle mit dem Konto dieser Adresse. Eine Rufnummer, die hier schon angelegt ist, führt danach zur neuen Nebenstelle.
+
+Die Vorschau zeigt für jede Zeile, was passiert und warum eine Zeile außen vor bleibt. Erst mit **Importieren** wird etwas hinzugefügt. Eine Datei darf bis zu 1.000 Zeilen haben, getrennt durch Kommas oder Semikolons. Formatiere Rufnummern in der Tabellenkalkulation vorher als Text. Sonst rundet sie sie zu etwas wie `4,9E+11`, und die letzten Ziffern fehlen.
+
+Auf der Kommandozeile zeigt dieser Befehl dieselbe Vorschau und fragt vor dem Import nach:
+
+```sh
+neopbx extensions import --file users.csv
+```
+
+## Mehrere Nebenstellen auf einmal ändern {#change-several-extensions-at-once}
+
+Wähle die Nebenstellen in der Liste aus und dann **Ändern…**. Du kannst die Abteilung setzen, sie ein- oder ausschalten und externe Anrufe, die gezeigte Rufnummer und die Klingelzeit ändern. Felder mit **Keine Änderung** bleiben, wie sie sind. Passt die Änderung zu einer Nebenstelle nicht, nennt NeoPBX sie und ändert keine.
+
+![Zwei ausgewählte Nebenstellen und die Seitenleiste, die beide zusammen ändert](shot:change-extensions-de)
+
 ## Eine freie Nummer finden {#find-a-free-number}
 
 Öffne unter **Nebenstellen** das Menü **Mehr** und wähle **Nummernplan**. Dort siehst du freie Bereiche, vergebene Nummern und Nummern, die für Notrufe freigehalten werden. Der angezeigte Standardbereich reicht von 100 bis 999. Hat die Abteilung einen eigenen Bereich, siehst du diesen. Nebenstellen, Gruppen, Warteschlangen und andere Ziele mit Nummer teilen sich denselben internen Nummernraum.

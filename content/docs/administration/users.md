@@ -18,6 +18,20 @@ A password link works once and expires after 72 hours. If [mail is set up](/docs
 
 For accounts that sign in through an [identity provider or directory](/docs/administration/identity), see **Signs in with** in the account details. Change their passwords at the provider or in the directory.
 
+## Import and export accounts
+
+In **People**, open **More** and choose **Import CSV…**. The first row names the columns: `username`, `email`, `first_name`, `last_name`, `department` and `role`. A user export from 3CX works too. Import the people first, then [the extensions from the same file](/docs/phone-system/extensions#import-extensions-from-a-csv-file), and each extension finds its person by email address.
+
+Everyone gets a password link. NeoPBX sends it by mail when mail is set up. The console shows the other links once after the import. You can only give roles below your own, and an import never gives a system role.
+
+**Export CSV** saves the people of the current search and department in the same columns.
+
+## Change several people at once
+
+Select people in the list and choose **Change…** to disable or enable them, or to put them into a department with a role. Select **Take them out of their other departments** to move them. If one person can't take the change, NeoPBX changes nobody. Your own account and accounts with a system role can't be selected.
+
+![Two people selected and the sheet that changes them together](shot:change-people)
+
 ## Change access
 
 In an account's details, use **Add to department** or the department row's **Change role…** action. Only an owner can grant or remove a **System role**. The account's [panel access](/docs/administration/roles#panel-access) can narrow what its roles allow.

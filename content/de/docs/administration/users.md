@@ -16,6 +16,20 @@ Ein Passwortlink funktioniert einmal und läuft nach 72 Stunden ab. Wenn der [Ma
 
 Bei Konten, die sich über einen [Identitätsanbieter oder Verzeichnisdienst](/docs/administration/identity) anmelden, siehst du die Methode in den Kontodetails unter **Meldet sich an mit**. Ändere das Passwort beim Anbieter oder im Verzeichnisdienst.
 
+## Konten importieren und exportieren {#import-and-export-accounts}
+
+Öffne in **Personen** das Menü **Mehr** und wähle **CSV importieren…**. Die erste Zeile nennt die Spalten: `username`, `email`, `first_name`, `last_name`, `department` und `role`. Ein Benutzer-Export aus 3CX geht auch. Importiere zuerst die Personen und dann [die Nebenstellen aus derselben Datei](/docs/phone-system/extensions#import-extensions-from-a-csv-file). Jede Nebenstelle findet ihre Person dann über die E-Mail-Adresse.
+
+Alle bekommen einen Passwortlink. NeoPBX verschickt ihn per Mail, wenn der Mailversand eingerichtet ist. Die übrigen Links zeigt die Konsole nach dem Import einmal an. Du kannst nur Rollen unter deiner eigenen vergeben, und ein Import vergibt nie eine Systemrolle.
+
+**Als CSV exportieren** speichert die Personen der aktuellen Suche und Abteilung in denselben Spalten.
+
+## Mehrere Personen auf einmal ändern {#change-several-people-at-once}
+
+Wähle Personen in der Liste aus und dann **Ändern…**, um sie zu deaktivieren oder zu aktivieren oder sie mit einer Rolle in eine Abteilung zu setzen. Mit **Aus ihren anderen Abteilungen nehmen** ziehen sie um. Passt die Änderung zu einer Person nicht, ändert NeoPBX niemanden. Dein eigenes Konto und Konten mit Systemrolle lassen sich nicht auswählen.
+
+![Zwei ausgewählte Personen und die Seitenleiste, die beide zusammen ändert](shot:change-people-de)
+
 ## Zugriff ändern {#change-access}
 
 Wähle in den Kontodetails **Zu Abteilung hinzufügen** oder in der Zeile einer Abteilung **Rolle ändern…**. Nur ein Inhaber darf eine **Systemrolle** vergeben oder entziehen. Der [Panelzugriff](/docs/administration/roles#panel-access) des Kontos kann die Rechte seiner Rollen einschränken.
