@@ -13,7 +13,13 @@ Open **My status** to tell colleagues whether you're available, away or in do no
 
 On **My status**, open the settings for the status you want to change. You can set the ring time, allow another call while you're talking, ring your mobile alongside other devices, and control ring group calls or queue logins. Do not disturb sends calls straight to the no-answer rule.
 
-**Notify the apps of incoming calls** decides whether a call wakes your phone app or reaches a browser without an open phone tab. When it is off, that holds for calls to you, to a ring group and to a queue. Devices that are connected ring as before. If the emergency service may be calling back after an emergency call, NeoPBX notifies the apps whatever your status says.
+**Notify the apps of incoming calls** decides whether a call wakes your phone app or reaches a browser without an open phone tab. When it is off, that holds for calls to you, to a ring group and to a queue. Devices that are connected ring as before.
+
+## After an emergency call
+
+The emergency service may call back. For an hour after an emergency call, calls from outside to the caller's department ring every device of the person they are for: desk phones, the phone app and browsers. That also holds in do not disturb, in a status that rings no device and for members of a ring group. If nobody answers, the no-answer rule applies as usual.
+
+NeoPBX can't tell the emergency service from other callers. So for that hour, **every** outside call to the department rings through do not disturb. If the emergency call showed the server's emergency number or the main number of a trunk, this applies to everyone. Calls from colleagues still follow your status. A queue doesn't ring agents who are logged out, and do not disturb logs you out by default. Don't let the number shown for emergency calls lead only to a queue.
 
 ## Set forwarding and exceptions
 

@@ -1181,7 +1181,8 @@
 	],
 	"phone-system/statuses": [
 		"decide-what-rings",
-		"set-forwarding-and-exceptions"
+		"set-forwarding-and-exceptions",
+		"after-an-emergency-call"
 	],
 	"phone-system/supervision": [
 		"assign-a-queue-supervisor",

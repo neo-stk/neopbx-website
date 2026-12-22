@@ -12,7 +12,13 @@ Unter **Mein Status** zeigst du anderen, ob du erreichbar, abwesend oder auf „
 
 Öffne unter **Mein Status** die Einstellungen des Status, den du ändern möchtest. Du kannst die Klingeldauer festlegen, Anklopfen zulassen, dein Mobiltelefon zusätzlich klingeln lassen und Anrufe aus Ringgruppen oder die Anmeldung in Warteschlangen steuern. Bei „Bitte nicht stören“ greift sofort die Regel für unbeantwortete Anrufe.
 
-**Die Apps über eingehende Anrufe benachrichtigen** legt fest, ob ein Anruf deine Telefon-App weckt oder einen Browser ohne offenen Telefon-Tab erreicht. Ist das aus, gilt es für Anrufe an dich, an eine Ringgruppe und an eine Warteschlange. Verbundene Geräte klingeln wie bisher. Könnte nach einem Notruf die Leitstelle zurückrufen, benachrichtigt NeoPBX die Apps unabhängig von deinem Status.
+**Die Apps über eingehende Anrufe benachrichtigen** legt fest, ob ein Anruf deine Telefon-App weckt oder einen Browser ohne offenen Telefon-Tab erreicht. Ist das aus, gilt es für Anrufe an dich, an eine Ringgruppe und an eine Warteschlange. Verbundene Geräte klingeln wie bisher.
+
+## Nach einem Notruf {#after-an-emergency-call}
+
+Die Leitstelle kann zurückrufen. Bis eine Stunde nach einem Notruf klingelt deshalb bei Anrufen von außen an die Abteilung des Anrufers jedes Gerät der angerufenen Person: Tischtelefon, Telefon-App und Browser. Das gilt auch bei „Bitte nicht stören“, in einem Status, der kein Gerät klingeln lässt, und für Mitglieder einer Ringgruppe. Nimmt niemand ab, greift wie sonst die Regel für unbeantwortete Anrufe.
+
+NeoPBX kann die Leitstelle nicht von anderen Anrufern unterscheiden. In dieser Stunde klingelt also **jeder** Anruf von außen an die Abteilung trotz „Bitte nicht stören“. Hat der Notruf die Notruf-Rufnummer des Servers oder die Hauptnummer eines Trunks gezeigt, gilt das für alle. Anrufe von Kollegen richten sich weiter nach deinem Status. Eine Warteschlange lässt es bei abgemeldeten Agenten nicht klingeln, und „Bitte nicht stören“ meldet dich normalerweise ab. Lass die bei Notrufen gezeigte Nummer deshalb nicht nur in eine Warteschlange führen.
 
 ## Weiterleitungen und Ausnahmen festlegen {#set-forwarding-and-exceptions}
 
