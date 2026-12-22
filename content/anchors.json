@@ -1049,6 +1049,10 @@
 		"run-the-conference",
 		"permissions-and-command-line"
 	],
+	"phone-system/countries": [
+		"emergency-numbers-and-their-sources",
+		"what-is-different-in-a-country"
+	],
 	"phone-system/discord": [
 		"what-you-need",
 		"set-up-the-bot",

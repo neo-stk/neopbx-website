@@ -4,7 +4,7 @@ description: Richte Notruf-Trunk und Notruf-Rufnummer ein und prüfe den Notrufw
 order: 5
 ---
 
-Wenn unter **Einstellungen** → **Telefonie** Deutschland ausgewählt ist, erkennt NeoPBX 110 und 112 auch mit vorangestellter Amtsnull. Es sendet die Notrufnummer selbst. Notrufe umgehen die üblichen ausgehenden Regeln, Sperrlisten, abgelehnten Bereiche, Anrufgrenzen, Registrierungsprüfungen und Anrufbeschränkungen der Nebenstelle.
+Wenn unter **Einstellungen** → **Telefonie** Deutschland ausgewählt ist, erkennt NeoPBX 110 und 112 auch mit vorangestellter Amtsnull. Es sendet die Notrufnummer selbst. Unter [Länder](/docs/phone-system/countries) stehen die Notrufnummern aller anderen Länder, in denen ein Server stehen kann. Notrufe umgehen die üblichen ausgehenden Regeln, Sperrlisten, abgelehnten Bereiche, Anrufgrenzen, Registrierungsprüfungen und Anrufbeschränkungen der Nebenstelle.
 
 ## Den Notrufweg einrichten {#set-the-emergency-route}
 

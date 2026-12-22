@@ -5,7 +5,7 @@ order: 5
 icon: warning
 ---
 
-With Germany selected under **Settings** → **Calling**, NeoPBX recognises 110 and 112, including the forms with an outside-line zero. It sends the emergency number itself. Emergency calls bypass ordinary outbound rules, block lists, refused ranges, call limits, registration checks and extension call restrictions.
+With Germany selected under **Settings** → **Calling**, NeoPBX recognises 110 and 112, including the forms with an outside-line zero. It sends the emergency number itself. [Countries](/docs/phone-system/countries) lists the emergency numbers of every other country a server can be in. Emergency calls bypass ordinary outbound rules, block lists, refused ranges, call limits, registration checks and extension call restrictions.
 
 ## Set the emergency route
 
