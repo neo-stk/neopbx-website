@@ -6,7 +6,7 @@ order: 3
 
 Die Faxeinstellungen stehen in der Konsole unter **Einstellungen**, **Mail und Fax**, oder in `neopbx fax settings` und `neopbx fax settings-set`. Ändern braucht `server.config`.
 
-Oben steht, was Admins ändern: **Neue Nummern nehmen Faxe an**, **Weiterleiten per Mail**, **Faxe aufbewahren, Tage** und **Text des Deckblatts**. **Fax per Mail** und **Erweitert** sind zugeklappt; der Kopf von **Erweitert** nennt jede Einstellung darin, die nicht auf ihrem Standard steht.
+Oben steht, was Admins ändern: **Neue Nummern nehmen Faxe an**, **Weiterleiten per Mail**, **Faxe aufbewahren, Tage**, **Text des Deckblatts** und das [Archiv](#copy-faxes-to-a-backup-target). **Fax per Mail** und **Erweitert** sind zugeklappt; der Kopf von **Erweitert** nennt jede Einstellung darin, die nicht auf ihrem Standard steht.
 
 ![Die Faxeinstellungen](shot:docs-fax-settings-de)
 
@@ -55,6 +55,24 @@ neopbx fax settings-set --forward domains --forward-domains fernhill.example
 ```
 
 Ein Fax über etwa 10 MB geht nicht per Mail. Ein Admin, der als eine andere Person angemeldet ist, kann nicht in ihrem Namen weiterleiten.
+
+## Faxe auf ein Sicherungsziel kopieren {#copy-faxes-to-a-backup-target}
+
+NeoPBX kann das PDF jedes empfangenen und gesendeten Faxes in einen Ordner, auf einen SFTP-Server oder in einen S3-Speicher kopieren. Lege zuerst unter [Sicherung](/docs/server/backup) ein Ziel an.
+
+1. Öffne **Einstellungen**, **Mail und Fax**. Wähle unter **Archiv** bei **Archivieren nach** das Ziel.
+2. Lege **Archivieren nach (Tagen)** fest. Bei 0 wird jedes Fax innerhalb einer Stunde kopiert.
+3. Entscheide, ob du **Kopien behalten, wenn Faxe zu alt werden** aktivierst. Ist die Option aus, wird eine Kopie mit ihrem Fax gelöscht, sobald **Faxe aufbewahren, Tage** abgelaufen ist. Ist sie an, bleibt die Kopie, und ein Fax wartet auf dem Server, bis es seine Kopie hat. Löscht jemand ein Fax, wird die Kopie immer mit gelöscht.
+
+![Das Faxarchiv in der Konsole](shot:fax-archive-de)
+
+Die Kopien sind einfache PDF-Dateien. Gib deshalb nur Personen Zugriff auf das Ziel, die alle Faxe lesen dürfen. Bei mehreren Firmen auf einem Server gehen die Faxe aller Firmen auf das eine Ziel. Kopien bleiben auf einem Ziel, das du löschst. Die Namen nennen Zeit, Richtung und Faxpostfach, nicht die Nummern. Die Faxe bleiben auf dem Server. Ein gescheitertes Fax wird nicht kopiert. Schlägt eine Kopie fehl, versucht NeoPBX es jede Stunde erneut. Den Fehler zeigen die Admin-Startseite und diese Seite.
+
+Das Archiv ändern braucht `server.config`; das Ziel zu wählen braucht außerdem `backup.view`. Mit der Kommandozeile, `3` ist hier die ID des Ziels:
+
+```bash
+neopbx fax settings-set --archive-target-id 3 --archive-after-days 7 --archive-keep true
+```
 
 ## Grenzen {#limits}
 
