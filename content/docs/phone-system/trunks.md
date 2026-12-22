@@ -37,6 +37,8 @@ Put all of these lines into one outgoing rule. A call then goes out over the lin
 
 Some providers take one registration for all numbers of a block, as RFC 6140 describes. For Telekom DeutschlandLAN, choose the variant **All numbers in one registration**. For a line you set up yourself, turn on **Register all numbers at once** when the provider asks for RFC 6140 or a `bnc` parameter. Leave it off otherwise, because other providers refuse such a registration.
 
+Telekom lines you already have keep registering one number until you turn on **Register all numbers at once** on the line's page.
+
 ## Set up a generic trunk
 
 Choose **My provider is not listed** if your product or variant has no template. Ask the provider for the registrar or peer address, transport, login and any outbound proxy. Use separate username and authentication fields if the provider supplies both. Enter the provider's requirements for caller ID, number formats, DTMF and codecs. Check where the provider sends the called number so NeoPBX can match it to an inbound number.

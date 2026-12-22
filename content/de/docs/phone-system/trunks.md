@@ -36,6 +36,8 @@ Nimm alle diese Leitungen in eine Regel für ausgehende Anrufe auf. Ein Anruf ge
 
 Manche Anbieter nehmen eine einzige Registrierung für alle Rufnummern eines Blocks an, wie RFC 6140 es beschreibt. Wähle für Telekom DeutschlandLAN die Variante **Alle Rufnummern in einer Registrierung**. Bei einer Leitung, die du selbst einrichtest, schalte **Alle Rufnummern auf einmal registrieren** ein, wenn der Anbieter RFC 6140 oder den Parameter `bnc` verlangt. Lass es sonst aus, denn andere Anbieter lehnen eine solche Registrierung ab.
 
+Telekom-Leitungen, die du schon hast, registrieren weiter eine Rufnummer, bis du auf der Seite der Leitung **Alle Rufnummern auf einmal registrieren** einschaltest.
+
 ## Einen allgemeinen Trunk einrichten {#set-up-a-generic-trunk}
 
 Wähle **Mein Anbieter ist nicht dabei**, wenn es für dein Produkt oder deine Variante keine Vorlage gibt. Frage den Anbieter nach Registrar oder Gegenstelle, Transport, Anmeldedaten und einem eventuellen ausgehenden Proxy. Verwende getrennte Felder für Benutzername und Authentifizierung, wenn der Anbieter beide Werte vorgibt. Übernimm die Vorgaben für Rufnummernanzeige, Nummernformate, DTMF und Codecs. Kläre, wo der Anbieter die gewählte Nummer übermittelt, damit NeoPBX sie einer eingehenden Rufnummer zuordnen kann.
