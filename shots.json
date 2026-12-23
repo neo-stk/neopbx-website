@@ -827,6 +827,26 @@
       ]
     },
     {
+      "name": "prompt-set",
+      "path": "/admin/incoming-calls/announcements",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": ".prompt-sets tbody tr:nth-child(2)"
+        },
+        {
+          "waitFor": ".prompt-set-page tbody tr"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
       "name": "forwarding-office-hours",
       "path": "/phone/status",
       "viewport": {
