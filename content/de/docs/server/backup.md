@@ -10,9 +10,18 @@ order: 8
 
 ## Sicherungen erstellen und planen {#make-and-schedule-backups}
 
-Wähle **Jetzt sichern**. Vergib einen Namen und für eine Sicherung mit Schlüsseln eine Passphrase mit mindestens 12 Zeichen. Bewahre die Passphrase getrennt auf. Lege unter **Zeitplan** fest, wann NeoPBX sichert und wie viele geplante Sicherungen es behält oder wann sie ablaufen. Ist der Server aus, entfällt der geplante Lauf. Die Aufbewahrungsregeln geplanter Sicherungen lassen manuelle Sicherungen und Sicherheitskopien bestehen.
+Wähle **Jetzt sichern**. Vergib einen Namen und für eine Sicherung mit Schlüsseln eine Passphrase mit mindestens 12 Zeichen. Bewahre die Passphrase getrennt auf. Lege unter **Zeitplan** fest, wann NeoPBX sichert und wie viele geplante Sicherungen es behält oder wann sie ablaufen. Ist der Server aus, entfällt der geplante Lauf. Die Aufbewahrungsregeln geplanter Sicherungen lassen manuelle Sicherungen und Sicherheitskopien bestehen. Reichen die geplanten Sicherungen durch eine Änderung weniger weit zurück, etwa bei stündlich statt täglich und gleicher Anzahl, fragt NeoPBX nach deinem Passwort. Ein API-Token kann das nicht ändern.
 
-Unter **Ziele** fügst du einen beschreibbaren Serverordner, ein SFTP-Ziel oder S3-kompatiblen Speicher hinzu. Prüfe bei SFTP den angezeigten Hostschlüssel, bevor du ihm vertraust. Bewahre eine Kopie außerhalb des Servers auf, wenn du nach einem Verlust des Servers wiederherstellen willst.
+Unter **Ziele** fügst du einen beschreibbaren Serverordner, ein SFTP-Ziel oder S3-kompatiblen Speicher hinzu. Prüfe bei SFTP den angezeigten Hostschlüssel, bevor du ihm vertraust. Bewahre eine Kopie außerhalb des Servers auf, wenn du nach einem Verlust des Servers wiederherstellen willst. Bei S3-Speicher braucht der Zugriffsschlüssel neben Lesen, Schreiben und Löschen auch das Recht, den Bucket aufzulisten (`s3:ListBucket`).
+
+### Wenn auf einem Ziel die Kopien fehlen {#when-a-target-doesnt-hold-its-copies}
+
+Auch die Archive von Aufzeichnungen, Voicemail, Faxen und Chats schreiben auf diese Ziele. Bevor NeoPBX dort eine Datei anlegt oder entfernt, prüft es, ob die früheren Kopien da sind. Fehlen sie, schreibt es nichts, zählt keine Kopie als entfernt und sagt es dir auf der Admin-Startseite. Es sieht jede Stunde wieder nach.
+
+- **Ein Sicherungsziel ist nicht da**: Der Ordner fehlt oder ist leer, etwa weil ein Netzlaufwerk nicht eingebunden ist, oder ein Bucket ist leer. Hol das Laufwerk zurück.
+- **Ein Ziel zeigt auf einen Ort ohne seine Kopien**: Du hast Server, Konto, Ordner oder Bucket des Ziels geändert, und die Kopien liegen noch am alten Ort. Die Admin-Startseite nennt beide. Verschiebe die Kopien an den neuen Ort oder stelle das Ziel zurück. Am alten Ort löscht NeoPBX in der Zwischenzeit nichts; wartende Löschungen laufen, sobald die Kopien wieder gefunden sind.
+
+Willst du für das Archiv einen neuen Server nutzen und die alten Kopien liegen lassen, lege ihn als eigenes Ziel an und wähle dieses Ziel für das Archiv. Sind die Kopien verloren oder soll der Ordner leer beginnen, lege in dem Ordner, den die Admin-Startseite zeigt, eine leere Datei namens `.neopbx-files` an.
 
 ## Eine Sicherung wiederherstellen {#restore-a-backup}
 
