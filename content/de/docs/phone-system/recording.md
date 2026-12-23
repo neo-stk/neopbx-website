@@ -14,7 +14,7 @@ Mit Aufzeichnungsregeln zeichnest du Gespräche automatisch auf oder lässt die 
 2. Stelle **Aufzeichnung** auf **Immer**, **Auf Wunsch** oder **Nie**. Sollen Anrufer eine Ansage hören, wähle unter **Vor der Aufzeichnung** die Option **Hinweis** oder **Hinweis mit Widerspruch**. Lege im zweiten Fall die **Taste zum Widersprechen** fest.
 3. Lege die Aufbewahrung fest. Entscheide, ob **Die Beteiligten dürfen sie anhalten und beenden** gelten soll. Wähle **Regel speichern**.
 
-Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Trunks, einer Abteilung oder des Servers. Für Notrufe brauchst du eine eigene Regel. Bewahrt eine Regel länger auf als die Einstellung des Servers, kann nur eine angemeldete Person sie löschen, ausschalten, auf etwas anderes anwenden oder ihre Tage verringern, und sie bestätigt dafür ihr Passwort. Ein API-Token kann das nicht. Vorhandene Aufzeichnungen behalten ihre Frist. Widerspricht ein Anrufer, kann das Gespräch ohne automatische Aufzeichnung weitergehen. Beim Anhalten endet die aktuelle WAV-Datei. Beim Fortsetzen beginnt eine neue.
+Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Trunks, einer Abteilung oder des Servers. Für Notrufe brauchst du eine eigene Regel. Wird durch eine Änderung der Regeln irgendein Gespräch kürzer aufbewahrt als vorher, muss eine angemeldete Person sie machen und dafür ihr Passwort bestätigen. Ein API-Token kann das nicht. Das gilt für weniger Tage in einer Regel, für eine Regel, die du löschst, verschiebst, ein- oder ausschaltest, und für eine neue Regel, die einer länger aufbewahrenden Gespräche abnimmt, etwa eine für eine Abteilung ohne eigene Tage. Vorhandene Aufzeichnungen behalten ihre Frist. Widerspricht ein Anrufer, kann das Gespräch ohne automatische Aufzeichnung weitergehen. Was angehalten ist, ist in der Datei still. Was du beendest oder anhältst, bleibt auch nach einem Neustart des Servers so, und wer widersprochen hat, wird nicht noch einmal gefragt.
 
 ## Aufzeichnungen abspielen und aufbewahren {#play-and-keep-recordings}
 
@@ -41,6 +41,12 @@ Liegen die Kopien nicht auf dem Ziel des Archivs, etwa weil sein Laufwerk nicht 
 Liegen die Aufzeichnungen auf einem eigenen Laufwerk und ist es nicht eingehängt, meldet die Admin-Startseite **Die Dateien der Gesprächsaufzeichnungen fehlen**. NeoPBX löscht dann keine Aufzeichnung, weder wegen ihres Alters noch wenn du eine löschst: Die verschwindet, sobald das Laufwerk wieder da ist. Damit der Server beides unterscheiden kann, liegt im Ordner `recordings` des Medienordners eine Datei namens `.neopbx-files`. Lass sie dort.
 
 Sind die Dateien verloren, etwa nachdem du eine Sicherung ohne die Aufzeichnungen wiederhergestellt hast, lege in diesem Ordner eine leere Datei namens `.neopbx-files` an. Danach werden Aufzeichnungen wieder zu ihrer Zeit gelöscht.
+
+Neue Aufzeichnungen, die entstehen, während das Laufwerk fehlt, warten auf dem Speicher des Servers. Du kannst sie wie immer abspielen, die Admin-Startseite nennt ihre Anzahl, und der Server verschiebt sie innerhalb einer Minute, sobald das Laufwerk wieder da ist. Lässt sich eine nicht verschieben, bleibt sie liegen, und die Admin-Startseite sagt, warum. Der freie Speicherplatz, den du als Reserve eingestellt hast, gilt so lange für den Speicher des Servers: Wird er knapp, beginnen keine neuen Aufzeichnungen.
+
+### Nach dem Update von einer früheren Version {#after-an-update-from-an-earlier-version}
+
+Frühere Versionen gaben einer Aufzeichnung kein Löschdatum, wenn der Server während des Gesprächs beendet wurde. Nach dem Update bekommt jede davon das Datum, das ihre Regel oder die Einstellung bei der Aufnahme vorgab, aber frühestens eine Woche nach dem Update. Willst du eine behalten, lade sie in dieser Woche herunter. Aufzeichnungen aus der Zeit, in der du sie für immer behalten hast, bleiben.
 
 ## Eine Mail bei neuen Aufzeichnungen bekommen {#get-a-mail-about-new-recordings}
 
