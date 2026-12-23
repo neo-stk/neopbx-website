@@ -13,6 +13,8 @@ The desktop app runs the web caller in its own window on Linux, macOS or Windows
 2. On first start, enter the console address, for example https://pbx.example.com. The app opens the web caller. Sign in and allow microphone access.
 3. Open **Settings…** in the tray menu to choose whether the app starts at sign-in, opens phone links or launches a web page when a call rings.
 
+If the app does not connect because of the server's certificate, it says why: the certificate has expired or is not valid yet, it belongs to another server, or this computer does not trust the authority that issued it. The app trusts what the computer trusts, so an organisation's own authority works once it is installed in the system's certificate store. See [Certificates](/docs/server/certificates).
+
 You need an extension and a working web caller to place or receive calls. Closing the window keeps the app in the tray. Choose **Quit** to stop it. A phone link fills the dial field. Press Enter to dial. The shortcut Ctrl+Shift+D, or Command+Shift+D on macOS, dials the selected number on Linux or the copied number on Windows and macOS.
 
 ## Print to fax

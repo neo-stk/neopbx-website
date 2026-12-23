@@ -13,6 +13,8 @@ Die Browser-Erweiterung macht Rufnummern auf freigegebenen Webseiten zu Links. K
 3. Melde dich mit einem Konto an, das eine Nebenstelle hat. Gib den **Code** ein und wähle **Weiter**. Kontrolliere Browser und Absenderadresse und wähle **Erlauben**. Die Kopplungsanfrage gilt zehn Minuten.
 4. Schalte in der Erweiterung eine Webseite frei und erlaube den Zugriff im Browser. Dort kannst du auf eine verlinkte Rufnummer klicken oder eine Nummer markieren und über das Kontextmenü der Erweiterung anrufen. In der Erweiterung findest du auch ein Wählfeld und die letzten Anrufe.
 
+Die Erweiterung erkennt Nummern in internationaler Schreibweise und in der nationalen Schreibweise des Landes, in dem dein Server steht. In Ländern ohne Vorwahl-Null wie Italien und Luxemburg verlinkt sie Nummern wie 06 1234 5678 oder 333 123 4567 von selbst. Was auch etwas anderes sein könnte, wird nur nach einem Wort wie „Tel.“ zum Link. Notrufnummern und Hilfetelefone in dieser Schreibweise bleiben Text.
+
 Die Erweiterung ruft über deine Nebenstelle nach deren ausgehenden Regeln an. Nach der Kopplung kann sie Anrufe starten und deine letzten Anrufe anzeigen. Unter **Gekoppelte Browser** löst du die Kopplung mit **Zugriff beenden…**. Das geht auch in der Erweiterung. Die Kopplung selbst findet im Browser statt.
 
 ## Per Kommandozeile anrufen {#dial-from-the-command-line}

@@ -12,6 +12,8 @@ Die Desktop-App öffnet das Web-Telefon in einem eigenen Fenster unter Linux, ma
 2. Gib beim ersten Start die Adresse der Konsole ein, etwa https://pbx.example.com. Die App öffnet das Web-Telefon. Melde dich an und erlaube den Mikrofonzugriff.
 3. Öffne im Menü im Infobereich **Einstellungen…**. Lege fest, ob die App mit der Anmeldung startet, Telefonlinks öffnet oder beim Klingeln eine Webseite aufruft.
 
+Verbindet sich die App wegen des Zertifikats nicht, nennt sie den Grund: Es ist abgelaufen oder gilt noch nicht, es gehört zu einem anderen Server, oder dieser Computer vertraut der ausstellenden Stelle nicht. Die App vertraut dem, was der Computer vertraut. Eine eigene Zertifizierungsstelle funktioniert also, sobald sie im Zertifikatsspeicher des Systems installiert ist. Siehe [Zertifikate](/docs/server/certificates).
+
 Zum Telefonieren brauchst du eine Nebenstelle und ein eingerichtetes Web-Telefon. Wenn du das Fenster schließt, bleibt die App im Infobereich. Im Menü beendest du sie mit **Beenden**. Ein Telefonlink übernimmt die Nummer ins Wählfeld. Mit Enter rufst du an. Strg+Umschalt+D bzw. auf macOS Befehl+Umschalt+D wählt unter Linux die markierte Nummer und unter Windows oder macOS die zuvor kopierte Nummer.
 
 ## Als Fax drucken {#print-to-fax}
