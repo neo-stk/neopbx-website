@@ -42,7 +42,7 @@ A copy of a whole server, such as a cloned machine for tests, has the same id as
 
 The server you chose removes old backups again, also those the other one made. The other one removes nothing there until you say the same on it.
 
-After you moved to a new machine with a backup, or a standby server took over, do step 2 once on the new server. A restore on the same machine needs nothing. When you clone a running machine, change the clone's targets before you use it: if you start it less than an hour after you made it, it can take up to an hour until the two notice each other.
+After you moved to a new machine with a backup, or a standby server took over, do step 2 once on the new server. The same goes for a machine you set back to an earlier snapshot. A restore on the same machine needs nothing. When you clone a running machine, change the clone's targets before you use it: if you start it less than an hour after you made it, it can take up to an hour until the two notice each other.
 
 ## Restore a backup
 

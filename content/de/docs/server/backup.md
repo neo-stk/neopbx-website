@@ -39,7 +39,7 @@ Die Kopie eines ganzen Servers, etwa ein geklonter Rechner zum Testen, hat diese
 
 Der gewählte Server entfernt wieder alte Sicherungen, auch die des anderen. Der andere entfernt dort nichts, bis du auf ihm dasselbe sagst.
 
-Bist du mit einer Sicherung auf einen neuen Rechner umgezogen oder hat ein Standby-Server übernommen, mach Schritt 2 einmal auf dem neuen Server. Nach einer Wiederherstellung auf demselben Rechner ist nichts zu tun. Klonst du einen laufenden Rechner, ändere die Ziele des Klons, bevor du ihn nutzt: Startest du ihn weniger als eine Stunde nach dem Klonen, kann es bis zu einer Stunde dauern, bis sich die beiden bemerken.
+Bist du mit einer Sicherung auf einen neuen Rechner umgezogen oder hat ein Standby-Server übernommen, mach Schritt 2 einmal auf dem neuen Server. Das gilt auch für einen Rechner, den du auf einen früheren Snapshot zurückgesetzt hast. Nach einer Wiederherstellung auf demselben Rechner ist nichts zu tun. Klonst du einen laufenden Rechner, ändere die Ziele des Klons, bevor du ihn nutzt: Startest du ihn weniger als eine Stunde nach dem Klonen, kann es bis zu einer Stunde dauern, bis sich die beiden bemerken.
 
 ## Eine Sicherung wiederherstellen {#restore-a-backup}
 
