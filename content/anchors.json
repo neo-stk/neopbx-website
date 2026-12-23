@@ -1209,7 +1209,8 @@
 		"permissions-and-command-line",
 		"get-a-mail-about-new-recordings",
 		"turn-recordings-into-text",
-		"see-the-mood-of-a-call"
+		"see-the-mood-of-a-call",
+		"in-the-apps"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",

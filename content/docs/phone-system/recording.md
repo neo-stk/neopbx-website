@@ -21,6 +21,12 @@ A rule for a specific extension takes precedence over one for a queue, trunk, de
 
 Open **Recordings** and select a call to play or download its audio. To act on several, tick them: **Download** puts them into one ZIP file (up to about 2 GB) and **Delete…** deletes them after asking. With every row of a page ticked, **Delete all matching…** deletes everything your search and filters match. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days. Deleting a recording deletes its copy in the archive too; if the copy can't be removed, the recording stays and NeoPBX says so. If storage is full or below its free-space reserve, new recordings stop.
 
+### In the apps {#in-the-apps}
+
+In the phone app and the desktop app, open **Recent** and choose **Recordings**. The row is there once there is a recording you may hear: of a call of yours, or of your department if you have that right. Select a recording to play it. **Delete** shows only if you may delete recordings in that department. If the server could not delete a recording, it stays in the list with the reason. The app plays recordings from memory and saves no audio on the device.
+
+![The list of recordings in the desktop app with the player open, in light and dark](https://img.rath.li/neo-stk/neopbx/pr-2809/recordings-6952e2d1.png "852x720")
+
 ## Get a mail about new recordings
 
 Open **Admin**, **People**, edit the extension and turn on **Mail about new recordings**. Its person then gets a mail about each new recording of their calls, with who talked, when and for how long. The link leads to the recording in the console, after the sign-in. The mail never carries the audio. It needs [mail](/docs/server/mail) to be set up, and is off by default.
