@@ -25,7 +25,7 @@ Wähle **OAuth 2**, wenn der Anbieter statt eines festen Schlüssels eine Anmeld
 ![Das Formular eines Lookup-Anbieters mit OAuth 2, Redirect-URI und Client-ID](shot:lookup-oauth)
 
 1. Wähle unter **Wer sich anmeldet** die Option **Du, im Browser**, wenn beim Anbieter eine Person zustimmen muss. Wähle **Der Server selbst**, wenn er Clients für Server vergibt (Client Credentials).
-2. Für die Anmeldung im Browser trägst du die Redirect-URI aus dem Formular beim Anbieter ein.
+2. Für die Anmeldung im Browser trägst du die Redirect-URI aus dem Formular beim Anbieter ein. Jeder Anbieter hat seine eigene.
 3. Übernimm Client-ID, Client-Secret, Endpunkte und Scopes vom Anbieter in das Formular und speichere.
 4. Wähle in der Zeile des Anbieters **Anmelden** und stimme beim Anbieter zu. Danach landest du wieder auf dieser Seite.
 
@@ -33,17 +33,25 @@ NeoPBX verlängert die Anmeldung selbst, bevor sie abläuft. Client-Secret und T
 
 Hat die Konsole in den Einstellungen eine eigene Adresse, klappt die Anmeldung nur von dort. Hast du sie unter einer anderen Adresse geöffnet, nennt dir die Seite die richtige.
 
+Für NeoPBX zählt eine Anmeldung nur, wenn die Antwort von dem Anbieter kommt, bei dem du sie begonnen hast. Nennt der Anbieter eine Issuer-URL, trage sie unter **Erweitert** als **Issuer-URL** ein. Eine Antwort mit einem anderen Issuer lehnt der Server dann ab.
+
 ## Wenn der Anbieter die Anmeldung ablehnt {#when-the-provider-refuses-the-sign-in}
 
 In der Zeile steht dann **Anmeldung abgelehnt** mit dem Grund, und die Startseite der Verwaltung führt den Anbieter unter den offenen Punkten auf. Anrufe laufen weiter wie bisher, nur ohne Namen von dort. Wähle in der Zeile **Anmelden**, um dich neu anzumelden.
 
-Mit **Abmelden** im Zeilenmenü vergisst NeoPBX die Anmeldung. Willst du den Zugriff ganz entziehen, entferne ihn auch beim Anbieter.
+## Abmelden {#sign-out}
+
+Mit **Abmelden** im Zeilenmenü vergisst NeoPBX die Anmeldung und bittet den Anbieter, sie zu beenden. Dasselbe passiert, wenn du den Anbieter löschst oder änderst, wie sich der Server dort anmeldet.
+
+Dafür braucht der Anbieter einen Widerrufs-Endpunkt (RFC 7009). Trage ihn unter **Erweitert** als **Widerrufs-Endpunkt** ein, auf demselben Host wie den Token-Endpunkt. Mit einer **Issuer-URL** findet NeoPBX ihn selbst, wenn der Anbieter ihn veröffentlicht. Gibt es keinen oder bestätigt der Anbieter das Ende nicht, sagt dir eine Meldung, dass du den Zugriff dort selbst entfernen musst. NeoPBX hat die Anmeldung in jedem Fall vergessen.
 
 ## Den Anbieter im Web-Telefon durchsuchen {#search-the-provider-in-the-web-caller}
 
 Wer die Berechtigungen `lookup.search` und `phonebook.view` hat, findet die Kontakte des Anbieters bei der Suche unter **Kontakte** und im Suchfeld oben. Dieselben beiden Berechtigungen brauchst du, um dort einen Kontakt anzulegen. Mehr dazu unter [Kontakte und Telefonbücher](/docs/web-caller/contacts).
 
 Der Anbieter sieht nur ein Konto, nämlich das, mit dem sich der Server anmeldet. Alle, die ihn durchsuchen dürfen, finden deshalb jeden Kontakt, den dieses Konto lesen kann, auch solche, die der Anbieter ihnen selbst nicht zeigen würde. Gib dem Server ein Konto, das nur sieht, was alle sehen dürfen. Du kannst einen Anbieter auch auf Abteilungen begrenzen. Im Mehrfirmenbetrieb gilt er nur für die Abteilungen, die du auswählst.
+
+Eine Person kann einen Anbieter 200-mal pro Stunde durchsuchen, höchstens 30-mal pro Minute. Danach sagt das Web-Telefon, wann es wieder geht. Die Zahl änderst du im Formular des Anbieters unter **Suchen pro Person und Stunde**, von 10 bis 5000, zum Beispiel wenn dein CRM weniger Anfragen erlaubt. Wer trotz der Grenze weitersucht, steht im Audit-Log. Die Namen von Anrufern zählen nicht mit und sind nie begrenzt.
 
 Manager, Gruppenadministratoren und Empfang haben beide Berechtigungen von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
 
