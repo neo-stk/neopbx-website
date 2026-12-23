@@ -32,9 +32,15 @@ Wird der Server beendet, bevor er gespeichert hat, wer in einer Aufzeichnung spr
 
 Eine Aufzeichnung wird zusammen mit ihrer Kopie im Archiv gelöscht. Lässt sich die Kopie auf dem Archivziel nicht entfernen, bleibt die Aufzeichnung und steht als **Nicht gelöscht** in der Liste. Der Server versucht es jede Stunde wieder, bis sie weg ist, und die Admin-Startseite zählt die wartenden. Mit dem Status **Nicht gelöscht** zeigst du nur sie an.
 
-Lässt sich die Kopie nie mehr entfernen, löscht jemand die Aufzeichnung noch einmal, der Aufzeichnungen auf dem ganzen Server löschen darf, normalerweise der Inhaber, und wählt **Löschen und Kopie liegen lassen**. Die Rückfrage nennt das Sicherungsziel und die Datei. Beides steht danach im Audit-Log, damit du später zeigen kannst, was wo liegen geblieben ist.
+Lässt sich die Kopie nie mehr entfernen, löscht jemand die Aufzeichnung noch einmal, der Aufzeichnungen auf dem ganzen Server löschen darf, normalerweise der Inhaber, und wählt **Löschen und Kopie liegen lassen**. Die Rückfrage nennt das Sicherungsziel und den Ort, an dem die Kopie liegt, auch wenn das Ziel inzwischen woandershin zeigt. Beides steht danach im Audit-Log, damit du später zeigen kannst, was wo liegen geblieben ist.
 
-Liegen die Kopien nicht auf dem Ziel des Archivs, etwa weil sein Laufwerk nicht da ist oder das Ziel jetzt auf einen anderen Server zeigt, löscht NeoPBX keine Kopie und schreibt keine neue. Siehe [Wenn auf einem Ziel die Kopien fehlen](/docs/server/backup#when-a-target-doesnt-hold-its-copies).
+Liegen die Kopien nicht auf dem Ziel des Archivs, etwa weil sein Laufwerk nicht da ist oder das Ziel jetzt auf einen anderen Server zeigt, löscht NeoPBX keine Kopie und schreibt keine neue. Siehe [Wenn auf einem Ziel die Kopien fehlen](/docs/server/backup#when-a-target-doesnt-hold-its-copies). Lassen sich nur einzelne Aufzeichnungen nicht archivieren, sagt die Admin-Startseite, wie viele es sind, wie alt die älteste ist und woran es liegt.
+
+### Wenn das Laufwerk mit den Aufzeichnungen fehlt {#when-the-drive-with-the-recordings-is-away}
+
+Liegen die Aufzeichnungen auf einem eigenen Laufwerk und ist es nicht eingehängt, meldet die Admin-Startseite **Die Dateien der Gesprächsaufzeichnungen fehlen**. NeoPBX löscht dann keine Aufzeichnung, weder wegen ihres Alters noch wenn du eine löschst: Die verschwindet, sobald das Laufwerk wieder da ist. Damit der Server beides unterscheiden kann, liegt im Ordner `recordings` des Medienordners eine Datei namens `.neopbx-files`. Lass sie dort.
+
+Sind die Dateien verloren, etwa nachdem du eine Sicherung ohne die Aufzeichnungen wiederhergestellt hast, lege in diesem Ordner eine leere Datei namens `.neopbx-files` an. Danach werden Aufzeichnungen wieder zu ihrer Zeit gelöscht.
 
 ## Eine Mail bei neuen Aufzeichnungen bekommen {#get-a-mail-about-new-recordings}
 
