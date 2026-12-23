@@ -21,6 +21,16 @@ In **Voicemail**, open **Messages** and select a row to play it. Playing marks i
 
 Callers hear the greeting and record after the tone. They can skip the greeting with the pound key or use the star key to reach the configured operator. A full mailbox stops accepting messages. If [mail](/docs/server/mail) is configured, **Mail about new messages** can send a link or the audio. Oversized attachments go as links.
 
+## Transcripts of messages
+
+![Voicemail transcripts in the settings of a mailbox](shot:voicemail-transcripts)
+
+When [transcripts](/docs/phone-system/recording) are set up on the server, new messages get one, and the mail about the message carries it. A mailbox can differ from the server: set **Voicemail transcripts** to **As on the server**, **On** or **Off** in the extension or in the **Settings** of the mailbox. A shared mailbox has its own setting there.
+
+You can turn transcripts off for your own mailbox yourself. Only an administrator can turn them on again. Turning them on also needs `server.config`. Transcripts you already have stay until their messages are deleted.
+
+A message from a help line never gets a transcript. After an emergency call from a department, the emergency service may call back, so for an hour no message from outside gets one there. The messages themselves arrive as usual.
+
 ## Change your status by phone
 
 Dial `*97` on your own phone and press 5. The menu says your status. Press 1 for available, 2 for away, 3 for do not disturb, 4 or 5 for your two own statuses. The next call follows the new status. The menu offers this only on your own phone, so nobody who knows your PIN can change your status from elsewhere.

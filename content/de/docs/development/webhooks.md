@@ -20,6 +20,12 @@ Prüfe am Empfänger die Signatur anhand der unveränderten Anfrage. Verarbeite 
 
 `recording.ready` meldet deinem System, dass eine Aufzeichnung abspielbar ist. Das Ereignis geht an die Webhooks der Abteilung, der die Aufzeichnung gehört, und an die des ganzen Servers. Es nennt die Aufzeichnung, den Anruf und die beiden Seiten, enthält aber nie den Ton oder einen Link darauf: Den Ton holst du mit einem API-Token über die [Aufzeichnungs-API](/docs/development/api-reference/recordings). Bei einem Anruf bei einem Hilfetelefon steht keine externe Nummer darin.
 
+## Die Stimmung eines Anrufs {#the-mood-of-a-call}
+
+Schalte in einem Webhook mit `call.record` die Option **Stimmung der Anrufe senden** ein. Das Ereignis eines aufgezeichneten Anrufs enthält dann `sentiment_score`, seine [Stimmung](/docs/phone-system/recording#see-the-mood-of-a-call) von 1 bis 5. Das sind personenbezogene Daten, die deinen Server verlassen. Deshalb ist es aus, bis du es einschaltest. Du musst die Aufzeichnungen der Abteilung des Webhooks sehen dürfen, bei einem Webhook für den ganzen Server die aller Abteilungen.
+
+Die Bewertung entsteht nach dem Anruf. Für diesen Webhook wartet das Ereignis darauf, höchstens 15 Minuten. Ein Anruf ohne Bewertung hat kein `sentiment_score`. Notrufe und Anrufe bei Hilfetelefonen haben nie eine.
+
 ## Fehlgeschlagene Zustellungen prüfen {#check-failed-deliveries}
 
 Im Zustellprotokoll siehst du den Status des Empfängers, die bisherigen Versuche und den nächsten Versuch. Nach zwölf fehlgeschlagenen Versuchen endet die automatische Zustellung. Du kannst sie von Hand erneut abschicken. Ereignisse können in anderer Reihenfolge eintreffen. Abgeschlossene Zustellungen bleiben 30 Tage im Protokoll. Eigene Header und gegenseitige TLS-Authentifizierung stehen nicht zur Verfügung.

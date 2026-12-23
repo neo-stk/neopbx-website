@@ -19,7 +19,7 @@ The widget follows the office hours you pick. Outside them, and while nobody is 
 
 ## Answer visitors
 
-A visitor's chat appears in **Chat** for the agents of the widget's destination, like an SMS conversation. Take it, answer it and mark it dealt with when you are done. **Live chat** lists the widget's visitors with the page they are on.
+A visitor's chat appears in **Chat** for the agents of the widget's destination, like an SMS conversation. Take it, answer it and mark it dealt with when you are done. **Live chat** lists the widget's visitors with the page they are on. If a visitor gave an email address that your [lookup provider](/docs/administration/lookup-providers#show-who-a-chat-visitor-is) knows, **About the visitor** shows the contact.
 
 ## Files from visitors
 

@@ -43,7 +43,9 @@
 		"sign-in-with-oauth-2",
 		"when-the-provider-refuses-the-sign-in",
 		"search-the-provider-in-the-web-caller",
-		"command-line"
+		"command-line",
+		"show-who-a-chat-visitor-is",
+		"send-the-mood-of-a-call-to-your-crm"
 	],
 	"administration/passkeys": [
 		"add-a-passkey",
@@ -1030,7 +1032,8 @@
 		"add-a-webhook",
 		"check-failed-deliveries",
 		"permissions-and-command-line",
-		"when-a-recording-is-ready"
+		"when-a-recording-is-ready",
+		"the-mood-of-a-call"
 	],
 	"getting-started/first-sign-in": [
 		"use-the-account-made-by-the-installer",
@@ -1258,7 +1261,8 @@
 		"change-your-status-by-phone",
 		"call-out-from-the-voicemail-menu",
 		"copy-messages-to-a-backup-target",
-		"delete-every-message"
+		"delete-every-message",
+		"transcripts-of-messages"
 	],
 	"project/follow-the-work": [
 		"where-the-work-happens",

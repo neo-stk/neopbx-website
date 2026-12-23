@@ -718,6 +718,52 @@
       ]
     },
     {
+      "name": "voicemail-transcripts",
+      "path": "/phone/voicemail/manage?tab=settings",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "#vm-transcripts"
+        },
+        {
+          "scroll": "#vm-messages"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "lookup-mood",
+      "path": "/admin/settings/integrations/lookup",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "role=button[name=\"Actions for Fernhill CRM\"]"
+        },
+        {
+          "click": "role=menuitem[name=/^(Edit|Change)/]"
+        },
+        {
+          "click": "role=checkbox[name=/^Send the mood of calls/]"
+        },
+        {
+          "scroll": "role=checkbox[name=/^On/]"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
       "name": "lookup-oauth",
       "path": "/admin/settings/integrations",
       "viewport": {

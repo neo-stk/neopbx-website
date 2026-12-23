@@ -18,7 +18,7 @@ Das Widget folgt den Geschäftszeiten, die du wählst. Außerhalb davon und sola
 
 ## Besucher beantworten {#answer-visitors}
 
-Der Chat eines Besuchers erscheint im **Chat** bei den Agenten des Ziels, wie eine SMS-Unterhaltung. Übernimm ihn, antworte und markiere ihn als erledigt, wenn du fertig bist. Unter **Live-Chat** siehst du die Besucher des Widgets mit der Seite, auf der sie gerade sind.
+Der Chat eines Besuchers erscheint im **Chat** bei den Agenten des Ziels, wie eine SMS-Unterhaltung. Übernimm ihn, antworte und markiere ihn als erledigt, wenn du fertig bist. Unter **Live-Chat** siehst du die Besucher des Widgets mit der Seite, auf der sie gerade sind. Hat ein Besucher eine E-Mail-Adresse angegeben, die dein [Lookup-Anbieter](/docs/administration/lookup-providers#show-who-a-chat-visitor-is) kennt, zeigen die Angaben zum Besucher den Kontakt.
 
 ## Dateien von Besuchern {#files-from-visitors}
 
