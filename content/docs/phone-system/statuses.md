@@ -21,6 +21,8 @@ The emergency service may call back. For an hour after an emergency call, calls 
 
 NeoPBX can't tell the emergency service from other callers. So for that hour, **every** outside call to the department rings through do not disturb. If the emergency call showed the server's emergency number or the main number of a trunk, this applies to everyone. Calls from colleagues still follow your status. A queue doesn't ring agents who are logged out, and do not disturb logs you out by default. Don't let the number shown for emergency calls lead only to a queue.
 
+If you got another extension in that hour, a call to your old one rings your devices too. The web caller and the apps then show "Incoming on 201", and a desk phone shows "For 201" with the caller, so you know why it rings. Your devices also ring when the person who has your old extension now is on an emergency call. That person's devices stay quiet.
+
 ## Set forwarding and exceptions
 
 Set destinations for unanswered calls, busy calls and calls when no device is registered. You can choose different destinations for internal and external callers. A forward to an outside number follows [outbound rules and restrictions](/docs/phone-system/outbound). You cannot set an emergency number as a forwarding target. Calls can also go to voicemail, a queue, a ring group, a menu, a call flow or a fax box.

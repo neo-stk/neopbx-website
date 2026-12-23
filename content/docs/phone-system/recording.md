@@ -15,7 +15,11 @@ Use recording rules to capture calls automatically or let the people on a call s
 2. Set **Recording** to **Always**, **On demand** or **Never**. Under **Before the recording**, choose **Notice** or **Notice with objection** if callers should hear a prompt. With objection enabled, set **Key to object**.
 3. Set how long the rule keeps recordings and whether **The parties may pause and stop it**. Select **Save rule**.
 
-A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. A change of the rules after which some call is kept for less time than before needs a signed-in person who confirms their password; an API token can't make it. That holds for fewer days in a rule, for a rule you delete, move or switch on or off, and for a new rule that takes calls from one that keeps them longer, such as one for a department without days of its own. Recordings already made keep their time. When a caller objects, the conversation can continue without an automatic recording. A paused stretch is silent in the file. What you stop or pause stays so when the server restarts, and nobody who objected is asked again.
+A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. A change of the rules after which some call is kept for less time than before needs a signed-in person who confirms their password; an API token can't make it. That holds for fewer days in a rule, for a rule you delete, move or switch on or off, and for a new rule that takes calls from one that keeps them longer, such as one for a department without days of its own. Recordings already made keep their time. When a caller objects, the conversation can continue without an automatic recording. What you stop or pause stays so when the server restarts, and nobody who objected is asked again.
+
+Moving an extension, a queue or a number to another department can keep its calls for less time, or stop recording them, because the rules there differ. That also needs a signed-in person who confirms their password.
+
+A pause leaves silence in the recording, and what is said then is not recorded. NeoPBX says that a recording is paused only once it is silent. If it can't pause the recording, it stops it and says that instead.
 
 ## Play and keep recordings
 

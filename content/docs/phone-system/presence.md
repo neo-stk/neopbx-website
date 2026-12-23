@@ -11,6 +11,8 @@ Presence shows the status a colleague set and what their extension is doing. A l
 
 A busy lamp field (BLF) key watches a colleague's extension. Open the device from **Extensions** and find its programmable keys. Assign a **BLF** key to a visible extension. On supported phones, a registered phone can subscribe to that extension's line state. Individual desk phone models decide how to show it. In the web caller, favourites show line state and offer pickup while a call is ringing.
 
+A phone shows only the extensions its person may see. When that changes, for example because the extension moves to another department, the keys for extensions it may no longer see go out within a few seconds.
+
 ## Pick up a call
 
 With the default code, dial `*20*` followed by the extension's number to take the call that has been ringing there the longest. Dial `*20*` alone to take the longest-ringing call you may pick up. When you take it, the other devices stop ringing.
