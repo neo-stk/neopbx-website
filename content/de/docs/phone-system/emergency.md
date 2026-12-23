@@ -18,7 +18,9 @@ Für die Rufnummer gilt der erste eingetragene Wert in dieser Reihenfolge: Gerä
 
 Bis eine Stunde nach einem Notruf klingeln Anrufe von außen trotz „Bitte nicht stören“, weil die Leitstelle zurückrufen könnte. Für wen das gilt, steht unter [Status und Weiterleitung](/docs/phone-system/statuses#after-an-emergency-call).
 
-Ein Notruf im Web-Telefon oder in einer App geht weiter, bis du oder die Leitstelle auflegt, auch wenn jemand währenddessen das Gerät entfernt, deine Nebenstelle an eine andere Person gibt oder deine Sitzung beendet. Ist das Gerät oder die Nebenstelle weg, klingelt ein Rückruf noch eine Stunde lang auf diesem Gerät. Bis dahin kann es nur Notrufnummern anrufen.
+Ein Notruf im Web-Telefon oder in einer App geht weiter, bis du oder die Leitstelle auflegt, auch wenn jemand währenddessen das Gerät entfernt, deine Nebenstelle an eine andere Person gibt oder deine Sitzung beendet. Ist das Gerät oder die Nebenstelle weg, klingelt ein Rückruf noch eine Stunde lang auf diesem Gerät, auch nach einem Neustart des Servers. Bis dahin kann es nur Notrufnummern anrufen, und die Tasten eines Telefons zeigen von niemandem mehr den Status.
+
+Hast du inzwischen eine andere Nebenstelle, klingelt der Rückruf auch auf allen Geräten, die du dort hast. Wer deine alte Nebenstelle jetzt hat, lehnt den Anruf nur für sich selbst ab. Hast du dich in der App oder dem Browser, aus dem du angerufen hast, abgemeldet oder wurde dein Konto deaktiviert, klingelt es dort nicht mehr.
 
 ## Den Notrufweg ohne Anruf prüfen {#check-the-route-without-calling}
 
