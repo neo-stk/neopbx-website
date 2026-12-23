@@ -41,9 +41,13 @@ Copy, cut and paste take a step with everything that follows only from it. The c
 
 The story works with the keyboard: Up and Down move from row to row, Left folds a branch, Right unfolds it, Enter opens a step, Insert adds one, Delete removes one, Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste, Ctrl+Z and Ctrl+Y undo and redo, and Ctrl+F searches.
 
+A menu's key goes into the call's record. When the keys mean more than a choice, such as a short code, open the menu's **More settings** and tick **Do not keep the key**. The record, the webhook and the exports then leave it out. They still name the steps that follow, so send the keys to the same step if nobody should tell them apart.
+
 ## Take messages and send them by mail {#take-messages}
 
-The step **Record a message** keeps what the caller says after the tone. The message is a recording of the flow's department: whoever may see its recordings finds it under **Recordings**, and it is encrypted, archived and deleted like every other [recording](/docs/phone-system/recording). A recording rule with a notice plays it before the message. Nothing is recorded when the caller objects, when nobody may record their extension, or when the storage is full.
+The step **Record a message** keeps what the caller says after the tone. The message is a recording of the flow's department: whoever may see its recordings finds it under **Recordings**, and it is encrypted and archived like every other [recording](/docs/phone-system/recording). Messages are kept for 30 days; to change that, open **Settings** → **Recordings** and set **Keep messages from call flows for (days)**. The change holds for new messages; an update or a new setting never deletes one that is there any earlier. A recording rule with a notice plays it before the message. Nothing is recorded when the caller objects, when nobody may record their extension, or when the storage is full.
+
+When a message can't be recorded, the step goes on at **If the message could not be recorded**. Send the caller to a person there, for example. If you leave it open, the caller hears that the service is not available, and the flow goes on as if nothing was recorded. When messages are lost because the storage is full, the notice doesn't play or the file can't be saved, Admin home shows how many and the [event log](/docs/administration/event-log) says why.
 
 To send the message itself, open the step that sends a mail and choose the message under **Attach the recording**.
 
