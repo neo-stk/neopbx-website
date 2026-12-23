@@ -57,7 +57,7 @@ Eine wiederhergestellte Datenbank kennt Voicemail, Faxe, Aufzeichnungen, Ansagen
 - **Übernehmen** gibt einer Datei wieder einen Eintrag: Eine Nachricht kommt als neu in ihre Mailbox, ein Fax in sein Postfach, eine Aufzeichnung in die Liste der Aufzeichnungen. Wer angerufen oder gefaxt hat, ist dann nicht mehr bekannt. **Alle übernehmen** macht das für jede Datei, bei der NeoPBX weiß, wem sie gehört.
 - **Löschen** entfernt eine Datei endgültig, auf dem Server und auf dem Ziel.
 
-Bei einem Fax ohne Kopie auf einem Ziel, bei Begrüßungen, Ansagen und Chatdateien weiß NeoPBX nicht, wem sie gehören. Diese kannst du nur löschen. Eine Mailbox oder ein Faxpostfach, das du erst nach der Sicherung angelegt hast, bekommt nichts zurück, denn die Nummer kann vorher jemand anderem gehört haben.
+Bei einem Fax ohne Kopie auf einem Ziel, bei Begrüßungen, Ansagen, Chatdateien und Voicemail-Kopien einer Version bis 1.0.0 weiß NeoPBX nicht, wem sie gehören. Diese kannst du nur löschen. Eine Mailbox oder ein Faxpostfach, das du erst nach der Sicherung angelegt hast, bekommt nichts zurück, denn die Dateien können von jemand anderem stammen. Die Kopie einer Aufzeichnung, die noch einen Eintrag hat, kannst du hier übernehmen, aber nicht löschen.
 
 30 Tage lang löscht NeoPBX keine dieser Dateien von selbst, und was du übernimmst, läuft in dieser Zeit nicht ab. Danach löscht es auf seiner eigenen Platte Voicemail, Faxe und Ansagen, die noch keinen Eintrag haben. Aufzeichnungen, Chatdateien und Kopien auf Zielen bleiben, bis du sie löschst.
 

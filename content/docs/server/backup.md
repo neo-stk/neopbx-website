@@ -58,11 +58,11 @@ Open **Settings** → **Backups** and go to **Files without an entry**. The list
 - **Take back** gives a file its entry again: a message goes to its mailbox as new, a fax to its box, a recording into the list of recordings. The caller or the other side's number isn't known any more. **Take all back** does this for every file whose owner NeoPBX can tell.
 - **Delete** removes a file for good, on the server and on the target.
 
-NeoPBX can't tell whose a fax without a copy on a target is, and the same goes for greetings, prompts and chat files. You can only delete those. A mailbox or fax box you made after the backup gets nothing back, because its number may have belonged to somebody else.
+NeoPBX can't tell whose a fax without a copy on a target is, and the same goes for greetings, prompts, chat files and voicemail copies made by a version up to 1.0.0. You can only delete those. A mailbox or fax box you made after the backup gets nothing back, because the files may come from somebody else's. A copy of a recording that still has an entry can be taken back but not deleted here.
 
 For 30 days NeoPBX deletes none of these files by itself, and what you take back doesn't expire in that time. After that it deletes voicemail, faxes and prompts on its own disk that still have no entry. Recordings, chat files and copies on targets stay until you delete them.
 
-You need `backup.restore` to take files back or delete them, for recordings `recording.delete` as well, and NeoPBX asks for your password. An API token can only list them.
+You need `backup.restore` to take files back or delete them, to delete recordings `recording.delete` as well, and NeoPBX asks for your password. An API token can only list them.
 
 ### What a restore needs
 
