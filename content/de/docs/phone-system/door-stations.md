@@ -28,6 +28,7 @@ Nimm zuerst den Anruf an. Wähle dann im Web-Telefon, in der Desktop-App oder in
 - Tasten, die jemand im Gespräch drückt, kommen nie bei der Station an. Auch wer den Code kennt, kann ihn also nicht eintippen.
 - Eine Person kann eine Tür alle drei Sekunden und sechsmal pro Minute öffnen.
 - Mit **Auch vom Handy der Person** wirkt die Taste auch am Handy, wenn der Anruf dorthin weitergeleitet wurde. Das ist zunächst aus, denn eine Rufnummer allein beweist nicht, wer anruft.
+- Solange der Server nicht läuft, öffnet kein Anruf eine Tür. Die Station klingelt dann noch bei Anrufen von außen und erreicht den Notruf, aber wenn jemand an ihr klingelt, klingelt kein Telefon.
 
 Das [Audit-Protokoll](/docs/administration/audit-log) nennt bei jedem Öffnen die Person, die Tür und den Anruf.
 

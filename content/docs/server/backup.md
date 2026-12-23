@@ -49,6 +49,21 @@ NeoPBX checks the version, the passphrase and the free disk space before it fetc
 
 A backup without keys from another server is not in the list. Download it, upload it here and enter the old server's secret.
 
+### Files without an entry
+
+A restored database doesn't know the voicemail, faxes, recordings, prompts and chat files that came after the backup. NeoPBX keeps them, on the server and on the backup targets, and Admin home tells people with `backup.view` how many there are. This also works when you put the database back by hand.
+
+Open **Settings** → **Backups** and go to **Files without an entry**. The list appears within a few minutes of the start; a file shows up once it is an hour old.
+
+- **Take back** gives a file its entry again: a message goes to its mailbox as new, a fax to its box, a recording into the list of recordings. The caller or the other side's number isn't known any more. **Take all back** does this for every file whose owner NeoPBX can tell.
+- **Delete** removes a file for good, on the server and on the target.
+
+NeoPBX can't tell whose a fax without a copy on a target is, and the same goes for greetings, prompts, chat files and voicemail copies made by a version up to 1.0.0. You can only delete those. A mailbox or fax box you made after the backup gets nothing back, because the files may come from somebody else's. A copy of a recording that still has an entry can be taken back but not deleted here.
+
+For 30 days NeoPBX deletes none of these files by itself, and what you take back doesn't expire in that time. After that it deletes voicemail, faxes and prompts on its own disk that still have no entry. Recordings, chat files and copies on targets stay until you delete them.
+
+You need `backup.restore` to take files back or delete them, to delete recordings `recording.delete` as well, and NeoPBX asks for your password. An API token can only list them.
+
 ### What a restore needs
 
 Restore SQLite into SQLite and PostgreSQL into PostgreSQL. Moving an unencrypted backup without keys to a different machine requires the old server secret to read stored credentials. A backed-up settings file is saved separately for comparison so the destination machine keeps its current paths and network settings.
