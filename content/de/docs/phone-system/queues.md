@@ -23,6 +23,10 @@ Eine Warteschlange nimmt Anrufe an und spielt Musik, während sie die Anrufe Age
 
 Unter **Meine Warteschlangen** melden sich Agenten je Warteschlange an. Eine Pause gilt in allen ihren Warteschlangen. Wer telefoniert, Pause macht oder einen Anruf nachbearbeitet, wird übersprungen. Du kannst eine automatische Abmeldung nach mehreren verpassten Angeboten in Folge einstellen.
 
+## Den Namen der Warteschlange auf klingelnden Telefonen zeigen {#show-the-queues-name-on-ringing-phones}
+
+In den Einstellungen einer Warteschlange setzt **Auf klingelnden Telefonen** ihren Namen vor oder hinter den des Anrufers, zum Beispiel "Vertrieb: Max Weber". Wer für mehrere Warteschlangen arbeitet, sieht so, worum es geht. Am Anfang ist es aus, weil ein kleines Display den Namen des Anrufers abschneiden kann. Die Nummer bleibt die des Anrufers, Zurückrufen geht also wie bisher. Wer seine Nummer unterdrückt, bleibt unbekannt. Nur Geräte der Abteilung der Warteschlange zeigen den Namen. Ein Anruf, der ein Rückruf des Notrufs sein kann, bekommt keinen Zusatz. [Rufnummern](/docs/phone-system/inbound) mit einem Namen haben dieselbe Einstellung; der Name der Warteschlange geht vor.
+
 ## Wartezeit und Rückrufe einstellen {#set-waiting-and-callbacks}
 
 Lege Wartemusik, Ansagen, die maximale Zahl der Wartenden und die maximale Wartezeit fest. Wähle Ziele für volle Warteschlangen, Zeitüberschreitungen und Zeiten ohne angemeldete Agenten.

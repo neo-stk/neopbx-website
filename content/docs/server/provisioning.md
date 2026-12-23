@@ -41,12 +41,20 @@ Open a phone and select **Edit**, then **More settings**. It shows what NeoPBX c
 | Setting | What to know |
 |---|---|
 | Extension key pressed during a call | Transfers at once, or calls first. The provisioning settings hold the choice for every phone. |
-| Phone book address | A remote phone book in the vendor's format. NeoPBX does not serve its own phonebook to desk phones yet. |
+| Phone book address | Leave it empty for NeoPBX's own phonebook ([below](#phonebook-on-the-phones)), or enter the address of another one in the vendor's format. |
 | Firmware address | On this server, or over https at the phone's maker or a host under **Firmware hosts** in the provisioning settings. The phone installs what it finds there. |
 | Log server | Has to be in the server's networks, because a phone's log holds the numbers it calls. **Allow log servers outside the network** in the provisioning settings lifts that. |
 | Paging groups | One multicast address with its port per line, then a name. |
 
 A phone NeoPBX sets up fetches new keys as soon as you save them.
+
+## Phonebook on the phones
+
+Yealink and Grandstream phones can load the phonebook by themselves. **Phones load the phonebook** under **Devices**, **Desk phones**, **Provisioning settings** turns it on and off for all phones. It is on for a new server, and off on one you updated from a version without it. A phone shows what its person sees in the web caller: colleagues, the company phonebooks and their personal contacts. A [shared phone](/docs/phone-system/hot-desking) shows the colleagues and company contacts of whoever is logged in, never personal contacts, and nothing while nobody is logged in. A phone whose extension has no account, or a DECT base with several handsets, shows the extensions and the company phonebook of its department.
+
+Extensions hidden in the phonebook stay out, and so do fax numbers. A phone gets at most 2000 contacts and asks for them again every six hours, a shared Yealink phone every hour and a shared Grandstream phone every five minutes (GXV33xx: every two hours). When somebody logs in or out, or an extension gets another person, the server tells the phone to load its settings again. A Yealink phone then has another phonebook, or none. A Grandstream phone may show the list from before until it asks again.
+
+Only the phone itself can load its phonebook, over https and with the same checks as for its settings.
 
 ## Set up a DECT system with several bases
 
