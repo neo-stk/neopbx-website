@@ -32,14 +32,6 @@ Eine Aufzeichnung wird zusammen mit ihrer Kopie im Archiv gelöscht. Lässt sich
 
 Lässt sich die Kopie nie mehr entfernen, löscht jemand die Aufzeichnung noch einmal, der Aufzeichnungen auf dem ganzen Server löschen darf, normalerweise der Inhaber, und wählt **Löschen und Kopie liegen lassen**. Die Rückfrage nennt das Sicherungsziel und die Datei. Beides steht danach im Audit-Log, damit du später zeigen kannst, was wo liegen geblieben ist.
 
-Ist das Archiv ein Ordner auf einem Netzlaufwerk und das Laufwerk nicht da, löscht NeoPBX keine Kopie und schreibt keine neue, bis es wieder da ist. Auf der Admin-Startseite steht dann **Ein Sicherungsziel ist nicht da**. Voicemail und Faxe verhalten sich genauso.
-
-### Wenn sich eine Aufzeichnung nicht löschen lässt {#when-a-recording-cant-be-deleted}
-
-Eine Aufzeichnung wird zusammen mit ihrer Kopie im Archiv gelöscht. Lässt sich die Kopie auf dem Archivziel nicht entfernen, bleibt die Aufzeichnung und steht als **Nicht gelöscht** in der Liste. Der Server versucht es jede Stunde wieder, bis sie weg ist, und die Admin-Startseite zählt die wartenden. Mit dem Status **Nicht gelöscht** zeigst du nur sie an.
-
-Lässt sich die Kopie nie mehr entfernen, löscht jemand die Aufzeichnung noch einmal, der Aufzeichnungen auf dem ganzen Server löschen darf, normalerweise der Inhaber, und wählt **Löschen und Kopie liegen lassen**. Die Rückfrage nennt das Sicherungsziel und die Datei. Beides steht danach im Audit-Log, damit du später zeigen kannst, was wo liegen geblieben ist.
-
 Liegen die Kopien nicht auf dem Ziel des Archivs, etwa weil sein Laufwerk nicht da ist oder das Ziel jetzt auf einen anderen Server zeigt, löscht NeoPBX keine Kopie und schreibt keine neue. Siehe [Wenn auf einem Ziel die Kopien fehlen](/docs/server/backup#when-a-target-doesnt-hold-its-copies).
 
 ## Eine Mail bei neuen Aufzeichnungen bekommen {#get-a-mail-about-new-recordings}
