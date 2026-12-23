@@ -23,6 +23,7 @@ NeoPBX zählt die SIP-Anfragen jeder Adresse und jedes Telefons, bevor es ein Pa
 - Was über einer Grenze liegt, wird ausgelassen. Das Telefon versucht es von selbst noch einmal, und niemand wird gesperrt.
 - Notrufe sind nie begrenzt, auch nicht von einem Telefon, das zu viel gesendet hat.
 - Ein defektes Telefon verbraucht nur seine eigene Grenze. Die anderen Telefone an derselben Adresse funktionieren weiter.
+- Telefone, die neu starten oder über einen neuen Port kommen, melden sich in wenigen Sekunden wieder an, auch während ihre Adresse über der Grenze liegt. Ein Fünftel der Grenze einer Adresse bleibt für Telefone frei, die sich in den letzten 24 Stunden von dort angemeldet haben. Dafür brauchst du das Asterisk-Image derselben Version. Läuft ein älteres, steht das auf der **Startseite**.
 - Die Adressen deiner Leitungen und Brücken sind nie begrenzt. Für Webtelefone, Telefone hinter dem Gateway eines Standorts und erlaubte Adressen gilt nur die Grenze pro Telefon.
 
 Bleibt ein Telefon oder eine Adresse eine Minute lang über einer Grenze, steht sie auf der **Startseite**. Die Sicherheitsereignisse und das Ereignisprotokoll behalten einen Eintrag mit der Adresse.
