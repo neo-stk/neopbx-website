@@ -51,7 +51,7 @@ The second time the same person comes back without having heard the notice, the 
 
 When people came back like this six times in one conference, the recording ends. Everyone in the room hears that it stopped, and the room's page says why.
 
-After that a moderator can select **Allow recording again** on the room's page. Everyone then hears the notice from the start, and a new recording begins. Whoever was left out stays out. For the rest of the conference, whoever joins hears a notice first, even if the rule asks for none. A recording that was cut or ended this way says so under **Ends early**: from when to when, and why.
+After that a moderator can select **Allow recording again** on the room's page. Everyone then hears the notice from the start, and a new recording begins. Whoever was left out is recorded again too, once they have heard it. For the rest of the conference, whoever joins hears a notice first, even if the rule asks for none. A recording that was cut or ended this way says so under **Ends early**: from when to when, and why.
 
 Only people with `recording.view` in the room's department can play or download the recording. Having been in the conference is not enough.
 
