@@ -24,6 +24,22 @@ Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Tr
 
 Öffne **Admin**, **Personen**, bearbeite die Nebenstelle und aktiviere **Mail bei neuen Aufzeichnungen**. Die Person bekommt dann bei jeder neuen Aufzeichnung ihrer Gespräche eine Mail: wer gesprochen hat, wann und wie lange. Der Link führt nach der Anmeldung zur Aufzeichnung in der Konsole. Die Audiodatei ist nie in der Mail. Dafür muss der [Mailversand](/docs/server/mail) eingerichtet sein. Ab Werk ist die Option aus.
 
+## Aufzeichnungen in Text umwandeln {#turn-recordings-into-text}
+
+Öffne unter **Einstellungen** den Punkt **Sprache und Transkripte** und schalte **Aufzeichnungen transkribieren** ein. Neue Aufzeichnungen bekommen dann ein Transkript, das beim Anruf unter dem Player steht. Ab Werk sind Transkripte aus. Mit der lokalen Engine bleibt der Ton auf deinem Server.
+
+Eine Warteschlange oder Nebenstelle kann vom Server abweichen. Bearbeite sie und stelle **Transkripte der Aufzeichnungen** auf **Wie auf dem Server**, **Ein** oder **Aus**. Sind an einem Anruf mehrere beteiligt, schlägt ein **Aus** jedes **Ein**. Zum Einschalten brauchst du zusätzlich `server.config`. Nach dem Ausschalten entstehen keine neuen Transkripte; die vorhandenen bleiben, bis ihre Aufzeichnungen gelöscht werden.
+
+Notrufe und Anrufe bei Hilfetelefonen bekommen nie ein Transkript, egal was du einstellst.
+
+## Die Stimmung eines Anrufs sehen {#see-the-mood-of-a-call}
+
+![Ein Transkript mit Zusammenfassung und der Stimmung des Anrufs](shot:call-mood)
+
+Schalte in denselben Einstellungen unter **Zusammenfassungen** den Punkt **Stimmung der Anrufe bewerten** ein. Jedes neue Transkript einer Aufzeichnung bekommt dann eine Bewertung von 1 (sehr negativ) bis 5 (sehr positiv). Dafür brauchst du die Texterzeugung, und es gilt für die Abteilungen, die du dort anhakst. Die Transkripte dieser Abteilungen gehen an den Dienst, den du eingetragen hast.
+
+Wer das Transkript lesen darf, sieht auch die Bewertung. Der Bericht **Stimmung der Anrufe pro Tag** zeigt den Durchschnitt jeder Warteschlange, für Tage mit mindestens 5 bewerteten Anrufen. Bewertungen einzelner Agenten zeigt NeoPBX nicht.
+
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
 Jede Nebenstelle kann ihre eigenen Gesprächsaufzeichnungen abspielen und herunterladen. Für Zugriff und Löschung in einer Abteilung brauchst du `recording.view` bzw. `recording.delete`. Regeln änderst du mit `recording.edit`. Für Trunk- und Serverregeln muss die Berechtigung aus einer Systemrolle kommen. Für Servervorgaben brauchst du `server.config`.

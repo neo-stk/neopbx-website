@@ -1207,7 +1207,9 @@
 		"choose-which-calls-to-record",
 		"play-and-keep-recordings",
 		"permissions-and-command-line",
-		"get-a-mail-about-new-recordings"
+		"get-a-mail-about-new-recordings",
+		"turn-recordings-into-text",
+		"see-the-mood-of-a-call"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",

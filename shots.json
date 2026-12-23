@@ -675,6 +675,26 @@
       ]
     },
     {
+      "name": "call-mood",
+      "path": "/supervisor/calls/seed0101",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "section[aria-labelledby=sec-transcript] .mood"
+        },
+        {
+          "scroll": "section[aria-labelledby=sec-transcript] .mood"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
       "name": "call-trace",
       "path": "/supervisor/calls/seed0002",
       "viewport": {

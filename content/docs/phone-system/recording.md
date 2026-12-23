@@ -25,6 +25,22 @@ Open **Recordings** and select a call to play or download its audio. To act on s
 
 Open **Admin**, **People**, edit the extension and turn on **Mail about new recordings**. Its person then gets a mail about each new recording of their calls, with who talked, when and for how long. The link leads to the recording in the console, after the sign-in. The mail never carries the audio. It needs [mail](/docs/server/mail) to be set up, and is off by default.
 
+## Turn recordings into text
+
+Under **Settings**, open **Speech** and turn on **Transcribe recordings**. New recordings then get a transcript, which stands under the player of the call. Transcripts are off by default, and with the local engine the audio stays on your server.
+
+A queue and an extension can differ from the server. Edit one and set **Recording transcripts** to **As on the server**, **On** or **Off**. If a call touches several, one **Off** wins over every **On**. Turning it on also needs `server.config`. Turning it off stops new transcripts; the ones you have stay until their recordings are deleted.
+
+Emergency calls and calls to help lines never get a transcript, whatever you set.
+
+## See the mood of a call
+
+![A transcript with its summary and the mood of the call](shot:call-mood)
+
+In the same settings, under **Summaries**, turn on **Score the mood of calls**. Each new transcript of a recording then gets a score from 1 (very negative) to 5 (very positive). It needs text generation and covers the departments you tick there. The transcripts of these departments go to the service you entered.
+
+Whoever may read the transcript sees the score. The report **Mood of the calls per day** shows the average of each queue, for days with at least 5 scored calls. NeoPBX shows no scores per agent.
+
 ## Permissions and command line
 
 Each extension can play and download its own call recordings. Use `recording.view` and `recording.delete` for access and deletion in the departments they cover. Changing rules needs `recording.edit`. Trunk and server rules require that permission from a system role. Server defaults need `server.config`.
