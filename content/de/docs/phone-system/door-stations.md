@@ -51,7 +51,7 @@ Bleibt die Tür zu, öffne **Mehr** und lass den Code stattdessen als **SIP INFO
 
 ## Berechtigungen {#permissions}
 
-Zum Ansehen einer Tür brauchst du `extension.view`, zum Einrichten, Ändern und Entfernen `door.edit`. Dieses Recht haben zunächst nur Inhaber und Systemadmin, denn es entscheidet, wer ins Gebäude kommt. Mit `extension.edit` kannst du Nebenstellen ändern, aber keine Türen. Wer `door.edit` nicht hat, sieht die Adresse der Kamera nicht. Ein Inhaber kann das Recht unter [Rollen](/docs/administration/roles) einer anderen Rolle geben.
+Zum Ansehen einer Tür brauchst du `extension.view`, zum Einrichten, Ändern und Entfernen `door.edit`. Dieses Recht haben zunächst nur Inhaber und Systemadmin, denn es entscheidet, wer ins Gebäude kommt. Mit `extension.edit` kannst du Nebenstellen ändern, aber keine Türen. Wer `door.edit` nicht hat, sieht die Adresse der Kamera nicht. Ein Inhaber kann das Recht unter [Rollen](/docs/administration/roles) einer anderen Rolle geben. Das Recht reicht nicht bis zur Anmeldung einer Person: Wer sich als jemand anmelden kann, hat dessen Nebenstelle. Gib `account.edit` deshalb nur Leuten, die auch die Tür öffnen dürften.
 
 `door.edit` brauchst du auch, um eine Nebenstelle von der Liste einer Tür weiterzugeben:
 

@@ -52,7 +52,7 @@ If the door stays shut, open **More** and send the code as **SIP INFO** instead.
 
 ## Permissions
 
-You need `extension.view` to see a door and `door.edit` to set one up, change it or remove it. By default only the owner and the system administrator have `door.edit`, because it decides who gets into the building. Changing extensions with `extension.edit` is not enough. Someone without `door.edit` does not see the camera's address. The owner can give the right to another role under [Roles](/docs/administration/roles).
+You need `extension.view` to see a door and `door.edit` to set one up, change it or remove it. By default only the owner and the system administrator have `door.edit`, because it decides who gets into the building. Changing extensions with `extension.edit` is not enough. Someone without `door.edit` does not see the camera's address. The owner can give the right to another role under [Roles](/docs/administration/roles). The right does not reach a person's sign-in: whoever can sign in as a person has their extension, so give `account.edit` only to people you would also let open the door.
 
 You also need `door.edit` to hand out an extension that is on a door's list:
 
