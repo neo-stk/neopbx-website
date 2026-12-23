@@ -7,7 +7,7 @@ icon: history
 
 Open **Call log** to see your own calls. With call viewing permission, you can also see calls for the departments it covers.
 
-Your own calls and recordings stay yours when you get another extension. Whoever has your old extension next doesn't see them, and you don't see theirs. For an extension that changed hands before your server kept track of this, only the person who had it at the time of that update keeps the calls.
+Your own calls and recordings stay yours when you get another extension. Whoever has your old extension next doesn't see them, and you don't see theirs. For an extension that changed hands before your server kept track of this, only the person who had it at the time of that update keeps the calls. A call you're on at a desk phone while your extension goes to someone else stays yours until it ends. The next person neither sees nor controls it, and you can't move it to another device any more. A call in your web caller or app ends when the extension changes.
 
 ![The call log shows callers, directions and outcomes](shot:calling-log)
 
@@ -16,6 +16,8 @@ Your own calls and recordings stay yours when you get another extension. Whoever
 Filter by number, date, direction or outcome. Depending on your access, you can also filter by extension, department or trunk. Open a row to see when the call started, rang, connected and ended. The timeline shows the devices and trunks involved, along with steps such as a queue, hold or transfer.
 
 Select **Export CSV** to save the filtered list. The export can contain up to 100,000 calls.
+
+Calls stay in the log for 365 days. To change that, open **Settings**, **Calling**, **More calling settings** and set **Keep calls for days**; 0 keeps every call. Fewer days delete older calls for good, so NeoPBX asks for your password. An API token can only raise them.
 
 ## See why a call went where it went
 

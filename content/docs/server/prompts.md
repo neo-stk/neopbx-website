@@ -25,9 +25,32 @@ On the command line, `neopbx announcements list` shows them.
 
 ## Replace a built-in prompt {#replace-an-announcement}
 
-Use the [prompts commands](/docs/command-line/reference/prompts) to list and listen to sounds and to upload or revert a recording. Use [prompt set commands](/docs/command-line/reference/prompt-sets) to manage sets. The prompt API offers the same operations. A recording in a set replaces one sound for one language. NeoPBX accepts WAV or MP3 and converts the upload for Asterisk. Reverting the sound uses the pack again.
+A prompt set holds your own recordings of what NeoPBX says. Whatever you do not record keeps the voice of the sound pack.
 
-For a [digital receptionist](/docs/phone-system/receptionists), you can also upload a WAV or MP3 greeting on the menu's own page and choose the prompt set the menu speaks with.
+1. Open **Incoming calls**, **Announcements and music**. Under **Prompt sets**, select **Add prompt set** and give it a name, such as Evening voice.
+2. Find a prompt by its words, its topic or its language and select it.
+3. Select **Record** and choose the microphone or your phone, or choose a WAV or MP3 file. The recording plays from the next call on.
+
+![A prompt set with its own recordings and the prompts that come from the sound pack](shot:prompt-set)
+
+**Record by phone** rings your own extension. Speak after the tone, then press # or hang up. Listen to the recording on the page and select **Save**. Callers hear the old prompt until you do. You need an extension with a phone that is online. Announcements and the greetings of a [digital receptionist](/docs/phone-system/receptionists) have the same **Record** button.
+
+**Remove recording** goes back to the sound pack.
+
+The [prompts commands](/docs/command-line/reference/prompts) and the [prompt set commands](/docs/command-line/reference/prompt-sets) do the same on the command line.
+
+## Choose who speaks with a prompt set
+
+Choose a **Prompt set** in the settings of a department, a queue, a digital receptionist or an extension. The first of these that has one decides what a caller hears:
+
+1. the queue or receptionist menu
+2. the extension, for its voicemail and what its person hears
+3. the department
+4. the set **Standard**
+
+In multi-company mode, a set only speaks for the company it belongs to. A company that has not chosen a set uses the sound packs.
+
+If you delete a set that is in use, the next one in the list speaks instead.
 
 ## Music on hold
 

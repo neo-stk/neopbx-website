@@ -6,7 +6,7 @@ order: 14
 
 Öffne die **Anrufliste**, um deine eigenen Anrufe zu sehen. Wenn du Anrufe von Abteilungen einsehen darfst, erscheinen auch deren Anrufe.
 
-Deine eigenen Anrufe und Aufzeichnungen behältst du, wenn du eine andere Nebenstelle bekommst. Wer deine alte Nebenstelle danach hat, sieht sie nicht, und du siehst die Anrufe dieser Person nicht. Hat eine Nebenstelle gewechselt, bevor dein Server sich das merkte, behält nur die Person die Anrufe, die sie bei diesem Update hatte.
+Deine eigenen Anrufe und Aufzeichnungen behältst du, wenn du eine andere Nebenstelle bekommst. Wer deine alte Nebenstelle danach hat, sieht sie nicht, und du siehst die Anrufe dieser Person nicht. Hat eine Nebenstelle gewechselt, bevor dein Server sich das merkte, behält nur die Person die Anrufe, die sie bei diesem Update hatte. Ein Anruf, den du gerade an einem Tischtelefon führst, während deine Nebenstelle an jemand anderen geht, bleibt bis zum Ende deiner. Die nächste Person sieht und steuert ihn nicht, und du kannst ihn nicht mehr auf ein anderes Gerät holen. Ein Anruf im Web-Telefon oder in der App endet mit dem Wechsel.
 
 ![Die Anrufliste zeigt Anrufer, Anrufrichtungen und Ergebnisse](shot:calling-log)
 
@@ -15,6 +15,8 @@ Deine eigenen Anrufe und Aufzeichnungen behältst du, wenn du eine andere Nebens
 Filtere nach Nummer, Datum, Anrufrichtung oder Ergebnis. Je nach Zugriff kannst du zusätzlich nach Nebenstelle, Abteilung oder Trunk filtern. Öffne eine Zeile, um Beginn, Klingeln, Annahme und Ende des Anrufs zu sehen. Der Verlauf zeigt beteiligte Geräte und Trunks sowie Schritte wie Warteschlange, Halten oder Weiterverbinden.
 
 Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kann bis zu 100.000 Anrufe enthalten.
+
+Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen**, **Telefonie**, **Weitere Anrufeinstellungen** mit **Anrufe aufbewahren (Tage)**; 0 behält jeden Anruf. Weniger Tage löschen ältere Anrufe endgültig, deshalb fragt NeoPBX nach deinem Passwort. Ein API-Token kann die Tage nur erhöhen.
 
 ## Sehen, warum ein Anruf dorthin ging {#see-why-a-call-went-where-it-went}
 

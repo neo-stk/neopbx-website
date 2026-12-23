@@ -17,6 +17,10 @@ A webhook sends selected NeoPBX events to an HTTP endpoint. Use one to tell anot
 
 Your receiver should verify the signature against the raw request, process each event ID once and return a successful HTTP status promptly. The [webhook protocol](/docs/development/api-reference/webhooks) lists the API routes. The [signature instructions](https://github.com/neo-stk/neopbx/blob/main/docs/webhooks.md#checking-the-signature) show the headers and signed bytes.
 
+## When a recording is ready
+
+`recording.ready` tells your system that a recording can be played. It goes to the webhooks of the department the recording belongs to and to server-wide ones. The event names the recording, the call and its two sides, and never holds the audio or a link to it: fetch the audio with an API token through the [recordings API](/docs/development/api-reference/recordings). For a call to a help line it holds no outside number.
+
 ## Check failed deliveries
 
 The delivery log shows the receiver's status, attempts and next retry. After 12 failed attempts a delivery stops retrying. You can send it again by hand. Deliveries can arrive out of order. Completed attempts stay in the log for 30 days. The receiver cannot use custom webhook headers or mutual TLS.

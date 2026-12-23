@@ -16,6 +16,10 @@ Ein Webhook schickt ausgewählte NeoPBX-Ereignisse an einen HTTP-Endpunkt. So er
 
 Prüfe am Empfänger die Signatur anhand der unveränderten Anfrage. Verarbeite jede Ereignis-ID nur einmal und antworte zügig mit einem erfolgreichen HTTP-Status. Die [Webhook-Referenz](/docs/development/api-reference/webhooks) listet die API-Routen. Die [Anleitung zur Signaturprüfung](https://github.com/neo-stk/neopbx/blob/main/docs/webhooks.md#checking-the-signature) zeigt die Header und die signierten Daten.
 
+## Wenn eine Aufzeichnung bereit ist {#when-a-recording-is-ready}
+
+`recording.ready` meldet deinem System, dass eine Aufzeichnung abspielbar ist. Das Ereignis geht an die Webhooks der Abteilung, der die Aufzeichnung gehört, und an die des ganzen Servers. Es nennt die Aufzeichnung, den Anruf und die beiden Seiten, enthält aber nie den Ton oder einen Link darauf: Den Ton holst du mit einem API-Token über die [Aufzeichnungs-API](/docs/development/api-reference/recordings). Bei einem Anruf bei einem Hilfetelefon steht keine externe Nummer darin.
+
 ## Fehlgeschlagene Zustellungen prüfen {#check-failed-deliveries}
 
 Im Zustellprotokoll siehst du den Status des Empfängers, die bisherigen Versuche und den nächsten Versuch. Nach zwölf fehlgeschlagenen Versuchen endet die automatische Zustellung. Du kannst sie von Hand erneut abschicken. Ereignisse können in anderer Reihenfolge eintreffen. Abgeschlossene Zustellungen bleiben 30 Tage im Protokoll. Eigene Header und gegenseitige TLS-Authentifizierung stehen nicht zur Verfügung.

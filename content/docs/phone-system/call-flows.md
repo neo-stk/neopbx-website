@@ -41,6 +41,18 @@ Copy, cut and paste take a step with everything that follows only from it. The c
 
 The story works with the keyboard: Up and Down move from row to row, Left folds a branch, Right unfolds it, Enter opens a step, Insert adds one, Delete removes one, Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste, Ctrl+Z and Ctrl+Y undo and redo, and Ctrl+F searches.
 
+## Take messages and send them by mail {#take-messages}
+
+The step **Record a message** keeps what the caller says after the tone. The message is a recording of the flow's department: whoever may see its recordings finds it under **Recordings**, and it is encrypted, archived and deleted like every other [recording](/docs/phone-system/recording). A recording rule with a notice plays it before the message. Nothing is recorded when the caller objects, when nobody may record their extension, or when the storage is full.
+
+To send the message itself, open the step that sends a mail and choose the message under **Attach the recording**.
+
+![The mail step with the message attached](shot:docs-flows-mail)
+
+- The audio leaves your server with the mail. The recipient is one address you type out, never a variable.
+- You need the permission to see recordings (`recording.view`) in the flow's department, besides changing call flows.
+- A file larger than the limit for voicemail mails stays on the server, and the mail says so.
+
 ## Try it before it is live {#try-it-before-it-is-live}
 
 Select **Save draft**, then **Try it**. The server plays the call against a simulated phone system. Nothing reaches a phone, a provider or a mail server.

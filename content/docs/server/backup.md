@@ -11,13 +11,26 @@ Open **Settings** → **Backups**. A backup includes the database, custom Asteri
 
 ## Make and schedule backups
 
-Select **Back up now**. Give the backup a name and, to include keys, a passphrase of at least 12 characters. Store the passphrase separately. Under **Schedule**, choose when to run and how many scheduled backups to keep or when they expire. NeoPBX skips runs while the server is down. Retention for scheduled backups leaves manual and safety backups in place.
+Select **Back up now**. Give the backup a name and, to include keys, a passphrase of at least 12 characters. Store the passphrase separately. Under **Schedule**, choose when to run and how many scheduled backups to keep or when they expire. NeoPBX skips runs while the server is down. Retention for scheduled backups leaves manual and safety backups in place. If a change makes the scheduled backups reach less far back, such as going from daily to hourly while you keep the same number, NeoPBX asks for your password. An API token can't make that change.
 
-Under **Targets**, add a writable server folder, an SFTP destination or S3-compatible storage. For SFTP, check the presented host key before you trust it. Keep a copy off the machine if you need to recover from losing the server.
+Under **Targets**, add a writable server folder, an SFTP destination or S3-compatible storage. For SFTP, check the presented host key before you trust it. Keep a copy off the machine if you need to recover from losing the server. For S3 storage, the access key needs the right to list the bucket (`s3:ListBucket`) as well as to read, write and delete objects.
+
+### When a target doesn't hold its copies
+
+The archives of recordings, voicemail, faxes and chats also write to these targets. Before NeoPBX copies or removes a file there, it checks that the earlier copies are in place. If they aren't, it writes nothing, counts no copy as removed, and tells you on Admin home. It looks again every hour.
+
+- **A backup target is away**: the folder is missing or empty, for example because a network drive isn't mounted, or a bucket is empty. Bring the drive back.
+- **A target points to a place without its copies**: you changed the server, account, folder or bucket of the target, and the copies are still at the old place. Admin home names both. Move the copies to the new place or point the target back. NeoPBX doesn't delete anything at the old place in the meantime; deletions that wait there run once the copies are found again.
+
+After the update, a healthy target can also count as away when something else deletes old copies on it, such as a lifecycle rule of the bucket or a clean-up script on the NAS: NeoPBX looks for the oldest copies and doesn't find them. Nothing is lost, but the archive stops until you create the empty file `.neopbx-files` described below.
+
+To use a new server for the archive and leave the old copies where they are, add it as a target of its own and choose that target for the archive. If the copies are lost, or you want to start with an empty folder, create an empty file named `.neopbx-files` in the folder that Admin home shows.
 
 ## Restore a backup
 
 Choose the backup from the list or select **Upload backup…**. In the backup's menu choose the restore action and enter the passphrase if required. NeoPBX verifies the file and makes a safety backup before replacing data on a server with accounts. The console restore restarts the server. Everyone signs in again using the accounts and passwords in the backup.
+
+If an uploaded backup has no passphrase and no signature this server can check, NeoPBX can't tell whether somebody changed it. It warns you and asks for the backup's name, or its id when it has none. Restore it only if you trust the place it came from. After five wrong passphrases you wait 15 minutes, for backups on the server and on targets together.
 
 ### Restore from a target
 

@@ -50,7 +50,7 @@ Wähle in denselben Einstellungen **Alle Nachrichten löschen…**, setze den Ha
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
-Der Besitzer und zugewiesene Nebenstellen können ihre Nachrichten abhören. Mit `voicemail.view` öffnest du **Mailboxen** für die jeweiligen Abteilungen. Mit `voicemail.edit` verwaltest du geteilte Mailboxen. Für Aufbewahrung, Kontingente, PIN-Vorgaben und das Archiv brauchst du `server.config`. Um das Archivziel zu wählen, brauchst du außerdem `backup.view`.
+Der Besitzer und zugewiesene Nebenstellen können ihre Nachrichten abhören. Mit `voicemail.view` öffnest du **Mailboxen** für die jeweiligen Abteilungen. Mit `voicemail.edit` verwaltest du geteilte Mailboxen. Für Aufbewahrung, Kontingente, PIN-Vorgaben und das Archiv brauchst du `server.config`. Um das Archivziel zu wählen, brauchst du außerdem `backup.view`. Ist ein Archiv eingestellt, kann es nur eine angemeldete Person auf ein anderes Ziel umstellen oder ausschalten. Ohne Archiv bekommen Nachrichten, die noch keine Kopie haben, auch keine mehr; die Konsole nennt dir die Anzahl, bevor du bestätigst.
 
 Rufe mit den [Voicemail-Befehlen](/docs/command-line/reference/voicemail) die Mailboxen ab, auf die dein Token zugreifen kann.
 

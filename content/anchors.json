@@ -1022,7 +1022,8 @@
 	"development/webhooks": [
 		"add-a-webhook",
 		"check-failed-deliveries",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"when-a-recording-is-ready"
 	],
 	"getting-started/first-sign-in": [
 		"use-the-account-made-by-the-installer",
@@ -1049,7 +1050,8 @@
 		"try-it-before-it-is-live",
 		"the-map",
 		"turn-a-voice-menu-into-a-flow",
-		"secrets-import-and-export"
+		"secrets-import-and-export",
+		"take-messages"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
@@ -1210,7 +1212,8 @@
 		"get-a-mail-about-new-recordings",
 		"turn-recordings-into-text",
 		"see-the-mood-of-a-call",
-		"in-the-apps"
+		"in-the-apps",
+		"when-a-recording-cant-be-deleted"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",
@@ -1280,7 +1283,8 @@
 		"restore-a-backup",
 		"back-up-a-docker-installation-with-its-settings",
 		"restore-from-a-target",
-		"what-a-restore-needs"
+		"what-a-restore-needs",
+		"when-a-target-doesnt-hold-its-copies"
 	],
 	"server/certificates": [
 		"choose-a-source",
@@ -1317,7 +1321,8 @@
 		"use-sound-packs",
 		"replace-an-announcement",
 		"music-on-hold",
-		"add-your-own-announcement"
+		"add-your-own-announcement",
+		"choose-who-speaks-with-a-prompt-set"
 	],
 	"server/provisioning": [
 		"assign-a-phone-and-get-its-url",
