@@ -15,6 +15,8 @@ Filter by number, date, direction or outcome. Depending on your access, you can 
 
 Select **Export CSV** to save the filtered list. The export can contain up to 100,000 calls.
 
+Calls stay in the log for 365 days. To change that, open **Settings**, **Calling**, **More calling settings** and set **Keep calls for days**; 0 keeps every call. Fewer days delete older calls for good, so NeoPBX asks for your password. An API token can only raise them.
+
 ## See calls in progress
 
 Open **Live calls** if your account has access. You can see who's calling, who's answering and whether the call is connecting, ringing, in progress or on hold. The list updates as calls change. If live updates are paused, the list stays still until you load the new entries or resume updates.

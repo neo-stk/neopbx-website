@@ -20,6 +20,14 @@ Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Tr
 
 Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Für mehrere hakst du sie an: **Herunterladen** packt sie in eine ZIP-Datei (bis etwa 2 GB), **Löschen…** löscht sie nach einer Rückfrage. Sind alle Zeilen einer Seite angehakt, löscht **Alle passenden löschen…** alles, worauf Suche und Filter passen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
 
+### Wenn sich eine Aufzeichnung nicht löschen lässt {#when-a-recording-cant-be-deleted}
+
+Eine Aufzeichnung wird zusammen mit ihrer Kopie im Archiv gelöscht. Lässt sich die Kopie auf dem Archivziel nicht entfernen, bleibt die Aufzeichnung und steht als **Nicht gelöscht** in der Liste. Der Server versucht es jede Stunde wieder, bis sie weg ist, und die Admin-Startseite zählt die wartenden. Mit dem Status **Nicht gelöscht** zeigst du nur sie an.
+
+Lässt sich die Kopie nie mehr entfernen, löscht jemand die Aufzeichnung noch einmal, der Aufzeichnungen auf dem ganzen Server löschen darf, normalerweise der Inhaber, und wählt **Löschen und Kopie liegen lassen**. Die Rückfrage nennt das Sicherungsziel und die Datei. Beides steht danach im Audit-Log, damit du später zeigen kannst, was wo liegen geblieben ist.
+
+Ist das Archiv ein Ordner auf einem Netzlaufwerk und das Laufwerk nicht da, löscht NeoPBX keine Kopie und schreibt keine neue, bis es wieder da ist. Auf der Admin-Startseite steht dann **Ein Sicherungsziel ist nicht da**. Voicemail und Faxe verhalten sich genauso.
+
 ## Eine Mail bei neuen Aufzeichnungen bekommen {#get-a-mail-about-new-recordings}
 
 Öffne **Admin**, **Personen**, bearbeite die Nebenstelle und aktiviere **Mail bei neuen Aufzeichnungen**. Die Person bekommt dann bei jeder neuen Aufzeichnung ihrer Gespräche eine Mail: wer gesprochen hat, wann und wie lange. Der Link führt nach der Anmeldung zur Aufzeichnung in der Konsole. Die Audiodatei ist nie in der Mail. Dafür muss der [Mailversand](/docs/server/mail) eingerichtet sein. Ab Werk ist die Option aus.
