@@ -49,6 +49,8 @@ If the files are lost for good, for example after you restored a backup without 
 
 New recordings made while the drive is away wait on the server's own disk. You can play them as usual, Admin home says how many there are, and the server moves them to the drive within a minute after it is back. If one can't be moved, it stays and Admin home says why. The free disk space you set to keep counts for the server's disk in the meantime: when it runs low, new recordings stop.
 
+Voicemail messages, faxes and meeting recordings that arrive while their drive is away wait on the server's own disk in the same way. You open them in the console as usual; on the phone, a voicemail message plays once the drive is back. Until then the menu says that it can't be played now, and it stays new. When the server's own disk is nearly full, callers hear that the mailbox is full, a fax waits until there is room, and no meeting recording starts.
+
 ### After an update from an earlier version
 
 Earlier versions gave a recording no deletion date if the server stopped during the call. After the update each of these gets the date its rule or the setting gave it when it was made, but at least a week from the update. If you want to keep one, download it in that week. Recordings made while you kept them for ever stay.

@@ -22,6 +22,8 @@ The archives of recordings, voicemail, faxes and chats also write to these targe
 - **A backup target is away**: the folder is missing or empty, for example because a network drive isn't mounted, or a bucket is empty. Bring the drive back.
 - **A target points to a place without its copies**: you changed the server, account, folder or bucket of the target, and the copies are still at the old place. Admin home names both. Move the copies to the new place or point the target back. NeoPBX doesn't delete anything at the old place in the meantime; deletions that wait there run once the copies are found again.
 
+Several servers can share a target. Each one's schedule counts and removes only the backups that server made, so plan the space for all of them together. A copy of a whole server, such as a cloned machine for tests, counts as the same server: give it a target of its own, or turn its targets off before you use it.
+
 While a target that takes scheduled backups is away, the server keeps its own scheduled backups, also past the number and days you set, until the target has a new one. Before they fill its disk it makes no more of them, and Admin home says that the backup failed. A target that doesn't answer, such as an SFTP server that is switched off, doesn't hold back anything: the number and days you set apply as usual. After you point such a target at another place, the next backup goes there; the backups at the old place stay there.
 
 Each place can be a target only once. If you add the same folder, SFTP account and folder, or bucket and prefix a second time, NeoPBX refuses it and names the target that is there already. Two targets that were at one place before that stay, and Admin home and the list of targets name them: let the schedule and the archives use one of them and delete the other. Its files stay there.
@@ -51,18 +53,20 @@ A backup without keys from another server is not in the list. Download it, uploa
 
 ### Files without an entry
 
-A restored database doesn't know the voicemail, faxes, recordings, prompts and chat files that came after the backup. NeoPBX keeps them, on the server and on the backup targets, and Admin home tells people with `backup.view` how many there are. This also works when you put the database back by hand.
+A restored database doesn't know the voicemail, faxes, recordings of calls and meetings, prompts, music on hold and chat files that came after the backup. NeoPBX keeps them, on the server and on the backup targets, and Admin home tells people with `backup.view` how many there are. This also works when you put the database back by hand.
 
 Open **Settings** → **Backups** and go to **Files without an entry**. The list appears within a few minutes of the start; a file shows up once it is an hour old.
 
-- **Take back** gives a file its entry again: a message goes to its mailbox as new, a fax to its box, a recording into the list of recordings. The caller or the other side's number isn't known any more. **Take all back** does this for every file whose owner NeoPBX can tell.
+- **Take back** gives a file its entry again: a message goes to its mailbox as new, a fax to its box, a recording into the list of recordings, a meeting recording to its meeting. The caller or the other side's number isn't known any more. **Take all back** does this for every file whose owner NeoPBX can tell.
 - **Delete** removes a file for good, on the server and on the target.
 
-NeoPBX can't tell whose a fax without a copy on a target is, and the same goes for greetings, prompts, chat files and voicemail copies made by a version up to 1.0.0. You can only delete those. A mailbox or fax box you made after the backup gets nothing back, because the files may come from somebody else's. A copy of a recording that still has an entry can be taken back but not deleted here.
+NeoPBX can't tell whose a fax without a copy on a target is, and the same goes for greetings, prompts, music, chat files and voicemail copies made by a version up to 1.0.0. You can only delete those. A mailbox, fax box or meeting you made after the backup gets nothing back, because the files may come from somebody else's. A copy of a recording that still has an entry can be taken back but not deleted here.
 
-For 30 days NeoPBX deletes none of these files by itself, and what you take back doesn't expire in that time. After that it deletes voicemail, faxes and prompts on its own disk that still have no entry. Recordings, chat files and copies on targets stay until you delete them.
+For 30 days NeoPBX deletes none of these files by itself, and what you take back doesn't expire in that time. After that it deletes voicemail, faxes and prompts on its own disk that still have no entry. Recordings, music, chat files and copies on targets stay until you delete them.
 
-You need `backup.restore` to take files back or delete them, to delete recordings `recording.delete` as well, and NeoPBX asks for your password. An API token can only list them.
+If several servers share a backup target, each lists and deletes only the copies it made itself. Copies of recordings from before each server had its own folder are listed once the archive has run after the update.
+
+You need `backup.restore` to take files back or delete them, to delete recordings of calls or meetings `recording.delete` as well, and NeoPBX asks for your password. An API token can only list them.
 
 ### What a restore needs
 
