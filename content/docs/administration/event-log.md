@@ -17,7 +17,7 @@ Events here describe server activity. For the steps of an individual call, open 
 
 ## Permissions and command line
 
-Viewing and exporting events need `log.view`. Purging events and changing retention need `server.config`.
+Viewing and exporting events need `log.view`. Purging events and changing retention need `server.config`. An API token can neither purge events nor shorten the retention.
 
 List errors with the [event log commands](/docs/command-line/reference/event-log).
 

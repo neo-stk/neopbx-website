@@ -51,7 +51,7 @@ In the same settings, select **Delete all messages…**, tick **Delete them for 
 
 ## Permissions and command line
 
-Owners and the extensions assigned to shared boxes can listen to their messages. The `voicemail.view` permission opens **Mailboxes** for the departments it covers. Use `voicemail.edit` to manage shared boxes and `server.config` to change retention, quotas, PIN requirements and the archive. Picking the archive target also needs `backup.view`.
+Owners and the extensions assigned to shared boxes can listen to their messages. The `voicemail.view` permission opens **Mailboxes** for the departments it covers. Use `voicemail.edit` to manage shared boxes and `server.config` to change retention, quotas, PIN requirements and the archive. Picking the archive target also needs `backup.view`. Once an archive is set, only a signed-in person can move it to another target or turn it off. Without the archive, messages that have no copy yet never get one; the console tells you how many before you confirm.
 
 List the mailboxes your token can use with the [voicemail commands](/docs/command-line/reference/voicemail).
 

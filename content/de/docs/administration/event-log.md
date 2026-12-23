@@ -16,7 +16,7 @@ Hier findest du Ereignisse des Servers. Die einzelnen Schritte eines Gesprächs 
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
-Zum Ansehen und Exportieren brauchst du `log.view`. Mit `server.config` löschst du Ereignisse und änderst die Aufbewahrung.
+Zum Ansehen und Exportieren brauchst du `log.view`. Mit `server.config` löschst du Ereignisse und änderst die Aufbewahrung. Ein API-Token kann weder Ereignisse löschen noch die Aufbewahrung verkürzen.
 
 Rufe Fehler mit den [Befehlen fürs Ereignisprotokoll](/docs/command-line/reference/event-log) ab.
 
