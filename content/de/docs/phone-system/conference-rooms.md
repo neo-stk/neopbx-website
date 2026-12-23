@@ -44,7 +44,9 @@ Ein Raum wird nur aufgezeichnet, wenn eine Aufzeichnungsregel es vorgibt. Füge 
 
 Alle hören die Ansage der Regel, bevor die Aufzeichnung beginnt. Wer später kommt, hört sie vor dem Eintreten. Erlaubt die Regel den Widerspruch per Taste und nutzt ihn jemand, wird nichts aufgezeichnet, solange diese Person im Raum ist. Das gilt auch für Personen, deren eigene Regel Aufzeichnungen durch andere verhindert.
 
-Wer den Raum während der Ansage hält, hört sie beim Zurückkommen, bevor weiter aufgezeichnet wird. War der Server in dem Moment aus, wird alles, was in dieser Zeit aufgenommen wurde, aus der Datei geschnitten. Muss die Ansage wegen derselben Person zum dritten Mal neu beginnen, endet die Aufzeichnung für den Rest der Konferenz. Anrufer ohne Rufnummer zählen als eine Person. Alle im Raum hören, dass sie beendet ist, die Seite des Raums nennt den Grund, und erst wenn alle gegangen sind, kann wieder aufgezeichnet werden.
+Wer den Raum während der Ansage hält, hört sie beim Zurückkommen, bevor weiter aufgezeichnet wird. War der Server in dem Moment aus, wird alles, was in dieser Zeit aufgenommen wurde, aus der Datei geschnitten. Muss die Ansage wegen derselben Person zum dritten Mal neu beginnen, endet die Aufzeichnung für den Rest der Konferenz. Anrufer ohne Rufnummer zählen als eine Person. Alle im Raum hören, dass sie beendet ist, und die Seite des Raums nennt den Grund.
+
+Danach kann ein Moderator auf der Seite des Raums **Aufzeichnung wieder erlauben** wählen. Alle hören dann die Ansage von vorn, und eine neue Aufzeichnung beginnt. Für den Rest der Konferenz hört jeder, der dazukommt, zuerst eine Ansage, auch wenn die Regel keine verlangt. Eine Aufzeichnung, die so gekürzt oder beendet wurde, zeigt unter **Endet früher**, von wann bis wann und warum.
 
 Abspielen und herunterladen können die Aufzeichnung nur Personen mit `recording.view` in der Abteilung des Raums. An der Konferenz teilgenommen zu haben reicht nicht.
 

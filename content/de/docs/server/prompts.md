@@ -32,7 +32,7 @@ Ein Ansagensatz enthält deine eigenen Aufnahmen von dem, was NeoPBX sagt. Alles
 
 ![Ein Ansagensatz mit eigenen Aufnahmen und Ansagen aus dem Soundpaket](shot:prompt-set)
 
-Bei der Aufnahme per Telefon klingelt deine eigene Nebenstelle. Sprich nach dem Ton und drück dann # oder leg auf. Hör dir die Aufnahme auf der Seite an und wähle **Speichern**. Bis dahin hören Anrufer die alte Ansage. Du brauchst eine Nebenstelle mit einem Telefon, das online ist. Ansagen und die Begrüßungen der [digitalen Rezeption](/docs/phone-system/receptionists) haben denselben Knopf **Aufnehmen**.
+Bei der Aufnahme per Telefon klingelt deine eigene Nebenstelle. Sprich nach dem Ton und drück dann # oder leg auf. Hör dir die Aufnahme auf der Seite an und wähle **Speichern**. Bis dahin hören Anrufer die alte Ansage. **Abbrechen** beendet den Anruf. Du brauchst eine Nebenstelle mit einem Telefon, das online ist. Ansagen und die Begrüßungen der [digitalen Rezeption](/docs/phone-system/receptionists) haben denselben Knopf **Aufnehmen**.
 
 Mit **Aufnahme entfernen** spricht wieder das Soundpaket.
 
