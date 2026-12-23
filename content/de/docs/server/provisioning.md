@@ -47,6 +47,18 @@ SIP PnP kann nicht lauschen, solange Asterisk auf demselben Host läuft und den 
 
 Ein Telefon, das NeoPBX einrichtet, holt neue Tasten, sobald du sie speicherst.
 
+## DECT-System mit mehreren Basen einrichten {#set-up-a-dect-system-with-several-bases}
+
+Lege den DECT-Manager als Telefon an: Yealink W75DM, W80DM oder W90DM. Die Basen gehören zum Manager und bekommen keinen eigenen Eintrag.
+
+1. Wähle auf der Seite des Managers unter **Mobilteile** für jedes Mobilteil **Nebenstelle geben**.
+2. Trage die **IPUI** des Mobilteils ein, die 10 Buchstaben und Ziffern seiner DECT-Hardware. Du findest sie am Mobilteil unter **OK**, **Status**, **Mobilteil**.
+3. Schalte am Manager die Registrierung ein. Hast du die IPUI weggelassen, melde das Mobilteil dort unter derselben Nummer an.
+
+Der Manager nimmt dann genau diese Mobilteile an. Jedes klingelt für seine Nebenstelle, egal an welcher Basis es gerade ist. Entfernst du ein Mobilteil oder löschst seine IPUI, meldet der Manager es ab, sobald er seine Einstellungen das nächste Mal abruft.
+
+![Ein Mobilteil eines DECT-Managers mit Nebenstelle und IPUI](shot:dect-handset)
+
 ## Anbieter und Firmware prüfen {#check-the-vendor-and-firmware}
 
 | Anbieter | Was du am Telefon prüfen solltest |
