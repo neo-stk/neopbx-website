@@ -1021,6 +1021,55 @@
       "scale": 2
     },
     {
+      "name": "docs-flows-mail",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=After hours messages"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "text=When someone calls"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "role=button[name=/^Mail office@/]"
+        },
+        {
+          "waitFor": "text=Attach the recording"
+        },
+        {
+          "select": [
+            "role=combobox[name=\"Attach the recording\"]",
+            "message"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 1700
+      },
+      "scale": 2,
+      "clip": ".story-list > li:has(.step-editor), li:has(> .step-editor)",
+      "pad": 16
+    },
+    {
       "name": "docs-flows-add",
       "path": "/call-flows",
       "steps": [

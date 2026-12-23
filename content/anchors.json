@@ -1022,7 +1022,8 @@
 	"development/webhooks": [
 		"add-a-webhook",
 		"check-failed-deliveries",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"when-a-recording-is-ready"
 	],
 	"getting-started/first-sign-in": [
 		"use-the-account-made-by-the-installer",
@@ -1049,7 +1050,8 @@
 		"try-it-before-it-is-live",
 		"the-map",
 		"turn-a-voice-menu-into-a-flow",
-		"secrets-import-and-export"
+		"secrets-import-and-export",
+		"take-messages"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",

@@ -38,6 +38,18 @@ Kopieren, Ausschneiden und Einfügen nehmen einen Schritt mit allem mit, was nur
 
 Die Geschichte lässt sich mit der Tastatur bedienen: Pfeil nach oben und unten gehen von Zeile zu Zeile, Pfeil nach links klappt einen Zweig ein, Pfeil nach rechts klappt ihn aus, Enter öffnet einen Schritt, Einfg fügt einen hinzu, Entf entfernt einen, Strg+C, Strg+X und Strg+V kopieren, schneiden und fügen ein, Strg+Z und Strg+Y machen rückgängig und wiederholen, und Strg+F sucht.
 
+## Nachrichten aufnehmen und per Mail senden {#take-messages}
+
+Der Schritt **Eine Nachricht aufnehmen** behält, was der Anrufer nach dem Ton sagt. Die Nachricht ist eine Aufzeichnung der Abteilung des Flows: Wer deren Aufzeichnungen sehen darf, findet sie unter **Aufzeichnungen**, und sie wird verschlüsselt, archiviert und gelöscht wie jede andere [Aufzeichnung](/docs/phone-system/recording). Eine Aufzeichnungsregel mit Hinweis spielt ihn vor der Nachricht ab. Nichts wird aufgenommen, wenn der Anrufer widerspricht, wenn niemand seine Nebenstelle aufzeichnen darf oder wenn der Speicher voll ist.
+
+Um die Nachricht selbst zu verschicken, öffne den Schritt, der eine Mail sendet, und wähle sie unter **Aufnahme anhängen**.
+
+![Der Mail-Schritt mit angehängter Nachricht](shot:docs-flows-mail)
+
+- Der Ton verlässt mit der Mail deinen Server. Empfänger ist eine einzige ausgeschriebene Adresse, nie eine Variable.
+- Du brauchst in der Abteilung des Flows die Berechtigung, Aufzeichnungen zu sehen (`recording.view`), zusätzlich zum Ändern von Anrufabläufen.
+- Eine Datei über dem Limit für Mailbox-Mails bleibt auf dem Server, und die Mail sagt das.
+
 ## Vor dem Start ausprobieren {#try-it-before-it-is-live}
 
 Wähle **Entwurf speichern**, dann **Ausprobieren**. Der Server spielt den Anruf gegen eine simulierte Telefonanlage durch. Nichts erreicht ein Telefon, einen Anbieter oder einen Mailserver.
