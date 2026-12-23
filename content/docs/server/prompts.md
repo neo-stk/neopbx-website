@@ -62,6 +62,8 @@ Under **Announcements and music**, select **Add class**. Give the class a name a
 
 Use `prompt.view` to see music and prompts. Changing a class takes `prompt.edit` over every department. Changing a department's choice needs it for that department. Changing the server default needs `server.config`. A class takes up to 50 files of up to 20 MB or 10 minutes each. You cannot edit classes from sound packs or delete a class while it is in use.
 
+Backups hold the music you uploaded.
+
 List classes with the [music commands](/docs/command-line/reference/music).
 
 

@@ -35,6 +35,8 @@ In the phone app and the desktop app, open **Recent** and choose **Recordings**.
 
 ### When a recording can't be deleted
 
+NeoPBX plays a recording from the archive only when the copy is the file it archived. If somebody changed the copy on the target, you read that instead.
+
 A recording goes together with its copy in the archive. If the archive target doesn't let the copy be removed, the recording stays and shows **Not deleted** in the list. The server tries again every hour until it's gone, and Admin home counts the ones that wait. Choose **Not deleted** as the state to list them.
 
 If the copy can never be removed, someone who may delete recordings on the whole server, by default the owner, deletes the recording again and chooses **Delete and leave the copy**. The question names the backup target and the place where the copy is, also when the target points somewhere else by now. The audit log keeps both, so you can show later what stayed where.
@@ -50,6 +52,8 @@ If the files are lost for good, for example after you restored a backup without 
 New recordings made while the drive is away wait on the server's own disk. You can play them as usual, Admin home says how many there are, and the server moves them to the drive within a minute after it is back. If one can't be moved, it stays and Admin home says why. The free disk space you set to keep counts for the server's disk in the meantime: when it runs low, new recordings stop.
 
 Voicemail messages, faxes and meeting recordings that arrive while their drive is away wait on the server's own disk in the same way. You open them in the console as usual; on the phone, a voicemail message plays once the drive is back. Until then the menu says that it can't be played now, and it stays new. When the server's own disk is nearly full, callers hear that the mailbox is full, a fax waits until there is room, and no meeting recording starts.
+
+A greeting you speak on the phone while the drive with the greetings is away waits in the same way. Callers hear the standard greeting until the drive is back. Greetings, prompts, music on hold and chat files you upload in the meantime are refused with the reason: upload them again once the drive is back. Admin home names the folder.
 
 ### After an update from an earlier version
 

@@ -55,7 +55,9 @@ NeoPBX can copy messages to a folder, an SFTP server or S3 storage. Set up a tar
 
 The copies are plain WAV files. The messages stay on the server. When a copy fails, NeoPBX tries again every hour, and Admin home and this page show the error.
 
-If a message's file is missing on the server, for example after you restored a backup without the voicemail, NeoPBX plays the message from its copy and puts the file back. This works for copies made after the update to this version.
+If a message's file is missing on the server, for example after you restored a backup without the voicemail, NeoPBX plays the message from its copy and puts the file back. This works for copies made after the update to this version, and also when you forward the message.
+
+If you move a message to another mailbox, its copy moves along: after a restore the message goes back to the mailbox you moved it to.
 
 ## Delete every message
 

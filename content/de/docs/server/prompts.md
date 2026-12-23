@@ -61,6 +61,8 @@ Wähle unter **Ansagen und Musik** **Klasse hinzufügen**. Vergib einen Namen un
 
 Mit `prompt.view` siehst du Wartemusik und Ansagen. Für Änderungen an Klassen brauchst du `prompt.edit` für alle Abteilungen. Für die Zuweisung in einer Abteilung genügt das Recht in dieser Abteilung. Die Servervorgabe braucht `server.config`. Eine Klasse nimmt bis zu 50 Dateien mit höchstens 20 MB bzw. 10 Minuten je Datei auf. Klassen aus Soundpaketen lassen sich nicht bearbeiten. Solange eine Klasse verwendet wird, kannst du sie nicht löschen.
 
+Sicherungen enthalten die Musik, die du hochgeladen hast.
+
 Rufe die Klassen mit den [Wartemusikbefehlen](/docs/command-line/reference/music) ab.
 
 
