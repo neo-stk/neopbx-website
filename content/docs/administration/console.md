@@ -29,3 +29,9 @@ The same page lets you change your [password](/docs/administration/sign-in#passw
 **Phone system** includes [Phones](/docs/server/provisioning), [Hot desking](/docs/phone-system/hot-desking), [Call flows](/docs/phone-system/call-flows) and [Music on hold](/docs/server/prompts#music-on-hold). **Lines** includes [Bridges](/docs/phone-system/bridges). Under **Calls**, look for [Voicemail](/docs/phone-system/voicemail), [Recordings](/docs/phone-system/recording), [Fax](/docs/phone-system/fax), [Reports](/docs/administration/reports), [Chat](/docs/web-caller/chat) and [Meetings](/docs/web-caller/meetings). Use **Show more** if a section lists only its first pages.
 
 Under **System**, open [Security](/docs/server/security), [Integrations](/docs/development/webhooks), [API](/docs/development/call-control) or [Event log](/docs/administration/event-log).
+
+## When calls run on older settings {#older-settings}
+
+NeoPBX reads its settings again after each change. If the database can't be read then, calls go on with the last settings the server has, and **Home** says **Calls run on older settings since** with the time of the first change that is missing. A block you just added or a room's new PIN doesn't hold for calls until then.
+
+You don't have to save the change again: the server keeps trying, and the message goes once it has read the settings. If it stays, look in the server's log for the database's error.
