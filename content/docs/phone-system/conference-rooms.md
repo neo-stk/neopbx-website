@@ -47,7 +47,7 @@ Everyone hears the rule's notice before the recording starts. Whoever joins late
 
 Someone who has the room on hold during the notice hears it when they come back, before the recording goes on. If the server was down when they came back, everything recorded in that time is cut from the file. The third time the same person makes the notice start again, the recording ends for the rest of the conference. Callers without a number count as one person. Everyone in the room hears that it stopped, and the room's page says why.
 
-After that a moderator can select **Allow recording again** on the room's page. Everyone then hears the notice from the start, and a new recording begins. A recording that was cut or ended this way says so under **Ends early**: from when to when, and why.
+After that a moderator can select **Allow recording again** on the room's page. Everyone then hears the notice from the start, and a new recording begins. For the rest of the conference, whoever joins hears a notice first, even if the rule asks for none. A recording that was cut or ended this way says so under **Ends early**: from when to when, and why.
 
 Only people with `recording.view` in the room's department can play or download the recording. Having been in the conference is not enough.
 
