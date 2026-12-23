@@ -15,6 +15,14 @@ Open **Contacts** in the web caller. **Colleagues** shows visible extensions and
 
 Select **Add contact** and enter a person's name or a company and at least one number. You can save one number per type, such as work or mobile. The dial pad and transfer search use both phonebooks. For an outside caller, NeoPBX looks for the number in your personal book first, then in the company book.
 
+## Find contacts in your CRM
+
+If your company has set up a [lookup provider](/docs/administration/lookup-providers) and you may search it, its contacts appear under their system's name when you search in **Contacts**. Call them from the list or open the contact in the other system. The search at the top of the window finds them too.
+
+![A search in Contacts with a person found in NeoDesk](shot:lookup-search)
+
+When a number nobody knows calls you, select **Add to contacts** on the call screen, or later in **Recent**. Save the caller in a phonebook, or in the other system if it takes new contacts.
+
 ## Import or export contacts
 
 Open **Personal** or **Company** and select **Import…**. Choose a UTF-8 vCard file or a CSV file with a header row. The importer accepts the NeoPBX and 3CX CSV column names. You can import up to 1,000 contacts per file. NeoPBX skips duplicate numbers in that book and reports any rows it could not import. You can export the book as CSV or vCard.

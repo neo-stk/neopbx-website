@@ -1,0 +1,57 @@
+---
+title: Lookup providers
+description: Let NeoPBX ask your CRM or NeoDesk who is calling, sign in there with a key or OAuth 2, and search its contacts in the web caller.
+order: 14
+icon: search
+---
+
+A lookup provider is another system that knows your customers: a CRM, a ticket system or NeoDesk. NeoPBX asks it who a phone number belongs to. The name shows on the ringing phone, in the call log and in the web caller. A call never waits for the answer.
+
+## Add a provider
+
+1. Open **Admin**, **Settings**, **Integrations and API** and select **Add provider** under **Lookup providers**.
+2. Pick a template. **NeoDesk** is ready to use. **Contact API with JSON (example)** shows the requests a typical CRM needs, which you change under **Advanced**.
+3. Enter a name and the address. Every lookup goes to this host.
+4. Choose **How the server signs in** and enter the key, token or password.
+5. Select **Add provider**, then **Test with a number…** in the row menu.
+
+If you write your own mapping, name the paths of a contact's phone numbers in `numbers` under `contact`. Without them people find the contact in the web caller but cannot call it. The provider's row tells you when they are missing.
+
+If the provider is in your own network, add that network under **Advanced**. Without it the server connects to public addresses only.
+
+## Sign in with OAuth 2
+
+Pick **OAuth 2** when the provider wants a sign-in instead of a fixed key.
+
+![The form of a lookup provider with OAuth 2, its redirect URI and the client ID](shot:lookup-oauth)
+
+1. Under **Who signs in**, choose **You, in the browser** if the provider asks a person to agree. Choose **The server by itself** if it gives out a client for servers (client credentials).
+2. For a sign-in in the browser, register the **Redirect URI** the form shows at the provider.
+3. Copy the client ID, the client secret, the endpoints and the scopes from the provider into the form and save.
+4. Select **Sign in** in the provider's row and agree at the provider. It sends you back to this page.
+
+NeoPBX renews the sign-in by itself before it runs out. The client secret and the tokens are stored encrypted, and nothing shows them again. When you change the provider's address or the token endpoint to another host, the form asks for the client secret again, and you sign in anew.
+
+If the console has an address of its own under **Settings**, the sign-in works only from there. The page tells you the address when you have the console open at another one.
+
+## When the provider refuses the sign-in
+
+The row then says **Sign-in refused** with the reason, and **Home** lists the provider under **Needs attention**. Calls go on as before, without names from there. Select **Sign in** in the row to sign in again.
+
+**Sign out** in the row menu makes NeoPBX forget the sign-in. To take the access away for good, remove it at the provider too.
+
+## Search the provider in the web caller
+
+People with the permissions `lookup.search` and `phonebook.view` find the provider's contacts when they search in **Contacts** or in the search at the top. They need the same two permissions to add a contact there. See [contacts and phonebooks](/docs/web-caller/contacts).
+
+The provider sees one account, the one the server signs in with. Everybody who may search it therefore finds every contact that account can read, also contacts the provider would hide from them there. Give the server an account that sees only what all of them may see. You can also limit a provider to departments. In multi-company mode a provider serves only the departments you choose.
+
+Managers, group admins and receptionists have both permissions from the start. You change that under [roles](/docs/administration/roles).
+
+## Command line
+
+List the providers and test one with the [lookup commands](/docs/command-line/reference/lookup):
+
+```bash
+neopbx lookup list
+```
