@@ -55,6 +55,20 @@ Eine Person kann einen Anbieter 200-mal pro Stunde durchsuchen, höchstens 30-ma
 
 Manager, Gruppenadministratoren und Empfang haben beide Berechtigungen von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
 
+## Sehen, wer ein Chat-Besucher ist {#show-who-a-chat-visitor-is}
+
+Ein Besucher im [Live-Chat](/docs/web-caller/live-chat) kann eine E-Mail-Adresse angeben. Öffnet ein Agent die Angaben zum Besucher, fragt NeoPBX die Anbieter der Abteilung des Widgets, wem sie gehört, und zeigt den Kontakt darunter. Die Vorlage für eine Kontakt-API macht das von Anfang an. In einer eigenen Zuordnung ergänzt du eine Anfrage `lookup_email` mit `{email}` im Pfad und unter `contact` den Pfad der Adresse als `email`. Die Vorlage für NeoDesk sucht nicht nach Adressen.
+
+Die Adresse hat der Besucher eingetippt. Sie sagt dir, welcher Kunde sie hat, nicht dass der Besucher dieser Kunde ist.
+
+## Die Stimmung eines Anrufs an dein CRM senden {#send-the-mood-of-a-call-to-your-crm}
+
+![Stimmung der Anrufe senden im Formular eines Lookup-Anbieters](shot:lookup-mood)
+
+Trägt NeoPBX Anrufe beim Anbieter ein, kannst du zusätzlich **Stimmung der Anrufe senden** einschalten. Ein aufgezeichneter Anruf enthält dort dann seine [Stimmung](/docs/phone-system/recording#see-the-mood-of-a-call) von 1 bis 5. Das sind personenbezogene Daten, die deinen Server verlassen. Deshalb ist es aus, bis du es einschaltest. Du musst die Aufzeichnungen aller Abteilungen sehen dürfen, für die der Anbieter gilt. Solange es an ist, brauchst du dieses Recht auch, um die Adresse, die Abteilungen, die Zuordnung oder die Anmeldung zu ändern.
+
+Nenne zuerst `{call.sentiment}` in der Anfrage `journal` der Zuordnung, und zwar in Anführungszeichen, denn bei einem Anruf ohne Bewertung ist der Wert leer. Die Bewertung entsteht nach dem Anruf. Ein aufgezeichneter Anruf wird deshalb bis zu 15 Minuten später eingetragen. Notrufe, Anrufe bei Hilfetelefonen und Anrufe von außen in der Stunde nach einem Notruf haben nie eine Bewertung.
+
 ## Kommandozeile {#command-line}
 
 Mit den [Lookup-Befehlen](/docs/command-line/reference/lookup) listest du die Anbieter auf und prüfst sie:

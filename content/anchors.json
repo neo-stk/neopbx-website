@@ -44,7 +44,9 @@
 		"when-the-provider-refuses-the-sign-in",
 		"search-the-provider-in-the-web-caller",
 		"command-line",
-		"sign-out"
+		"sign-out",
+		"show-who-a-chat-visitor-is",
+		"send-the-mood-of-a-call-to-your-crm"
 	],
 	"administration/passkeys": [
 		"add-a-passkey",
@@ -1031,7 +1033,8 @@
 		"add-a-webhook",
 		"check-failed-deliveries",
 		"permissions-and-command-line",
-		"when-a-recording-is-ready"
+		"when-a-recording-is-ready",
+		"the-mood-of-a-call"
 	],
 	"getting-started/first-sign-in": [
 		"use-the-account-made-by-the-installer",
@@ -1223,7 +1226,8 @@
 		"see-the-mood-of-a-call",
 		"in-the-apps",
 		"when-a-recording-cant-be-deleted",
-		"when-the-drive-with-the-recordings-is-away"
+		"when-the-drive-with-the-recordings-is-away",
+		"after-an-update-from-an-earlier-version"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",
@@ -1259,7 +1263,8 @@
 		"change-your-status-by-phone",
 		"call-out-from-the-voicemail-menu",
 		"copy-messages-to-a-backup-target",
-		"delete-every-message"
+		"delete-every-message",
+		"transcripts-of-messages"
 	],
 	"project/follow-the-work": [
 		"where-the-work-happens",

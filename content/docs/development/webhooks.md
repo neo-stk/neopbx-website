@@ -21,6 +21,12 @@ Your receiver should verify the signature against the raw request, process each 
 
 `recording.ready` tells your system that a recording can be played. It goes to the webhooks of the department the recording belongs to and to server-wide ones. The event names the recording, the call and its two sides, and never holds the audio or a link to it: fetch the audio with an API token through the [recordings API](/docs/development/api-reference/recordings). For a call to a help line it holds no outside number.
 
+## The mood of a call
+
+Turn on **Send the mood of calls** in a webhook with `call.record`, and the event of a recorded call has `sentiment_score`, its [mood](/docs/phone-system/recording#see-the-mood-of-a-call) from 1 to 5. This is personal data that leaves your server, so it is off until you turn it on. You need the right to see the recordings of the webhook's department, or of all departments for a server-wide webhook.
+
+The score is made after the call. The event waits for it for this webhook, 15 minutes at most. A call without a score has no `sentiment_score`, and emergency calls, calls to help lines and calls from outside in the hour after an emergency call never have one. The delivery log shows the body without the score and without its signature.
+
 ## Check failed deliveries
 
 The delivery log shows the receiver's status, attempts and next retry. After 12 failed attempts a delivery stops retrying. You can send it again by hand. Deliveries can arrive out of order. Completed attempts stay in the log for 30 days. The receiver cannot use custom webhook headers or mutual TLS.

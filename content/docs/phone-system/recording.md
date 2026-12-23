@@ -59,7 +59,7 @@ Under **Settings**, open **Speech** and turn on **Transcribe recordings**. New r
 
 A queue and an extension can differ from the server. Edit one and set **Recording transcripts** to **As on the server**, **On** or **Off**. If a call touches several, one **Off** wins over every **On**. Turning it on also needs `server.config`. Turning it off stops new transcripts; the ones you have stay until their recordings are deleted.
 
-Emergency calls, calls to help lines and calls on which someone objected to being recorded never get a transcript, whatever you set. A transcript is made once its call is over.
+Emergency calls, calls to help lines and calls on which someone objected to being recorded never get a transcript, whatever you set. After an emergency call from a department, the emergency service may call back, so for an hour no call from outside to that department gets one either. A transcript is made once its call is over.
 
 ## See the mood of a call
 

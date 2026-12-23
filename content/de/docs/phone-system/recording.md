@@ -58,7 +58,7 @@ Frühere Versionen gaben einer Aufzeichnung kein Löschdatum, wenn der Server w�
 
 Eine Warteschlange oder Nebenstelle kann vom Server abweichen. Bearbeite sie und stelle **Transkripte der Aufzeichnungen** auf **Wie auf dem Server**, **Ein** oder **Aus**. Sind an einem Anruf mehrere beteiligt, schlägt ein **Aus** jedes **Ein**. Zum Einschalten brauchst du zusätzlich `server.config`. Nach dem Ausschalten entstehen keine neuen Transkripte; die vorhandenen bleiben, bis ihre Aufzeichnungen gelöscht werden.
 
-Notrufe, Anrufe bei Hilfetelefonen und Anrufe, bei denen jemand der Aufzeichnung widersprochen hat, bekommen nie ein Transkript, egal was du einstellst. Ein Transkript entsteht, sobald der Anruf vorbei ist.
+Notrufe, Anrufe bei Hilfetelefonen und Anrufe, bei denen jemand der Aufzeichnung widersprochen hat, bekommen nie ein Transkript, egal was du einstellst. Nach einem Notruf aus einer Abteilung kann der Notdienst zurückrufen. Deshalb bekommt dort eine Stunde lang auch kein Anruf von außen eines. Ein Transkript entsteht, sobald der Anruf vorbei ist.
 
 ## Die Stimmung eines Anrufs sehen {#see-the-mood-of-a-call}
 

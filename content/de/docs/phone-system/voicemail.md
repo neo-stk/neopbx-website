@@ -20,6 +20,16 @@ Jede Nebenstelle hat eine Mailbox. Eine geteilte Mailbox eignet sich, wenn mehre
 
 Anrufer hören die Ansage und sprechen nach dem Signalton. Mit der Rautetaste überspringen sie die Ansage. Mit der Sterntaste erreichen sie die eingestellte Vermittlung. Eine volle Mailbox nimmt keine weiteren Nachrichten an. Ist der [Mailversand](/docs/server/mail) eingerichtet, verschickt **Mail bei neuen Nachrichten** einen Link oder die Aufnahme. Für zu große Anhänge kommt ein Link.
 
+## Transkripte der Nachrichten {#transcripts-of-messages}
+
+![Transkripte der Voicemail in den Einstellungen einer Mailbox](shot:voicemail-transcripts)
+
+Sind [Transkripte](/docs/phone-system/recording) auf dem Server eingerichtet, bekommen neue Nachrichten eines, und es steht auch in der Mail zur Nachricht. Eine Mailbox kann vom Server abweichen: Stelle **Transkripte der Voicemail** in der Nebenstelle oder in den **Einstellungen** der Mailbox auf **Wie auf dem Server**, **Ein** oder **Aus**. Eine geteilte Mailbox hat dort ihre eigene Einstellung.
+
+Für deine eigene Mailbox kannst du Transkripte selbst ausschalten. Wieder einschalten kann sie nur ein Administrator. Zum Einschalten braucht es zusätzlich `server.config`. Vorhandene Transkripte bleiben, bis ihre Nachrichten gelöscht werden.
+
+Eine Nachricht von einem Hilfetelefon bekommt nie ein Transkript. Nach einem Notruf aus einer Abteilung kann der Notdienst zurückrufen. Deshalb bekommt dort eine Stunde lang keine Nachricht von außen eines. Die Nachrichten selbst kommen wie gewohnt an.
+
 ## Den Status am Telefon ändern {#change-your-status-by-phone}
 
 Wähle `*97` an deinem eigenen Telefon und drücke die 5. Das Menü nennt deinen Status. Drücke 1 für verfügbar, 2 für abwesend, 3 für nicht stören, 4 oder 5 für deine zwei eigenen Status. Der nächste Anruf richtet sich danach. Das Menü bietet das nur an deinem eigenen Telefon an. So kann niemand, der deine PIN kennt, deinen Status von woanders ändern.
