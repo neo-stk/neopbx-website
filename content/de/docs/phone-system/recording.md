@@ -14,7 +14,7 @@ Mit Aufzeichnungsregeln zeichnest du Gespräche automatisch auf oder lässt die 
 2. Stelle **Aufzeichnung** auf **Immer**, **Auf Wunsch** oder **Nie**. Sollen Anrufer eine Ansage hören, wähle unter **Vor der Aufzeichnung** die Option **Hinweis** oder **Hinweis mit Widerspruch**. Lege im zweiten Fall die **Taste zum Widersprechen** fest.
 3. Lege die Aufbewahrung fest. Entscheide, ob **Die Beteiligten dürfen sie anhalten und beenden** gelten soll. Wähle **Regel speichern**.
 
-Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Trunks, einer Abteilung oder des Servers. Für Notrufe brauchst du eine eigene Regel. Widerspricht ein Anrufer, kann das Gespräch ohne automatische Aufzeichnung weitergehen. Beim Anhalten endet die aktuelle WAV-Datei. Beim Fortsetzen beginnt eine neue.
+Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Trunks, einer Abteilung oder des Servers. Für Notrufe brauchst du eine eigene Regel. Bewahrt eine Regel länger auf als die Einstellung des Servers, kann nur eine angemeldete Person sie löschen, ausschalten, auf etwas anderes anwenden oder ihre Tage verringern, und sie bestätigt dafür ihr Passwort. Ein API-Token kann das nicht. Vorhandene Aufzeichnungen behalten ihre Frist. Widerspricht ein Anrufer, kann das Gespräch ohne automatische Aufzeichnung weitergehen. Beim Anhalten endet die aktuelle WAV-Datei. Beim Fortsetzen beginnt eine neue.
 
 ## Aufzeichnungen abspielen und aufbewahren {#play-and-keep-recordings}
 

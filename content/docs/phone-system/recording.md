@@ -15,7 +15,7 @@ Use recording rules to capture calls automatically or let the people on a call s
 2. Set **Recording** to **Always**, **On demand** or **Never**. Under **Before the recording**, choose **Notice** or **Notice with objection** if callers should hear a prompt. With objection enabled, set **Key to object**.
 3. Set how long the rule keeps recordings and whether **The parties may pause and stop it**. Select **Save rule**.
 
-A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. When a caller objects, the conversation can continue without an automatic recording. Each pause ends the current WAV file. Resuming starts another file.
+A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. If a rule keeps recordings longer than the server's setting, only a signed-in person who confirms their password can delete it, switch it off, change what it applies to or give it fewer days; an API token can't. Recordings already made keep their time. When a caller objects, the conversation can continue without an automatic recording. Each pause ends the current WAV file. Resuming starts another file.
 
 ## Play and keep recordings
 
