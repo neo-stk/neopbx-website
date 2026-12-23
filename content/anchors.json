@@ -1300,7 +1300,8 @@
 		"restore-from-a-target",
 		"what-a-restore-needs",
 		"when-a-target-doesnt-hold-its-copies",
-		"files-without-an-entry"
+		"files-without-an-entry",
+		"when-another-server-uses-the-same-target"
 	],
 	"server/certificates": [
 		"choose-a-source",

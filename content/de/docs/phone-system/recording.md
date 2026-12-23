@@ -34,6 +34,8 @@ Wird der Server beendet, bevor er gespeichert hat, wer in einer Aufzeichnung spr
 
 ### Wenn sich eine Aufzeichnung nicht löschen lässt {#when-a-recording-cant-be-deleted}
 
+NeoPBX spielt eine Aufzeichnung nur dann aus dem Archiv ab, wenn die Kopie die Datei ist, die es archiviert hat. Hat jemand die Kopie auf dem Ziel verändert, liest du das stattdessen.
+
 Eine Aufzeichnung wird zusammen mit ihrer Kopie im Archiv gelöscht. Lässt sich die Kopie auf dem Archivziel nicht entfernen, bleibt die Aufzeichnung und steht als **Nicht gelöscht** in der Liste. Der Server versucht es jede Stunde wieder, bis sie weg ist, und die Admin-Startseite zählt die wartenden. Mit dem Status **Nicht gelöscht** zeigst du nur sie an.
 
 Lässt sich die Kopie nie mehr entfernen, löscht jemand die Aufzeichnung noch einmal, der Aufzeichnungen auf dem ganzen Server löschen darf, normalerweise der Inhaber, und wählt **Löschen und Kopie liegen lassen**. Die Rückfrage nennt das Sicherungsziel und den Ort, an dem die Kopie liegt, auch wenn das Ziel inzwischen woandershin zeigt. Beides steht danach im Audit-Log, damit du später zeigen kannst, was wo liegen geblieben ist.
@@ -47,6 +49,8 @@ Liegen die Aufzeichnungen auf einem eigenen Laufwerk und ist es nicht eingehäng
 Sind die Dateien verloren, etwa nachdem du eine Sicherung ohne die Aufzeichnungen wiederhergestellt hast, lege in diesem Ordner eine leere Datei namens `.neopbx-files` an. Danach werden Aufzeichnungen wieder zu ihrer Zeit gelöscht.
 
 Neue Aufzeichnungen, die entstehen, während das Laufwerk fehlt, warten auf dem Speicher des Servers. Du kannst sie wie immer abspielen, die Admin-Startseite nennt ihre Anzahl, und der Server verschiebt sie innerhalb einer Minute, sobald das Laufwerk wieder da ist. Lässt sich eine nicht verschieben, bleibt sie liegen, und die Admin-Startseite sagt, warum. Der freie Speicherplatz, den du als Reserve eingestellt hast, gilt so lange für den Speicher des Servers: Wird er knapp, beginnen keine neuen Aufzeichnungen.
+
+Auch eine Begrüßung, die du am Telefon aufsprichst, während das Laufwerk mit den Begrüßungen fehlt, wartet so. Anrufer hören die Standardbegrüßung, bis das Laufwerk wieder da ist. Begrüßungen, Ansagen, Wartemusik und Chatdateien, die du in dieser Zeit hochlädst, lehnt NeoPBX mit dem Grund ab: Lade sie noch einmal hoch, sobald das Laufwerk wieder da ist. Die Admin-Startseite nennt den Ordner.
 
 ### Nach dem Update von einer früheren Version {#after-an-update-from-an-earlier-version}
 

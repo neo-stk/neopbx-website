@@ -54,6 +54,10 @@ NeoPBX kann Nachrichten in einen Ordner, auf einen SFTP-Server oder in einen S3-
 
 Die Kopien sind einfache WAV-Dateien. Die Nachrichten bleiben auf dem Server. Schlägt eine Kopie fehl, versucht NeoPBX es jede Stunde erneut. Den Fehler zeigen die Admin-Startseite und diese Seite.
 
+Fehlt die Datei einer Nachricht auf dem Server, etwa nachdem du eine Sicherung ohne die Voicemail wiederhergestellt hast, spielt NeoPBX die Nachricht aus ihrer Kopie ab und legt die Datei wieder an. Das geht mit Kopien, die nach dem Update auf diese Version entstanden sind, und auch beim Weiterleiten der Nachricht.
+
+Verschiebst du eine Nachricht in eine andere Mailbox, zieht ihre Kopie mit um: Nach einer Wiederherstellung kommt die Nachricht in die Mailbox zurück, in die du sie verschoben hast.
+
 ## Alle Nachrichten löschen {#delete-every-message}
 
 Wähle in denselben Einstellungen **Alle Nachrichten löschen…**, setze den Haken bei **Endgültig löschen** und bestätige mit deinem Passwort. Das geht nur in der Konsole, nicht über die Kommandozeile oder mit einem API-Token. Das löscht jede Nachricht in jeder Mailbox, die du verwaltest, mit ihrer Kopie im Archiv. Ansagen und Einstellungen bleiben.

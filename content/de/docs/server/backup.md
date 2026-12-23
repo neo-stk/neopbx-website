@@ -4,7 +4,7 @@ description: Erstelle, plane und kopiere Sicherungen und stelle sie auf einer pa
 order: 8
 ---
 
-Öffne **Einstellungen** → **Sicherungen**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk und hochgeladene Ansagen. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
+Öffne **Einstellungen** → **Sicherungen**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk, hochgeladene Ansagen und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
 
 ![Sicherungsfunktionen in der Konsole](shot:server-backups)
 
@@ -28,6 +28,18 @@ Jeder Ort kann nur einmal ein Ziel sein. Fügst du denselben Ordner, dasselbe SF
 Nach dem Update kann auch ein gesundes Ziel als nicht da gelten, wenn dort etwas anderes alte Kopien löscht, etwa eine Lebenszyklusregel des Buckets oder ein Aufräumskript auf dem NAS: NeoPBX sucht die ältesten Kopien und findet sie nicht. Es geht nichts verloren, aber das Archiv steht, bis du die leere Datei `.neopbx-files` anlegst, wie unten beschrieben.
 
 Willst du für das Archiv einen neuen Server nutzen und die alten Kopien liegen lassen, lege ihn als eigenes Ziel an und wähle dieses Ziel für das Archiv. Sind die Kopien verloren oder soll der Ordner leer beginnen, lege in dem Ordner, den die Admin-Startseite zeigt, eine leere Datei namens `.neopbx-files` an.
+
+### Wenn ein anderer Server dasselbe Ziel nutzt {#when-another-server-uses-the-same-target}
+
+Die Kopie eines ganzen Servers, etwa ein geklonter Rechner zum Testen, hat dieselbe ID wie der erste. Das gilt auch für einen Server, auf dem du dessen Sicherung wiederhergestellt hast. Nutzen beide dasselbe Ziel, hält jeder die Sicherungen und Kopien des anderen für seine eigenen. NeoPBX merkt das und entfernt dort nichts mehr, auf keinem der beiden. Ihre Sicherungen und Kopien schreiben beide weiter. Die Admin-Startseite meldet **Ein anderer Server nutzt** das Ziel, und auch in der Liste der Ziele steht es.
+
+1. Entscheide, welcher der beiden mit dem Ziel weitermacht.
+2. Öffne auf diesem Server **Einstellungen** → **Sicherungen**, geh zu **Ziele** und wähle im Menü des Ziels **Dieser Server macht hier weiter…**. Du brauchst `backup.restore`, und NeoPBX fragt nach deinem Passwort. Mit einem API-Token geht das nicht.
+3. Gib dem anderen Server ein eigenes Ziel oder schalte sein Ziel aus.
+
+Der gewählte Server entfernt wieder alte Sicherungen, auch die des anderen. Der andere entfernt dort nichts, bis du auf ihm dasselbe sagst.
+
+Bist du mit einer Sicherung auf einen neuen Rechner umgezogen oder hat ein Standby-Server übernommen, mach Schritt 2 einmal auf dem neuen Server. Das gilt auch für einen Rechner, den du auf einen früheren Snapshot zurückgesetzt hast. Nach einer Wiederherstellung auf demselben Rechner ist nichts zu tun. Klonst du einen laufenden Rechner, ändere die Ziele des Klons, bevor du ihn nutzt: Startest du ihn weniger als eine Stunde nach dem Klonen, kann es bis zu einer Stunde dauern, bis sich die beiden bemerken.
 
 ## Eine Sicherung wiederherstellen {#restore-a-backup}
 
@@ -60,6 +72,8 @@ Eine wiederhergestellte Datenbank kennt Voicemail, Faxe, Aufzeichnungen, Ansagen
 Bei einem Fax ohne Kopie auf einem Ziel, bei Begrüßungen, Ansagen, Chatdateien und Voicemail-Kopien einer Version bis 1.0.0 weiß NeoPBX nicht, wem sie gehören. Diese kannst du nur löschen. Eine Mailbox oder ein Faxpostfach, das du erst nach der Sicherung angelegt hast, bekommt nichts zurück, denn die Dateien können von jemand anderem stammen. Die Kopie einer Aufzeichnung, die noch einen Eintrag hat, kannst du hier übernehmen, aber nicht löschen.
 
 30 Tage lang löscht NeoPBX keine dieser Dateien von selbst, und was du übernimmst, läuft in dieser Zeit nicht ab. Danach löscht es auf seiner eigenen Platte Voicemail, Faxe und Ansagen, die noch keinen Eintrag haben. Aufzeichnungen, Chatdateien und Kopien auf Zielen bleiben, bis du sie löschst.
+
+Die Kopie einer Aufzeichnung kannst du nur übernehmen, wenn sie die Datei ist, die der Server archiviert hat. NeoPBX prüft das, denn auf das Ziel können vielleicht auch andere schreiben. Eine Kopie, bei der es das nicht feststellen kann, kannst du nur löschen.
 
 Zum Übernehmen und Löschen brauchst du `backup.restore`, zum Löschen von Aufzeichnungen auch `recording.delete`, und NeoPBX fragt nach deinem Passwort. Ein API-Token kann die Dateien nur auflisten.
 

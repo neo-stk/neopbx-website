@@ -5,7 +5,7 @@ order: 8
 icon: backup
 ---
 
-Open **Settings** → **Backups**. A backup includes the database, custom Asterisk files when Asterisk is enabled and uploaded prompt recordings. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
+Open **Settings** → **Backups**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
 
 ![Backup operations in the console](shot:server-backups)
 
@@ -22,7 +22,7 @@ The archives of recordings, voicemail, faxes and chats also write to these targe
 - **A backup target is away**: the folder is missing or empty, for example because a network drive isn't mounted, or a bucket is empty. Bring the drive back.
 - **A target points to a place without its copies**: you changed the server, account, folder or bucket of the target, and the copies are still at the old place. Admin home names both. Move the copies to the new place or point the target back. NeoPBX doesn't delete anything at the old place in the meantime; deletions that wait there run once the copies are found again.
 
-Several servers can share a target. Each one's schedule counts and removes only the backups that server made, so plan the space for all of them together. A copy of a whole server, such as a cloned machine for tests, counts as the same server: give it a target of its own, or turn its targets off before you use it.
+Several servers can share a target. Each one's schedule counts and removes only the backups that server made, so plan the space for all of them together.
 
 While a target that takes scheduled backups is away, the server keeps its own scheduled backups, also past the number and days you set, until the target has a new one. Before they fill its disk it makes no more of them, and Admin home says that the backup failed. A target that doesn't answer, such as an SFTP server that is switched off, doesn't hold back anything: the number and days you set apply as usual. After you point such a target at another place, the next backup goes there; the backups at the old place stay there.
 
@@ -31,6 +31,18 @@ Each place can be a target only once. If you add the same folder, SFTP account a
 After the update, a healthy target can also count as away when something else deletes old copies on it, such as a lifecycle rule of the bucket or a clean-up script on the NAS: NeoPBX looks for the oldest copies and doesn't find them. Nothing is lost, but the archive stops until you create the empty file `.neopbx-files` described below.
 
 To use a new server for the archive and leave the old copies where they are, add it as a target of its own and choose that target for the archive. If the copies are lost, or you want to start with an empty folder, create an empty file named `.neopbx-files` in the folder that Admin home shows.
+
+### When another server uses the same target {#when-another-server-uses-the-same-target}
+
+A copy of a whole server, such as a cloned machine for tests, has the same id as the first one, and so does a server on which you restored its backup. If both use the same target, each takes the other's backups and copies for its own. NeoPBX notices that and removes nothing there, on neither of the two. Both still write their backups and copies. Admin home says **Another server uses** the target, and so does the target in the list.
+
+1. Decide which of the two goes on with the target.
+2. On that server, open **Settings** → **Backups**, go to **Targets** and choose **This server goes on here…** in the target's menu. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
+3. Give the other server a target of its own, or turn its target off.
+
+The server you chose removes old backups again, also those the other one made. The other one removes nothing there until you say the same on it.
+
+After you moved to a new machine with a backup, or a standby server took over, do step 2 once on the new server. The same goes for a machine you set back to an earlier snapshot. A restore on the same machine needs nothing. When you clone a running machine, change the clone's targets before you use it: if you start it less than an hour after you made it, it can take up to an hour until the two notice each other.
 
 ## Restore a backup
 
@@ -65,6 +77,8 @@ NeoPBX can't tell whose a fax without a copy on a target is, and the same goes f
 For 30 days NeoPBX deletes none of these files by itself, and what you take back doesn't expire in that time. After that it deletes voicemail, faxes and prompts on its own disk that still have no entry. Recordings, music, chat files and copies on targets stay until you delete them.
 
 If several servers share a backup target, each lists and deletes only the copies it made itself. Copies of recordings from before each server had its own folder are listed once the archive has run after the update.
+
+A copy of a recording goes back only when it is the file the server archived. NeoPBX checks that, as other people may be able to write to the target. A copy it can't tell from another file can only be deleted.
 
 You need `backup.restore` to take files back or delete them, to delete recordings of calls or meetings `recording.delete` as well, and NeoPBX asks for your password. An API token can only list them.
 
