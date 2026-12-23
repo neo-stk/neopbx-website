@@ -16,9 +16,9 @@ Mit Aufzeichnungsregeln zeichnest du Gespräche automatisch auf oder lässt die 
 
 Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Trunks, einer Abteilung oder des Servers. Für Notrufe brauchst du eine eigene Regel. Wird durch eine Änderung der Regeln irgendein Gespräch kürzer aufbewahrt als vorher, muss eine angemeldete Person sie machen und dafür ihr Passwort bestätigen. Ein API-Token kann das nicht. Das gilt für weniger Tage in einer Regel, für eine Regel, die du löschst, verschiebst, ein- oder ausschaltest, und für eine neue Regel, die einer länger aufbewahrenden Gespräche abnimmt, etwa eine für eine Abteilung ohne eigene Tage. Vorhandene Aufzeichnungen behalten ihre Frist. Widerspricht ein Anrufer, kann das Gespräch ohne automatische Aufzeichnung weitergehen. Was du beendest oder anhältst, bleibt auch nach einem Neustart des Servers so, und wer widersprochen hat, wird nicht noch einmal gefragt.
 
-Ziehen eine Nebenstelle, eine Warteschlange oder eine Rufnummer in eine andere Abteilung um, können ihre Gespräche dort kürzer aufbewahrt oder nicht mehr aufgezeichnet werden, weil andere Regeln gelten. Auch das kann nur eine angemeldete Person, die ihr Passwort bestätigt.
+Ziehen eine Nebenstelle, eine Warteschlange oder eine Rufnummer in eine andere Abteilung um, können ihre Gespräche dort kürzer aufbewahrt oder nicht mehr aufgezeichnet werden, weil andere Regeln gelten. Auch das kann nur eine angemeldete Person, die ihr Passwort bestätigt. Dasselbe gilt für eine Rufnummer, die auf einen anderen Trunk umzieht, dessen Regel ihre Gespräche kürzer aufbewahrt oder der keine hat. Die Regel einer Nebenstelle oder Warteschlange zieht mit in die neue Abteilung.
 
-Solange eine Aufzeichnung angehalten ist, bleibt sie an dieser Stelle stumm, und nichts davon wird aufgezeichnet. NeoPBX sagt erst, dass sie angehalten ist, wenn sie stumm ist. Lässt sie sich nicht anhalten, beendet NeoPBX sie und sagt das.
+Solange eine Aufzeichnung angehalten ist, bleibt sie an dieser Stelle stumm, und nichts davon wird aufgezeichnet. NeoPBX sagt erst, dass sie angehalten ist, wenn sie stumm ist. Lässt sie sich nicht anhalten, beendet NeoPBX sie und sagt das. Dasselbe gilt, wenn sie sich nach dem Anhalten nicht fortsetzen lässt.
 
 ## Aufzeichnungen abspielen und aufbewahren {#play-and-keep-recordings}
 

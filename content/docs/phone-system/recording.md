@@ -17,9 +17,9 @@ Use recording rules to capture calls automatically or let the people on a call s
 
 A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. A change of the rules after which some call is kept for less time than before needs a signed-in person who confirms their password; an API token can't make it. That holds for fewer days in a rule, for a rule you delete, move or switch on or off, and for a new rule that takes calls from one that keeps them longer, such as one for a department without days of its own. Recordings already made keep their time. When a caller objects, the conversation can continue without an automatic recording. What you stop or pause stays so when the server restarts, and nobody who objected is asked again.
 
-Moving an extension, a queue or a number to another department can keep its calls for less time, or stop recording them, because the rules there differ. That also needs a signed-in person who confirms their password.
+Moving an extension, a queue or a number to another department can keep its calls for less time, or stop recording them, because the rules there differ. That also needs a signed-in person who confirms their password. So does moving a number to another trunk whose rule keeps its calls for less time, or that has no rule. The rule of an extension or a queue moves with it to the new department.
 
-A pause leaves silence in the recording, and what is said then is not recorded. NeoPBX says that a recording is paused only once it is silent. If it can't pause the recording, it stops it and says that instead.
+A pause leaves silence in the recording, and what is said then is not recorded. NeoPBX says that a recording is paused only once it is silent. If it can't pause the recording, it stops it and says that instead. The same goes for a recording that can't go on after a pause.
 
 ## Play and keep recordings
 
