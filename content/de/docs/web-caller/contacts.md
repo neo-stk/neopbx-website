@@ -14,6 +14,14 @@ order: 2
 
 Wähle **Kontakt hinzufügen**. Gib einen Namen oder eine Firma und mindestens eine Nummer ein. Du kannst pro Art eine Nummer speichern, etwa für Arbeit oder Mobiltelefon. Die Suche beim Wählen und Weiterleiten nutzt beide Telefonbücher. Bei einem Anruf von außen sucht NeoPBX die Rufnummer zuerst im persönlichen und danach im Firmentelefonbuch.
 
+## Kontakte in deinem CRM finden {#find-contacts-in-your-crm}
+
+Hat deine Firma einen [Lookup-Anbieter](/docs/administration/lookup-providers) eingerichtet und darfst du ihn durchsuchen, erscheinen seine Kontakte bei der Suche unter **Kontakte**, unter dem Namen des Systems. Ruf sie aus der Liste an oder öffne den Kontakt im anderen System. Das Suchfeld oben im Fenster findet sie auch.
+
+![Eine Suche unter Kontakte mit einer Person aus NeoDesk](shot:lookup-search)
+
+Ruft eine unbekannte Nummer an, wähle in der Anrufansicht **Zu Kontakten hinzufügen** oder später unter **Zuletzt**. Speichere den Anrufer in einem Telefonbuch oder im anderen System, falls es neue Kontakte annimmt.
+
 ## Kontakte importieren oder exportieren {#import-or-export-contacts}
 
 Öffne **Persönlich** oder **Firma** und wähle **Importieren…**. Wähle eine vCard-Datei in UTF-8 oder eine CSV-Datei mit Kopfzeile. Der Import akzeptiert die CSV-Spaltennamen von NeoPBX und 3CX. Pro Datei kannst du bis zu 1.000 Kontakte importieren. NeoPBX lässt Nummern aus, die schon in diesem Telefonbuch stehen, und meldet Zeilen, die es nicht importieren konnte. Du kannst das Telefonbuch als CSV oder vCard exportieren.

@@ -38,6 +38,13 @@
 		"end-sign-ins-when-people-sign-out-at-the-provider",
 		"keep-directory-accounts-up-to-date"
 	],
+	"administration/lookup-providers": [
+		"add-a-provider",
+		"sign-in-with-oauth-2",
+		"when-the-provider-refuses-the-sign-in",
+		"search-the-provider-in-the-web-caller",
+		"command-line"
+	],
 	"administration/passkeys": [
 		"add-a-passkey",
 		"sign-in-with-a-passkey",
@@ -1362,7 +1369,8 @@
 		"import-or-export-contacts",
 		"manage-the-company-phonebooks",
 		"recognise-callers-whose-number-arrives-in-another-form",
-		"hide-an-extension-from-colleagues"
+		"hide-an-extension-from-colleagues",
+		"find-contacts-in-your-crm"
 	],
 	"web-caller/desktop-app": [
 		"connect-the-app",

@@ -698,6 +698,100 @@
       ]
     },
     {
+      "name": "lookup-oauth",
+      "path": "/admin/settings/integrations",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "role=button[name=\"Add provider\"]"
+        },
+        {
+          "waitFor": "role=dialog[name=\"Add a lookup provider\"]"
+        },
+        {
+          "select": [
+            "role=combobox[name=\"Template\"]",
+            "Contact API with JSON (example)"
+          ]
+        },
+        {
+          "fill": [
+            "role=dialog >> role=textbox[name=/^Name/]",
+            "Customer records"
+          ]
+        },
+        {
+          "fill": [
+            "role=dialog >> role=textbox[name=/^Address/]",
+            "https://crm.example.com/api"
+          ]
+        },
+        {
+          "select": [
+            "role=combobox[name=\"How the server signs in\"]",
+            "OAuth 2"
+          ]
+        },
+        {
+          "fill": [
+            "role=textbox[name=/^Client ID/]",
+            "neopbx"
+          ]
+        },
+        {
+          "waitFor": "text=api/lookup/callback"
+        },
+        {
+          "replaceText": [
+            "https?://[\\d.:]+/api/lookup",
+            "https://pbx.example.com/api/lookup"
+          ]
+        },
+        {
+          "scroll": "role=dialog >> role=textbox[name=/^Address/]"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "lookup-search",
+      "path": "/phone/contacts",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Start\")"
+        },
+        {
+          "fill": [
+            "role=searchbox[name=\"Search contacts\"]",
+            "vogel"
+          ]
+        },
+        {
+          "waitFor": "text=Nora Vogel"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
       "name": "voicemail-archive",
       "path": "/admin/incoming-calls/voicemail?tab=settings",
       "viewport": {
