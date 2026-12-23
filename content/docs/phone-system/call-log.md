@@ -7,7 +7,7 @@ icon: history
 
 Open **Call log** to see your own calls. With call viewing permission, you can also see calls for the departments it covers.
 
-Your own calls and recordings stay yours when you get another extension. Whoever has your old extension next doesn't see them, and you don't see theirs. For an extension that changed hands before your server kept track of this, only the person who had it at the time of that update keeps the calls. A call you're on while your extension goes to someone else stays yours until it ends. The next person neither sees nor controls it, and you can't move it to another device any more.
+Your own calls and recordings stay yours when you get another extension. Whoever has your old extension next doesn't see them, and you don't see theirs. For an extension that changed hands before your server kept track of this, only the person who had it at the time of that update keeps the calls. A call you're on at a desk phone while your extension goes to someone else stays yours until it ends. The next person neither sees nor controls it, and you can't move it to another device any more. A call in your web caller or app ends when the extension changes.
 
 ![The call log shows callers, directions and outcomes](shot:calling-log)
 
