@@ -23,4 +23,6 @@ If the number has [office hours](/docs/phone-system/office-hours), the schedule 
 
 Open **Call rules**, choose **Inbound** and select **Add inbound rule**. Choose the number being called, a caller pattern and a destination. Use `anonymous` for callers with no visible number, `*` for any caller, or put `*` at one end of a string of digits to match a prefix or suffix.
 
+A caller who withholds their number is anonymous everywhere in NeoPBX, also when your provider passes the number on: on ringing phones, in the call log and its exports, in the web caller and the apps, for webhooks and lookup providers. Nobody can look the number up later, because NeoPBX doesn't keep it. Rules and blocks for `anonymous` apply to such a call, and a rule or block for the number itself doesn't. For an hour after an emergency call, neither a rule nor a block for `anonymous` stops a hidden caller, because the [emergency service may be calling back](/docs/phone-system/statuses#after-an-emergency-call).
+
 NeoPBX checks the rules for the called number in order. A rule can follow office hours and use the destination for the current state. If no rule applies, NeoPBX uses the number's destination. If none applies there either, the call can go to the trunk's default destination. A trunk cannot deliver a call to a DID assigned to a different trunk.

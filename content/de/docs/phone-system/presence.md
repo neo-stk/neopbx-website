@@ -10,6 +10,8 @@ Die Präsenz zeigt den gesetzten Status und was die Nebenstelle gerade tut. Die 
 
 Eine Taste für das Besetztlampenfeld (BLF) beobachtet die Nebenstelle einer anderen Person. Öffne das Gerät unter **Nebenstellen** und rufe die programmierbaren Tasten auf. Weise einer **BLF**-Taste eine sichtbare Nebenstelle zu. Ein registriertes Telefon, das BLF unterstützt, kann den Leitungszustand dieser Nebenstelle abonnieren. Die Anzeige hängt vom Modell ab. Im Web-Telefon zeigen Favoriten den Leitungszustand an und bieten das Heranholen an, solange ein Anruf klingelt.
 
+Ein Telefon zeigt nur Nebenstellen, die seine Person sehen darf. Ändert sich das, etwa weil die Nebenstelle in eine andere Abteilung umzieht, erlöschen die Tasten für alle anderen innerhalb weniger Sekunden.
+
 ## Einen Anruf heranholen {#pick-up-a-call}
 
 Wähle mit dem Standardcode `*20*` gefolgt von der Nummer der Nebenstelle, um den dort am längsten klingelnden Anruf heranzuholen. Wähle nur `*20*`, um den am längsten klingelnden Anruf heranzuholen, den du annehmen darfst. Sobald du ihn annimmst, hören die anderen Geräte auf zu klingeln.
