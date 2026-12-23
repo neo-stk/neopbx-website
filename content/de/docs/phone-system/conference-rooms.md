@@ -50,7 +50,7 @@ Kommt dieselbe Person zum zweiten Mal zurück, ohne die Ansage gehört zu haben,
 
 Ist das in einer Konferenz sechsmal passiert, endet die Aufzeichnung. Alle im Raum hören, dass sie beendet ist, und die Seite des Raums nennt den Grund.
 
-Danach kann ein Moderator auf der Seite des Raums **Aufzeichnung wieder erlauben** wählen. Alle hören dann die Ansage von vorn, und eine neue Aufzeichnung beginnt. Wer nicht mehr aufgezeichnet wurde, bleibt auch darin außen vor. Für den Rest der Konferenz hört jeder, der dazukommt, zuerst eine Ansage, auch wenn die Regel keine verlangt. Eine Aufzeichnung, die so gekürzt oder beendet wurde, zeigt unter **Endet früher**, von wann bis wann und warum.
+Danach kann ein Moderator auf der Seite des Raums **Aufzeichnung wieder erlauben** wählen. Alle hören dann die Ansage von vorn, und eine neue Aufzeichnung beginnt. Auch wer vorher ausgelassen wurde, wird dann wieder aufgezeichnet. Für den Rest der Konferenz hört jeder, der dazukommt, zuerst eine Ansage, auch wenn die Regel keine verlangt. Eine Aufzeichnung, die so gekürzt oder beendet wurde, zeigt unter **Endet früher**, von wann bis wann und warum.
 
 Abspielen und herunterladen können die Aufzeichnung nur Personen mit `recording.view` in der Abteilung des Raums. An der Konferenz teilgenommen zu haben reicht nicht.
 
