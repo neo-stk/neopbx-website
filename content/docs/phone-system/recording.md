@@ -23,7 +23,7 @@ Open **Recordings** and select a call to play or download its audio. To act on s
 
 ### In the apps {#in-the-apps}
 
-In the phone app and the desktop app, open **Recent** and choose **Recordings**. The row is there once a call of yours has been recorded. Select a recording to play it. **Delete** shows only if you may delete recordings in that department. If the server could not delete a recording, it stays in the list with the reason. The app plays recordings from memory and saves no audio on the device.
+In the phone app and the desktop app, open **Recent** and choose **Recordings**. The row is there once there is a recording you may hear: of a call of yours, or of your department if you have that right. Select a recording to play it. **Delete** shows only if you may delete recordings in that department. If the server could not delete a recording, it stays in the list with the reason. The app plays recordings from memory and saves no audio on the device.
 
 ![The list of recordings in the desktop app with the player open, in light and dark](https://img.rath.li/neo-stk/neopbx/pr-2809/recordings-6952e2d1.png "852x720")
 

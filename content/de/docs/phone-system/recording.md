@@ -22,7 +22,7 @@ Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Tr
 
 ### In den Apps {#in-the-apps}
 
-Öffne in der Telefon-App oder der Desktop-App **Letzte** und wähle **Aufzeichnungen**. Die Zeile erscheint, sobald ein Gespräch von dir aufgezeichnet wurde. Wähle eine Aufzeichnung, um sie abzuspielen. **Löschen** siehst du nur, wenn du in der Abteilung Aufzeichnungen löschen darfst. Konnte der Server eine Aufzeichnung nicht löschen, bleibt sie mit dem Grund in der Liste. Die App spielt aus dem Arbeitsspeicher und speichert keinen Ton auf dem Gerät.
+Öffne in der Telefon-App oder der Desktop-App **Letzte** und wähle **Aufzeichnungen**. Die Zeile erscheint, sobald es eine Aufzeichnung gibt, die du hören darfst: von einem deiner Gespräche oder aus deiner Abteilung, wenn du das Recht dazu hast. Wähle eine Aufzeichnung, um sie abzuspielen. **Löschen** siehst du nur, wenn du in der Abteilung Aufzeichnungen löschen darfst. Konnte der Server eine Aufzeichnung nicht löschen, bleibt sie mit dem Grund in der Liste. Die App spielt aus dem Arbeitsspeicher und speichert keinen Ton auf dem Gerät.
 
 ![Die Liste der Aufzeichnungen in der Desktop-App mit offenem Player, hell und dunkel](https://img.rath.li/neo-stk/neopbx/pr-2809/recordings-6952e2d1.png "852x720")
 
