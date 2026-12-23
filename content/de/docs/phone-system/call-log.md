@@ -6,7 +6,7 @@ order: 14
 
 Öffne die **Anrufliste**, um deine eigenen Anrufe zu sehen. Wenn du Anrufe von Abteilungen einsehen darfst, erscheinen auch deren Anrufe.
 
-Deine eigenen Anrufe und Aufzeichnungen behältst du, wenn du eine andere Nebenstelle bekommst. Wer deine alte Nebenstelle danach hat, sieht sie nicht, und du siehst die Anrufe dieser Person nicht. Hat eine Nebenstelle gewechselt, bevor dein Server sich das merkte, behält nur die Person die Anrufe, die sie bei diesem Update hatte.
+Deine eigenen Anrufe und Aufzeichnungen behältst du, wenn du eine andere Nebenstelle bekommst. Wer deine alte Nebenstelle danach hat, sieht sie nicht, und du siehst die Anrufe dieser Person nicht. Hat eine Nebenstelle gewechselt, bevor dein Server sich das merkte, behält nur die Person die Anrufe, die sie bei diesem Update hatte. Ein Anruf, den du gerade an einem Tischtelefon führst, während deine Nebenstelle an jemand anderen geht, bleibt bis zum Ende deiner. Die nächste Person sieht und steuert ihn nicht, und du kannst ihn nicht mehr auf ein anderes Gerät holen. Ein Anruf im Web-Telefon oder in der App endet mit dem Wechsel.
 
 ![Die Anrufliste zeigt Anrufer, Anrufrichtungen und Ergebnisse](shot:calling-log)
 
