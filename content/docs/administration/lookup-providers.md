@@ -36,15 +36,6 @@ If the console has an address of its own under **Settings**, the sign-in works o
 
 NeoPBX counts a sign-in only when its answer comes from the provider you started it at. If the provider names an issuer URL, enter it under **Advanced** as **Issuer URL**. An answer that names another issuer is then refused.
 
-### Providers added before
-
-A provider you added before providers had their own redirect URI keeps the shared one, and its sign-in goes on working. Its row says **Still uses the old redirect URI.** Move it to its own:
-
-1. Open the provider and copy its **Redirect URI**.
-2. Register it at the provider, next to the old one.
-3. Tick **The new redirect URI is entered at the provider** and save.
-4. Sign in again from the row menu. When that works, remove the old redirect URI at the provider.
-
 ## When the provider refuses the sign-in
 
 The row then says **Sign-in refused** with the reason, and **Home** lists the provider under **Needs attention**. Calls go on as before, without names from there. Select **Sign in** in the row to sign in again.

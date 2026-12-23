@@ -44,7 +44,6 @@
 		"when-the-provider-refuses-the-sign-in",
 		"search-the-provider-in-the-web-caller",
 		"command-line",
-		"providers-added-before",
 		"sign-out"
 	],
 	"administration/passkeys": [

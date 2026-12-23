@@ -35,15 +35,6 @@ Hat die Konsole in den Einstellungen eine eigene Adresse, klappt die Anmeldung n
 
 Für NeoPBX zählt eine Anmeldung nur, wenn die Antwort von dem Anbieter kommt, bei dem du sie begonnen hast. Nennt der Anbieter eine Issuer-URL, trage sie unter **Erweitert** als **Issuer-URL** ein. Eine Antwort mit einem anderen Issuer lehnt der Server dann ab.
 
-### Früher hinzugefügte Anbieter {#providers-added-before}
-
-Ein Anbieter aus der Zeit vor den eigenen Redirect-URIs behält die gemeinsame, und seine Anmeldung funktioniert weiter. In seiner Zeile steht **Nutzt noch die alte Redirect-URI.** So stellst du ihn um:
-
-1. Öffne den Anbieter und kopiere seine **Redirect-URI**.
-2. Trage sie beim Anbieter zusätzlich zur alten ein.
-3. Setze das Häkchen bei **Die neue Redirect-URI ist beim Anbieter eingetragen** und speichere.
-4. Melde dich über das Zeilenmenü neu an. Klappt das, entferne die alte Redirect-URI beim Anbieter.
-
 ## Wenn der Anbieter die Anmeldung ablehnt {#when-the-provider-refuses-the-sign-in}
 
 In der Zeile steht dann **Anmeldung abgelehnt** mit dem Grund, und die Startseite der Verwaltung führt den Anbieter unter den offenen Punkten auf. Anrufe laufen weiter wie bisher, nur ohne Namen von dort. Wähle in der Zeile **Anmelden**, um dich neu anzumelden.
