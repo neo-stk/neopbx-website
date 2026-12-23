@@ -17,6 +17,17 @@ To remove many entries at once, tick them and select **Remove…**. To clear out
 
 The server checks the source address of console traffic and SIP traffic it handles. With a reverse proxy, set [trusted proxies](/docs/server/settings#listener-storage-and-console) so the console sees the actual client. Allow entries take precedence over block entries. NeoPBX keeps an administrator from blocking their current address. Existing calls can finish. Media traffic still needs your network firewall.
 
+## Limit SIP requests
+
+NeoPBX counts the SIP requests of each address and each phone before it checks a password. Set both limits under **Automatic blocks**: 30 requests a second per phone and 100 per address unless you change them. Ten seconds' worth may arrive at once, so an office can start all its phones together.
+
+- What is over a limit is left out. The phone tries again by itself, and nobody is blocked.
+- Emergency calls are never limited, even from a phone that has sent too much.
+- One broken phone uses up its own limit only. The other phones at the same address keep working.
+- The addresses of your lines and bridges are never limited. For web phones, phones behind a site gateway and allowed addresses, only the limit per phone counts.
+
+If a phone or an address stays over a limit for a minute, **Home** names it. The security events and the event log keep an entry with its address.
+
 ## Limit outside calls
 
 Open **Call limits** and set limits for the server or individual departments. Limits can stop new outside calls when a threshold is reached. Emergency calls are exempt. Use **Passwords** to review password rules and flagged accounts.

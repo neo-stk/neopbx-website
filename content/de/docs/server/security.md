@@ -16,6 +16,17 @@ Um viele Einträge auf einmal zu entfernen, hakst du sie an und wählst **Entfer
 
 Der Server prüft die Quelladresse des Konsolen- und SIP-Verkehrs, den er verarbeitet. Wenn du einen Reverse-Proxy einsetzt, hinterlege [vertrauenswürdige Proxys](/docs/server/settings#listener-storage-and-console), damit die Konsole die tatsächliche Clientadresse erkennt. Erlaubte Adressen haben Vorrang vor gesperrten. NeoPBX verhindert, dass du deine aktuelle Adresse aussperrst. Laufende Gespräche können weitergehen. Den Medienverkehr schützt weiterhin deine Netzwerk-Firewall.
 
+## SIP-Anfragen begrenzen {#limit-sip-requests}
+
+NeoPBX zählt die SIP-Anfragen jeder Adresse und jedes Telefons, bevor es ein Passwort prüft. Beide Grenzen stellst du unter **Automatische Sperren** ein. Ohne Änderung sind es 30 Anfragen pro Sekunde für ein Telefon und 100 für eine Adresse. Auf einmal darf so viel kommen wie sonst in zehn Sekunden, damit ein Büro alle Telefone gleichzeitig starten kann.
+
+- Was über einer Grenze liegt, wird ausgelassen. Das Telefon versucht es von selbst noch einmal, und niemand wird gesperrt.
+- Notrufe sind nie begrenzt, auch nicht von einem Telefon, das zu viel gesendet hat.
+- Ein defektes Telefon verbraucht nur seine eigene Grenze. Die anderen Telefone an derselben Adresse funktionieren weiter.
+- Die Adressen deiner Leitungen und Brücken sind nie begrenzt. Für Webtelefone, Telefone hinter dem Gateway eines Standorts und erlaubte Adressen gilt nur die Grenze pro Telefon.
+
+Bleibt ein Telefon oder eine Adresse eine Minute lang über einer Grenze, steht sie auf der **Startseite**. Die Sicherheitsereignisse und das Ereignisprotokoll behalten einen Eintrag mit der Adresse.
+
 ## Externe Anrufe begrenzen {#limit-outside-calls}
 
 Öffne **Anrufgrenzen** und setze Grenzen für den Server oder einzelne Abteilungen. Ist eine Grenze erreicht, kann NeoPBX neue externe Anrufe ablehnen. Notrufe sind ausgenommen. Unter **Passwörter** findest du die Passwortregeln und markierte Konten.

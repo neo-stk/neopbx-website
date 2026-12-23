@@ -1336,10 +1336,17 @@
 		"run-the-checks",
 		"probe-a-generic-trunk"
 	],
+	"server/remote-sites": [
+		"add-a-site-and-its-gateway",
+		"connect-the-phones",
+		"the-connection-to-the-server",
+		"command-line"
+	],
 	"server/security": [
 		"set-addresses-and-automatic-blocks",
 		"limit-outside-calls",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"limit-sip-requests"
 	],
 	"server/settings": [
 		"where-settings-come-from",
