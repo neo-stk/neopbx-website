@@ -4,7 +4,9 @@ description: Finde frühere Anrufe, lies ihren Verlauf, exportiere eine CSV-Date
 order: 14
 ---
 
-Öffne die **Anrufliste**, um Anrufe deiner Nebenstelle zu sehen. Wenn du Anrufe von Abteilungen einsehen darfst, erscheinen auch deren Anrufe.
+Öffne die **Anrufliste**, um deine eigenen Anrufe zu sehen. Wenn du Anrufe von Abteilungen einsehen darfst, erscheinen auch deren Anrufe.
+
+Deine eigenen Anrufe und Aufzeichnungen behältst du, wenn du eine andere Nebenstelle bekommst. Wer deine alte Nebenstelle danach hat, sieht sie nicht, und du siehst die Anrufe dieser Person nicht. Hat eine Nebenstelle gewechselt, bevor dein Server sich das merkte, behält nur die Person die Anrufe, die sie bei diesem Update hatte.
 
 ![Die Anrufliste zeigt Anrufer, Anrufrichtungen und Ergebnisse](shot:calling-log)
 
@@ -13,6 +15,14 @@ order: 14
 Filtere nach Nummer, Datum, Anrufrichtung oder Ergebnis. Je nach Zugriff kannst du zusätzlich nach Nebenstelle, Abteilung oder Trunk filtern. Öffne eine Zeile, um Beginn, Klingeln, Annahme und Ende des Anrufs zu sehen. Der Verlauf zeigt beteiligte Geräte und Trunks sowie Schritte wie Warteschlange, Halten oder Weiterverbinden.
 
 Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kann bis zu 100.000 Anrufe enthalten.
+
+## Sehen, warum ein Anruf dorthin ging {#see-why-a-call-went-where-it-went}
+
+Öffne einen Anruf und wähle **Technische Details**. **Warum er dorthin ging** zeigt vom Beginn des Anrufs an, was NeoPBX entschieden hat: die passende Regel für eingehende oder ausgehende Anrufe, die Geschäftszeiten, wohin der Anruf ging, jeden versuchten Trunk und warum ein Trunk ihn nicht annahm. Auf der Kommandozeile zeigt es `neopbx calls trace` mit der ID des Anrufs.
+
+![Die technischen Details eines Anrufs zeigen die Regel und die zwei versuchten Trunks](shot:call-trace)
+
+Du brauchst dafür die Berechtigung, Anrufe der Abteilung zu sehen. Eine Regel, ein Trunk oder ein Ziel, das du selbst nicht öffnen darfst, steht dort als „für dich nicht sichtbar“. Die Liste enthält nie eine Rufnummer, eine PIN oder einen Code. Bei einem [Hilfetelefon](/docs/phone-system/countries) fehlt der Name der ausgehenden Regel. Sie wird zusammen mit dem Anruf gelöscht, und ältere Anrufe, bei denen der Server sie noch nicht führte, haben keine.
 
 ## Laufende Anrufe sehen {#see-calls-in-progress}
 

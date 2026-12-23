@@ -675,6 +675,29 @@
       ]
     },
     {
+      "name": "call-trace",
+      "path": "/supervisor/calls/seed0002",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "click": "details.tech-details summary"
+        },
+        {
+          "waitFor": "details.tech-details h3 + ol"
+        },
+        {
+          "scroll": "details.tech-details h3 + ol"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
       "name": "voicemail-archive",
       "path": "/admin/incoming-calls/voicemail?tab=settings",
       "viewport": {

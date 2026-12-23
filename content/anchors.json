@@ -1053,7 +1053,8 @@
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
-		"see-calls-in-progress"
+		"see-calls-in-progress",
+		"see-why-a-call-went-where-it-went"
 	],
 	"phone-system/conference-rooms": [
 		"set-up-a-room",
