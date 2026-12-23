@@ -20,6 +20,8 @@ Die Leitstelle kann zurückrufen. Bis eine Stunde nach einem Notruf klingelt des
 
 NeoPBX kann die Leitstelle nicht von anderen Anrufern unterscheiden. In dieser Stunde klingelt also **jeder** Anruf von außen an die Abteilung trotz „Bitte nicht stören“. Hat der Notruf die Notruf-Rufnummer des Servers oder die Hauptnummer eines Trunks gezeigt, gilt das für alle. Anrufe von Kollegen richten sich weiter nach deinem Status. Eine Warteschlange lässt es bei abgemeldeten Agenten nicht klingeln, und „Bitte nicht stören“ meldet dich normalerweise ab. Lass die bei Notrufen gezeigte Nummer deshalb nicht nur in eine Warteschlange führen.
 
+Hast du in dieser Stunde eine andere Nebenstelle bekommen, klingelt es bei Anrufen an deine alte auch bei dir. Das Web-Telefon und die Apps zeigen dann „Eingehend über 201“, ein Tischtelefon „Für 201“ beim Anrufer. So weißt du, warum es klingelt. Deine Geräte klingeln auch, wenn die Person mit deiner alten Nebenstelle gerade selbst einen Notruf führt. Bei ihr klingelt es dann nicht.
+
 ## Weiterleitungen und Ausnahmen festlegen {#set-forwarding-and-exceptions}
 
 Lege Ziele für unbeantwortete Anrufe, für besetzte Leitungen und für den Fall fest, dass kein Gerät registriert ist. Du kannst unterschiedliche Ziele für interne und externe Anrufer wählen. Für die Weiterleitung an eine externe Nummer gelten die [ausgehenden Regeln und Beschränkungen](/docs/phone-system/outbound). Eine Notrufnummer lässt sich nicht als Weiterleitungsziel einstellen. Anrufe können auch an eine Mailbox, eine Warteschlange, eine Ringgruppe, ein Menü, einen Call Flow oder eine Faxbox gehen.
