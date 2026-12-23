@@ -47,4 +47,4 @@ Check registration first if the trunk uses it. Then call one of your own numbers
 
 ## Check registration
 
-Open the trunk and look under **State**. For a registration trunk, **Test registration** asks Asterisk to send the registration again. The page updates when the provider answers. A trunk reached by IP address does not register. If Asterisk is off, the console cannot send a registration test.
+Open the trunk and look under **State**. For a registration trunk, **Test registration** asks Asterisk to send the registration again. The page updates when the provider answers. A trunk reached by IP address does not register. For some of these the provider template turns the checks off: the page then says **Not checked**, because nothing tells whether the provider answers. The trunk still carries calls; make a test call to be sure. If Asterisk is off, the console cannot send a registration test.

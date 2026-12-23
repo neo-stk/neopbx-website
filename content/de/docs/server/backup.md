@@ -21,6 +21,8 @@ Auch die Archive von Aufzeichnungen, Voicemail, Faxen und Chats schreiben auf di
 - **Ein Sicherungsziel ist nicht da**: Der Ordner fehlt oder ist leer, etwa weil ein Netzlaufwerk nicht eingebunden ist, oder ein Bucket ist leer. Hol das Laufwerk zurück.
 - **Ein Ziel zeigt auf einen Ort ohne seine Kopien**: Du hast Server, Konto, Ordner oder Bucket des Ziels geändert, und die Kopien liegen noch am alten Ort. Die Admin-Startseite nennt beide. Verschiebe die Kopien an den neuen Ort oder stelle das Ziel zurück. Am alten Ort löscht NeoPBX in der Zwischenzeit nichts; wartende Löschungen laufen, sobald die Kopien wieder gefunden sind.
 
+Nach dem Update kann auch ein gesundes Ziel als nicht da gelten, wenn dort etwas anderes alte Kopien löscht, etwa eine Lebenszyklusregel des Buckets oder ein Aufräumskript auf dem NAS: NeoPBX sucht die ältesten Kopien und findet sie nicht. Es geht nichts verloren, aber das Archiv steht, bis du die leere Datei `.neopbx-files` anlegst, wie unten beschrieben.
+
 Willst du für das Archiv einen neuen Server nutzen und die alten Kopien liegen lassen, lege ihn als eigenes Ziel an und wähle dieses Ziel für das Archiv. Sind die Kopien verloren oder soll der Ordner leer beginnen, lege in dem Ordner, den die Admin-Startseite zeigt, eine leere Datei namens `.neopbx-files` an.
 
 ## Eine Sicherung wiederherstellen {#restore-a-backup}

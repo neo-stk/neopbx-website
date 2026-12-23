@@ -32,6 +32,7 @@ NeoPBX tries a fax again by itself when the reason may pass. "Tried again" says 
 | Nobody answered. | Yes | Check that the recipient's fax machine is on. |
 | The number could not be reached. | Yes | Check the number. |
 | No trunk could take the call. | Yes | Every line refused the call. Check the [trunks](/docs/phone-system/trunks). |
+| A call limit of the sender's extension is reached. | Yes | The sender had too many outside calls at once, or no outside minutes left for the day. Wait, or have an administrator raise the limit under **Security**, **Call limits**. |
 | The number did not answer as a fax machine. | No | A person or a voice menu answered. Ask the recipient for their fax number. |
 | The fax machines could not agree on how to send. | Yes | If it repeats, turn off T.38 or lower the highest speed in the [fax settings](/docs/phone-system/fax/settings). |
 | The line dropped at page 3. | Yes | The pages before went through. Send it again if a later try fails too. |

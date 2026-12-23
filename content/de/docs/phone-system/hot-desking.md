@@ -4,7 +4,7 @@ description: Teile ein Tischtelefon, damit sich Kollegen mit ihren eigenen Neben
 order: 19
 ---
 
-Beim Hot Desking nutzen mehrere Personen dasselbe Telefon. Solange jemand angemeldet ist, telefoniert das Gerät über dessen Nebenstelle.
+Beim Hot Desking nutzen mehrere Personen dasselbe Telefon. Solange jemand angemeldet ist, klingelt das Gerät für diese Person, telefoniert über ihre Nebenstelle und zeigt ihren Namen und ihre Tasten.
 
 ![Geteilte Tischtelefone und ihre Anmeldungen](shot:docs-hot-desking)
 
@@ -14,7 +14,24 @@ Beim Hot Desking nutzen mehrere Personen dasselbe Telefon. Solange jemand angeme
 2. Wähle **Wer sich anmelden darf…**. Aktiviere **Darf sich an geteilten Telefonen anmelden** für die gewünschten Nebenstellen. Bitte die Personen, unter **Mein Status** eine **PIN für geteilte Telefone** festzulegen.
 3. Wähle am Telefon den Wählcode mit der eigenen Nebenstelle, etwa `*77*201`. Gib die PIN ein und drücke die Rautetaste. Zum Abmelden wählst du am angemeldeten Telefon nur `*77*`.
 
-Ist niemand angemeldet, verwendet das Telefon seine eigene Nebenstelle. Eine Anmeldung am zweiten Telefon meldet das erste ab. Bei Notrufen gilt weiterhin die Notrufkennung des Telefons. Die Tasten des Telefons behalten die Belegung seines eigenen Profils. Web-Telefone und App-Geräte lassen sich nicht teilen.
+Eine Anmeldung am zweiten Telefon meldet das erste ab. Bei Notrufen gilt weiterhin die Notrufkennung des Telefons. Web-Telefone und App-Geräte lassen sich nicht teilen.
+
+## Solange niemand angemeldet ist {#while-nobody-is-signed-in}
+
+Ein Telefon, an dem niemand angemeldet ist, klingelt für seine eigene Nebenstelle und ruft nur Notrufnummern an. Soll es alles anrufen, was seine Nebenstelle darf, öffne auf der Seite **Hot Desking** seine **Einstellungen…** und ändere **Solange niemand angemeldet ist**. Telefone, die du vor dem Update mit dieser Einstellung geteilt hast, können weiterhin anrufen: Stelle sie dort einzeln auf **Nur Notrufe**.
+
+## Was ein Telefon nach der Anmeldung zeigt {#what-a-phone-shows-after-a-login}
+
+Dafür muss [NeoPBX das Telefon einrichten](/docs/server/provisioning). Es holt seine neuen Einstellungen wenige Sekunden nach jeder An- und Abmeldung.
+
+- Die Leitung zeigt Nebenstelle und Name der Person, in ihrer Sprache.
+- Die Tasten sind die ihres eigenen Tischtelefons. Hat sie keins, sind es die Favoriten aus dem Web-Telefon.
+- Eine Taste heißt **Abmelden**. Solange niemand angemeldet ist, heißt sie **Anmelden**.
+- Auf den Tasten bleibt nichts von der vorigen Person.
+
+Yealink- und Grandstream-Telefone führen keine Anrufliste, solange sie geteilt sind. Andere Telefone behalten ihre, und die Seite des Telefons warnt davor: Lösche die Liste am Telefon.
+
+Das Telefon meldet sich mit seinen eigenen Zugangsdaten bei NeoPBX an. Das Passwort einer Person hat es also nie.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 

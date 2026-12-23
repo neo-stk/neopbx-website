@@ -20,6 +20,8 @@ Gib die Nummer und die Teilnehmer-PIN weiter. Wartet der Raum auf die Moderation
 
 ![Ein Konferenzraum mit drei Personen, einer weiteren, deren Telefon klingelt, und laufender Aufzeichnung](shot:conference-room-de)
 
+In Android Auto zeigt die Telefon-App die Räume, die du moderierst, und tritt ihnen ohne PIN bei.
+
 ## Personen dazuholen {#call-people-into-the-room}
 
 Wähle **Jemanden dazuholen** und dann eine Nebenstelle, oder gib eine Telefonnummer ein. Eine Nebenstelle ist dabei, sobald jemand abhebt. Wer unter einer Telefonnummer abhebt, drückt 1, um teilzunehmen. So landet nie eine Mailbox in der Konferenz.

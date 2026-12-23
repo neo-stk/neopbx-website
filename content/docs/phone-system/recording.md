@@ -19,7 +19,21 @@ A rule for a specific extension takes precedence over one for a queue, trunk, de
 
 ## Play and keep recordings
 
-Open **Recordings** and select a call to play or download its audio. To act on several, tick them: **Download** puts them into one ZIP file (up to about 2 GB) and **Delete…** deletes them after asking. With every row of a page ticked, **Delete all matching…** deletes everything your search and filters match. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days. If storage is full or below its free-space reserve, new recordings stop.
+Open **Recordings** and select a call to play or download its audio. To act on several, tick them: **Download** puts them into one ZIP file (up to about 2 GB) and **Delete…** deletes them after asking. With every row of a page ticked, **Delete all matching…** deletes everything your search and filters match. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days. Deleting a recording deletes its copy in the archive too; if the copy can't be removed, the recording stays and NeoPBX says so. If storage is full or below its free-space reserve, new recordings stop.
+
+### In the apps {#in-the-apps}
+
+In the phone app and the desktop app, open **Recent** and choose **Recordings**. The row is there once there is a recording you may hear: of a call of yours, or of your department if you have that right. Select a recording to play it. **Delete** shows only if you may delete recordings in that department. If the server could not delete a recording, it stays in the list with the reason. The app plays recordings from memory and saves no audio on the device.
+
+![The list of recordings in the desktop app with the player open, in light and dark](https://img.rath.li/neo-stk/neopbx/pr-2809/recordings-6952e2d1.png "852x720")
+
+### When a recording can't be deleted
+
+A recording goes together with its copy in the archive. If the archive target doesn't let the copy be removed, the recording stays and shows **Not deleted** in the list. The server tries again every hour until it's gone, and Admin home counts the ones that wait. Choose **Not deleted** as the state to list them.
+
+If the copy can never be removed, someone who may delete recordings on the whole server, by default the owner, deletes the recording again and chooses **Delete and leave the copy**. The question names the backup target and the file. The audit log keeps both, so you can show later what stayed where.
+
+If the archive is a folder on a network drive and the drive is away, NeoPBX deletes no copy and writes no new one until it's back. Admin home then says **A backup target is away**. Voicemail and faxes work the same way.
 
 ### When a recording can't be deleted
 

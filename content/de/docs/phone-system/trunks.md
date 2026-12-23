@@ -46,4 +46,4 @@ Falls der Trunk sich registriert, prüfe zuerst die Registrierung. Rufe dann ein
 
 ## Die Registrierung prüfen {#check-registration}
 
-Öffne den Trunk und sieh unter **Zustand** nach. Bei einem Trunk mit Registrierung fordert **Registrierung testen** Asterisk auf, die Anmeldung erneut zu senden. Die Seite aktualisiert sich, sobald der Anbieter antwortet. Ein Trunk mit Verbindung per IP-Adresse registriert sich nicht. Bei ausgeschaltetem Asterisk kann die Konsole keine Registrierung testen.
+Öffne den Trunk und sieh unter **Zustand** nach. Bei einem Trunk mit Registrierung fordert **Registrierung testen** Asterisk auf, die Anmeldung erneut zu senden. Die Seite aktualisiert sich, sobald der Anbieter antwortet. Ein Trunk mit Verbindung per IP-Adresse registriert sich nicht. Bei manchen davon schaltet die Anbietervorlage die Prüfung ab: Dann steht auf der Seite **Nicht geprüft**, weil nichts zeigt, ob der Anbieter antwortet. Der Trunk überträgt trotzdem Anrufe; mach zur Sicherheit einen Testanruf. Bei ausgeschaltetem Asterisk kann die Konsole keine Registrierung testen.

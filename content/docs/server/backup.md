@@ -22,6 +22,8 @@ The archives of recordings, voicemail, faxes and chats also write to these targe
 - **A backup target is away**: the folder is missing or empty, for example because a network drive isn't mounted, or a bucket is empty. Bring the drive back.
 - **A target points to a place without its copies**: you changed the server, account, folder or bucket of the target, and the copies are still at the old place. Admin home names both. Move the copies to the new place or point the target back. NeoPBX doesn't delete anything at the old place in the meantime; deletions that wait there run once the copies are found again.
 
+After the update, a healthy target can also count as away when something else deletes old copies on it, such as a lifecycle rule of the bucket or a clean-up script on the NAS: NeoPBX looks for the oldest copies and doesn't find them. Nothing is lost, but the archive stops until you create the empty file `.neopbx-files` described below.
+
 To use a new server for the archive and leave the old copies where they are, add it as a target of its own and choose that target for the archive. If the copies are lost, or you want to start with an empty folder, create an empty file named `.neopbx-files` in the folder that Admin home shows.
 
 ## Restore a backup

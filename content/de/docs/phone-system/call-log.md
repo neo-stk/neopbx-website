@@ -4,7 +4,9 @@ description: Finde frühere Anrufe, lies ihren Verlauf, exportiere eine CSV-Date
 order: 14
 ---
 
-Öffne die **Anrufliste**, um Anrufe deiner Nebenstelle zu sehen. Wenn du Anrufe von Abteilungen einsehen darfst, erscheinen auch deren Anrufe.
+Öffne die **Anrufliste**, um deine eigenen Anrufe zu sehen. Wenn du Anrufe von Abteilungen einsehen darfst, erscheinen auch deren Anrufe.
+
+Deine eigenen Anrufe und Aufzeichnungen behältst du, wenn du eine andere Nebenstelle bekommst. Wer deine alte Nebenstelle danach hat, sieht sie nicht, und du siehst die Anrufe dieser Person nicht. Hat eine Nebenstelle gewechselt, bevor dein Server sich das merkte, behält nur die Person die Anrufe, die sie bei diesem Update hatte. Ein Anruf, den du gerade an einem Tischtelefon führst, während deine Nebenstelle an jemand anderen geht, bleibt bis zum Ende deiner. Die nächste Person sieht und steuert ihn nicht, und du kannst ihn nicht mehr auf ein anderes Gerät holen. Ein Anruf im Web-Telefon oder in der App endet mit dem Wechsel.
 
 ![Die Anrufliste zeigt Anrufer, Anrufrichtungen und Ergebnisse](shot:calling-log)
 
@@ -15,6 +17,14 @@ Filtere nach Nummer, Datum, Anrufrichtung oder Ergebnis. Je nach Zugriff kannst 
 Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kann bis zu 100.000 Anrufe enthalten.
 
 Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen**, **Telefonie**, **Weitere Anrufeinstellungen** mit **Anrufe aufbewahren (Tage)**; 0 behält jeden Anruf. Weniger Tage löschen ältere Anrufe endgültig, deshalb fragt NeoPBX nach deinem Passwort. Ein API-Token kann die Tage nur erhöhen.
+
+## Sehen, warum ein Anruf dorthin ging {#see-why-a-call-went-where-it-went}
+
+Öffne einen Anruf und wähle **Technische Details**. **Warum er dorthin ging** zeigt vom Beginn des Anrufs an, was NeoPBX entschieden hat: die passende Regel für eingehende oder ausgehende Anrufe, die Geschäftszeiten, wohin der Anruf ging, jeden versuchten Trunk und warum ein Trunk ihn nicht annahm. Auf der Kommandozeile zeigt es `neopbx calls trace` mit der ID des Anrufs.
+
+![Die technischen Details eines Anrufs zeigen die Regel und die zwei versuchten Trunks](shot:call-trace)
+
+Du brauchst dafür die Berechtigung, Anrufe der Abteilung zu sehen. Eine Regel, ein Trunk oder ein Ziel, das du selbst nicht öffnen darfst, steht dort als „für dich nicht sichtbar“. Die Liste enthält nie eine Rufnummer, eine PIN oder einen Code. Bei einem [Hilfetelefon](/docs/phone-system/countries) fehlt der Name der ausgehenden Regel. Sie wird zusammen mit dem Anruf gelöscht, und ältere Anrufe, bei denen der Server sie noch nicht führte, haben keine.
 
 ## Laufende Anrufe sehen {#see-calls-in-progress}
 
