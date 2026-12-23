@@ -19,7 +19,9 @@ The first caller ID set at device, extension, department or server level takes p
 
 For an hour after an emergency call, outside calls ring through do not disturb, because the emergency service may be calling back. [Statuses and forwarding](/docs/phone-system/statuses#after-an-emergency-call) says for whom.
 
-An emergency call in the web caller or an app goes on until you or the emergency service hang up, even if someone removes the device, gives your extension to another person or ends your session meanwhile. If the device or the extension goes, a call back still rings that device for an hour. Until then it can call emergency numbers and nothing else.
+An emergency call in the web caller or an app goes on until you or the emergency service hang up, even if someone removes the device, gives your extension to another person or ends your session meanwhile. If the device or the extension goes, a call back still rings that device for an hour, also after the server restarted. Until then it can call emergency numbers and nothing else, and a phone's keys show nobody's state any more.
+
+If you have another extension by then, the call back also rings every device you have there, even if your old extension was deleted or switched off. Whoever has your old extension now can decline the call for themselves only. If you signed out in the app or browser you called from, or your account was switched off, that app or browser no longer rings.
 
 ## Check the route without calling
 
