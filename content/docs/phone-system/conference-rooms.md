@@ -21,6 +21,8 @@ Open the room to see who is speaking. A moderator can mute people, remove them, 
 
 ![A conference room with three people in it, one more ringing, and a recording running](shot:conference-room)
 
+In Android Auto the phone app lists the rooms you moderate and joins them without a PIN.
+
 ## Call people into the room
 
 Select **Call someone in** and choose an extension, or type a phone number. An extension joins as soon as someone answers. Whoever answers at a phone number presses 1 to join, so a mailbox never ends up in the conference.

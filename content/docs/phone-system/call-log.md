@@ -5,7 +5,9 @@ order: 14
 icon: history
 ---
 
-Open **Call log** to see calls from your extension. With call viewing permission, you can also see calls for the departments it covers.
+Open **Call log** to see your own calls. With call viewing permission, you can also see calls for the departments it covers.
+
+Your own calls and recordings stay yours when you get another extension. Whoever has your old extension next doesn't see them, and you don't see theirs. For an extension that changed hands before your server kept track of this, only the person who had it at the time of that update keeps the calls. A call you're on at a desk phone while your extension goes to someone else stays yours until it ends. The next person neither sees nor controls it, and you can't move it to another device any more. A call in your web caller or app ends when the extension changes.
 
 ![The call log shows callers, directions and outcomes](shot:calling-log)
 
@@ -16,6 +18,14 @@ Filter by number, date, direction or outcome. Depending on your access, you can 
 Select **Export CSV** to save the filtered list. The export can contain up to 100,000 calls.
 
 Calls stay in the log for 365 days. To change that, open **Settings**, **Calling**, **More calling settings** and set **Keep calls for days**; 0 keeps every call. Fewer days delete older calls for good, so NeoPBX asks for your password. An API token can only raise them.
+
+## See why a call went where it went
+
+Open a call and select **Technical details**. **Why it went there** lists what NeoPBX decided, from the start of the call: the inbound or outbound rule that matched, the office hours, where the call was sent, each trunk it tried and why a trunk didn't take it. On the command line, use `neopbx calls trace` with the call's ID.
+
+![The technical details of a call list the rule and the two trunks it tried](shot:call-trace)
+
+You need call viewing permission for the call's department. A rule, trunk or destination you can't open yourself shows as "not visible to you". The list never holds a phone number, a PIN or a code. For a [help line](/docs/phone-system/countries) it leaves out the name of the outbound rule. It's deleted together with the call, and calls from before the server kept it have none.
 
 ## See calls in progress
 

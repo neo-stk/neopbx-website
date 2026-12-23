@@ -1053,7 +1053,8 @@
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
-		"see-calls-in-progress"
+		"see-calls-in-progress",
+		"see-why-a-call-went-where-it-went"
 	],
 	"phone-system/conference-rooms": [
 		"set-up-a-room",
@@ -1073,6 +1074,13 @@
 		"add-a-channel",
 		"what-callers-hear-and-press",
 		"permissions-and-command-line"
+	],
+	"phone-system/door-stations": [
+		"set-up-a-door",
+		"open-the-door",
+		"show-the-camera",
+		"set-the-door-station",
+		"permissions"
 	],
 	"phone-system/emergency": [
 		"set-the-emergency-route",
@@ -1151,7 +1159,9 @@
 	],
 	"phone-system/hot-desking": [
 		"share-a-phone",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"while-nobody-is-signed-in",
+		"what-a-phone-shows-after-a-login"
 	],
 	"phone-system/inbound": [
 		"add-numbers-and-set-a-destination",
@@ -1198,6 +1208,7 @@
 		"play-and-keep-recordings",
 		"permissions-and-command-line",
 		"get-a-mail-about-new-recordings",
+		"in-the-apps",
 		"when-a-recording-cant-be-deleted"
 	],
 	"phone-system/ring-groups": [
@@ -1305,13 +1316,15 @@
 		"use-sound-packs",
 		"replace-an-announcement",
 		"music-on-hold",
-		"add-your-own-announcement"
+		"add-your-own-announcement",
+		"choose-who-speaks-with-a-prompt-set"
 	],
 	"server/provisioning": [
 		"assign-a-phone-and-get-its-url",
 		"check-the-vendor-and-firmware",
 		"add-a-phone-found-on-the-network",
-		"set-firmware-phone-book-and-log-server"
+		"set-firmware-phone-book-and-log-server",
+		"set-up-a-dect-system-with-several-bases"
 	],
 	"server/real-network-test": [
 		"configure-a-test-trunk",

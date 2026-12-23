@@ -18,7 +18,13 @@ Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Tr
 
 ## Aufzeichnungen abspielen und aufbewahren {#play-and-keep-recordings}
 
-Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Für mehrere hakst du sie an: **Herunterladen** packt sie in eine ZIP-Datei (bis etwa 2 GB), **Löschen…** löscht sie nach einer Rückfrage. Sind alle Zeilen einer Seite angehakt, löscht **Alle passenden löschen…** alles, worauf Suche und Filter passen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
+Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Für mehrere hakst du sie an: **Herunterladen** packt sie in eine ZIP-Datei (bis etwa 2 GB), **Löschen…** löscht sie nach einer Rückfrage. Sind alle Zeilen einer Seite angehakt, löscht **Alle passenden löschen…** alles, worauf Suche und Filter passen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf. Mit einer Aufzeichnung wird auch ihre Kopie im Archiv gelöscht; lässt die sich nicht entfernen, bleibt die Aufzeichnung, und NeoPBX sagt es dir. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
+
+### In den Apps {#in-the-apps}
+
+Öffne in der Telefon-App oder der Desktop-App **Letzte** und wähle **Aufzeichnungen**. Die Zeile erscheint, sobald es eine Aufzeichnung gibt, die du hören darfst: von einem deiner Gespräche oder aus deiner Abteilung, wenn du das Recht dazu hast. Wähle eine Aufzeichnung, um sie abzuspielen. **Löschen** siehst du nur, wenn du in der Abteilung Aufzeichnungen löschen darfst. Konnte der Server eine Aufzeichnung nicht löschen, bleibt sie mit dem Grund in der Liste. Die App spielt aus dem Arbeitsspeicher und speichert keinen Ton auf dem Gerät.
+
+![Die Liste der Aufzeichnungen in der Desktop-App mit offenem Player, hell und dunkel](https://img.rath.li/neo-stk/neopbx/pr-2809/recordings-6952e2d1.png "852x720")
 
 ### Wenn sich eine Aufzeichnung nicht löschen lässt {#when-a-recording-cant-be-deleted}
 
