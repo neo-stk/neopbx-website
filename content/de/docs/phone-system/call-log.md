@@ -16,6 +16,8 @@ Filtere nach Nummer, Datum, Anrufrichtung oder Ergebnis. Je nach Zugriff kannst 
 
 Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kann bis zu 100.000 Anrufe enthalten.
 
+Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen**, **Telefonie**, **Weitere Anrufeinstellungen** mit **Anrufe aufbewahren (Tage)**; 0 behält jeden Anruf. Weniger Tage löschen ältere Anrufe endgültig, deshalb fragt NeoPBX nach deinem Passwort. Ein API-Token kann die Tage nur erhöhen.
+
 ## Sehen, warum ein Anruf dorthin ging {#see-why-a-call-went-where-it-went}
 
 Öffne einen Anruf und wähle **Technische Details**. **Warum er dorthin ging** zeigt vom Beginn des Anrufs an, was NeoPBX entschieden hat: die passende Regel für eingehende oder ausgehende Anrufe, die Geschäftszeiten, wohin der Anruf ging, jeden versuchten Trunk und warum ein Trunk ihn nicht annahm. Auf der Kommandozeile zeigt es `neopbx calls trace` mit der ID des Anrufs.

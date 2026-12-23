@@ -27,6 +27,14 @@ In the phone app and the desktop app, open **Recent** and choose **Recordings**.
 
 ![The list of recordings in the desktop app with the player open, in light and dark](https://img.rath.li/neo-stk/neopbx/pr-2809/recordings-6952e2d1.png "852x720")
 
+### When a recording can't be deleted
+
+A recording goes together with its copy in the archive. If the archive target doesn't let the copy be removed, the recording stays and shows **Not deleted** in the list. The server tries again every hour until it's gone, and Admin home counts the ones that wait. Choose **Not deleted** as the state to list them.
+
+If the copy can never be removed, someone who may delete recordings on the whole server, by default the owner, deletes the recording again and chooses **Delete and leave the copy**. The question names the backup target and the file. The audit log keeps both, so you can show later what stayed where.
+
+If the archive is a folder on a network drive and the drive is away, NeoPBX deletes no copy and writes no new one until it's back. Admin home then says **A backup target is away**. Voicemail and faxes work the same way.
+
 ## Get a mail about new recordings
 
 Open **Admin**, **People**, edit the extension and turn on **Mail about new recordings**. Its person then gets a mail about each new recording of their calls, with who talked, when and for how long. The link leads to the recording in the console, after the sign-in. The mail never carries the audio. It needs [mail](/docs/server/mail) to be set up, and is off by default.

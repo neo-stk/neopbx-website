@@ -19,6 +19,8 @@ Under **Targets**, add a writable server folder, an SFTP destination or S3-compa
 
 Choose the backup from the list or select **Upload backup…**. In the backup's menu choose the restore action and enter the passphrase if required. NeoPBX verifies the file and makes a safety backup before replacing data on a server with accounts. The console restore restarts the server. Everyone signs in again using the accounts and passwords in the backup.
 
+If an uploaded backup has no passphrase and no signature this server can check, NeoPBX can't tell whether somebody changed it. It warns you and asks for the backup's name, or its id when it has none. Restore it only if you trust the place it came from. After five wrong passphrases you wait 15 minutes, for backups on the server and on targets together.
+
 ### Restore from a target
 
 To move to a new server or recover a lost one, add the target under **Targets** and choose **Restore from here…** in its menu. The list shows the backups this server can open and how each one opens:

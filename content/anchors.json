@@ -1208,7 +1208,8 @@
 		"play-and-keep-recordings",
 		"permissions-and-command-line",
 		"get-a-mail-about-new-recordings",
-		"in-the-apps"
+		"in-the-apps",
+		"when-a-recording-cant-be-deleted"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",

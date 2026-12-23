@@ -17,6 +17,8 @@ Filter by number, date, direction or outcome. Depending on your access, you can 
 
 Select **Export CSV** to save the filtered list. The export can contain up to 100,000 calls.
 
+Calls stay in the log for 365 days. To change that, open **Settings**, **Calling**, **More calling settings** and set **Keep calls for days**; 0 keeps every call. Fewer days delete older calls for good, so NeoPBX asks for your password. An API token can only raise them.
+
 ## See why a call went where it went
 
 Open a call and select **Technical details**. **Why it went there** lists what NeoPBX decided, from the start of the call: the inbound or outbound rule that matched, the office hours, where the call was sent, each trunk it tried and why a trunk didn't take it. On the command line, use `neopbx calls trace` with the call's ID.
