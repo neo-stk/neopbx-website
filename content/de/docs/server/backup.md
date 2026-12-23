@@ -18,7 +18,7 @@ Unter **Ziele** fügst du einen beschreibbaren Serverordner, ein SFTP-Ziel oder 
 
 Wähle die Sicherung aus der Liste oder nutze **Sicherung hochladen…**. Wähle im Menü der Sicherung die Wiederherstellung und gib bei Bedarf die Passphrase ein. NeoPBX prüft die Datei und macht auf einem Server mit Konten zuerst eine Sicherheitskopie. Bei der Wiederherstellung aus der Konsole startet der Server neu. Danach melden sich alle mit den Konten und Passwörtern aus der Sicherung an.
 
-Hat eine hochgeladene Sicherung weder Signatur noch Passphrase, kann NeoPBX nicht erkennen, ob sie jemand verändert hat. Es warnt dich und fragt nach ihrem Namen, oder nach ihrer ID, wenn sie keinen hat. Stelle sie nur wieder her, wenn du dem Ort vertraust, von dem sie kommt. Nach fünf falschen Passphrasen wartest du 15 Minuten, für Sicherungen auf dem Server und auf Zielen zusammen.
+Hat eine hochgeladene Sicherung keine Passphrase und keine Signatur, die dieser Server prüfen kann, erkennt NeoPBX nicht, ob sie jemand verändert hat. Es warnt dich und fragt nach ihrem Namen, oder nach ihrer ID, wenn sie keinen hat. Stelle sie nur wieder her, wenn du dem Ort vertraust, von dem sie kommt. Nach fünf falschen Passphrasen wartest du 15 Minuten, für Sicherungen auf dem Server und auf Zielen zusammen.
 
 ### Von einem Ziel wiederherstellen {#restore-from-a-target}
 
