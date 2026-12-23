@@ -43,7 +43,8 @@
 		"sign-in-with-oauth-2",
 		"when-the-provider-refuses-the-sign-in",
 		"search-the-provider-in-the-web-caller",
-		"command-line"
+		"command-line",
+		"sign-out"
 	],
 	"administration/passkeys": [
 		"add-a-passkey",

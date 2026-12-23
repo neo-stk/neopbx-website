@@ -26,7 +26,7 @@ Pick **OAuth 2** when the provider wants a sign-in instead of a fixed key.
 ![The form of a lookup provider with OAuth 2, its redirect URI and the client ID](shot:lookup-oauth)
 
 1. Under **Who signs in**, choose **You, in the browser** if the provider asks a person to agree. Choose **The server by itself** if it gives out a client for servers (client credentials).
-2. For a sign-in in the browser, register the **Redirect URI** the form shows at the provider.
+2. For a sign-in in the browser, register the **Redirect URI** the form shows at the provider. Every provider has one of its own.
 3. Copy the client ID, the client secret, the endpoints and the scopes from the provider into the form and save.
 4. Select **Sign in** in the provider's row and agree at the provider. It sends you back to this page.
 
@@ -34,17 +34,25 @@ NeoPBX renews the sign-in by itself before it runs out. The client secret and th
 
 If the console has an address of its own under **Settings**, the sign-in works only from there. The page tells you the address when you have the console open at another one.
 
+NeoPBX counts a sign-in only when its answer comes from the provider you started it at. If the provider names an issuer URL, enter it under **Advanced** as **Issuer URL**. An answer that names another issuer is then refused.
+
 ## When the provider refuses the sign-in
 
 The row then says **Sign-in refused** with the reason, and **Home** lists the provider under **Needs attention**. Calls go on as before, without names from there. Select **Sign in** in the row to sign in again.
 
-**Sign out** in the row menu makes NeoPBX forget the sign-in. To take the access away for good, remove it at the provider too.
+## Sign out
+
+**Sign out** in the row menu makes NeoPBX forget the sign-in and tells the provider to end it. The same happens when you delete the provider or change how the server signs in there.
+
+For that the provider needs a revocation endpoint (RFC 7009). Enter it under **Advanced** as **Revocation endpoint**, on the same host as the token endpoint. With an **Issuer URL** NeoPBX finds it by itself if the provider publishes it. When there is none, or the provider does not confirm, a message tells you to remove the access at the provider yourself. NeoPBX has forgotten the sign-in in any case.
 
 ## Search the provider in the web caller
 
 People with the permissions `lookup.search` and `phonebook.view` find the provider's contacts when they search in **Contacts** or in the search at the top. They need the same two permissions to add a contact there. See [contacts and phonebooks](/docs/web-caller/contacts).
 
 The provider sees one account, the one the server signs in with. Everybody who may search it therefore finds every contact that account can read, also contacts the provider would hide from them there. Give the server an account that sees only what all of them may see. You can also limit a provider to departments. In multi-company mode a provider serves only the departments you choose.
+
+One person can search a provider 200 times an hour, and at most 30 times a minute. After that the web caller says when to try again. You change the number in the provider's form under **Searches per person and hour**, from 10 to 5000, for example because your CRM allows fewer requests. Somebody who keeps searching over the limit appears in the audit log. The names of callers do not count and are never limited.
 
 Managers, group admins and receptionists have both permissions from the start. You change that under [roles](/docs/administration/roles).
 
