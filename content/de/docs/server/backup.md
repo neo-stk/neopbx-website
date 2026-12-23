@@ -16,10 +16,14 @@ Unter **Ziele** fügst du einen beschreibbaren Serverordner, ein SFTP-Ziel oder 
 
 ### Wenn auf einem Ziel die Kopien fehlen {#when-a-target-doesnt-hold-its-copies}
 
-Auch die Archive von Aufzeichnungen, Voicemail, Faxen und Chats schreiben auf diese Ziele. Bevor NeoPBX dort eine Datei anlegt oder entfernt, prüft es, ob die früheren Kopien da sind. Fehlen sie, schreibt es nichts, zählt keine Kopie als entfernt und sagt es dir auf der Admin-Startseite. Es sieht jede Stunde wieder nach.
+Auch die Archive von Aufzeichnungen, Voicemail, Faxen und Chats schreiben auf diese Ziele. Bevor NeoPBX dort eine Sicherung oder eine dieser Dateien anlegt oder entfernt, prüft es, ob die früheren Kopien da sind. Fehlen sie, schreibt es nichts, zählt keine Kopie als entfernt und sagt es dir auf der Admin-Startseite. Es sieht jede Stunde wieder nach.
 
 - **Ein Sicherungsziel ist nicht da**: Der Ordner fehlt oder ist leer, etwa weil ein Netzlaufwerk nicht eingebunden ist, oder ein Bucket ist leer. Hol das Laufwerk zurück.
 - **Ein Ziel zeigt auf einen Ort ohne seine Kopien**: Du hast Server, Konto, Ordner oder Bucket des Ziels geändert, und die Kopien liegen noch am alten Ort. Die Admin-Startseite nennt beide. Verschiebe die Kopien an den neuen Ort oder stelle das Ziel zurück. Am alten Ort löscht NeoPBX in der Zwischenzeit nichts; wartende Löschungen laufen, sobald die Kopien wieder gefunden sind.
+
+Solange ein Ziel für geplante Sicherungen nicht da ist, behält der Server seine eigenen geplanten Sicherungen, auch über die eingestellte Anzahl und Dauer hinaus, bis auf dem Ziel wieder eine neue liegt. Achte auf den freien Speicherplatz, wenn das länger dauert. Stellst du ein solches Ziel auf einen anderen Ort um, geht die nächste Sicherung dorthin; die Sicherungen am alten Ort bleiben dort liegen.
+
+Jeder Ort kann nur einmal ein Ziel sein. Fügst du denselben Ordner, dasselbe SFTP-Konto mit demselben Ordner oder denselben Bucket mit demselben Präfix noch einmal hinzu, lehnt NeoPBX das ab und nennt das Ziel, das schon dort liegt.
 
 Nach dem Update kann auch ein gesundes Ziel als nicht da gelten, wenn dort etwas anderes alte Kopien löscht, etwa eine Lebenszyklusregel des Buckets oder ein Aufräumskript auf dem NAS: NeoPBX sucht die ältesten Kopien und findet sie nicht. Es geht nichts verloren, aber das Archiv steht, bis du die leere Datei `.neopbx-files` anlegst, wie unten beschrieben.
 

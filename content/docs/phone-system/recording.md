@@ -33,9 +33,15 @@ In the phone app and the desktop app, open **Recent** and choose **Recordings**.
 
 A recording goes together with its copy in the archive. If the archive target doesn't let the copy be removed, the recording stays and shows **Not deleted** in the list. The server tries again every hour until it's gone, and Admin home counts the ones that wait. Choose **Not deleted** as the state to list them.
 
-If the copy can never be removed, someone who may delete recordings on the whole server, by default the owner, deletes the recording again and chooses **Delete and leave the copy**. The question names the backup target and the file. The audit log keeps both, so you can show later what stayed where.
+If the copy can never be removed, someone who may delete recordings on the whole server, by default the owner, deletes the recording again and chooses **Delete and leave the copy**. The question names the backup target and the place where the copy is, also when the target points somewhere else by now. The audit log keeps both, so you can show later what stayed where.
 
-If the archive's target doesn't hold the copies, for example because its drive is away or the target now points to another server, NeoPBX deletes no copy and writes no new one. See [When a target doesn't hold its copies](/docs/server/backup#when-a-target-doesnt-hold-its-copies).
+If the archive's target doesn't hold the copies, for example because its drive is away or the target now points to another server, NeoPBX deletes no copy and writes no new one. See [When a target doesn't hold its copies](/docs/server/backup#when-a-target-doesnt-hold-its-copies). If only single recordings can't be archived, Admin home says how many, how old the oldest is and why.
+
+### When the drive with the recordings is away {#when-the-drive-with-the-recordings-is-away}
+
+If the recordings are on a drive of their own and it isn't mounted, Admin home says **The files of call recordings are missing**. NeoPBX then deletes no recording, neither for its age nor when you delete one: that one goes once the drive is back. To tell the two apart, the server keeps a file named `.neopbx-files` in the folder `recordings` of the media folder. Leave it there.
+
+If the files are lost for good, for example after you restored a backup without the recordings, create an empty file named `.neopbx-files` in that folder. Then recordings are deleted at their time again.
 
 ## Get a mail about new recordings
 

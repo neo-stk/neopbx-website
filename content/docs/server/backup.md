@@ -17,10 +17,14 @@ Under **Targets**, add a writable server folder, an SFTP destination or S3-compa
 
 ### When a target doesn't hold its copies
 
-The archives of recordings, voicemail, faxes and chats also write to these targets. Before NeoPBX copies or removes a file there, it checks that the earlier copies are in place. If they aren't, it writes nothing, counts no copy as removed, and tells you on Admin home. It looks again every hour.
+The archives of recordings, voicemail, faxes and chats also write to these targets. Before NeoPBX copies a backup or one of these files there, or removes one, it checks that the earlier copies are in place. If they aren't, it writes nothing, counts no copy as removed, and tells you on Admin home. It looks again every hour.
 
 - **A backup target is away**: the folder is missing or empty, for example because a network drive isn't mounted, or a bucket is empty. Bring the drive back.
 - **A target points to a place without its copies**: you changed the server, account, folder or bucket of the target, and the copies are still at the old place. Admin home names both. Move the copies to the new place or point the target back. NeoPBX doesn't delete anything at the old place in the meantime; deletions that wait there run once the copies are found again.
+
+While a target that takes scheduled backups is away, the server keeps its own scheduled backups, also past the number and days you set, until the target has a new one. Watch the free disk space if this takes long. After you point such a target at another place, the next backup goes there; the backups at the old place stay there.
+
+Each place can be a target only once. If you add the same folder, SFTP account and folder, or bucket and prefix a second time, NeoPBX refuses it and names the target that is there already.
 
 After the update, a healthy target can also count as away when something else deletes old copies on it, such as a lifecycle rule of the bucket or a clean-up script on the NAS: NeoPBX looks for the oldest copies and doesn't find them. Nothing is lost, but the archive stops until you create the empty file `.neopbx-files` described below.
 

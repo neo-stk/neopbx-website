@@ -1211,7 +1211,8 @@
 		"permissions-and-command-line",
 		"get-a-mail-about-new-recordings",
 		"in-the-apps",
-		"when-a-recording-cant-be-deleted"
+		"when-a-recording-cant-be-deleted",
+		"when-the-drive-with-the-recordings-is-away"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",
