@@ -50,11 +50,11 @@ A phone NeoPBX sets up fetches new keys as soon as you save them.
 
 ## Phonebook on the phones
 
-Yealink and Grandstream phones load the phonebook by themselves. A phone shows what its person sees in the web caller: colleagues, the company phonebooks and their personal contacts. A [shared phone](/docs/phone-system/hot-desking) shows the colleagues and company contacts of whoever is logged in, never personal contacts, and nothing while nobody is logged in. A phone whose extension has no account, or a DECT base with several handsets, shows the extensions and the company phonebook of its department.
+Yealink and Grandstream phones can load the phonebook by themselves. **Phones load the phonebook** under **Devices**, **Desk phones**, **Provisioning settings** turns it on and off for all phones. It is on for a new server, and off on one you updated from a version without it. A phone shows what its person sees in the web caller: colleagues, the company phonebooks and their personal contacts. A [shared phone](/docs/phone-system/hot-desking) shows the colleagues and company contacts of whoever is logged in, never personal contacts, and nothing while nobody is logged in. A phone whose extension has no account, or a DECT base with several handsets, shows the extensions and the company phonebook of its department.
 
-Extensions hidden in the phonebook stay out, and so do fax numbers. A phone gets at most 2000 contacts and asks for them again every six hours, a shared phone every two hours. What it loaded stays on it until then.
+Extensions hidden in the phonebook stay out, and so do fax numbers. A phone gets at most 2000 contacts and asks for them again every six hours, a shared Yealink phone every hour and a shared Grandstream phone every five minutes (GXV33xx: every two hours). When somebody logs in or out, or an extension gets another person, the server tells the phone to load its settings again. A Yealink phone then has another phonebook, or none. A Grandstream phone may show the list from before until it asks again.
 
-Only the phone itself can load its phonebook, over https and with the same checks as for its settings. To switch it off for all phones, turn off **Phones load the phonebook** under **Devices**, **Desk phones**, **Provisioning settings**.
+Only the phone itself can load its phonebook, over https and with the same checks as for its settings.
 
 ## Set up a DECT system with several bases
 

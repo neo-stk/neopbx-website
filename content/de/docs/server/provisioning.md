@@ -49,11 +49,11 @@ Ein Telefon, das NeoPBX einrichtet, holt neue Tasten, sobald du sie speicherst.
 
 ## Telefonbuch auf den Telefonen {#phonebook-on-the-phones}
 
-Telefone von Yealink und Grandstream laden das Telefonbuch von selbst. Ein Telefon zeigt, was seine Person im Web-Telefon sieht: Kollegen, die Firmentelefonbücher und ihre persönlichen Kontakte. Ein [geteiltes Telefon](/docs/phone-system/hot-desking) zeigt die Kollegen und Firmenkontakte der angemeldeten Person, nie persönliche Kontakte, und nichts, solange niemand angemeldet ist. Ein Telefon, dessen Nebenstelle kein Konto hat, und eine DECT-Basis mit mehreren Mobilteilen zeigen die Nebenstellen und das Firmentelefonbuch ihrer Abteilung.
+Telefone von Yealink und Grandstream können das Telefonbuch von selbst laden. **Telefone laden das Telefonbuch** unter **Geräte**, **Tischtelefone**, **Provisioning-Einstellungen** schaltet es für alle Telefone ein und aus. Auf einem neuen Server ist es an, auf einem, den du von einer Version ohne diese Einstellung aktualisiert hast, aus. Ein Telefon zeigt, was seine Person im Web-Telefon sieht: Kollegen, die Firmentelefonbücher und ihre persönlichen Kontakte. Ein [geteiltes Telefon](/docs/phone-system/hot-desking) zeigt die Kollegen und Firmenkontakte der angemeldeten Person, nie persönliche Kontakte, und nichts, solange niemand angemeldet ist. Ein Telefon, dessen Nebenstelle kein Konto hat, und eine DECT-Basis mit mehreren Mobilteilen zeigen die Nebenstellen und das Firmentelefonbuch ihrer Abteilung.
 
-Im Telefonbuch verborgene Nebenstellen und Faxnummern fehlen. Ein Telefon bekommt höchstens 2000 Kontakte und fragt alle sechs Stunden neu nach, ein geteiltes Telefon alle zwei Stunden. Bis dahin bleibt auf dem Telefon, was es geladen hat.
+Im Telefonbuch verborgene Nebenstellen und Faxnummern fehlen. Ein Telefon bekommt höchstens 2000 Kontakte und fragt alle sechs Stunden neu nach, ein geteiltes Telefon von Yealink jede Stunde, eines von Grandstream alle fünf Minuten (GXV33xx: alle zwei Stunden). Meldet sich jemand an oder ab oder bekommt eine Nebenstelle eine andere Person, sagt der Server dem Telefon, dass es seine Einstellungen neu laden soll. Ein Yealink-Telefon hat danach ein anderes Telefonbuch oder keines. Ein Grandstream-Telefon zeigt die alte Liste vielleicht noch, bis es wieder nachfragt.
 
-Nur das Telefon selbst kann sein Telefonbuch laden, über https und mit denselben Prüfungen wie bei seinen Einstellungen. Für alle Telefone schaltest du es unter **Geräte**, **Tischtelefone**, **Provisioning-Einstellungen** mit **Telefone laden das Telefonbuch** aus.
+Nur das Telefon selbst kann sein Telefonbuch laden, über https und mit denselben Prüfungen wie bei seinen Einstellungen.
 
 ## DECT-System mit mehreren Basen einrichten {#set-up-a-dect-system-with-several-bases}
 

@@ -26,7 +26,7 @@ Agents sign in separately to each queue under **My queues**. A break applies acr
 
 ## Show the queue's name on ringing phones
 
-In a queue's settings, **On ringing phones** puts its name before or after the caller's, for example "Sales: Max Weber". An agent of several queues then sees what a call is for. It is off at first, because a small display may cut the caller's name off. The number stays the caller's, so calling back works. Only devices of the queue's department show the name. A call that may be the emergency service calling back shows nothing added. [Numbers](/docs/phone-system/inbound) with a name have the same setting; the queue's name wins.
+In a queue's settings, **On ringing phones** puts its name before or after the caller's, for example "Sales: Max Weber". An agent of several queues then sees what a call is for. It is off at first, because a small display may cut the caller's name off. The number stays the caller's, so calling back works, and a caller who hides their number stays hidden. Only devices of the queue's department show the name. A call that may be the emergency service calling back shows nothing added. [Numbers](/docs/phone-system/inbound) with a name have the same setting; the queue's name wins.
 
 ## Set waiting and callbacks
 
