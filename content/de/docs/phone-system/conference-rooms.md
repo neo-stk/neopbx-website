@@ -46,7 +46,7 @@ Alle hören die Ansage der Regel, bevor die Aufzeichnung beginnt. Wer später ko
 
 Wer den Raum während der Ansage hält, hört sie beim Zurückkommen, bevor weiter aufgezeichnet wird. War der Server in dem Moment aus, wird alles, was in dieser Zeit aufgenommen wurde, aus der Datei geschnitten.
 
-Kommt dieselbe Person zum zweiten Mal zurück, ohne die Ansage gehört zu haben, läuft die Aufzeichnung für den Rest der Konferenz ohne sie weiter, und keine Ansage beginnt neu. Die anderen hören sie weiterhin. Die Seite des Raums nennt sie, und die Aufzeichnung sagt, dass jemand fehlt. Daran ändert sich nichts, wenn sie neu anruft. Anrufer ohne Rufnummer zählen als eine Person und fehlen deshalb gemeinsam. Wer von einer anderen Nummer anruft, zählt als neue Person.
+Kommt dieselbe Person zum zweiten Mal zurück, ohne die Ansage gehört zu haben, läuft die Aufzeichnung für den Rest der Konferenz ohne sie weiter, und keine Ansage beginnt neu. Die anderen hören sie weiterhin. Nur die ausgelassene Person hört einen kurzen Satz: „Diese Konferenz wird ohne Sie aufgezeichnet.“ Er kommt in diesem Moment und jedes Mal, wenn sie neu anruft, während der Raum aufgezeichnet wird. Die Seite des Raums nennt sie, und die Aufzeichnung sagt, dass jemand fehlt. Daran ändert sich nichts, wenn sie neu anruft. Anrufer ohne Rufnummer zählen als eine Person und fehlen deshalb gemeinsam. Wer von einer anderen Nummer anruft, zählt als neue Person.
 
 Ist das in einer Konferenz sechsmal passiert, endet die Aufzeichnung. Alle im Raum hören, dass sie beendet ist, und die Seite des Raums nennt den Grund.
 
