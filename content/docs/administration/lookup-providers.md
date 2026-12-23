@@ -66,9 +66,9 @@ The visitor typed the address. It tells you which customer has it, not that the 
 
 ![Send the mood of calls in the form of a lookup provider](shot:lookup-mood)
 
-With **Log calls there** on, you can also turn on **Send the mood of calls**. The logged call of a recorded call then carries its [mood score](/docs/phone-system/recording#see-the-mood-of-a-call) from 1 to 5. This is personal data that leaves your server, so it is off until you turn it on. You need the right to see the recordings of every department the provider serves.
+With **Log calls there** on, you can also turn on **Send the mood of calls**. The logged call of a recorded call then carries its [mood score](/docs/phone-system/recording#see-the-mood-of-a-call) from 1 to 5. This is personal data that leaves your server, so it is off until you turn it on. You need the right to see the recordings of every department the provider serves. While it is on, changing the address, the departments, the mapping or the sign-in needs that right too.
 
-Name `{call.sentiment}` in the `journal` request of the mapping first, in quotes, because it is empty for a call without a score. The score is made after the call, so a recorded call is logged up to 15 minutes later. Emergency calls and calls to help lines never have a score.
+Name `{call.sentiment}` in the `journal` request of the mapping first, in quotes, because it is empty for a call without a score. The score is made after the call, so a recorded call is logged up to 15 minutes later. Emergency calls, calls to help lines and calls from outside in the hour after an emergency call never have a score.
 
 ## Command line
 

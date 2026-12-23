@@ -65,9 +65,9 @@ Die Adresse hat der Besucher eingetippt. Sie sagt dir, welcher Kunde sie hat, ni
 
 ![Stimmung der Anrufe senden im Formular eines Lookup-Anbieters](shot:lookup-mood)
 
-Trägt NeoPBX Anrufe beim Anbieter ein, kannst du zusätzlich **Stimmung der Anrufe senden** einschalten. Ein aufgezeichneter Anruf enthält dort dann seine [Stimmung](/docs/phone-system/recording#see-the-mood-of-a-call) von 1 bis 5. Das sind personenbezogene Daten, die deinen Server verlassen. Deshalb ist es aus, bis du es einschaltest. Du musst die Aufzeichnungen aller Abteilungen sehen dürfen, für die der Anbieter gilt.
+Trägt NeoPBX Anrufe beim Anbieter ein, kannst du zusätzlich **Stimmung der Anrufe senden** einschalten. Ein aufgezeichneter Anruf enthält dort dann seine [Stimmung](/docs/phone-system/recording#see-the-mood-of-a-call) von 1 bis 5. Das sind personenbezogene Daten, die deinen Server verlassen. Deshalb ist es aus, bis du es einschaltest. Du musst die Aufzeichnungen aller Abteilungen sehen dürfen, für die der Anbieter gilt. Solange es an ist, brauchst du dieses Recht auch, um die Adresse, die Abteilungen, die Zuordnung oder die Anmeldung zu ändern.
 
-Nenne zuerst `{call.sentiment}` in der Anfrage `journal` der Zuordnung, und zwar in Anführungszeichen, denn bei einem Anruf ohne Bewertung ist der Wert leer. Die Bewertung entsteht nach dem Anruf. Ein aufgezeichneter Anruf wird deshalb bis zu 15 Minuten später eingetragen. Notrufe und Anrufe bei Hilfetelefonen haben nie eine Bewertung.
+Nenne zuerst `{call.sentiment}` in der Anfrage `journal` der Zuordnung, und zwar in Anführungszeichen, denn bei einem Anruf ohne Bewertung ist der Wert leer. Die Bewertung entsteht nach dem Anruf. Ein aufgezeichneter Anruf wird deshalb bis zu 15 Minuten später eingetragen. Notrufe, Anrufe bei Hilfetelefonen und Anrufe von außen in der Stunde nach einem Notruf haben nie eine Bewertung.
 
 ## Kommandozeile {#command-line}
 

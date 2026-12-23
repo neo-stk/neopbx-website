@@ -24,7 +24,7 @@ Prüfe am Empfänger die Signatur anhand der unveränderten Anfrage. Verarbeite 
 
 Schalte in einem Webhook mit `call.record` die Option **Stimmung der Anrufe senden** ein. Das Ereignis eines aufgezeichneten Anrufs enthält dann `sentiment_score`, seine [Stimmung](/docs/phone-system/recording#see-the-mood-of-a-call) von 1 bis 5. Das sind personenbezogene Daten, die deinen Server verlassen. Deshalb ist es aus, bis du es einschaltest. Du musst die Aufzeichnungen der Abteilung des Webhooks sehen dürfen, bei einem Webhook für den ganzen Server die aller Abteilungen.
 
-Die Bewertung entsteht nach dem Anruf. Für diesen Webhook wartet das Ereignis darauf, höchstens 15 Minuten. Ein Anruf ohne Bewertung hat kein `sentiment_score`. Notrufe und Anrufe bei Hilfetelefonen haben nie eine.
+Die Bewertung entsteht nach dem Anruf. Für diesen Webhook wartet das Ereignis darauf, höchstens 15 Minuten. Ein Anruf ohne Bewertung hat kein `sentiment_score`. Notrufe, Anrufe bei Hilfetelefonen und Anrufe von außen in der Stunde nach einem Notruf haben nie eine. Die Liste der Zustellungen zeigt den Inhalt ohne die Bewertung und ohne die Signatur.
 
 ## Fehlgeschlagene Zustellungen prüfen {#check-failed-deliveries}
 
