@@ -14,6 +14,8 @@ Ein Lookup-Anbieter ist ein anderes System, das deine Kunden kennt: ein CRM, ein
 4. Wähle, wie sich der Server anmeldet, und gib Schlüssel, Token oder Passwort ein.
 5. Speichere den Anbieter und prüfe ihn im Zeilenmenü mit einer Nummer.
 
+Schreibst du eine eigene Zuordnung, trage unter `contact` in `numbers` die Pfade der Rufnummern ein. Ohne sie findet man den Kontakt im Web-Telefon, kann ihn aber nicht anrufen. Fehlen sie, steht das in der Zeile des Anbieters.
+
 Steht der Anbieter in deinem eigenen Netz, trage dieses Netz unter **Erweitert** ein. Sonst verbindet sich der Server nur mit öffentlichen Adressen.
 
 ## Mit OAuth 2 anmelden {#sign-in-with-oauth-2}
@@ -27,7 +29,7 @@ Wähle **OAuth 2**, wenn der Anbieter statt eines festen Schlüssels eine Anmeld
 3. Übernimm Client-ID, Client-Secret, Endpunkte und Scopes vom Anbieter in das Formular und speichere.
 4. Wähle in der Zeile des Anbieters **Anmelden** und stimme beim Anbieter zu. Danach landest du wieder auf dieser Seite.
 
-NeoPBX verlängert die Anmeldung selbst, bevor sie abläuft. Client-Secret und Token liegen verschlüsselt auf dem Server und werden nirgends wieder angezeigt.
+NeoPBX verlängert die Anmeldung selbst, bevor sie abläuft. Client-Secret und Token liegen verschlüsselt auf dem Server und werden nirgends wieder angezeigt. Änderst du die Adresse des Anbieters oder den Token-Endpunkt auf einen anderen Host, fragt das Formular erneut nach dem Client-Secret, und du meldest dich neu an.
 
 Hat die Konsole in den Einstellungen eine eigene Adresse, klappt die Anmeldung nur von dort. Hast du sie unter einer anderen Adresse geöffnet, nennt dir die Seite die richtige.
 
@@ -39,11 +41,11 @@ Mit **Abmelden** im Zeilenmenü vergisst NeoPBX die Anmeldung. Willst du den Zug
 
 ## Den Anbieter im Web-Telefon durchsuchen {#search-the-provider-in-the-web-caller}
 
-Wer die Berechtigung `lookup.search` hat, findet die Kontakte des Anbieters bei der Suche unter **Kontakte** und im Suchfeld oben. Mehr dazu unter [Kontakte und Telefonbücher](/docs/web-caller/contacts).
+Wer die Berechtigungen `lookup.search` und `phonebook.view` hat, findet die Kontakte des Anbieters bei der Suche unter **Kontakte** und im Suchfeld oben. Dieselben beiden Berechtigungen brauchst du, um dort einen Kontakt anzulegen. Mehr dazu unter [Kontakte und Telefonbücher](/docs/web-caller/contacts).
 
 Der Anbieter sieht nur ein Konto, nämlich das, mit dem sich der Server anmeldet. Alle, die ihn durchsuchen dürfen, finden deshalb jeden Kontakt, den dieses Konto lesen kann, auch solche, die der Anbieter ihnen selbst nicht zeigen würde. Gib dem Server ein Konto, das nur sieht, was alle sehen dürfen. Du kannst einen Anbieter auch auf Abteilungen begrenzen. Im Mehrfirmenbetrieb gilt er nur für die Abteilungen, die du auswählst.
 
-Manager, Gruppenadministratoren und Empfang haben die Berechtigung von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
+Manager, Gruppenadministratoren und Empfang haben beide Berechtigungen von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
 
 ## Kommandozeile {#command-line}
 

@@ -15,6 +15,8 @@ A lookup provider is another system that knows your customers: a CRM, a ticket s
 4. Choose **How the server signs in** and enter the key, token or password.
 5. Select **Add provider**, then **Test with a number…** in the row menu.
 
+If you write your own mapping, name the paths of a contact's phone numbers in `numbers` under `contact`. Without them people find the contact in the web caller but cannot call it. The provider's row tells you when they are missing.
+
 If the provider is in your own network, add that network under **Advanced**. Without it the server connects to public addresses only.
 
 ## Sign in with OAuth 2
@@ -28,7 +30,7 @@ Pick **OAuth 2** when the provider wants a sign-in instead of a fixed key.
 3. Copy the client ID, the client secret, the endpoints and the scopes from the provider into the form and save.
 4. Select **Sign in** in the provider's row and agree at the provider. It sends you back to this page.
 
-NeoPBX renews the sign-in by itself before it runs out. The client secret and the tokens are stored encrypted, and nothing shows them again.
+NeoPBX renews the sign-in by itself before it runs out. The client secret and the tokens are stored encrypted, and nothing shows them again. When you change the provider's address or the token endpoint to another host, the form asks for the client secret again, and you sign in anew.
 
 If the console has an address of its own under **Settings**, the sign-in works only from there. The page tells you the address when you have the console open at another one.
 
@@ -40,11 +42,11 @@ The row then says **Sign-in refused** with the reason, and **Home** lists the pr
 
 ## Search the provider in the web caller
 
-People with the permission `lookup.search` find the provider's contacts when they search in **Contacts** or in the search at the top. See [contacts and phonebooks](/docs/web-caller/contacts).
+People with the permissions `lookup.search` and `phonebook.view` find the provider's contacts when they search in **Contacts** or in the search at the top. They need the same two permissions to add a contact there. See [contacts and phonebooks](/docs/web-caller/contacts).
 
 The provider sees one account, the one the server signs in with. Everybody who may search it therefore finds every contact that account can read, also contacts the provider would hide from them there. Give the server an account that sees only what all of them may see. You can also limit a provider to departments. In multi-company mode a provider serves only the departments you choose.
 
-Managers, group admins and receptionists have the permission from the start. You change that under [roles](/docs/administration/roles).
+Managers, group admins and receptionists have both permissions from the start. You change that under [roles](/docs/administration/roles).
 
 ## Command line
 
