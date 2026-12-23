@@ -24,6 +24,7 @@ NeoPBX counts the SIP requests of each address and each phone before it checks a
 - What is over a limit is left out. The phone tries again by itself, and nobody is blocked.
 - Emergency calls are never limited, even from a phone that has sent too much.
 - One broken phone uses up its own limit only. The other phones at the same address keep working.
+- Phones that restart, or come back on a new port, register again within a few seconds, also while their address is over its limit. A fifth of the address's limit is kept for phones that registered from there in the last 24 hours. This needs the Asterisk image of the same version; **Home** says when an older one runs.
 - The addresses of your lines and bridges are never limited. For web phones, phones behind a site gateway and allowed addresses, only the limit per phone counts.
 
 If a phone or an address stays over a limit for a minute, **Home** names it. The security events and the event log keep an entry with its address.
