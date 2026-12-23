@@ -40,12 +40,20 @@ SIP PnP kann nicht lauschen, solange Asterisk auf demselben Host läuft und den 
 | Einstellung | Was du wissen solltest |
 |---|---|
 | Nebenstellentaste während eines Gesprächs | Verbindet sofort oder ruft erst an. Die Provisioning-Einstellungen legen es für alle Telefone fest. |
-| Adresse des Telefonbuchs | Ein entferntes Telefonbuch im Format des Herstellers. Sein eigenes Telefonbuch liefert NeoPBX noch nicht an Tischtelefone. |
+| Adresse des Telefonbuchs | Leer lassen für das Telefonbuch von NeoPBX ([siehe unten](#phonebook-on-the-phones)), oder die Adresse eines anderen im Format des Herstellers. |
 | Adresse der Firmware | Auf diesem Server, oder über https beim Hersteller des Telefons oder bei einem Host unter **Firmware-Hosts** in den Einstellungen der Provisionierung. Das Telefon installiert, was es dort findet. |
 | Protokollserver | Muss in den Netzen des Servers liegen, denn das Protokoll enthält die angerufenen Nummern. **Protokollserver außerhalb des Netzes erlauben** in den Provisioning-Einstellungen hebt das auf. |
 | Durchsagegruppen | Pro Zeile eine Multicast-Adresse mit Port, dann ein Name. |
 
 Ein Telefon, das NeoPBX einrichtet, holt neue Tasten, sobald du sie speicherst.
+
+## Telefonbuch auf den Telefonen {#phonebook-on-the-phones}
+
+Telefone von Yealink und Grandstream laden das Telefonbuch von selbst. Ein Telefon zeigt, was seine Person im Web-Telefon sieht: Kollegen, die Firmentelefonbücher und ihre persönlichen Kontakte. Ein [geteiltes Telefon](/docs/phone-system/hot-desking) zeigt die Kollegen und Firmenkontakte der angemeldeten Person, nie persönliche Kontakte, und nichts, solange niemand angemeldet ist. Ein Telefon, dessen Nebenstelle kein Konto hat, und eine DECT-Basis mit mehreren Mobilteilen zeigen die Nebenstellen und das Firmentelefonbuch ihrer Abteilung.
+
+Im Telefonbuch verborgene Nebenstellen und Faxnummern fehlen. Ein Telefon bekommt höchstens 2000 Kontakte und fragt alle sechs Stunden neu nach, ein geteiltes Telefon alle zwei Stunden. Bis dahin bleibt auf dem Telefon, was es geladen hat.
+
+Nur das Telefon selbst kann sein Telefonbuch laden, über https und mit denselben Prüfungen wie bei seinen Einstellungen. Für alle Telefone schaltest du es unter **Geräte**, **Tischtelefone**, **Provisioning-Einstellungen** mit **Telefone laden das Telefonbuch** aus.
 
 ## DECT-System mit mehreren Basen einrichten {#set-up-a-dect-system-with-several-bases}
 

@@ -1204,7 +1204,8 @@
 	"phone-system/queues": [
 		"choose-who-rings",
 		"set-waiting-and-callbacks",
-		"check-the-service-level"
+		"check-the-service-level",
+		"show-the-queues-name-on-ringing-phones"
 	],
 	"phone-system/receptionists": [
 		"set-up-a-menu",
@@ -1336,7 +1337,8 @@
 		"check-the-vendor-and-firmware",
 		"add-a-phone-found-on-the-network",
 		"set-firmware-phone-book-and-log-server",
-		"set-up-a-dect-system-with-several-bases"
+		"set-up-a-dect-system-with-several-bases",
+		"phonebook-on-the-phones"
 	],
 	"server/real-network-test": [
 		"configure-a-test-trunk",

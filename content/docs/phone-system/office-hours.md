@@ -13,7 +13,7 @@ A schedule tells an incoming number, a call rule or a digital receptionist where
 
 Open **Office hours** and select **Add office hours**. Pick a department and, if needed, a time zone. Leave the time zone blank to use the department's or the server's. On the schedule's page, add working hours and breaks for each weekday. Split an overnight range at midnight.
 
-Add your own holidays, including consecutive or yearly dates, or choose public holiday sets. The catalog includes Germany and its federal states, Austria, Switzerland, France, the Netherlands, England and Wales, and US federal holidays. Add local holidays that your chosen set does not include. A holiday of your own can name an [announcement](/docs/server/prompts#add-your-own-announcement), which a digital receptionist plays before the call goes on.
+Add your own holidays, including consecutive or yearly dates, or choose public holiday sets. The catalog has a set for every country a server can be in, and new office hours start with the one of your country. Germany also has one for each federal state, and the United Kingdom one each for England and Wales, Scotland and Northern Ireland: select yours. The United Kingdom's own set holds only the days all parts keep, and Spain's only the days all communities keep. Add local holidays that your chosen set does not include. A holiday of your own can name an [announcement](/docs/server/prompts#add-your-own-announcement), which a digital receptionist plays before the call goes on.
 
 ## Send calls by the schedule
 

@@ -12,7 +12,7 @@ Ein Zeitplan bestimmt, wohin eine Rufnummer, eine eingehende Regel oder die digi
 
 Öffne **Bürozeiten** und wähle **Geschäftszeiten hinzufügen**. Wähle eine Abteilung und bei Bedarf eine Zeitzone. Bleibt die Zeitzone leer, gilt die der Abteilung oder des Servers. Trage auf der Seite des Zeitplans die Arbeitszeiten und Pausen je Wochentag ein. Teile Zeiten, die über Mitternacht reichen, in zwei Bereiche auf.
 
-Ergänze eigene Feiertage, auch für mehrere Tage am Stück oder jedes Jahr, oder wähle gesetzliche Feiertage aus. Der Katalog umfasst Deutschland und seine Bundesländer, Österreich, die Schweiz, Frankreich, die Niederlande, England und Wales sowie US-Bundesfeiertage. Ergänze lokale Feiertage, die in deiner Auswahl fehlen. Ein eigener Feiertag kann eine [Ansage](/docs/server/prompts#add-your-own-announcement) haben, die die digitale Rezeption abspielt, bevor der Anruf weitergeht.
+Ergänze eigene Feiertage, auch für mehrere Tage am Stück oder jedes Jahr, oder wähle gesetzliche Feiertage aus. Der Katalog hat eine Auswahl für jedes Land, in dem ein Server stehen kann, und neue Geschäftszeiten beginnen mit der deines Landes. Für Deutschland gibt es zusätzlich eine je Bundesland, für das Vereinigte Königreich je eine für England und Wales, Schottland und Nordirland: wähle deine aus. Die Auswahl für das ganze Vereinigte Königreich enthält nur die Tage, die überall gelten, die für Spanien nur die Tage aller autonomen Gemeinschaften. Ergänze lokale Feiertage, die in deiner Auswahl fehlen. Ein eigener Feiertag kann eine [Ansage](/docs/server/prompts#add-your-own-announcement) haben, die die digitale Rezeption abspielt, bevor der Anruf weitergeht.
 
 ## Anrufe nach Zeitplan weiterleiten {#send-calls-by-the-schedule}
 
