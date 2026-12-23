@@ -18,7 +18,7 @@ Der Server prüft die Quelladresse des Konsolen- und SIP-Verkehrs, den er verarb
 
 ## SIP-Anfragen begrenzen {#limit-sip-requests}
 
-NeoPBX zählt die SIP-Anfragen jeder Adresse und jedes Telefons, bevor es ein Passwort prüft. Beide Grenzen stellst du unter **Automatische Sperren** ein. Ohne Änderung sind es 30 Anfragen pro Sekunde für ein Telefon und 100 für eine Adresse. Auf einmal darf so viel kommen wie sonst in zehn Sekunden, damit ein Büro alle Telefone gleichzeitig starten kann.
+NeoPBX zählt die SIP-Anfragen jeder Adresse und jedes Telefons, bevor es ein Passwort prüft. Beide Grenzen stellst du unter **Automatische Sperren** ein. Ohne Änderung sind es 30 Anfragen pro Sekunde für ein Telefon und 100 für eine Adresse. Auf einmal darf so viel kommen wie sonst in zehn Sekunden, damit ein Büro alle Telefone gleichzeitig starten kann. Mit 0 schaltest du eine Grenze aus. Weniger als 10 pro Telefon und 20 pro Adresse lehnt NeoPBX ab, weil ein Büro sonst nach einem Ausfall sehr lange braucht, bis es wieder erreichbar ist.
 
 - Was über einer Grenze liegt, wird ausgelassen. Das Telefon versucht es von selbst noch einmal, und niemand wird gesperrt.
 - Notrufe sind nie begrenzt, auch nicht von einem Telefon, das zu viel gesendet hat.

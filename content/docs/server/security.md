@@ -19,7 +19,7 @@ The server checks the source address of console traffic and SIP traffic it handl
 
 ## Limit SIP requests
 
-NeoPBX counts the SIP requests of each address and each phone before it checks a password. Set both limits under **Automatic blocks**: 30 requests a second per phone and 100 per address unless you change them. Ten seconds' worth may arrive at once, so an office can start all its phones together.
+NeoPBX counts the SIP requests of each address and each phone before it checks a password. Set both limits under **Automatic blocks**: 30 requests a second per phone and 100 per address unless you change them. Ten seconds' worth may arrive at once, so an office can start all its phones together. Enter 0 to turn a limit off. NeoPBX refuses less than 10 per phone and 20 per address, because an office would take very long to come back after an outage.
 
 - What is over a limit is left out. The phone tries again by itself, and nobody is blocked.
 - Emergency calls are never limited, even from a phone that has sent too much.
