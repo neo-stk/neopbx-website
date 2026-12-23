@@ -767,8 +767,8 @@
         },
         {
           "replaceText": [
-            "https?://[\\d.:]+/api/lookup",
-            "https://pbx.example.com/api/lookup"
+            "https?://(localhost|[\\d.]+):\\d+/api/lookup/callback/[\\w-]+",
+            "https://pbx.example.com/api/lookup/callback/EYGIovnOskg"
           ]
         },
         {
