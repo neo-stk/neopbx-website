@@ -37,7 +37,7 @@ Under **Settings**, open **Speech** and turn on **Transcribe recordings**. New r
 
 A queue and an extension can differ from the server. Edit one and set **Recording transcripts** to **As on the server**, **On** or **Off**. If a call touches several, one **Off** wins over every **On**. Turning it on also needs `server.config`. Turning it off stops new transcripts; the ones you have stay until their recordings are deleted.
 
-Emergency calls and calls to help lines never get a transcript, whatever you set.
+Emergency calls, calls to help lines and calls on which someone objected to being recorded never get a transcript, whatever you set. A transcript is made once its call is over.
 
 ## See the mood of a call
 
@@ -45,7 +45,7 @@ Emergency calls and calls to help lines never get a transcript, whatever you set
 
 In the same settings, under **Summaries**, turn on **Score the mood of calls**. Each new transcript of a recording then gets a score from 1 (very negative) to 5 (very positive). It needs text generation and covers the departments you tick there. The transcripts of these departments go to the service you entered.
 
-Whoever may read the transcript sees the score. The report **Mood of the calls per day** shows the average of each queue, for days with at least 5 scored calls. NeoPBX shows no scores per agent.
+Whoever may read the transcript sees the score. The report **Mood of the calls per day** shows the average of each queue only for finished days, in the server's time zone, with at least 5 scored calls taken by at least two agents. Hourly reports show no average. NeoPBX shows no scores per agent. Voicemail and the messages callers leave in a call flow get no score.
 
 ## Permissions and command line
 

@@ -36,7 +36,7 @@ Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Tr
 
 Eine Warteschlange oder Nebenstelle kann vom Server abweichen. Bearbeite sie und stelle **Transkripte der Aufzeichnungen** auf **Wie auf dem Server**, **Ein** oder **Aus**. Sind an einem Anruf mehrere beteiligt, schlägt ein **Aus** jedes **Ein**. Zum Einschalten brauchst du zusätzlich `server.config`. Nach dem Ausschalten entstehen keine neuen Transkripte; die vorhandenen bleiben, bis ihre Aufzeichnungen gelöscht werden.
 
-Notrufe und Anrufe bei Hilfetelefonen bekommen nie ein Transkript, egal was du einstellst.
+Notrufe, Anrufe bei Hilfetelefonen und Anrufe, bei denen jemand der Aufzeichnung widersprochen hat, bekommen nie ein Transkript, egal was du einstellst. Ein Transkript entsteht, sobald der Anruf vorbei ist.
 
 ## Die Stimmung eines Anrufs sehen {#see-the-mood-of-a-call}
 
@@ -44,7 +44,7 @@ Notrufe und Anrufe bei Hilfetelefonen bekommen nie ein Transkript, egal was du e
 
 Schalte in denselben Einstellungen unter **Zusammenfassungen** den Punkt **Stimmung der Anrufe bewerten** ein. Jedes neue Transkript einer Aufzeichnung bekommt dann eine Bewertung von 1 (sehr negativ) bis 5 (sehr positiv). Dafür brauchst du die Texterzeugung, und es gilt für die Abteilungen, die du dort anhakst. Die Transkripte dieser Abteilungen gehen an den Dienst, den du eingetragen hast.
 
-Wer das Transkript lesen darf, sieht auch die Bewertung. Der Bericht **Stimmung der Anrufe pro Tag** zeigt den Durchschnitt jeder Warteschlange, für Tage mit mindestens 5 bewerteten Anrufen. Bewertungen einzelner Agenten zeigt NeoPBX nicht.
+Wer das Transkript lesen darf, sieht auch die Bewertung. Der Bericht **Stimmung der Anrufe pro Tag** zeigt den Durchschnitt jeder Warteschlange nur für abgeschlossene Tage in der Zeitzone des Servers, mit mindestens 5 bewerteten Anrufen, die mindestens zwei Agenten angenommen haben. Stündliche Berichte zeigen keinen Durchschnitt. Bewertungen einzelner Agenten zeigt NeoPBX nicht. Voicemail und Nachrichten, die Anrufer in einem Anrufablauf hinterlassen, bekommen keine Bewertung.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
