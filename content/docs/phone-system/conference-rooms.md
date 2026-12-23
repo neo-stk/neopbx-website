@@ -47,7 +47,7 @@ Everyone hears the rule's notice before the recording starts. Whoever joins late
 
 Someone who has the room on hold during the notice hears it when they come back, before the recording goes on. If the server was down when they came back, everything recorded in that time is cut from the file.
 
-The second time the same person comes back without having heard the notice, the recording goes on without them for the rest of the conference, and no notice plays again. The others still hear them. The room's page names them, and the recording says that someone is not in it. Calling in again doesn't change that. Callers without a number count as one person, so they are left out together. Someone who calls from another number counts as a new person.
+The second time the same person comes back without having heard the notice, the recording goes on without them for the rest of the conference, and no notice plays again. The others still hear them. Only the person left out hears a short prompt: "This conference is being recorded without you." It plays when it happens and each time they call in again while the room is recorded. The room's page names them, and the recording says that someone is not in it. Calling in again doesn't change that. Callers without a number count as one person, so they are left out together. Someone who calls from another number counts as a new person.
 
 When people came back like this six times in one conference, the recording ends. Everyone in the room hears that it stopped, and the room's page says why.
 
