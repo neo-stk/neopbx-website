@@ -15,7 +15,7 @@ Use recording rules to capture calls automatically or let the people on a call s
 2. Set **Recording** to **Always**, **On demand** or **Never**. Under **Before the recording**, choose **Notice** or **Notice with objection** if callers should hear a prompt. With objection enabled, set **Key to object**.
 3. Set how long the rule keeps recordings and whether **The parties may pause and stop it**. Select **Save rule**.
 
-A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. If a rule keeps recordings longer than the server's setting, only a signed-in person who confirms their password can delete it, switch it off, change what it applies to or give it fewer days; an API token can't. Recordings already made keep their time. When a caller objects, the conversation can continue without an automatic recording.
+A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. A change of the rules after which some call is kept for less time than before needs a signed-in person who confirms their password; an API token can't make it. That holds for fewer days in a rule, for a rule you delete, move or switch on or off, and for a new rule that takes calls from one that keeps them longer, such as one for a department without days of its own. Recordings already made keep their time. When a caller objects, the conversation can continue without an automatic recording. What you stop or pause stays so when the server restarts, and nobody who objected is asked again.
 
 Moving an extension, a queue or a number to another department can keep its calls for less time, or stop recording them, because the rules there differ. That also needs a signed-in person who confirms their password.
 
@@ -46,6 +46,12 @@ If the archive's target doesn't hold the copies, for example because its drive i
 If the recordings are on a drive of their own and it isn't mounted, Admin home says **The files of call recordings are missing**. NeoPBX then deletes no recording, neither for its age nor when you delete one: that one goes once the drive is back. To tell the two apart, the server keeps a file named `.neopbx-files` in the folder `recordings` of the media folder. Leave it there.
 
 If the files are lost for good, for example after you restored a backup without the recordings, create an empty file named `.neopbx-files` in that folder. Then recordings are deleted at their time again.
+
+New recordings made while the drive is away wait on the server's own disk. You can play them as usual, Admin home says how many there are, and the server moves them to the drive within a minute after it is back. If one can't be moved, it stays and Admin home says why. The free disk space you set to keep counts for the server's disk in the meantime: when it runs low, new recordings stop.
+
+### After an update from an earlier version
+
+Earlier versions gave a recording no deletion date if the server stopped during the call. After the update each of these gets the date its rule or the setting gave it when it was made, but at least a week from the update. If you want to keep one, download it in that week. Recordings made while you kept them for ever stay.
 
 ## Get a mail about new recordings
 

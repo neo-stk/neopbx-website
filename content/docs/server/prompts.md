@@ -33,7 +33,7 @@ A prompt set holds your own recordings of what NeoPBX says. Whatever you do not 
 
 ![A prompt set with its own recordings and the prompts that come from the sound pack](shot:prompt-set)
 
-**Record by phone** rings your own extension. Speak after the tone, then press # or hang up. Listen to the recording on the page and select **Save**. Callers hear the old prompt until you do. You need an extension with a phone that is online. Announcements and the greetings of a [digital receptionist](/docs/phone-system/receptionists) have the same **Record** button.
+**Record by phone** rings your own extension. Speak after the tone, then press # or hang up. Listen to the recording on the page and select **Save**. Callers hear the old prompt until you do. **Cancel** ends the call. You need an extension with a phone that is online. Announcements and the greetings of a [digital receptionist](/docs/phone-system/receptionists) have the same **Record** button.
 
 **Remove recording** goes back to the sound pack.
 
