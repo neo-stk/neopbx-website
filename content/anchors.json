@@ -1294,7 +1294,8 @@
 		"back-up-a-docker-installation-with-its-settings",
 		"restore-from-a-target",
 		"what-a-restore-needs",
-		"when-a-target-doesnt-hold-its-copies"
+		"when-a-target-doesnt-hold-its-copies",
+		"files-without-an-entry"
 	],
 	"server/certificates": [
 		"choose-a-source",

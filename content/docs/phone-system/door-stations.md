@@ -29,6 +29,7 @@ Answer the call first. Then press **Open the door** in the web caller, the deskt
 - Keys pressed by anyone on the call never reach the station, so somebody who knows the code cannot type it in.
 - A person can open a door once every three seconds and six times a minute.
 - With **Also from the person's mobile** on, the key works on a mobile too when the call went on to it. It is off by default, because a phone number alone does not prove who is calling.
+- While the server is down, no call opens a door. The station can still ring for inbound calls and call the emergency services.
 
 The [audit log](/docs/administration/audit-log) names the person, the door and the call for each opening.
 

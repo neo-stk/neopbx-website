@@ -48,6 +48,21 @@ NeoPBX prüft die Version, die Passphrase und den freien Speicherplatz, bevor es
 
 Eine Sicherung ohne Schlüssel von einem anderen Server steht nicht in der Liste. Lade sie herunter, lade sie hier hoch und gib das Geheimnis des alten Servers ein.
 
+### Dateien ohne Eintrag {#files-without-an-entry}
+
+Eine wiederhergestellte Datenbank kennt Voicemail, Faxe, Aufzeichnungen, Ansagen und Chatdateien nicht, die nach der Sicherung dazukamen. NeoPBX behält sie, auf dem Server und auf den Sicherungszielen, und die Admin-Startseite sagt allen mit `backup.view`, wie viele es sind. Das gilt auch, wenn du die Datenbank von Hand zurückspielst.
+
+Öffne **Einstellungen** → **Sicherungen** und geh zu **Dateien ohne Eintrag**. Die Liste erscheint wenige Minuten nach dem Start. Eine Datei steht darin, sobald sie eine Stunde alt ist.
+
+- **Übernehmen** gibt einer Datei wieder einen Eintrag: Eine Nachricht kommt als neu in ihre Mailbox, ein Fax in sein Postfach, eine Aufzeichnung in die Liste der Aufzeichnungen. Wer angerufen oder gefaxt hat, ist dann nicht mehr bekannt. **Alle übernehmen** macht das für jede Datei, bei der NeoPBX weiß, wem sie gehört.
+- **Löschen** entfernt eine Datei endgültig, auf dem Server und auf dem Ziel.
+
+Bei einem Fax ohne Kopie auf einem Ziel, bei Begrüßungen, Ansagen und Chatdateien weiß NeoPBX nicht, wem sie gehören. Diese kannst du nur löschen. Eine Mailbox oder ein Faxpostfach, das du erst nach der Sicherung angelegt hast, bekommt nichts zurück, denn die Nummer kann vorher jemand anderem gehört haben.
+
+30 Tage lang löscht NeoPBX keine dieser Dateien von selbst, und was du übernimmst, läuft in dieser Zeit nicht ab. Danach löscht es auf seiner eigenen Platte Voicemail, Faxe und Ansagen, die noch keinen Eintrag haben. Aufzeichnungen, Chatdateien und Kopien auf Zielen bleiben, bis du sie löschst.
+
+Zum Übernehmen und Löschen brauchst du `backup.restore`, zum Löschen von Aufzeichnungen auch `recording.delete`, und NeoPBX fragt nach deinem Passwort. Ein API-Token kann die Dateien nur auflisten.
+
 ### Was eine Wiederherstellung braucht {#what-a-restore-needs}
 
 Stelle SQLite in SQLite und PostgreSQL in PostgreSQL wieder her. Für eine unverschlüsselte Sicherung ohne Schlüssel auf einem anderen Rechner brauchst du das alte Servergeheimnis, um gespeicherte Anmeldedaten zu lesen. Eine gesicherte Einstellungsdatei wird zum Vergleich separat abgelegt. So behält der Zielrechner seine aktuellen Pfade und Netzwerkeinstellungen.
