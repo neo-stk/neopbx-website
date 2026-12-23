@@ -19,6 +19,8 @@ The first caller ID set at device, extension, department or server level takes p
 
 For an hour after an emergency call, outside calls ring through do not disturb, because the emergency service may be calling back. [Statuses and forwarding](/docs/phone-system/statuses#after-an-emergency-call) says for whom.
 
+An emergency call in the web caller or an app goes on until you or the emergency service hang up, even if someone removes the device, gives your extension to another person or ends your session meanwhile. If the device or the extension goes, a call back still rings that device for an hour. Until then it can call emergency numbers and nothing else.
+
 ## Check the route without calling
 
 Use **Try an emergency call** with the source extension and emergency number. The result shows the trunks and caller IDs NeoPBX would use. It places no call and cannot check whether a provider would accept it.

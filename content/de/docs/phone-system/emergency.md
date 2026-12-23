@@ -18,6 +18,8 @@ Für die Rufnummer gilt der erste eingetragene Wert in dieser Reihenfolge: Gerä
 
 Bis eine Stunde nach einem Notruf klingeln Anrufe von außen trotz „Bitte nicht stören“, weil die Leitstelle zurückrufen könnte. Für wen das gilt, steht unter [Status und Weiterleitung](/docs/phone-system/statuses#after-an-emergency-call).
 
+Ein Notruf im Web-Telefon oder in einer App geht weiter, bis du oder die Leitstelle auflegt, auch wenn jemand währenddessen das Gerät entfernt, deine Nebenstelle an eine andere Person gibt oder deine Sitzung beendet. Ist das Gerät oder die Nebenstelle weg, klingelt ein Rückruf noch eine Stunde lang auf diesem Gerät. Bis dahin kann es nur Notrufnummern anrufen.
+
 ## Den Notrufweg ohne Anruf prüfen {#check-the-route-without-calling}
 
 Wähle unter **Notruf ausprobieren** die anrufende Nebenstelle und die Notrufnummer. Das Ergebnis zeigt die Trunks und Rufnummern, die NeoPBX verwenden würde. Die Prüfung löst keinen Anruf aus und kann nicht feststellen, ob ein Anbieter ihn annehmen würde.
