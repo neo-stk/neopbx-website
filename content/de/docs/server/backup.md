@@ -23,7 +23,7 @@ Auch die Archive von Aufzeichnungen, Voicemail, Faxen und Chats schreiben auf di
 
 Solange ein Ziel für geplante Sicherungen nicht da ist, behält der Server seine eigenen geplanten Sicherungen, auch über die eingestellte Anzahl und Dauer hinaus, bis auf dem Ziel wieder eine neue liegt. Bevor sie den Speicher des Servers füllen, legt er keine weitere an, und die Admin-Startseite meldet, dass die Sicherung fehlgeschlagen ist. Ein Ziel, das nicht antwortet, etwa ein ausgeschalteter SFTP-Server, hält nichts zurück: Dann gelten Anzahl und Dauer wie sonst. Stellst du ein solches Ziel auf einen anderen Ort um, geht die nächste Sicherung dorthin; die Sicherungen am alten Ort bleiben dort liegen.
 
-Jeder Ort kann nur einmal ein Ziel sein. Fügst du denselben Ordner, dasselbe SFTP-Konto mit demselben Ordner oder denselben Bucket mit demselben Präfix noch einmal hinzu, lehnt NeoPBX das ab und nennt das Ziel, das schon dort liegt.
+Jeder Ort kann nur einmal ein Ziel sein. Fügst du denselben Ordner, dasselbe SFTP-Konto mit demselben Ordner oder denselben Bucket mit demselben Präfix noch einmal hinzu, lehnt NeoPBX das ab und nennt das Ziel, das schon dort liegt. Zwei Ziele, die schon vorher am selben Ort lagen, bleiben, und die Admin-Startseite und die Liste der Ziele nennen sie: Lass den Zeitplan und die Archive nur eines davon nutzen und lösche das andere. Seine Dateien bleiben dort.
 
 Nach dem Update kann auch ein gesundes Ziel als nicht da gelten, wenn dort etwas anderes alte Kopien löscht, etwa eine Lebenszyklusregel des Buckets oder ein Aufräumskript auf dem NAS: NeoPBX sucht die ältesten Kopien und findet sie nicht. Es geht nichts verloren, aber das Archiv steht, bis du die leere Datei `.neopbx-files` anlegst, wie unten beschrieben.
 

@@ -24,7 +24,7 @@ The archives of recordings, voicemail, faxes and chats also write to these targe
 
 While a target that takes scheduled backups is away, the server keeps its own scheduled backups, also past the number and days you set, until the target has a new one. Before they fill its disk it makes no more of them, and Admin home says that the backup failed. A target that doesn't answer, such as an SFTP server that is switched off, doesn't hold back anything: the number and days you set apply as usual. After you point such a target at another place, the next backup goes there; the backups at the old place stay there.
 
-Each place can be a target only once. If you add the same folder, SFTP account and folder, or bucket and prefix a second time, NeoPBX refuses it and names the target that is there already.
+Each place can be a target only once. If you add the same folder, SFTP account and folder, or bucket and prefix a second time, NeoPBX refuses it and names the target that is there already. Two targets that were at one place before that stay, and Admin home and the list of targets name them: let the schedule and the archives use one of them and delete the other. Its files stay there.
 
 After the update, a healthy target can also count as away when something else deletes old copies on it, such as a lifecycle rule of the bucket or a clean-up script on the NAS: NeoPBX looks for the oldest copies and doesn't find them. Nothing is lost, but the archive stops until you create the empty file `.neopbx-files` described below.
 
