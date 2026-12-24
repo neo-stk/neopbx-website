@@ -1255,7 +1255,8 @@
 		"set-up-a-generic-trunk",
 		"check-registration",
 		"add-one-line-per-number-block",
-		"register-a-whole-number-block-at-once"
+		"register-a-whole-number-block-at-once",
+		"ipv4-or-ipv6"
 	],
 	"phone-system/voicemail": [
 		"set-up-a-mailbox",
@@ -1292,7 +1293,8 @@
 	"server/asterisk": [
 		"check-the-connection",
 		"change-the-call-network",
-		"apply-or-restart"
+		"apply-or-restart",
+		"behind-a-router"
 	],
 	"server/backup": [
 		"make-and-schedule-backups",

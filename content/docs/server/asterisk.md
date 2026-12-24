@@ -17,13 +17,37 @@ Open **System**, then **Asterisk**. The page shows the link state. When connecte
 
 ## Change the call network
 
-Open **Settings**, then **Network**, to set SIP ports and the UDP range for audio and video. If the server is behind NAT, enter the public IP address or hostname in **External address** and add the CIDR ranges for directly connected phones under **Local networks**. Enter an IPv4 address or a hostname that resolves to IPv4. With an external address set, NeoPBX adds its own private, shared, loopback and link-local IPv4 addresses to the local networks Asterisk uses. Asterisk uses those entries to advertise the external address for audio to outside peers. Review the additions in **Network**. NeoPBX detects addresses in the network namespace it shares with Asterisk. A specific SIP bind limits the automatic list to that address. See [Ports](/docs/development/ports) for defaults.
+Open **Settings**, then **Network**, to set SIP ports and the UDP range for audio and video. If the server is behind NAT, see [Behind a router](#behind-a-router). With an external address set, NeoPBX adds its own private, shared, loopback and link-local IPv4 addresses to the local networks Asterisk uses. Asterisk uses those entries to advertise the external address for audio to outside peers. Review the additions in **Network**. NeoPBX detects addresses in the network namespace it shares with Asterisk. A specific SIP bind limits the automatic list to that address. See [Ports](/docs/development/ports) for defaults.
 
 ![The network settings for SIP, audio and video, and NAT](shot:call-network)
 
-SIP and audio run over IPv4. To let phones reach the server over IPv6 too, open **More network settings** and set **SIP and audio over IPv6** to **On**, or to **On when the server has a public IPv6 address**. A line uses IPv6 only when its host or outbound proxy is an IPv6 address. The setting is refused while `NEOPBX_SIP_BIND` limits SIP to one address.
+SIP and audio run over IPv4. To let phones reach the server over IPv6 too, open **More network settings** and set **SIP and audio over IPv6** to **On**, or to **On when the server has a public IPv6 address**. Lines stay on IPv4 unless their provider needs IPv6. See [IPv4 or IPv6](/docs/phone-system/trunks#ipv4-or-ipv6). The setting is refused while `NEOPBX_SIP_BIND` limits SIP to one address.
 
 Saving writes the new configuration. RTP range changes take effect after a reload for new calls. SIP transport, IPv6 and NAT changes require an Asterisk restart. See [Certificates and HTTPS](/docs/server/certificates#use-a-reverse-proxy-or-sip-over-tls) for the SIP TLS listener and its certificate.
+
+## Behind a router
+
+A server in an office usually has a private address, and the router has the public one. NeoPBX has to tell providers and phones outside the public address. Otherwise they send the sound to an address they cannot reach, and calls are silent.
+
+1. Forward the SIP ports and the UDP range for audio and video from the router to the server. [Ports](/docs/development/ports) lists them.
+2. Open **Settings**, then **Network**, and **More network settings**. Enter the router's public IPv4 address in **External address**. If your public address changes, enter a hostname that your router keeps current. Asterisk looks the name up again every minute.
+3. Under **Local networks**, add the networks of your phones, such as `192.168.7.0/24`. Phones there get the server's private address. Add networks connected through a VPN too.
+4. Save, then restart Asterisk.
+
+A server with a public address of its own needs no external address.
+
+**Home** in the administration says **Calls may have no sound** when these settings do not fit:
+
+| What it says | What to do |
+|---|---|
+| The external address does not lead to an IPv4 address | Correct the hostname, or enter the IP address |
+| The external address is a private address | Enter the router's public address, not the server's |
+| Providers see this server at another address | Enter that address as the external address |
+| The local networks include the provider's address | Remove that network, for example `0.0.0.0/0` |
+| No external address is set | Enter the router's public address |
+| Phones are told the external address | Add the phones' network to the local networks |
+
+The server cannot see its own public address from behind a router. Open the line and select **Test connection**: the test asks your provider at which address it sees the server and compares it with the external address. NeoPBX asks no other service and does not change the setting.
 
 ## Apply or restart
 
