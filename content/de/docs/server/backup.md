@@ -4,7 +4,7 @@ description: Erstelle, plane und kopiere Sicherungen und stelle sie auf einer pa
 order: 8
 ---
 
-Öffne **Einstellungen** → **Sicherungen**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk, hochgeladene Ansagen und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
+Öffne **Einstellungen** → **Sicherungen**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk, hochgeladene Ansagen, hochgeladene Begrüßungen von Menüs und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
 
 ![Sicherungsfunktionen in der Konsole](shot:server-backups)
 
@@ -62,18 +62,18 @@ Eine Sicherung ohne Schlüssel von einem anderen Server steht nicht in der Liste
 
 ### Dateien ohne Eintrag {#files-without-an-entry}
 
-Eine wiederhergestellte Datenbank kennt Voicemail, Faxe, Aufzeichnungen, Ansagen und Chatdateien nicht, die nach der Sicherung dazukamen. NeoPBX behält sie, auf dem Server und auf den Sicherungszielen, und die Admin-Startseite sagt allen mit `backup.view`, wie viele es sind. Das gilt auch, wenn du die Datenbank von Hand zurückspielst.
+Eine wiederhergestellte Datenbank kennt Voicemail, Faxe, Aufzeichnungen von Gesprächen und Meetings, Ansagen, Wartemusik und Chatdateien nicht, die nach der Sicherung dazukamen. NeoPBX behält sie, auf dem Server und auf den Sicherungszielen, und die Admin-Startseite sagt allen mit `backup.view`, wie viele es sind. Das gilt auch, wenn du die Datenbank von Hand zurückspielst.
 
 Öffne **Einstellungen** → **Sicherungen** und geh zu **Dateien ohne Eintrag**. Die Liste erscheint wenige Minuten nach dem Start. Eine Datei steht darin, sobald sie eine Stunde alt ist.
 
-- **Übernehmen** gibt einer Datei wieder einen Eintrag: Eine Nachricht kommt als neu in ihre Mailbox, ein Fax in sein Postfach, eine Aufzeichnung in die Liste der Aufzeichnungen. Wer angerufen oder gefaxt hat, ist dann nicht mehr bekannt. **Alle übernehmen** macht das für jede Datei, bei der NeoPBX weiß, wem sie gehört.
+- **Übernehmen** gibt einer Datei wieder einen Eintrag: Eine Nachricht kommt als neu in ihre Mailbox, ein Fax in sein Postfach, eine Aufzeichnung in die Liste der Aufzeichnungen, eine Meeting-Aufzeichnung zu ihrem Meeting. Wer angerufen oder gefaxt hat, ist dann nicht mehr bekannt. **Alle übernehmen** macht das für jede Datei, bei der NeoPBX weiß, wem sie gehört.
 - **Löschen** entfernt eine Datei endgültig, auf dem Server und auf dem Ziel.
 
-Bei einem Fax ohne Kopie auf einem Ziel, bei Begrüßungen, Ansagen, Chatdateien und Voicemail-Kopien einer Version bis 1.0.0 weiß NeoPBX nicht, wem sie gehören. Diese kannst du nur löschen. Eine Mailbox oder ein Faxpostfach, das du erst nach der Sicherung angelegt hast, bekommt nichts zurück, denn die Dateien können von jemand anderem stammen. Die Kopie einer Aufzeichnung, die noch einen Eintrag hat, kannst du hier übernehmen, aber nicht löschen.
+Bei einem Fax ohne Kopie auf einem Ziel, bei Begrüßungen von Mailboxen und Menüs, Ansagen, Wartemusik, Chatdateien und Voicemail-Kopien einer Version bis 1.0.0 weiß NeoPBX nicht, wem sie gehören. Diese kannst du nur löschen. Eine Mailbox oder ein Faxpostfach, das du erst nach der Sicherung angelegt hast, bekommt nichts zurück, denn die Dateien können von jemand anderem stammen. Die Kopie einer Aufzeichnung, die noch einen Eintrag hat, kannst du hier übernehmen, aber nicht löschen.
 
-30 Tage lang löscht NeoPBX keine dieser Dateien von selbst, und was du übernimmst, läuft in dieser Zeit nicht ab. Danach löscht es auf seiner eigenen Platte Voicemail, Faxe und Ansagen, die noch keinen Eintrag haben. Aufzeichnungen, Chatdateien und Kopien auf Zielen bleiben, bis du sie löschst.
+30 Tage lang löscht NeoPBX keine dieser Dateien von selbst, und was du übernimmst, läuft in dieser Zeit nicht ab. Danach löscht es auf seiner eigenen Platte Voicemail, Faxe und Ansagen, die noch keinen Eintrag haben. Aufzeichnungen, Wartemusik, Begrüßungen von Menüs, Chatdateien und Kopien auf Zielen bleiben, bis du sie löschst.
 
-Die Kopie einer Aufzeichnung kannst du nur übernehmen, wenn sie die Datei ist, die der Server archiviert hat. NeoPBX prüft das, denn auf das Ziel können vielleicht auch andere schreiben. Eine Kopie, bei der es das nicht feststellen kann, kannst du nur löschen.
+Die Kopie einer Nachricht, eines Faxes oder einer Aufzeichnung kannst du nur übernehmen, wenn dieser Server sie gemacht hat und sie noch dieselbe Datei ist. NeoPBX prüft das, denn auf das Ziel können vielleicht auch andere schreiben. Sonst steht in der Liste **Dieser Server kann nicht erkennen, ob die Kopie von ihm stammt**, und du kannst sie nur löschen. Das kann Kopien aus der Zeit vor dem Update treffen: Lass das Archiv einmal laufen, bevor du eine ältere Sicherung wiederherstellst. Es passiert auch auf einem neuen Server, wenn du eine Sicherung ohne Schlüssel wiederherstellst und das Geheimnis des alten Servers weglässt.
 
 Zum Übernehmen und Löschen brauchst du `backup.restore`, zum Löschen von Aufzeichnungen auch `recording.delete`, und NeoPBX fragt nach deinem Passwort. Ein API-Token kann die Dateien nur auflisten.
 

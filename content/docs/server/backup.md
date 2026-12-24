@@ -5,7 +5,7 @@ order: 8
 icon: backup
 ---
 
-Open **Settings** → **Backups**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
+Open **Settings** → **Backups**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
 
 ![Backup operations in the console](shot:server-backups)
 
@@ -72,13 +72,13 @@ Open **Settings** → **Backups** and go to **Files without an entry**. The list
 - **Take back** gives a file its entry again: a message goes to its mailbox as new, a fax to its box, a recording into the list of recordings, a meeting recording to its meeting. The caller or the other side's number isn't known any more. **Take all back** does this for every file whose owner NeoPBX can tell.
 - **Delete** removes a file for good, on the server and on the target.
 
-NeoPBX can't tell whose a fax without a copy on a target is, and the same goes for greetings, prompts, music, chat files and voicemail copies made by a version up to 1.0.0. You can only delete those. A mailbox, fax box or meeting you made after the backup gets nothing back, because the files may come from somebody else's. A copy of a recording that still has an entry can be taken back but not deleted here.
+NeoPBX can't tell whose a fax without a copy on a target is, and the same goes for greetings of mailboxes and menus, prompts, music, chat files and voicemail copies made by a version up to 1.0.0. You can only delete those. A mailbox, fax box or meeting you made after the backup gets nothing back, because the files may come from somebody else's. A copy of a recording that still has an entry can be taken back but not deleted here.
 
-For 30 days NeoPBX deletes none of these files by itself, and what you take back doesn't expire in that time. After that it deletes voicemail, faxes and prompts on its own disk that still have no entry. Recordings, music, chat files and copies on targets stay until you delete them.
+For 30 days NeoPBX deletes none of these files by itself, and what you take back doesn't expire in that time. After that it deletes voicemail, faxes and prompts on its own disk that still have no entry. Recordings, music, greetings of menus, chat files and copies on targets stay until you delete them.
 
 If several servers share a backup target, each lists and deletes only the copies it made itself. Copies of recordings from before each server had its own folder are listed once the archive has run after the update.
 
-A copy of a recording goes back only when it is the file the server archived. NeoPBX checks that, as other people may be able to write to the target. A copy it can't tell from another file can only be deleted.
+A copy of a message, a fax or a recording goes back only when this server made it and it is still the same file. NeoPBX checks that, as other people may be able to write to the target. Otherwise the list says **This server cannot tell whether it made this copy**, and you can only delete it. That can happen to copies from before the update: run the archive once before you restore an older backup. It also happens on a new server when you restore a backup without keys and leave out the old server's secret.
 
 You need `backup.restore` to take files back or delete them, to delete recordings of calls or meetings `recording.delete` as well, and NeoPBX asks for your password. An API token can only list them.
 
