@@ -77,10 +77,12 @@ Ein Telefon prüft das Zertifikat des Servers, wenn es seine Einstellungen abruf
 | Grandstream (außer den Modellen unten), Panasonic, Snom C520 und C620 | Sie übernehmen die Zertifizierungsstelle beim ersten Abruf und prüfen den Server dieses eine Mal nicht. Richte sie in einem Netz ein, dem du vertraust. |
 | Avaya, Auerswald | Sie bekommen die Zertifizierungsstelle mit den Einstellungen. Die Handbücher sagen nicht, wie sich der erste Abruf verhält. |
 | Grandstream GXP21xx, GXP17xx, GHP63x, WP810, WP822, WP825 und WP856 | Ihnen lässt sich keine Zertifizierungsstelle mitgeben. NeoPBX schaltet ihre Prüfung aus, solange das Zertifikat von keiner öffentlichen Stelle kommt. |
-| Algo | Sie laden die Zertifizierungsstelle nach einem Neustart. Danach schaltet NeoPBX ihre Prüfung ein. |
+| Algo | Sie laden die Zertifizierungsstelle nach einem Neustart. |
 | Fanvil, Snom-DECT-Basen, Alcatel-Lucent, Mediatrix | Lade die Zertifizierungsstelle von Hand ins Telefon. |
 
 Mitel und Cisco ATA lehnen beim allerersten Abruf auch ein Zertifikat von Let's Encrypt ab, weil es nicht in ihrer eigenen Liste steht.
+
+Die Prüfung von Panasonic, Snom C520 und C620 und Algo ist ab Werk aus. NeoPBX schaltet sie ein, sobald das Telefon die Zertifizierungsstelle hat, auch bei einem Zertifikat einer öffentlichen Stelle.
 
 Das folgt den Handbüchern der Hersteller und ist noch nicht an echten Telefonen bestätigt. Auf der Seite des Telefons steht, wenn es den Server nicht prüfen kann, und **Admin** → **Start** zählt diese Telefone. Lade bei einem Firmenzertifikat die ganze Kette hoch, auch das Zertifikat der Zertifizierungsstelle selbst, sonst kann NeoPBX nichts weitergeben.
 

@@ -35,7 +35,7 @@ Das eigene Zertifikat des Servers signiert eine Zertifizierungsstelle, die der S
 
 ## Wenn Tischtelefone Zeit für ein neues Zertifikat brauchen {#when-desk-phones-need-time-for-a-new-certificate}
 
-Ein Tischtelefon lehnt einen Server ab, dessen Zertifikat es nicht prüfen kann. Deshalb wartet ein Zertifikat einer anderen Stelle, oder eines ohne den Hostnamen deiner Telefone, nachdem du es ausgewählt, hochgeladen oder bestellt hast. NeoPBX verwendet das alte weiter, gibt den Telefonen, was sie für das neue brauchen, und fordert sie auf, es abzurufen. Sobald jedes Telefon bereit ist, wird das neue Zertifikat von selbst verwendet. Lass die Telefone in dieser Zeit eingeschaltet. Eine gewöhnliche Erneuerung wartet nicht.
+Ein Tischtelefon lehnt einen Server ab, dessen Zertifikat es nicht prüfen kann. Deshalb wartet ein Zertifikat einer anderen Stelle, oder eines ohne den Hostnamen deiner Telefone, nachdem du es ausgewählt, hochgeladen oder bestellt hast. NeoPBX verwendet das alte weiter, auch für Browser und Apps, gibt den Telefonen, was sie für das neue brauchen, und fordert sie auf, es abzurufen. Sobald jedes Telefon bereit ist, wird das neue Zertifikat von selbst verwendet. Lass die Telefone in dieser Zeit eingeschaltet. Eine gewöhnliche Erneuerung wartet nicht.
 
 **Einstellungen** → **Zertifikate** zeigt die Telefone, die noch nicht bereit sind, den Grund und wann jedes zuletzt seine Einstellungen abgerufen hat. **Admin** → **Start** zählt sie.
 
@@ -46,7 +46,7 @@ Ein Tischtelefon lehnt einen Server ab, dessen Zertifikat es nicht prüfen kann.
 | Kann die Stelle nicht von NeoPBX bekommen | Lade sie von Hand ins Telefon und verwende dann das neue Zertifikat. |
 | Verwendet noch einen Hostnamen, den das neue Zertifikat nicht nennt | Bestelle oder lade ein Zertifikat hoch, das beide Hostnamen nennt. Beim eigenen Zertifikat und bei ACME macht NeoPBX das selbst, solange der alte Name noch zum Server führt. |
 
-**Jetzt verwenden** nimmt das neue Zertifikat, ohne zu warten. Die Telefone auf der Liste lehnen den Server dann ab, bis du die Stelle von Hand geladen hast. Läuft das alte Zertifikat vorher ab, übernimmt das neue in dem Moment.
+**Jetzt verwenden** nimmt das neue Zertifikat, ohne zu warten. Die Telefone auf der Liste lehnen den Server dann ab, bis du die Stelle von Hand geladen hast. Sonst übernimmt das neue Zertifikat eine Stunde, bevor das alte abläuft, auch wenn noch nicht alle Telefone bereit sind.
 
 ## Reverse Proxy oder SIP über TLS verwenden {#use-a-reverse-proxy-or-sip-over-tls}
 

@@ -18,7 +18,7 @@ Lege die Höchstdauer fest und entscheide, ob Geräte im Gespräch einbezogen we
 
 NeoPBX richtet diese Tischtelefone so ein, dass sie Durchsagen und Intercom-Rufe von selbst annehmen, und nur, wenn der Ruf von deinem Server kommt: Yealink-Tischtelefone mit Firmware 83, 84 oder 86, Snom-Tischtelefone, Telefone von Mitel und Panasonic KX-HDV. Während eines Gesprächs klingeln sie stattdessen. Das folgt den Handbüchern der Hersteller und ist noch nicht an echten Telefonen bestätigt.
 
-Andere Telefone richtet NeoPBX nicht dafür ein, weil ihre Hersteller nicht beschreiben, wie sich die automatische Annahme auf Rufe vom Server beschränken lässt. Sie klingeln, solange die Annahme nicht am Telefon selbst eingeschaltet ist. Niemand von außen kann ein Telefon annehmen lassen: Ein Anruf über eine Leitung, eine Brücke oder von einem anderen Telefon, der darum bittet, klingelt wie jeder andere.
+Andere Telefone richtet NeoPBX nicht dafür ein, weil ihre Hersteller keinen Weg beschreiben, der mit NeoPBX nur Rufe vom Server von selbst annimmt. Sie klingeln, solange die Annahme nicht am Telefon selbst eingeschaltet ist. Niemand von außen kann ein Telefon annehmen lassen: Ein Anruf über eine Leitung, eine Brücke oder von einem anderen Telefon, der darum bittet, klingelt wie jeder andere.
 
 Startest du einen Anruf in der Konsole, in einer App oder im Browser und wählst dafür so ein Tischtelefon, nimmt es von selbst an, und du kannst gleich sprechen. Bei Notrufnummern und Hilfetelefonen und solange Intercom ausgeschaltet ist, klingelt es.
 

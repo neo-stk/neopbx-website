@@ -36,7 +36,7 @@ The server's own certificate is signed by an authority the server keeps in its d
 
 ## When desk phones need time for a new certificate
 
-A desk phone refuses a server whose certificate it cannot check. So a certificate from another authority, or one without the host name your phones use, waits after you choose, upload or order it. NeoPBX goes on with the old one, hands the phones what they need for the new one and asks them to fetch it. As soon as every phone is ready, the new certificate comes into use by itself. Leave the phones switched on during that time. An ordinary renewal does not wait.
+A desk phone refuses a server whose certificate it cannot check. So a certificate from another authority, or one without the host name your phones use, waits after you choose, upload or order it. NeoPBX goes on with the old one, also for browsers and apps, hands the phones what they need for the new one and asks them to fetch it. As soon as every phone is ready, the new certificate comes into use by itself. Leave the phones switched on during that time. An ordinary renewal does not wait.
 
 **Settings** → **Certificates** lists the phones that are not ready, the reason and when each last fetched its settings. **Admin** → **Home** counts them.
 
@@ -47,7 +47,7 @@ A desk phone refuses a server whose certificate it cannot check. So a certificat
 | Cannot get the authority from NeoPBX | Load it on the phone by hand, then go ahead. |
 | Still uses a host name the new certificate does not name | Order or upload a certificate that names both host names. NeoPBX does this by itself for its own certificate and for ACME, as long as the old name still leads to the server. |
 
-**Use it now** puts the new certificate into use without waiting. The phones on the list then refuse the server until you load the authority on them. If the old certificate ends first, the new one takes over then.
+**Use it now** puts the new certificate into use without waiting. The phones on the list then refuse the server until you load the authority on them. Without it, the new certificate takes over an hour before the old one ends, whether the phones are ready or not.
 
 ## Use a reverse proxy or SIP over TLS
 

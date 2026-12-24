@@ -19,7 +19,7 @@ Set a maximum duration and decide whether to include devices already on a call. 
 
 NeoPBX sets up these desk phones so that they answer pages and intercom calls by themselves, and only when the call comes from your server: Yealink desk phones on firmware 83, 84 or 86, Snom desk phones, Mitel phones and Panasonic KX-HDV phones. During a call they ring instead. This follows the makers' manuals and has not been confirmed on real phones yet.
 
-NeoPBX does not set up other phones for this, because their makers do not document how to limit automatic answering to calls from the server. They ring, unless answering is switched on on the phone itself. Nobody outside can make a phone answer: a call from a line, a bridge or another phone that asks for it rings like any other call.
+NeoPBX does not set up other phones for this, because their makers do not document a way to answer only calls from the server that works with NeoPBX. They ring, unless answering is switched on on the phone itself. Nobody outside can make a phone answer: a call from a line, a bridge or another phone that asks for it rings like any other call.
 
 If you start a call in the console, an app or your browser and choose such a desk phone for it, the phone answers by itself so you can talk right away. For emergency numbers and help lines, and while intercom is off, it rings.
 
