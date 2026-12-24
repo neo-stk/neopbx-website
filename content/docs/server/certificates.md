@@ -38,7 +38,7 @@ The server's own certificate is signed by an authority the server keeps in its d
 
 A desk phone refuses a server whose certificate it cannot check. So a certificate from another authority, or one without the host name your phones use, waits after you choose, upload or order it. NeoPBX goes on with the old one, also for browsers and apps, hands the phones what they need for the new one and asks them to fetch it. As soon as every phone is ready, the new certificate comes into use by itself. Leave the phones switched on during that time. An ordinary renewal does not wait.
 
-**Settings** → **Certificates** lists the phones that are not ready, the reason and when each last fetched its settings. **Admin** → **Home** counts them.
+**Settings** → **Certificates** lists the phones that are not ready, the reason and when each last fetched its settings, and says on which day the new certificate comes into use at the latest. **Admin** → **Home** counts them.
 
 | Reason | What to do |
 |---|---|

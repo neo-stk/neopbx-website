@@ -37,7 +37,7 @@ Das eigene Zertifikat des Servers signiert eine Zertifizierungsstelle, die der S
 
 Ein Tischtelefon lehnt einen Server ab, dessen Zertifikat es nicht prüfen kann. Deshalb wartet ein Zertifikat einer anderen Stelle, oder eines ohne den Hostnamen deiner Telefone, nachdem du es ausgewählt, hochgeladen oder bestellt hast. NeoPBX verwendet das alte weiter, auch für Browser und Apps, gibt den Telefonen, was sie für das neue brauchen, und fordert sie auf, es abzurufen. Sobald jedes Telefon bereit ist, wird das neue Zertifikat von selbst verwendet. Lass die Telefone in dieser Zeit eingeschaltet. Eine gewöhnliche Erneuerung wartet nicht.
 
-**Einstellungen** → **Zertifikate** zeigt die Telefone, die noch nicht bereit sind, den Grund und wann jedes zuletzt seine Einstellungen abgerufen hat. **Admin** → **Start** zählt sie.
+**Einstellungen** → **Zertifikate** zeigt die Telefone, die noch nicht bereit sind, den Grund und wann jedes zuletzt seine Einstellungen abgerufen hat. Dort steht auch, an welchem Tag das neue Zertifikat spätestens zum Einsatz kommt. **Admin** → **Start** zählt sie.
 
 | Grund | Was du tust |
 |---|---|
