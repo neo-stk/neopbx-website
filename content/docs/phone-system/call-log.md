@@ -23,7 +23,7 @@ Calls stay in the log for 365 days. To change that, open **Settings**, **Calling
 
 ## When the other side is gone
 
-A provider can lose a call without ending it, for example when its server restarts. NeoPBX does not end such a call by itself for now, because of a fault in Asterisk. Hang up yourself when you're sure the line is dead.
+A provider can lose a call without ending it, for example when its server restarts. NeoPBX does not end such a call by itself for now. Hang up yourself when you're sure the line is dead.
 
 ## See why a call went where it went
 

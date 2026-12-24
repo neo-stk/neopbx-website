@@ -22,7 +22,7 @@ Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen**, *
 
 ## Wenn die Gegenseite weg ist {#when-the-other-side-is-gone}
 
-Ein Anbieter kann ein Gespräch verlieren, ohne es zu beenden, zum Beispiel wenn sein Server neu startet. NeoPBX beendet ein solches Gespräch vorerst nicht von selbst, wegen eines Fehlers in Asterisk. Leg selbst auf, wenn du sicher bist, dass die Leitung tot ist.
+Ein Anbieter kann ein Gespräch verlieren, ohne es zu beenden, zum Beispiel wenn sein Server neu startet. NeoPBX beendet ein solches Gespräch vorerst nicht von selbst. Leg selbst auf, wenn du sicher bist, dass die Leitung tot ist.
 
 ## Sehen, warum ein Anruf dorthin ging {#see-why-a-call-went-where-it-went}
 
