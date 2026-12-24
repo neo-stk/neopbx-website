@@ -19,7 +19,8 @@
 		"search",
 		"language-and-theme",
 		"your-account",
-		"find-calling-and-server-tools"
+		"find-calling-and-server-tools",
+		"older-settings"
 	],
 	"administration/departments": [
 		"members",

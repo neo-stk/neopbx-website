@@ -27,3 +27,9 @@ Auf derselben Seite kannst du dein [Passwort](/docs/administration/sign-in#passw
 In der **Telefonanlage** findest du [Telefone](/docs/server/provisioning), [Hot Desking](/docs/phone-system/hot-desking), [Anrufabläufe](/docs/phone-system/call-flows) und [Wartemusik](/docs/server/prompts#music-on-hold). Unter **Leitungen** stehen die [Brücken](/docs/phone-system/bridges). Unter **Anrufe** findest du [Voicemail](/docs/phone-system/voicemail), [Aufzeichnungen](/docs/phone-system/recording), [Fax](/docs/phone-system/fax), [Berichte](/docs/administration/reports), [Chat](/docs/web-caller/chat) und [Meetings](/docs/web-caller/meetings). Wenn du nur die ersten Einträge eines Bereichs siehst, klappe die weiteren Einträge darunter auf.
 
 Unter **System** öffnest du [Sicherheit](/docs/server/security), [Integrationen](/docs/development/webhooks), [API](/docs/development/call-control) oder das [Ereignisprotokoll](/docs/administration/event-log).
+
+## Wenn Anrufe mit älteren Einstellungen laufen {#older-settings}
+
+NeoPBX liest seine Einstellungen nach jeder Änderung neu ein. Lässt sich die Datenbank dabei nicht lesen, laufen Anrufe mit den letzten bekannten Einstellungen weiter. Unter **Start** steht dann **Anrufe laufen seit … mit älteren Einstellungen** mit dem Zeitpunkt der ersten Änderung, die noch fehlt. Eine neue Sperre oder die neue PIN eines Konferenzraums gilt bis dahin noch nicht für Anrufe.
+
+Du musst die Änderung nicht noch einmal speichern: Der Server versucht es weiter, und die Meldung verschwindet, sobald er die Einstellungen gelesen hat. Bleibt sie stehen, findest du den Fehler der Datenbank im Protokoll des Servers.
