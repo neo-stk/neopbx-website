@@ -1313,7 +1313,8 @@
 		"choose-a-source",
 		"enable-direct-https",
 		"use-a-reverse-proxy-or-sip-over-tls",
-		"renewal-and-warnings"
+		"renewal-and-warnings",
+		"when-desk-phones-need-time-for-a-new-certificate"
 	],
 	"server/docker-maintenance": [
 		"check-the-containers",
