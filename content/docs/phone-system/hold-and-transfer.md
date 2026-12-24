@@ -15,6 +15,10 @@ A direct or blind transfer sends the other party to a number without a consultat
 
 Put the first call on hold and ring the recipient. Once they answer, use your phone's attended transfer control to join the two other parties and leave both calls. Transferring before the recipient answers turns it into a blind transfer. See the [web caller controls](/docs/web-caller/calls#transfer-a-call) if you're using the browser.
 
+## What an outside party sees
+
+An outside party keeps seeing the caller ID the call started with, also after a transfer. NeoPBX never tells the provider the name or internal number of whoever takes over. Over a [bridge](/docs/phone-system/bridges) to another NeoPBX server, the phones there show who has the call now, unless the caller hides their number.
+
 ## Add someone to your call
 
 Three people can talk in one call. To bring in a colleague or an outside number without calling them first, add them from **Supervisor**, **Live**: open **More** on the call and choose **Add person**. You two keep talking while the other phone rings, and all three hear each other once it's answered. If nobody answers, your call stays as it was and the board says why.
