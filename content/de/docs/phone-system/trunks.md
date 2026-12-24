@@ -44,6 +44,12 @@ Wähle **Mein Anbieter ist nicht dabei**, wenn es für dein Produkt oder deine V
 
 Falls der Trunk sich registriert, prüfe zuerst die Registrierung. Rufe dann eine eigene Rufnummer an, um den eingehenden Anrufweg zu prüfen. Kontrolliere die angezeigte Rufnummer mit einem Anruf zwischen Nummern, die du selbst verwaltest. Die Befehle dafür stehen unter [Test im echten Netz](/docs/server/real-network-test).
 
+## IPv4 oder IPv6 {#ipv4-or-ipv6}
+
+Leitungen erreichen ihren Anbieter über IPv4. Ist **SIP und Ton über IPv6** in den [Netzwerkeinstellungen](/docs/server/asterisk#change-the-call-network) an, nutzt eine Leitung von selbst IPv6, wenn der Hostname ihres Anbieters nur eine IPv6-Adresse hat. Hat der Hostname beides, bleibt die Leitung bei IPv4. Schaltest du IPv6 für Telefone ein, wechselt also keine Leitung, die funktioniert.
+
+Bedient dein Anbieter deinen Anschluss nur über IPv6, zum Beispiel bei DS-Lite, öffne die Leitung und stelle **Internetprotokoll** auf **IPv6**. Registrierung, Anrufe und Ton laufen dann über IPv6. Die Auswahl erscheint nur, solange IPv6 an ist.
+
 ## Die Registrierung prüfen {#check-registration}
 
 Öffne den Trunk und sieh unter **Zustand** nach. Bei einem Trunk mit Registrierung fordert **Registrierung testen** Asterisk auf, die Anmeldung erneut zu senden. Die Seite aktualisiert sich, sobald der Anbieter antwortet. Ein Trunk mit Verbindung per IP-Adresse registriert sich nicht. Bei manchen davon schaltet die Anbietervorlage die Prüfung ab: Dann steht auf der Seite **Nicht geprüft**, weil nichts zeigt, ob der Anbieter antwortet. Der Trunk überträgt trotzdem Anrufe; mach zur Sicherheit einen Testanruf. Bei ausgeschaltetem Asterisk kann die Konsole keine Registrierung testen.

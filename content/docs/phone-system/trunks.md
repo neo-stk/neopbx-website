@@ -45,6 +45,12 @@ Choose **My provider is not listed** if your product or variant has no template.
 
 Check registration first if the trunk uses it. Then call one of your own numbers to check inbound routing. Use a call between numbers you control to check the outbound caller ID. The [real-network test](/docs/server/real-network-test) documents the test and probe commands.
 
+## IPv4 or IPv6
+
+Lines reach their provider over IPv4. When **SIP and audio over IPv6** is on in the [network settings](/docs/server/asterisk#change-the-call-network), a line whose provider's hostname has only an IPv6 address uses IPv6 by itself. If the hostname has both, the line stays on IPv4, so turning on IPv6 for phones does not move a line that works.
+
+If your provider serves your connection over IPv6 only, for example with DS-Lite, open the line and set **Internet protocol** to **IPv6**. The registration, the calls and their audio then use IPv6. The choice shows only while IPv6 is on.
+
 ## Check registration
 
 Open the trunk and look under **State**. For a registration trunk, **Test registration** asks Asterisk to send the registration again. The page updates when the provider answers. A trunk reached by IP address does not register. For some of these the provider template turns the checks off: the page then says **Not checked**, because nothing tells whether the provider answers. The trunk still carries calls; make a test call to be sure. If Asterisk is off, the console cannot send a registration test.
