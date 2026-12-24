@@ -1124,18 +1124,18 @@
           "waitFor": "role=button[name=\"Save draft\"]"
         },
         {
-          "waitFor": "text=When someone calls"
+          "waitFor": "[data-key=\"step:start\"]"
         },
         {
           "clickIf": ".toast-close"
         },
         {
-          "wait": 400
+          "wait": 600
         }
       ],
       "viewport": {
-        "width": 1280,
-        "height": 860
+        "width": 1440,
+        "height": 900
       },
       "scale": 2
     },
@@ -1156,16 +1156,16 @@
           "waitFor": "role=button[name=\"Save draft\"]"
         },
         {
-          "waitFor": "text=When someone calls"
+          "waitFor": "[data-key=\"step:start\"]"
         },
         {
           "clickIf": ".toast-close"
         },
         {
-          "wait": 400
+          "wait": 600
         },
         {
-          "click": "text=Ask for 4 to 10 digits"
+          "click": "[data-key=\"step:ask\"]"
         },
         {
           "waitFor": "text=Fewest digits"
@@ -1175,8 +1175,8 @@
         }
       ],
       "viewport": {
-        "width": 1280,
-        "height": 860
+        "width": 1440,
+        "height": 900
       },
       "scale": 2
     },
@@ -1197,13 +1197,13 @@
           "waitFor": "role=button[name=\"Save draft\"]"
         },
         {
-          "waitFor": "text=When someone calls"
+          "waitFor": "[data-key=\"step:start\"]"
         },
         {
           "clickIf": ".toast-close"
         },
         {
-          "wait": 400
+          "wait": 600
         },
         {
           "click": "role=button[name=/^Mail office@/]"
@@ -1222,12 +1222,10 @@
         }
       ],
       "viewport": {
-        "width": 1280,
-        "height": 1700
+        "width": 1440,
+        "height": 900
       },
-      "scale": 2,
-      "clip": ".story-list > li:has(.step-editor), li:has(> .step-editor)",
-      "pad": 16
+      "scale": 2
     },
     {
       "name": "docs-flows-add",
@@ -1246,27 +1244,27 @@
           "waitFor": "role=button[name=\"Save draft\"]"
         },
         {
-          "waitFor": "text=When someone calls"
+          "waitFor": "[data-key=\"step:start\"]"
         },
         {
           "clickIf": ".toast-close"
         },
         {
-          "wait": 400
+          "wait": 600
         },
         {
-          "click": "button[aria-label^=\"Add step after\"]"
+          "click": "[data-key^=\"add:\"] >> nth=2"
         },
         {
-          "waitFor": "text=What should happen?"
+          "waitFor": "role=dialog[name=\"What should happen?\"]"
         },
         {
           "wait": 300
         }
       ],
       "viewport": {
-        "width": 1280,
-        "height": 860
+        "width": 1440,
+        "height": 900
       },
       "scale": 2
     },
@@ -1287,51 +1285,62 @@
           "waitFor": "role=button[name=\"Save draft\"]"
         },
         {
-          "waitFor": "text=When someone calls"
+          "waitFor": "[data-key=\"step:start\"]"
         },
         {
           "clickIf": ".toast-close"
         },
         {
-          "wait": 400
+          "wait": 600
         },
         {
           "click": "role=button[name=\"Try it\"]"
         },
         {
-          "waitFor": "role=button[name=\"Run\"]"
+          "waitFor": ".pad"
+        },
+        {
+          "click": ".pad .key:text-is(\"4\")"
+        },
+        {
+          "click": ".pad .key:text-is(\"7\")"
+        },
+        {
+          "click": ".pad .key:text-is(\"1\")"
+        },
+        {
+          "click": ".pad .key:text-is(\"1\")"
+        },
+        {
+          "click": ".pad .key:text-is(\"#\")"
+        },
+        {
+          "waitFor": ".ask textarea"
         },
         {
           "fill": [
-            "[role=dialog] textarea >> nth=0",
-            "4711"
-          ]
-        },
-        {
-          "fill": [
-            "[role=dialog] textarea >> nth=1",
+            ".ask textarea",
             "{\"state\":\"shipped\"}"
           ]
         },
         {
-          "click": "role=button[name=\"Run\"]"
+          "click": "role=button[name=\"Send this answer\"]"
         },
         {
-          "waitFor": "text=What the caller hears"
+          "waitFor": "text=Ended the call"
         },
         {
           "wait": 300
         }
       ],
       "viewport": {
-        "width": 1280,
-        "height": 1500
+        "width": 1440,
+        "height": 900
       },
-      "scale": 2,
-      "clip": "[role=dialog]"
+      "scale": 2
     },
     {
-      "name": "docs-flows-map",
+      "name": "docs-flows-list",
       "path": "/call-flows",
       "steps": [
         {
@@ -1347,24 +1356,18 @@
           "waitFor": "role=button[name=\"Save draft\"]"
         },
         {
-          "waitFor": "text=When someone calls"
+          "waitFor": "[data-key=\"step:start\"]"
         },
         {
           "clickIf": ".toast-close"
         },
         {
-          "wait": 400
-        },
-        {
-          "click": "role=tab[name=\"Map\"]"
-        },
-        {
-          "wait": 800
+          "wait": 600
         }
       ],
       "viewport": {
-        "width": 1280,
-        "height": 860
+        "width": 390,
+        "height": 844
       },
       "scale": 2
     },
@@ -2641,10 +2644,16 @@
           "waitFor": ".change-several-sheet"
         },
         {
-          "select": ["role=combobox[name=\"Forwarding of the status\"]", "Away"]
+          "select": [
+            "role=combobox[name=\"Forwarding of the status\"]",
+            "Away"
+          ]
         },
         {
-          "select": ["role=group[name=\"When nobody answers\"] >> role=combobox", "Voicemail"]
+          "select": [
+            "role=group[name=\"When nobody answers\"] >> role=combobox",
+            "Voicemail"
+          ]
         }
       ]
     },
@@ -2749,10 +2758,16 @@
           "waitFor": ".change-several-sheet"
         },
         {
-          "select": ["role=combobox[name=\"Weiterleitung für den Status\"]", "Abwesend"]
+          "select": [
+            "role=combobox[name=\"Weiterleitung für den Status\"]",
+            "Abwesend"
+          ]
         },
         {
-          "select": ["role=group[name=\"Wenn niemand antwortet\"] >> role=combobox", "Mailbox"]
+          "select": [
+            "role=group[name=\"Wenn niemand antwortet\"] >> role=combobox",
+            "Mailbox"
+          ]
         }
       ]
     },
@@ -2830,72 +2845,248 @@
       "name": "conference-room",
       "path": "/admin/devices/conferences/1",
       "api": [
-        ["PATCH", "/api/me", { "language": "en" }],
-        ["POST", "/api/recording-rules", { "name": "Weekly team call", "applies_to": "conference_room", "target_id": "1", "mode": "on_demand" }],
-        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "1", "role": "moderator" }],
-        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "2" }],
-        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "4" }],
-        ["POST", "/api/conference-rooms/1/participants", { "number": "+493023125990", "name": "Dana Winter" }]
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ],
+        [
+          "POST",
+          "/api/recording-rules",
+          {
+            "name": "Weekly team call",
+            "applies_to": "conference_room",
+            "target_id": "1",
+            "mode": "on_demand"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "extension_id": "1",
+            "role": "moderator"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "extension_id": "2"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "extension_id": "4"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "number": "+493023125990",
+            "name": "Dana Winter"
+          }
+        ]
       ],
       "steps": [
-        { "waitFor": "text=Lukas Meyer" },
-        { "wait": 8000 },
-        { "click": "role=button[name=\"Record\"]" },
-        { "wait": 5000 }
+        {
+          "waitFor": "text=Lukas Meyer"
+        },
+        {
+          "wait": 8000
+        },
+        {
+          "click": "role=button[name=\"Record\"]"
+        },
+        {
+          "wait": 5000
+        }
       ],
-      "after": [["POST", "/api/conference-rooms/1/end"]]
+      "after": [
+        [
+          "POST",
+          "/api/conference-rooms/1/end"
+        ]
+      ]
     },
     {
       "name": "conference-room-de",
       "path": "/admin/devices/conferences/1",
       "api": [
-        ["PATCH", "/api/me", { "language": "de" }],
-        ["POST", "/api/recording-rules", { "name": "Weekly team call", "applies_to": "conference_room", "target_id": "1", "mode": "on_demand" }],
-        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "1", "role": "moderator" }],
-        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "2" }],
-        ["POST", "/api/conference-rooms/1/participants", { "extension_id": "4" }],
-        ["POST", "/api/conference-rooms/1/participants", { "number": "+493023125990", "name": "Dana Winter" }]
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ],
+        [
+          "POST",
+          "/api/recording-rules",
+          {
+            "name": "Weekly team call",
+            "applies_to": "conference_room",
+            "target_id": "1",
+            "mode": "on_demand"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "extension_id": "1",
+            "role": "moderator"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "extension_id": "2"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "extension_id": "4"
+          }
+        ],
+        [
+          "POST",
+          "/api/conference-rooms/1/participants",
+          {
+            "number": "+493023125990",
+            "name": "Dana Winter"
+          }
+        ]
       ],
       "steps": [
-        { "waitFor": "text=Lukas Meyer" },
-        { "wait": 8000 },
-        { "click": "role=button[name=\"Aufnehmen\"]" },
-        { "wait": 5000 }
+        {
+          "waitFor": "text=Lukas Meyer"
+        },
+        {
+          "wait": 8000
+        },
+        {
+          "click": "role=button[name=\"Aufnehmen\"]"
+        },
+        {
+          "wait": 5000
+        }
       ],
-      "after": [["POST", "/api/conference-rooms/1/end"]]
+      "after": [
+        [
+          "POST",
+          "/api/conference-rooms/1/end"
+        ]
+      ]
     },
     {
       "name": "live-call-controls",
       "path": "/supervisor/live",
       "api": [
-        ["PATCH", "/api/me", { "language": "en" }],
-        ["POST", "/api/calls", { "number": "212", "extension_id": "2" }],
-        ["POST", "/api/calls", { "number": "203", "extension_id": "2" }]
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ],
+        [
+          "POST",
+          "/api/calls",
+          {
+            "number": "212",
+            "extension_id": "2"
+          }
+        ],
+        [
+          "POST",
+          "/api/calls",
+          {
+            "number": "203",
+            "extension_id": "2"
+          }
+        ]
       ],
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "scale": 2,
-      "clip": { "x": 300, "y": 225, "width": 720, "height": 390 },
+      "clip": {
+        "x": 300,
+        "y": 225,
+        "width": 720,
+        "height": 390
+      },
       "steps": [
-        { "waitFor": ".call-card >> text=\"Jonas Weber with Lukas Meyer\"" },
-        { "click": "role=button[name=\"More\"] >> nth=0" },
-        { "wait": 400 }
+        {
+          "waitFor": ".call-card >> text=\"Jonas Weber with Lukas Meyer\""
+        },
+        {
+          "click": "role=button[name=\"More\"] >> nth=0"
+        },
+        {
+          "wait": 400
+        }
       ]
     },
     {
       "name": "live-call-controls-de",
       "path": "/supervisor/live",
       "api": [
-        ["PATCH", "/api/me", { "language": "de" }],
-        ["POST", "/api/calls", { "number": "212", "extension_id": "2" }],
-        ["POST", "/api/calls", { "number": "203", "extension_id": "2" }]
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ],
+        [
+          "POST",
+          "/api/calls",
+          {
+            "number": "212",
+            "extension_id": "2"
+          }
+        ],
+        [
+          "POST",
+          "/api/calls",
+          {
+            "number": "203",
+            "extension_id": "2"
+          }
+        ]
       ],
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "scale": 2,
-      "clip": { "x": 300, "y": 225, "width": 720, "height": 390 },
+      "clip": {
+        "x": 300,
+        "y": 225,
+        "width": 720,
+        "height": 390
+      },
       "steps": [
-        { "waitFor": ".call-card >> text=\"Jonas Weber mit Lukas Meyer\"" },
-        { "click": "role=button[name=\"Mehr\"] >> nth=0" },
-        { "wait": 400 }
+        {
+          "waitFor": ".call-card >> text=\"Jonas Weber mit Lukas Meyer\""
+        },
+        {
+          "click": "role=button[name=\"Mehr\"] >> nth=0"
+        },
+        {
+          "wait": 400
+        }
       ]
     }
   ]
