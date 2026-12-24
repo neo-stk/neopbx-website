@@ -1150,6 +1150,12 @@
 		"what-gets-sent",
 		"settings"
 	],
+	"phone-system/fax/printing": [
+		"add-a-printer",
+		"choose-the-printer-for-a-box",
+		"print-a-single-fax",
+		"when-the-printer-does-not-print"
+	],
 	"phone-system/fax/problems": [
 		"before-a-fax-is-sent",
 		"reasons-a-fax-failed",
