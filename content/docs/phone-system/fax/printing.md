@@ -17,6 +17,8 @@ Nearly every network printer of the last ten years works: it needs IPP, which pr
 
 Under **More** you set a name, both sides, the number of copies, and a user name and password if the printer asks for them. With several companies on one server, a printer can belong to one department.
 
+On the command line, put the printer's name or IP address in place of `<printer-address>`:
+
 ```bash
 neopbx fax printer-add --address <printer-address> --name Office
 neopbx fax printer-test 1

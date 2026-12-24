@@ -16,6 +16,8 @@ Fast jeder Netzwerkdrucker der letzten zehn Jahre funktioniert: Er braucht IPP, 
 
 Unter **Mehr** stehen der Name, beidseitiger Druck, die Zahl der Kopien und Benutzername und Passwort, falls der Drucker danach fragt. Bei mehreren Firmen auf einem Server kann ein Drucker zu einer Abteilung gehören.
 
+Auf der Kommandozeile setzt du für `<printer-address>` den Namen oder die IP-Adresse des Druckers ein:
+
 ```bash
 neopbx fax printer-add --address <printer-address> --name Office
 neopbx fax printer-test 1
