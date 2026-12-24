@@ -59,6 +59,7 @@ Ein Anruf, der zum Fax wurde, sieht unter **Live**, in der Anrufliste und im Anr
 - [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection): was das Horchen kostet, falsche Erkennungen, Aufnahmen.
 - [Probleme mit Faxen](/docs/phone-system/fax/problems): jeder Grund für ein gescheitertes Fax und was du tun kannst.
 - [Faxeinstellungen und Grenzen](/docs/phone-system/fax/settings): die Einstellungen, die Grenzen und wer was darf.
+- [Empfangene Faxe drucken](/docs/phone-system/fax/printing): einen Drucker hinzufügen, ihn für ein Postfach wählen, und was die Meldungen bedeuten.
 - [Fax per Mail](/docs/phone-system/fax/mail-to-fax): ein Fax senden, indem man eine Mail schreibt.
 - [Fax über API und Kommandozeile](/docs/phone-system/fax/api): Skripte, Ereignisse, Webhooks, MCP.
 - [Fax nach einem Update](/docs/phone-system/fax/after-an-update): was sich für eine bestehende Installation ändert.
