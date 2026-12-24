@@ -28,7 +28,7 @@ Beim Speichern schreibt NeoPBX die neue Konfiguration. Änderungen am RTP-Bereic
 Ein Server im Büro hat meist eine private Adresse, und der Router hat die öffentliche. NeoPBX muss Anbietern und Telefonen außerhalb die öffentliche Adresse nennen. Sonst schicken sie den Ton an eine Adresse, die sie nicht erreichen, und Anrufe bleiben stumm.
 
 1. Leite die SIP-Ports und den UDP-Bereich für Audio und Video vom Router an den Server weiter. Sie stehen unter [Ports](/docs/development/ports).
-2. Öffne **Einstellungen**, dann **Netzwerk** und **Weitere Netzwerkeinstellungen**. Trag unter **Externe Adresse** die öffentliche IPv4-Adresse des Routers ein. Wechselt deine öffentliche Adresse, trag einen Hostnamen ein, den dein Router aktuell hält. NeoPBX schlägt den Namen jede Minute nach. Gibt der Name keine Antwort, behalten Anrufe die letzte Adresse, auch nach einem Neustart.
+2. Öffne **Einstellungen**, dann **Netzwerk** und **Weitere Netzwerkeinstellungen**. Trag unter **Externe Adresse** die öffentliche IPv4-Adresse des Routers ein. Wechselt deine öffentliche Adresse, trag einen Hostnamen ein, den dein Router aktuell hält. NeoPBX schlägt den Namen jede Minute nach. Gibt der Name keine Antwort oder führt er zu einer privaten Adresse, behalten Anrufe die letzte Adresse, auch nach einem Neustart. Nach einer neuen Adresse melden sich deine Leitungen neu an.
 3. Füge unter **Lokale Netze** die Netze deiner Telefone hinzu, zum Beispiel `192.168.7.0/24`. Telefone dort bekommen die private Adresse des Servers. Füge auch Netze hinzu, die über ein VPN verbunden sind.
 4. Speichere.
 

@@ -30,7 +30,7 @@ Saving writes the new configuration. RTP range changes take effect after a reloa
 A server in an office usually has a private address, and the router has the public one. NeoPBX has to tell providers and phones outside the public address. Otherwise they send the sound to an address they cannot reach, and calls are silent.
 
 1. Forward the SIP ports and the UDP range for audio and video from the router to the server. [Ports](/docs/development/ports) lists them.
-2. Open **Settings**, then **Network**, and **More network settings**. Enter the router's public IPv4 address in **External address**. If your public address changes, enter a hostname that your router keeps current. NeoPBX looks the name up every minute. If the name gives no answer, calls keep the last address, also after a restart.
+2. Open **Settings**, then **Network**, and **More network settings**. Enter the router's public IPv4 address in **External address**. If your public address changes, enter a hostname that your router keeps current. NeoPBX looks the name up every minute. If the name gives no answer or a private address, calls keep the last address, also after a restart. After a new address your lines sign in again.
 3. Under **Local networks**, add the networks of your phones, such as `192.168.7.0/24`. Phones there get the server's private address. Add networks connected through a VPN too.
 4. Save.
 
