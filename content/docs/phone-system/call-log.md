@@ -23,9 +23,7 @@ Calls stay in the log for 365 days. To change that, open **Settings**, **Calling
 
 ## When the other side is gone
 
-A provider can lose a call without ending it, for example when its server restarts. When NeoPBX has heard nothing on a line for a minute, it asks the other side whether the call is still there. Any answer keeps the call, so a call on hold, a muted person in a conference, a fax or a long silence never ends because of this. Without an answer the call ends by itself after about two minutes. The timeline then shows "the other side was gone" at the trunk.
-
-NeoPBX never ends an [emergency call](/docs/phone-system/emergency) because the line is silent, nor a possible call back from the emergency service while the server is running. Hang up yourself if you're sure the line is dead.
+A provider can lose a call without ending it, for example when its server restarts. NeoPBX does not end such a call by itself for now, because of a fault in Asterisk. Hang up yourself when you're sure the line is dead.
 
 ## See why a call went where it went
 
