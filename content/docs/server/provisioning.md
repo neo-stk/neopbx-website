@@ -101,7 +101,7 @@ Snom and Algo put a certificate with the device's MAC address into their devices
 
 A device that is left out gets its settings by the other rules: its own URL, the time window after you add it, and the addresses it is known from. With **Device certificates** set to **Require** in the provisioning settings, a Snom or Algo device without the maker's certificate gets no settings. The other makers' phones are not affected.
 
-A certificate of your own on a device counts as no certificate. The device gets its settings by the same rules as one that is left out. To let an Algo device prove itself again, delete `sipclient.pem` in its `certs` folder, and it uses Algo's certificate. The fetch log shows what each certificate was.
+A certificate of your own on a device counts as no certificate. The device gets its settings by the same rules as one that is left out. If it has already proved itself, it gets none until it sends the maker's certificate again or you reset the requirement. To let an Algo device prove itself again, delete `sipclient.pem` in its `certs` folder, and it uses Algo's certificate. The fetch log shows what each certificate was.
 
 A maker's authority ends one day, Algo's on 14 December 2028 and Snom's on 31 December 2037. Admin home reminds you from a year before. If your NeoPBX does not have the maker's next authority by then, the certificates count as none. A device that has already proved itself still gets its settings by the other rules, as long as it sends its certificate. With **Require**, these devices get no settings until you update to a NeoPBX that has the next authority.
 
