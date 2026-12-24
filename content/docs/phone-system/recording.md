@@ -53,7 +53,7 @@ New recordings made while the drive is away wait on the server's own disk. You c
 
 Voicemail messages, faxes and meeting recordings that arrive while their drive is away wait on the server's own disk in the same way. You open them in the console as usual; on the phone, a voicemail message plays once the drive is back. Until then the menu says that it can't be played now, and it stays new. When the server's own disk is nearly full, callers hear that the mailbox is full, a fax waits until there is room, and no meeting recording starts.
 
-A greeting you speak on the phone while the drive with the greetings is away waits in the same way. Callers hear the standard greeting until the drive is back. Greetings, prompts, music on hold and chat files you upload in the meantime are refused with the reason: upload them again once the drive is back. Admin home names the folder.
+A greeting you speak on the phone while the drive with the greetings is away waits in the same way. Callers hear the standard greeting until the drive is back. Greetings of mailboxes and menus, prompts, music on hold and chat files you upload in the meantime are refused with the reason: upload them again once the drive is back. Admin home names the folder.
 
 ### After an update from an earlier version
 
