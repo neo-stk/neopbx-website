@@ -50,7 +50,7 @@ Sind die Dateien verloren, etwa nachdem du eine Sicherung ohne die Aufzeichnunge
 
 Neue Aufzeichnungen, die entstehen, während das Laufwerk fehlt, warten auf dem Speicher des Servers. Du kannst sie wie immer abspielen, die Admin-Startseite nennt ihre Anzahl, und der Server verschiebt sie innerhalb einer Minute, sobald das Laufwerk wieder da ist. Lässt sich eine nicht verschieben, bleibt sie liegen, und die Admin-Startseite sagt, warum. Der freie Speicherplatz, den du als Reserve eingestellt hast, gilt so lange für den Speicher des Servers: Wird er knapp, beginnen keine neuen Aufzeichnungen.
 
-Auch eine Begrüßung, die du am Telefon aufsprichst, während das Laufwerk mit den Begrüßungen fehlt, wartet so. Anrufer hören die Standardbegrüßung, bis das Laufwerk wieder da ist. Begrüßungen, Ansagen, Wartemusik und Chatdateien, die du in dieser Zeit hochlädst, lehnt NeoPBX mit dem Grund ab: Lade sie noch einmal hoch, sobald das Laufwerk wieder da ist. Die Admin-Startseite nennt den Ordner.
+Auch eine Begrüßung, die du am Telefon aufsprichst, während das Laufwerk mit den Begrüßungen fehlt, wartet so. Anrufer hören die Standardbegrüßung, bis das Laufwerk wieder da ist. Begrüßungen von Mailboxen und Menüs, Ansagen, Wartemusik und Chatdateien, die du in dieser Zeit hochlädst, lehnt NeoPBX mit dem Grund ab: Lade sie noch einmal hoch, sobald das Laufwerk wieder da ist. Die Admin-Startseite nennt den Ordner.
 
 ### Nach dem Update von einer früheren Version {#after-an-update-from-an-earlier-version}
 
