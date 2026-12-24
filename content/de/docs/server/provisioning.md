@@ -90,7 +90,7 @@ Wechselst du das Zertifikat, gibt NeoPBX den Telefonen zuerst die neue Zertifizi
 
 ## Telefone nachweisen lassen, wer sie sind {#let-phones-prove-who-they-are}
 
-Snom und Algo geben ihren Geräten ab Werk ein Zertifikat mit der MAC-Adresse mit. Ruft so ein Gerät seine Einstellungen über den eigenen HTTPS-Port der Telefone ab, prüft NeoPBX, ob das Zertifikat vom Hersteller stammt und dieses Gerät nennt. Ein Gerät mit einem falschen oder abgelaufenen Zertifikat bekommt keine Einstellungen. Hat sich ein Gerät einmal ausgewiesen, braucht es sein Zertifikat immer.
+Snom und Algo geben ihren Geräten ab Werk ein Zertifikat mit der MAC-Adresse mit. Ruft so ein Gerät seine Einstellungen über den eigenen HTTPS-Port der Telefone ab, prüft NeoPBX, ob das Zertifikat vom Hersteller stammt und dieses Gerät nennt. Ein Gerät mit einem falschen oder abgelaufenen Zertifikat bekommt keine Einstellungen. Hat sich ein Gerät einmal ausgewiesen, braucht es sein Zertifikat ab dann immer, bis du auf seiner Seite **Zertifikatspflicht zurücksetzen** wählst.
 
 | Hersteller | Was NeoPBX prüft | Ausgenommen |
 |---|---|---|

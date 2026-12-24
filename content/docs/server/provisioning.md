@@ -91,7 +91,7 @@ When you change the certificate, NeoPBX hands the phones the new authority first
 
 ## Let phones prove who they are
 
-Snom and Algo put a certificate with the device's MAC address into their devices at the factory. When such a device fetches its settings from the phones' own HTTPS port, NeoPBX checks that the certificate comes from the maker and names this device. A device with a wrong or expired certificate gets no settings. Once a device has proved itself, it always needs its certificate.
+Snom and Algo put a certificate with the device's MAC address into their devices at the factory. When such a device fetches its settings from the phones' own HTTPS port, NeoPBX checks that the certificate comes from the maker and names this device. A device with a wrong or expired certificate gets no settings. Once a device has proved itself, it needs its certificate from then on, until you choose **Reset certificate requirement** on its page.
 
 | Maker | What NeoPBX checks | Left out |
 |---|---|---|
