@@ -24,7 +24,7 @@ Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen**, *
 
 Ein Anbieter kann ein Gespräch verlieren, ohne es zu beenden, zum Beispiel wenn sein Server neu startet. Hört NeoPBX auf einer Leitung eine Minute lang nichts, fragt es die Gegenseite, ob das Gespräch noch da ist. Jede Antwort hält das Gespräch. Ein gehaltenes Gespräch, eine stummgeschaltete Person in einer Konferenz, ein Fax oder eine lange Stille enden deshalb nie dadurch. Ohne Antwort endet das Gespräch nach etwa zwei Minuten von selbst. Der Verlauf zeigt dann beim Trunk „die Gegenseite war weg“.
 
-Einen [Notruf](/docs/phone-system/emergency) oder einen möglichen Rückruf der Notrufzentrale beendet NeoPBX nie, weil die Leitung still ist. Leg selbst auf, wenn du sicher bist, dass die Leitung tot ist.
+Einen [Notruf](/docs/phone-system/emergency) beendet NeoPBX nie, weil die Leitung still ist, und einen möglichen Rückruf der Notrufzentrale auch nicht, solange der Server läuft. Leg selbst auf, wenn du sicher bist, dass die Leitung tot ist.
 
 ## Sehen, warum ein Anruf dorthin ging {#see-why-a-call-went-where-it-went}
 
