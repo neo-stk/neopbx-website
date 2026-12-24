@@ -20,6 +20,12 @@ Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kan
 
 Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen**, **Telefonie**, **Weitere Anrufeinstellungen** mit **Anrufe aufbewahren (Tage)**; 0 behält jeden Anruf. Weniger Tage löschen ältere Anrufe endgültig, deshalb fragt NeoPBX nach deinem Passwort. Ein API-Token kann die Tage nur erhöhen.
 
+## Wenn die Gegenseite weg ist {#when-the-other-side-is-gone}
+
+Ein Anbieter kann ein Gespräch verlieren, ohne es zu beenden, zum Beispiel wenn sein Server neu startet. Hört NeoPBX auf einer Leitung eine Minute lang nichts, fragt es die Gegenseite, ob das Gespräch noch da ist. Jede Antwort hält das Gespräch. Ein gehaltenes Gespräch, eine stummgeschaltete Person in einer Konferenz, ein Fax oder eine lange Stille enden deshalb nie dadurch. Ohne Antwort endet das Gespräch nach etwa zwei Minuten von selbst. Der Verlauf zeigt dann beim Trunk „die Gegenseite war weg“.
+
+Einen [Notruf](/docs/phone-system/emergency) oder einen möglichen Rückruf der Notrufzentrale beendet NeoPBX nie, weil die Leitung still ist. Leg selbst auf, wenn du sicher bist, dass die Leitung tot ist.
+
 ## Sehen, warum ein Anruf dorthin ging {#see-why-a-call-went-where-it-went}
 
 Öffne einen Anruf und wähle **Technische Details**. **Warum er dorthin ging** zeigt vom Beginn des Anrufs an, was NeoPBX entschieden hat: die passende Regel für eingehende oder ausgehende Anrufe, die Geschäftszeiten, wohin der Anruf ging, jeden versuchten Trunk und warum ein Trunk ihn nicht annahm. Auf der Kommandozeile zeigt es `neopbx calls trace` mit der ID des Anrufs.

@@ -21,6 +21,12 @@ Select **Export CSV** to save the filtered list. The export can contain up to 10
 
 Calls stay in the log for 365 days. To change that, open **Settings**, **Calling**, **More calling settings** and set **Keep calls for days**; 0 keeps every call. Fewer days delete older calls for good, so NeoPBX asks for your password. An API token can only raise them.
 
+## When the other side is gone
+
+A provider can lose a call without ending it, for example when its server restarts. When NeoPBX has heard nothing on a line for a minute, it asks the other side whether the call is still there. Any answer keeps the call, so a call on hold, a muted person in a conference, a fax or a long silence never ends because of this. Without an answer the call ends by itself after about two minutes. The timeline then shows "the other side was gone" at the trunk.
+
+NeoPBX never ends an [emergency call](/docs/phone-system/emergency) or a possible call back from the emergency service because the line is silent. Hang up yourself if you're sure the line is dead.
+
 ## See why a call went where it went
 
 Open a call and select **Technical details**. **Why it went there** lists what NeoPBX decided, from the start of the call: the inbound or outbound rule that matched, the office hours, where the call was sent, each trunk it tried and why a trunk didn't take it. On the command line, use `neopbx calls trace` with the call's ID.

@@ -1068,7 +1068,8 @@
 	"phone-system/call-log": [
 		"find-a-past-call",
 		"see-calls-in-progress",
-		"see-why-a-call-went-where-it-went"
+		"see-why-a-call-went-where-it-went",
+		"when-the-other-side-is-gone"
 	],
 	"phone-system/conference-rooms": [
 		"set-up-a-room",
@@ -1169,7 +1170,8 @@
 		"take-your-call-on-another-phone",
 		"add-someone-to-your-call",
 		"control-calls-on-the-live-board",
-		"settings-for-hold-and-transfers"
+		"settings-for-hold-and-transfers",
+		"what-an-outside-party-sees"
 	],
 	"phone-system/hot-desking": [
 		"share-a-phone",

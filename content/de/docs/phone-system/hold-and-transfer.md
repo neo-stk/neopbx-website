@@ -14,6 +14,10 @@ Beim direkten Weiterverbinden schickst du die andere Seite ohne Rückfrage an ei
 
 Halte das erste Gespräch und rufe den Empfänger an. Sobald er abhebt, verbinde mit Rückfrage weiter. Das Telefon verbindet die beiden anderen Personen, und du verlässt beide Gespräche. Verbindest du weiter, bevor der Empfänger abhebt, wird daraus ein direktes Weiterverbinden. Im Browser verwendest du die [Bedienelemente des Web-Telefons](/docs/web-caller/calls#transfer-a-call).
 
+## Was die Gegenseite außerhalb sieht {#what-an-outside-party-sees}
+
+Wer außerhalb telefoniert, sieht weiter die Rufnummer, mit der das Gespräch begonnen hat, auch nach dem Weiterverbinden. NeoPBX nennt dem Anbieter nie Namen oder interne Nummer der Person, die übernimmt. Über eine [Brücke](/docs/phone-system/bridges) zu einem anderen NeoPBX-Server zeigen die Telefone dort, wer das Gespräch jetzt führt, außer der Anrufer verbirgt seine Nummer.
+
 ## Jemanden zum Gespräch hinzufügen {#add-someone-to-your-call}
 
 In einem Gespräch können drei Personen miteinander sprechen. Willst du jemanden aus dem Team oder eine externe Nummer dazuholen, ohne vorher dort anzurufen, geht das unter **Supervisor**, **Live**: Öffne beim Gespräch **Mehr** und wähle **Person hinzufügen**. Ihr beide sprecht weiter, während das andere Telefon klingelt. Sobald dort jemand abnimmt, hören sich alle drei. Nimmt niemand ab, bleibt euer Gespräch, wie es war, und die Übersicht nennt den Grund.
