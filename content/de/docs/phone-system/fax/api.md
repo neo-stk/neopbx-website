@@ -51,6 +51,8 @@ Jedes Fax, gesendet oder empfangen, trägt dieselben Felder in der API, den Live
 | `failed` | Es endete ohne Fax; `error` sagt warum |
 | `cancelled` | Jemand hat es angehalten; `pages_done` ging vorher raus |
 
+Während eine Seite durchgeht, sagt `page_elapsed_ms`, wie lange sie beim Antworten schon läuft, `page_estimate_ms`, wie lange sie insgesamt braucht, und `left_ms`, wie lange ein gesendetes Fax noch etwa dauert. Das sind Schätzungen: Fertig ist eine Seite erst, wenn `pages_done` sie zählt. Jeder Wert ist 0, wenn er nicht bekannt ist.
+
 Ein Fax hat außerdem `pages`, `rate_bps`, `t38`, `ecm`, `attempts`, `max_attempts` und `detail` mit den eigenen Worten von Asterisk für den Support. Die Codes von `error` und was du bei jedem tun kannst, stehen unter [Probleme mit Faxen](/docs/phone-system/fax/problems). Ein empfangenes Fax erscheint erst ab seiner ersten Seite: Ein Anruf, der nur wie ein Fax klang, wird nie eins.
 
 ## Live-Ereignisse und Webhooks {#live-events-and-webhooks}

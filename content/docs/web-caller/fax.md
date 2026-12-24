@@ -42,7 +42,7 @@ You need an extension of your own to send. Without one you can still read your b
 
 ## Follow a fax
 
-A fax on its way says where it stands in the list and in the opened fax: "Waiting to be sent", "Dialling", "Connected", "Sending page 3 of 7, 14.4 kbit/s". If the line was busy or nobody answered, NeoPBX tries again by itself and says when: "Busy, trying again at 14:05 (2 of 3)".
+A fax on its way says where it stands in the list and in the opened fax: "Waiting to be sent", "Dialling", "Connected", "Sending page 3 of 7, about 2 minutes left". The bar under it moves while a page goes over. The opened fax ticks the pages that are over. A fax that is coming in shows each page once it has arrived; nobody knows how many follow, so it names no time. If the line was busy or nobody answered, NeoPBX tries again by itself and says when: "Busy, trying again at 14:05 (2 of 3)".
 
 ![A fax being sent, page by page](shot:docs-fax-progress)
 
@@ -79,7 +79,7 @@ The phone app has the same faxes under the **Voicemail** tab: switch between **V
 - **New fax** opens the sender. Add PDFs from **Files**, pictures from **Photos**, or **Scan** pages with the camera. On iPhone the system's document camera takes them. On Android the phone's camera app takes the photo; then drag the corners to the edges of the page and choose **Use page**. Scanned pages turn black and white.
 - The first scan on Android asks for the camera. If you refuse, the app says "The camera is off for NeoPBX" and offers **Open phone settings**, where you turn on Camera for NeoPBX.
 - An opened fax has **Answer by fax**, **Call** and **Share PDF**, which opens the phone's share sheet. Under the menu are **Download as PDF**, **Forward by mail…**, **Mark unread** and **Delete**. **Forward by mail…** follows your administrator's forwarding setting, as in the web caller.
-- A fax on its way shows its progress and **Stop fax**.
+- A fax on its way shows its page, about how long it still takes, and **Stop fax**. It stays in sight above the other pages of the app. In the desktop app a line under **Fax** and the tray menu show it too. On Android a notification shows it while you use another app; on iPhone you are notified when it ends.
 - The app notifies you when a fax arrives, and when a fax you sent went out or why it did not. In the phone app, **Settings**, **Notifications**, **Faxes** turns this off. In the desktop app it is **Settings**, **Fax**, **Notifications**.
 
 ![A received fax in the phone app](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-reader-3cc2699c.png "390x844")
