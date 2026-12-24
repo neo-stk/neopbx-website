@@ -24,7 +24,7 @@ neopbx fax printer-add --address <printer-address> --name Office
 neopbx fax printer-test 1
 ```
 
-The list is empty when the server's network carries no announcements of printers, for example in a data centre or when NeoPBX runs in Docker. Enter the address then. The server must be able to reach the printer: from a data centre that takes a VPN to your office. CUPS on the server itself works on port 631; NeoPBX takes no other port of the server.
+The list is empty when the server's network carries no announcements of printers, for example in a data centre or when NeoPBX runs in Docker. Enter the address then. The server must be able to reach the printer: from a data centre that takes a VPN to your office, or [a computer in the office that prints for it](/docs/phone-system/fax/print-through-a-computer). CUPS on the server itself works on port 631; NeoPBX takes no other port of the server.
 
 ## Choose the printer for a box
 

@@ -1150,6 +1150,12 @@
 		"what-gets-sent",
 		"settings"
 	],
+	"phone-system/fax/print-through-a-computer": [
+		"set-it-up",
+		"who-sees-the-faxes",
+		"when-the-computer-is-off",
+		"stop-printing-there"
+	],
 	"phone-system/fax/printing": [
 		"add-a-printer",
 		"choose-the-printer-for-a-box",
