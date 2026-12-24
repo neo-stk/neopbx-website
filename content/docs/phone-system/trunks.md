@@ -47,7 +47,9 @@ Check registration first if the trunk uses it. Then call one of your own numbers
 
 ## IPv4 or IPv6
 
-Lines reach their provider over IPv4. When **SIP and audio over IPv6** is on in the [network settings](/docs/server/asterisk#change-the-call-network), a line whose provider's hostname has only an IPv6 address uses IPv6 by itself. If the hostname has both, the line stays on IPv4, so turning on IPv6 for phones does not move a line that works.
+Lines reach their provider over IPv4. When **SIP and audio over IPv6** is on in the [network settings](/docs/server/asterisk#change-the-call-network), a line whose provider's hostname has only an IPv6 address uses IPv6 by itself. If the hostname has both, the line stays on IPv4, so turning on IPv6 for phones does not move a line that works. SRV records of the hostname count first, unless the line has a port.
+
+When your provider changes its DNS records, the line follows within about two minutes. Calls that are up go on where they are.
 
 If your provider serves your connection over IPv6 only, for example with DS-Lite, open the line and set **Internet protocol** to **IPv6**. The registration, the calls and their audio then use IPv6. The choice shows only while IPv6 is on.
 
