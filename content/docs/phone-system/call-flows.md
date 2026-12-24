@@ -14,7 +14,7 @@ The editor shows a flow as a map that reads from top to bottom. Each step says w
 
 ![The Fernhill IT order line on the map](shot:docs-flows)
 
-## Read a flow
+## Read a flow {alias=the-map}
 
 - A line says when it is taken: "Entry fits", "No key", "Presses 1", "Closed". Lines that lead to the same step join above it.
 - A way back to an earlier step ends in a mark that names it, such as "Back to: Ask for a key". Select the mark to go there.
@@ -96,7 +96,7 @@ With a published flow, **More** can show how many real calls of the last 7 or 30
 
 Open a voice menu under **Menus** and choose **Turn into a call flow**. NeoPBX makes a flow that does what the menu does, on a number of its own. The sheet lists first what the flow leaves out, such as an uploaded greeting or dialling an extension during the menu. You can move the numbers that send calls to the menu over to the flow.
 
-## Flow settings, secrets, import and export
+## Flow settings, secrets, import and export {alias=secrets-import-and-export}
 
 To set where a call goes when anything goes wrong, select **When someone calls**. The flow's variables, language, time zone and limits are under **More** → **Flow settings**.
 
