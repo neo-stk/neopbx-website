@@ -88,6 +88,24 @@ Das folgt den Handbüchern der Hersteller und ist noch nicht an echten Telefonen
 
 Wechselst du das Zertifikat, gibt NeoPBX den Telefonen zuerst die neue Zertifizierungsstelle und [wartet, bis sie sie haben](/docs/server/certificates#when-desk-phones-need-time-for-a-new-certificate).
 
+## Telefone nachweisen lassen, wer sie sind {#let-phones-prove-who-they-are}
+
+Snom und Algo geben ihren Geräten ab Werk ein Zertifikat mit der MAC-Adresse mit. Ruft so ein Gerät seine Einstellungen über den eigenen HTTPS-Port der Telefone ab, prüft NeoPBX, ob das Zertifikat vom Hersteller stammt und dieses Gerät nennt. Eine Anfrage mit dem Herstellerzertifikat eines anderen Geräts oder mit einem abgelaufenen bekommt keine Einstellungen. Hat sich ein Gerät einmal ausgewiesen, braucht es sein Zertifikat ab dann immer, bis du auf seiner Seite **Zertifikatspflicht zurücksetzen** wählst.
+
+| Hersteller | Was NeoPBX prüft | Ausgenommen |
+|---|---|---|
+| Snom | Das Zertifikat des Telefons von Snoms Zertifizierungsstelle | Alte Modelle ohne Zertifikat und Telefone, deren Zertifikat mit SHA-1 signiert ist |
+| Algo 8301, 8305 und 8373 | Das Zertifikat des Geräts von Algos Zertifizierungsstelle | Geräte, die vor 2019 gebaut wurden. Unter **System** → **About** zeigt das Gerät, ob es ein **Manufacturer Certificate** hat |
+| Yealink, Panasonic, Grandstream, Fanvil, Cisco ATA, Mitel, Alcatel-Lucent, AudioCodes, Auerswald, Mediatrix, Avaya | Nichts | Alle Modelle. Die Hersteller veröffentlichen nicht alles, was die Prüfung braucht |
+
+Für ein ausgenommenes Gerät gelten die übrigen Regeln: seine eigene URL, das Zeitfenster nach dem Anlegen und die Adressen, von denen es bekannt ist. Steht **Gerätezertifikate** in den Provisionierungseinstellungen auf **Verlangen**, bekommt ein Gerät von Snom oder Algo ohne Zertifikat des Herstellers keine Einstellungen. Für Telefone der anderen Hersteller ändert sich nichts.
+
+Ein eigenes Zertifikat auf einem Gerät zählt wie kein Zertifikat. Das Gerät bekommt seine Einstellungen nach denselben Regeln wie ein ausgenommenes. Hat es sich schon einmal ausgewiesen, bekommt es keine, bis es wieder das Zertifikat des Herstellers schickt oder du die Pflicht zurücksetzt. Soll sich ein Algo-Gerät wieder ausweisen, lösche `sipclient.pem` in seinem Ordner `certs`, dann nimmt es das Zertifikat von Algo. Das Abrufprotokoll zeigt, was jedes Zertifikat war.
+
+Die Zertifizierungsstelle eines Herstellers läuft irgendwann ab, die von Algo am 14. Dezember 2028 und die von Snom am 31. Dezember 2037. Die **Startseite** der Verwaltung erinnert dich ab einem Jahr vorher. Kennt dein NeoPBX bis dahin die nächste Zertifizierungsstelle des Herstellers nicht, zählen die Zertifikate wie keine. Ein Gerät, das sich schon ausgewiesen hat, bekommt seine Einstellungen dann nach den übrigen Regeln, solange es sein Zertifikat mitschickt. Bei **Verlangen** bekommen diese Geräte keine Einstellungen, bis du auf ein NeoPBX mit der nächsten Zertifizierungsstelle aktualisierst.
+
+Die Prüfung der Algo-Geräte folgt Algos Handbuch und ist noch nicht an einem echten Gerät bestätigt.
+
 ## Wenn eine DECT-Basis ihre Einstellungen nicht abgerufen hat {#when-a-dect-base-has-not-fetched-its-settings}
 
 Ändert sich ein Mobilteil, braucht die ganze Basis eine neue Datei. Die Seite der Basis zeigt, wenn sich ihre Einstellungen geändert haben und sie sie noch nicht abgerufen hat, und seit wann. Bis dahin arbeiten die Mobilteile mit den alten Einstellungen. **Basis jetzt zum Abrufen auffordern** sagt es ihr noch einmal. Der Hinweis verschwindet, sobald die Basis alles abgerufen hat.
@@ -96,7 +114,7 @@ Wechselst du das Zertifikat, gibt NeoPBX den Telefonen zuerst die neue Zertifizi
 
 | Anbieter | Was du am Telefon prüfen solltest |
 |---|---|
-| Yealink | Prüfe, wie das Gerät die MAC-Adresse sendet und ob es die neue URL nach dem ersten Neustart abruft. Die RPS-Signatur wurde gegen die Beispiele des Anbieters geprüft. Antworten eines echten RPS-Kontos sind noch offen. NeoPBX hat kein Yealink-CA-Zertifikat zur Prüfung der Gerätezertifikate. |
+| Yealink | Prüfe, wie das Gerät die MAC-Adresse sendet und ob es die neue URL nach dem ersten Neustart abruft. Die RPS-Signatur wurde gegen die Beispiele des Anbieters geprüft. Antworten eines echten RPS-Kontos sind noch offen. Die Gerätezertifikate von Yealink kann NeoPBX noch nicht prüfen. |
 | Snom | Prüfe User-Agent, MAC-Ersetzung, optionales SRTP und die verwendeten Tastentypen. Der Treiber lässt die Einstellungen für entferntes Telefonbuch und Multicast-Durchsagen aus. NeoPBX prüft unterstützte Snom-Gerätezertifikate. Ältere SHA-1-Ketten bestehen die Prüfung nicht. |
 | Fanvil | Die Kontodatei pro MAC-Adresse ist umgesetzt. Prüfe den genauen User-Agent und die Dateiabrufe für die Hardware-Revision. Die Zuordnung der XML-Felder, der automatische Wechsel auf die Geräte-URL sowie Signale für Abruf und Neustart brauchen noch Bestätigung. |
 | Grandstream | Prüfe User-Agent, Wechsel auf die Geräte-URL beim ersten Kontakt, Codec-Einstellungen, NOTIFY-Authentifizierung, Durchsagen und Erweiterungstasten mit der vorgesehenen Firmware. Die Dateiabrufe hängen von der Firmware ab. Der Katalog umfasst nur die aufgeführten Modelle und Revisionen. |
