@@ -40,7 +40,7 @@ Zum Senden brauchst du eine eigene Nebenstelle. Ohne kannst du dein Faxpostfach 
 
 ## Ein Fax verfolgen {#follow-a-fax}
 
-Ein Fax unterwegs sagt in der Liste und im geöffneten Fax, wo es steht: „Wartet auf das Senden“, „Wählt“, „Verbunden“, „Sendet Seite 3 von 7, 14,4 kbit/s“. War besetzt oder hat niemand abgenommen, versucht NeoPBX es von selbst noch einmal und sagt, wann: „Besetzt, neuer Versuch um 14:05 (2 von 3)“.
+Ein Fax unterwegs sagt in der Liste und im geöffneten Fax, wo es steht: „Wartet auf das Senden“, „Wählt“, „Verbunden“, „Sendet Seite 3 von 7, noch etwa 2 Minuten“. Der Balken darunter bewegt sich, während eine Seite durchgeht. Das geöffnete Fax hakt die fertigen Seiten ab. Ein ankommendes Fax zeigt jede Seite, sobald sie da ist; wie viele noch folgen, weiß niemand, deshalb nennt es keine Zeit. War besetzt oder hat niemand abgenommen, versucht NeoPBX es von selbst noch einmal und sagt, wann: „Besetzt, neuer Versuch um 14:05 (2 von 3)“.
 
 ![Ein Fax wird Seite für Seite gesendet](shot:docs-fax-progress-de)
 
@@ -75,7 +75,7 @@ Die Telefon-App hat dieselben Faxe im Reiter **Mailbox**: Oben schaltest du zwis
 - **Neues Fax** öffnet das Sendeformular. Füg PDFs aus **Dateien** oder Bilder aus **Fotos** hinzu oder scanne Seiten mit **Scannen**. Auf dem iPhone nimmt die Dokumentkamera des Systems sie auf. Unter Android macht die Kamera-App des Telefons das Foto; danach ziehst du die Ecken an die Kanten der Seite und wählst **Seite übernehmen**. Gescannte Seiten werden schwarz-weiß.
 - Beim ersten Scan unter Android fragt die App nach der Kamera. Lehnst du ab, sagt sie, dass die Kamera für NeoPBX ausgeschaltet ist, und bietet **Telefoneinstellungen öffnen** an, wo du die Kamera für NeoPBX einschaltest.
 - Ein geöffnetes Fax hat **Per Fax antworten**, **Anrufen** und **PDF teilen**, das die Teilen-Funktion des Telefons öffnet. Im Menü stehen **Als PDF herunterladen**, **Per Mail weiterleiten…**, **Als ungelesen markieren** und **Löschen**. **Per Mail weiterleiten…** folgt der Einstellung deiner Administration, wie im Web-Telefon.
-- Ein Fax unterwegs zeigt seinen Fortschritt und **Fax stoppen**.
+- Ein Fax unterwegs zeigt seine Seite, wie lange es noch etwa dauert, und **Fax stoppen**. Es bleibt über den anderen Seiten der App im Blick. In der Desktop-App zeigen es auch eine Linie unter **Fax** und das Menü im Infobereich. Auf Android zeigt es eine Benachrichtigung, während du eine andere App benutzt; auf dem iPhone wirst du am Ende benachrichtigt.
 - Die App meldet, wenn ein Fax ankommt und wenn ein Fax, das du gesendet hast, raus ist oder warum nicht. In der Telefon-App schaltest du das unter **Einstellungen**, **Benachrichtigungen**, **Faxe** ab, in der Desktop-App unter **Einstellungen**, **Fax**, **Benachrichtigungen**.
 
 Mit der Desktop-App kannst du auch aus jedem Programm als Fax drucken; siehe [Als Fax drucken](/docs/web-caller/desktop-app#print-to-fax).

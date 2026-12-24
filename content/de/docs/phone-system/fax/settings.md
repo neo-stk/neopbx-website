@@ -21,7 +21,7 @@ Oben steht, was Admins ändern: **Neue Nummern nehmen Faxe an**, **Weiterleiten 
 | Fehlerkorrektur | `ecm` | an | Fehlerkorrektur. |
 | T.38 nutzen, wo der Trunk es anbietet | `t38` | an | Aus sendet jedes Fax als Audio. |
 | T.38 für Faxgeräte an Analogadaptern | `adapter_t38` | an | Faxgeräte hinter Analogadaptern nutzen T.38. |
-| Niedrigste Geschwindigkeit, Höchste Geschwindigkeit | `min_rate_bps`, `max_rate_bps` | 2400, 14400 | Die Geschwindigkeiten, auf die sich die Faxgeräte einigen dürfen. |
+| Niedrigste Geschwindigkeit, Höchste Geschwindigkeit | `min_rate_bps`, `max_rate_bps` | 2400, 14400 | Die höchste Geschwindigkeit gilt bei 4800, 9600 oder 14400 bit/s; 7200 lässt 9600 zu und 12000 lässt 14400 zu. Eine niedrigere hilft auf Leitungen, auf denen Faxe abbrechen. |
 | Auflösung | `resolution` | Fein | Fein (204 mal 196 Punkte pro Zoll) oder Normal (204 mal 98) für gesendete Faxe. |
 | Versuche pro Fax, Minuten zwischen den Versuchen | `attempts`, `retry_minutes` | 3, 5 | Versuche eines Faxes, dessen Grund vorübergehen kann, und die Minuten dazwischen. |
 | Größte Datei in MB, Höchstens Seiten einer Datei | `max_upload_bytes`, `max_pages` | 20 MB, 50 | Die größte Datei und die meisten Seiten eines Faxes zum Senden, 1 bis 50 MB und 1 bis 200 Seiten. |
