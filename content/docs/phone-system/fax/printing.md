@@ -24,7 +24,7 @@ neopbx fax printer-add --address <printer-address> --name Office
 neopbx fax printer-test 1
 ```
 
-The list is empty when the server's network carries no announcements of printers, for example in a data centre or when NeoPBX runs in Docker. Enter the address then. The server must be able to reach the printer: from a data centre that takes a VPN to your office.
+The list is empty when the server's network carries no announcements of printers, for example in a data centre or when NeoPBX runs in Docker. Enter the address then. The server must be able to reach the printer: from a data centre that takes a VPN to your office. CUPS on the server itself works on port 631; NeoPBX takes no other port of the server.
 
 ## Choose the printer for a box
 
@@ -44,7 +44,10 @@ The fax waits and prints by itself once the printer is ready again, for up to tw
 | The printer is out of paper. Paper is stuck in the printer. A cover of the printer is open. The printer is out of toner or ink. | Take care of it at the printer. The fax follows by itself. |
 | The printer shows a new certificate. | If you changed or reset the printer, select **Trust new certificate**. Otherwise find out what answers at its address first. |
 | The printer refuses the login. | Enter the user name and password again. |
+| The printer takes the password only without encryption. | Turn on IPPS or HTTPS at the printer. If it has neither and you trust the network, put `ipp://` in front of its address and enter the password again. |
 | Somebody cancelled it at the printer. | Select **Print again** if you need it. |
 | May have been printed. Look there before you print it again. | The printer was switched off in the middle, so nobody knows whether the fax came out. Look at the printer, then select **Print again** if it is missing. |
+
+A fax page much longer than the paper comes out on several sheets.
 
 Every fax comes out once, also when the server restarts in the middle. Deleting a fax also stops its print.

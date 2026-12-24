@@ -23,7 +23,7 @@ neopbx fax printer-add --address <printer-address> --name Office
 neopbx fax printer-test 1
 ```
 
-Die Liste ist leer, wenn sich im Netzwerk des Servers keine Drucker melden können, zum Beispiel im Rechenzentrum oder wenn NeoPBX in Docker läuft. Gib dann die Adresse ein. Der Server muss den Drucker erreichen: Aus einem Rechenzentrum braucht es dafür ein VPN in dein Büro.
+Die Liste ist leer, wenn sich im Netzwerk des Servers keine Drucker melden können, zum Beispiel im Rechenzentrum oder wenn NeoPBX in Docker läuft. Gib dann die Adresse ein. Der Server muss den Drucker erreichen: Aus einem Rechenzentrum braucht es dafür ein VPN in dein Büro. Läuft CUPS auf dem Server selbst, geht es auf Port 631; andere Ports des Servers nimmt NeoPBX nicht an.
 
 ## Den Drucker eines Postfachs wählen {#choose-the-printer-for-a-box}
 
@@ -43,7 +43,10 @@ Das Fax wartet und wird bis zu zwei Wochen lang von selbst gedruckt, sobald der 
 | Der Drucker hat kein Papier mehr. Im Drucker steckt Papier fest. Eine Klappe des Druckers ist offen. Der Drucker hat keinen Toner oder keine Tinte mehr. | Behebe es am Drucker. Das Fax kommt danach von selbst. |
 | Der Drucker zeigt ein neues Zertifikat. | Hast du den Drucker getauscht oder zurückgesetzt, wähle **Neuem Zertifikat vertrauen**. Sonst finde zuerst heraus, was unter seiner Adresse antwortet. |
 | Der Drucker lehnt die Anmeldung ab. | Gib Benutzername und Passwort noch einmal ein. |
+| Der Drucker nimmt das Passwort nur unverschlüsselt. | Schalte am Drucker IPPS oder HTTPS ein. Geht das nicht und ist dir das Netzwerk sicher genug, schreib `ipp://` vor seine Adresse und gib das Passwort noch einmal ein. |
 | Jemand hat es am Drucker abgebrochen. | Wähle **Noch einmal drucken**, wenn du es brauchst. |
 | Vielleicht schon gedruckt. Sieh dort nach, bevor du es noch einmal druckst. | Der Drucker ging mittendrin aus, also weiß niemand, ob das Fax herauskam. Sieh am Drucker nach und wähle **Noch einmal drucken**, wenn es fehlt. |
+
+Eine Faxseite, die viel länger als das Papier ist, kommt auf mehreren Blättern heraus.
 
 Jedes Fax kommt einmal heraus, auch wenn der Server mittendrin neu startet. Wer ein Fax löscht, hält auch seinen Druck an.
