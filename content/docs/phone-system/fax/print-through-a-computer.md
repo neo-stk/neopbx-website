@@ -11,7 +11,7 @@ A server in a data centre does not reach the printer in your office. A computer 
 
 You need an account that may edit fax boxes or change the server's settings.
 
-1. On the computer, open **Settings** in the app, then **Fax**, and turn on **Print received faxes on this computer's printers**.
+1. On the computer, open **Settings** in the app, then **Fax**, and turn on **Print received faxes on this computer's printers**. The switch is for the phone system and the account you are signed in with.
 2. In the console, open the box under **Supervisor**, **Calls**, **Fax boxes** and choose one of the printers under **Print received faxes**. They carry the computer's name.
 
 Leave the app running, in the tray is enough. Under **Settings**, **Mail and fax**, **Printers** you can rename each printer and set both sides and copies. There is no test page for these printers: send a fax to the box to try it.
@@ -41,4 +41,4 @@ After a day, **Admin home** says so. If you may edit the box, open the fax and c
 
 Turn the switch in the app off. The printers leave the list, their boxes print no more, and what still waits on the computer is not printed.
 
-If the account that is signed in on the computer is deleted, its printers stay with their boxes, and **Admin home** says that they print no more faxes. Choose another printer for the boxes, or sign in on that computer with another account and turn the switch on.
+If the account that is signed in on the computer is deleted, its printers stay with their boxes, and **Admin home** says that they print no more faxes. Its notice opens the box: choose another printer there. If somebody else signs in on that computer and turns the switch on, their printers appear as new ones, and they get a fax only after one of them was chosen for a box.

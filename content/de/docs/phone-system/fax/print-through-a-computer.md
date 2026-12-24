@@ -10,7 +10,7 @@ Ein Server im Rechenzentrum erreicht den Drucker in deinem Büro nicht. Ein Comp
 
 Du brauchst ein Konto, das Faxpostfächer bearbeiten oder die Einstellungen des Servers ändern darf.
 
-1. Öffne am Computer in der App **Einstellungen**, dann **Fax**, und schalte **Empfangene Faxe auf den Druckern dieses Computers drucken** ein.
+1. Öffne am Computer in der App **Einstellungen**, dann **Fax**, und schalte **Empfangene Faxe auf den Druckern dieses Computers drucken** ein. Der Schalter gilt für die Telefonanlage und das Konto, mit denen du angemeldet bist.
 2. Öffne in der Konsole das Postfach unter **Supervisor**, **Anrufe**, **Faxpostfächer** und wähle unter **Empfangene Faxe drucken** einen der Drucker. Bei ihnen steht der Name des Computers.
 
 Lass die App laufen, im Infobereich genügt. Unter **Einstellungen**, **Mail und Fax**, **Drucker** kannst du jeden Drucker umbenennen und beidseitigen Druck und Kopien einstellen. Eine Testseite gibt es für diese Drucker nicht: Schick zum Ausprobieren ein Fax an das Postfach.
@@ -40,4 +40,4 @@ Nach einem Tag sagt es die **Startseite** der Verwaltung. Darfst du das Postfach
 
 Schalte den Schalter in der App aus. Die Drucker verschwinden aus der Liste, ihre Postfächer drucken nicht mehr, und was auf dem Computer noch wartet, wird nicht gedruckt.
 
-Wird das Konto gelöscht, das am Computer angemeldet ist, bleiben seine Drucker bei ihren Postfächern, und die **Startseite** der Verwaltung sagt, dass sie keine Faxe mehr drucken. Wähle für die Postfächer einen anderen Drucker, oder melde dich an diesem Computer mit einem anderen Konto an und schalte den Schalter ein.
+Wird das Konto gelöscht, das am Computer angemeldet ist, bleiben seine Drucker bei ihren Postfächern, und die **Startseite** der Verwaltung sagt, dass sie keine Faxe mehr drucken. Der Hinweis öffnet das Postfach: Wähle dort einen anderen Drucker. Meldet sich jemand anderes an diesem Computer an und schaltet den Schalter ein, erscheinen die Drucker als neue, und die Person bekommt ein Fax erst, wenn einer davon für ein Postfach gewählt wurde.
