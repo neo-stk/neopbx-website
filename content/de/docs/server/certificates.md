@@ -33,6 +33,10 @@ Ein Zertifikat, das bald abläuft, steht unter **Admin** → **Start**. Inhaber 
 
 Das eigene Zertifikat des Servers signiert eine Zertifizierungsstelle, die der Server in seinem Datenordner aufbewahrt. Telefone, die sie haben, vertrauen dem Server auch nach einer Erneuerung des Zertifikats. Ein verschlüsseltes Backup enthält sie. Nach einer Wiederherstellung ohne sie oder einem Umzug ohne Backup hat der Server eine neue, und **Admin** → **Start** zählt die Telefone, die du noch einmal einrichten musst.
 
+Hat dein Server schon vor dieser Version sein eigenes Zertifikat benutzt, behält er es nach dem Update noch mindestens 30 Tage und fordert die Telefone in dieser Zeit auf, die Zertifizierungsstelle abzurufen. Lass sie eingeschaltet. Grandstream GRP2610 bis GRP2670, GXV33xx und GAC2570 haben nur Platz für eine Zertifizierungsstelle und brauchen die neue danach von Hand.
+
+Lies vor dem Wechsel zu einer anderen Quelle, [was deine Telefone vorher brauchen](/docs/server/provisioning#let-phones-check-the-servers-certificate). Manche lehnen den Server nach dem Wechsel ab.
+
 ## Reverse Proxy oder SIP über TLS verwenden {#use-a-reverse-proxy-or-sip-over-tls}
 
 Wenn ein Proxy HTTPS beendet, setze `NEOPBX_HTTPS=off` und leite den Proxy an den HTTP-Listener weiter. Reiche WebSocket-Upgrades für das Web-Telefon durch. Hinterlege die vertrauenswürdigen Proxy-Adressen und trage als öffentliche Konsolenadresse die HTTPS-Adresse ein, die andere verwenden.

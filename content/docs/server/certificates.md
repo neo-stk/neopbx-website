@@ -34,6 +34,10 @@ A certificate that ends soon shows on **Admin** → **Home**. Owners and system 
 
 The server's own certificate is signed by an authority the server keeps in its data folder. Phones that have this authority go on trusting the server when the certificate is renewed. An encrypted backup holds it. After a restore without it, or a move to a new server without a backup, the server has a new authority, and **Admin** → **Home** counts the phones that need to be set up once more.
 
+If your server already used its own certificate before this version, it keeps that certificate for at least 30 days after the update and asks the phones to fetch the authority in that time. Leave them switched on. Grandstream GRP2610 to GRP2670, GXV33xx and GAC2570 phones hold one authority at a time and need the new one by hand after that.
+
+Before you change to another source, read [what your phones need first](/docs/server/provisioning#let-phones-check-the-servers-certificate). Some refuse the server after the change.
+
 ## Use a reverse proxy or SIP over TLS
 
 If a proxy terminates HTTPS, set `NEOPBX_HTTPS=off`, point the proxy at the plain HTTP listener, and pass WebSocket upgrades for the web caller. Configure trusted proxy addresses and set the public console address to the HTTPS address people use.
