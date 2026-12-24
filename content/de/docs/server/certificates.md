@@ -12,7 +12,7 @@ NeoPBX verwendet sein Zertifikat für den eingebauten HTTPS-Listener und für SI
 
 | Quelle | Wann du sie verwendest |
 |---|---|
-| Selbst signiert | Der Server erstellt dieses Zertifikat beim ersten Start oder zum Testen. Browser und Telefone müssen ihm eigens vertrauen. |
+| Selbst signiert | Der Server signiert dieses Zertifikat selbst, für den ersten Start oder zum Testen. Browser warnen davor. Tischtelefone können [die Zertifizierungsstelle des Servers](/docs/server/provisioning#let-phones-check-the-servers-certificate) mit ihren Einstellungen bekommen. |
 | ACME | NeoPBX besorgt und erneuert ein Zertifikat bei Let's Encrypt oder einem anderen ACME-Verzeichnis. |
 | Hochladen | Lade eine passende Zertifikatskette und den privaten Schlüssel hoch. Lade vor Ablauf die neuen Dateien hoch. |
 | Dateien auf dem Server | Gib die Pfade zu Zertifikat und Schlüssel an, die ein anderes Programm pflegt. NeoPBX liest geänderte Dateien neu ein. |
@@ -30,6 +30,8 @@ Wähle für ACME HTTP-01 oder TLS-ALPN-01 und mach den passenden Port für die Z
 NeoPBX erneuert ein ACME-Zertifikat selbst. Sagt das Verzeichnis, wann erneuert werden soll, wie bei Let's Encrypt, richtet sich NeoPBX danach, auch wenn Zertifikate vorzeitig ersetzt werden müssen. Sonst erneuert es, wenn noch ein Drittel der Laufzeit übrig ist.
 
 Ein Zertifikat, das bald abläuft, steht unter **Admin** → **Start**. Inhaber und Systemadministratoren bekommen außerdem 21 Tage, 7 Tage und 1 Tag vor dem Ende eine Mail und noch eine, wenn es abgelaufen ist. Die erste Warnung stellst du in den Zertifikatseinstellungen ein. Die Zertifizierungsstelle deiner Verzeichnisverbindung überwacht NeoPBX genauso.
+
+Das eigene Zertifikat des Servers signiert eine Zertifizierungsstelle, die der Server in seinem Datenordner aufbewahrt. Telefone, die sie haben, vertrauen dem Server auch nach einer Erneuerung des Zertifikats. Ein verschlüsseltes Backup enthält sie. Nach einer Wiederherstellung ohne sie oder einem Umzug ohne Backup hat der Server eine neue, und **Admin** → **Start** zählt die Telefone, die du noch einmal einrichten musst.
 
 ## Reverse Proxy oder SIP über TLS verwenden {#use-a-reverse-proxy-or-sip-over-tls}
 
