@@ -1197,7 +1197,8 @@
 	],
 	"phone-system/paging": [
 		"set-up-a-paging-group",
-		"use-intercom"
+		"use-intercom",
+		"which-phones-answer-by-themselves"
 	],
 	"phone-system/parking": [
 		"add-a-slot",
@@ -1352,7 +1353,9 @@
 		"add-a-phone-found-on-the-network",
 		"set-firmware-phone-book-and-log-server",
 		"set-up-a-dect-system-with-several-bases",
-		"phonebook-on-the-phones"
+		"phonebook-on-the-phones",
+		"let-phones-check-the-servers-certificate",
+		"when-a-dect-base-has-not-fetched-its-settings"
 	],
 	"server/real-network-test": [
 		"configure-a-test-trunk",

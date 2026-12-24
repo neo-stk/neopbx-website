@@ -13,7 +13,7 @@ NeoPBX uses its certificate for the built-in HTTPS listener and for SIP over TLS
 
 | Source | When to use it |
 |---|---|
-| Self-signed | The server creates this certificate for a first start or a test. Browsers and phones need to trust it separately. |
+| Self-signed | The server signs this certificate itself, for a first start or a test. Browsers warn about it. Desk phones can get [the server's authority](/docs/server/provisioning#let-phones-check-the-servers-certificate) with their settings. |
 | ACME | NeoPBX gets and renews a certificate from Let's Encrypt or another ACME directory. |
 | Upload | Upload a matching certificate chain and private key. Upload their replacements before expiry. |
 | Files on the server | Point NeoPBX to the certificate and key files another tool maintains. NeoPBX rereads changed files. |
@@ -31,6 +31,12 @@ For ACME, choose HTTP-01 or TLS-ALPN-01 and make the corresponding port reachabl
 NeoPBX renews an ACME certificate by itself. If the directory says when to renew, as Let's Encrypt does, NeoPBX follows it, also when certificates must be replaced early. Otherwise it renews with a third of the time left.
 
 A certificate that ends soon shows on **Admin** → **Home**. Owners and system admins also get a mail 21 days, 7 days and 1 day before the end, and once it has ended. Set the first warning in the certificate settings. NeoPBX watches the certificate authority of your directory connection the same way.
+
+The server's own certificate is signed by an authority the server keeps in its data folder. Phones that have this authority go on trusting the server when the certificate is renewed. An encrypted backup holds it. After a restore without it, or a move to a new server without a backup, the server has a new authority, and **Admin** → **Home** counts the phones that need to be set up once more.
+
+If your server already used its own certificate before this version, it keeps that certificate for at least 30 days after the update and asks the phones to fetch the authority in that time. Leave them switched on. Grandstream GRP2610 to GRP2670, GXV33xx and GAC2570 phones hold one authority at a time and need the new one by hand after that.
+
+Before you change to another source, read [what your phones need first](/docs/server/provisioning#let-phones-check-the-servers-certificate). Some refuse the server after the change.
 
 ## Use a reverse proxy or SIP over TLS
 

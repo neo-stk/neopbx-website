@@ -67,6 +67,26 @@ Der Manager nimmt dann genau diese Mobilteile an. Jedes klingelt für seine Nebe
 
 ![Ein Mobilteil eines DECT-Managers mit Nebenstelle und IPUI](shot:dect-handset)
 
+## Telefone das Zertifikat des Servers prüfen lassen {#let-phones-check-the-servers-certificate}
+
+Ein Telefon prüft das Zertifikat des Servers, wenn es seine Einstellungen abruft und wenn es sich über TLS anmeldet. Bei einem Zertifikat einer öffentlichen Stelle wie Let's Encrypt musst du nichts tun. Beim eigenen Zertifikat des Servers oder einem deiner Firma gibt NeoPBX den Telefonen die Zertifizierungsstelle mit ihren Einstellungen, damit die Prüfung eingeschaltet bleibt.
+
+| Telefone | Was passiert |
+|---|---|
+| Yealink, Snom-Tischtelefone, Mitel, AudioCodes, Cisco ATA | Sie bekommen die Zertifizierungsstelle mit den Einstellungen, lehnen den Server aber beim allerersten Abruf ab. Lade sie einmal von Hand ins Telefon: Kopiere `neopbx-ca.pem` aus der Vorschau der Dateien des Telefons. |
+| Grandstream (außer den Modellen unten), Panasonic, Snom C520 und C620 | Sie übernehmen die Zertifizierungsstelle beim ersten Abruf und prüfen den Server dieses eine Mal nicht. Richte sie in einem Netz ein, dem du vertraust. |
+| Avaya, Auerswald | Sie bekommen die Zertifizierungsstelle mit den Einstellungen. Die Handbücher sagen nicht, wie sich der erste Abruf verhält. |
+| Grandstream GXP21xx, GXP17xx, GHP63x, WP810, WP822, WP825 und WP856 | Ihnen lässt sich keine Zertifizierungsstelle mitgeben. NeoPBX schaltet ihre Prüfung aus, solange das Zertifikat von keiner öffentlichen Stelle kommt. |
+| Fanvil, Snom-DECT-Basen, Alcatel-Lucent, Mediatrix, Algo | Lade die Zertifizierungsstelle von Hand ins Telefon. |
+
+Das folgt den Handbüchern der Hersteller und ist noch nicht an echten Telefonen bestätigt. Auf der Seite des Telefons steht, wenn es den Server nicht prüfen kann, und **Admin** → **Start** zählt diese Telefone. Lade bei einem Firmenzertifikat die ganze Kette hoch, auch das Zertifikat der Zertifizierungsstelle selbst, sonst kann NeoPBX nichts weitergeben.
+
+Bevor du vom eigenen Zertifikat des Servers auf ein anderes wechselst: Telefone lehnen einen Server ab, dessen Zertifizierungsstelle sie nicht haben. Lade die neue bei Telefonen von Panasonic, Mitel, Cisco und bei Snom C520 und C620 vorher von Hand.
+
+## Wenn eine DECT-Basis ihre Einstellungen nicht abgerufen hat {#when-a-dect-base-has-not-fetched-its-settings}
+
+Ändert sich ein Mobilteil, braucht die ganze Basis eine neue Datei. Die Seite der Basis zeigt, wenn sich ihre Einstellungen geändert haben und sie sie noch nicht abgerufen hat, und seit wann. Bis dahin arbeiten die Mobilteile mit den alten Einstellungen. **Basis jetzt zum Abrufen auffordern** sagt es ihr noch einmal. Der Hinweis verschwindet, sobald die Basis alles abgerufen hat.
+
 ## Anbieter und Firmware prüfen {#check-the-vendor-and-firmware}
 
 | Anbieter | Was du am Telefon prüfen solltest |
