@@ -89,6 +89,22 @@ This follows the makers' manuals and has not been confirmed on real phones yet. 
 
 When you change the certificate, NeoPBX hands the phones the new authority first and [waits until they have it](/docs/server/certificates#when-desk-phones-need-time-for-a-new-certificate).
 
+## Let phones prove who they are
+
+Snom and Algo put a certificate with the device's MAC address into their devices at the factory. When such a device fetches its settings from the phones' own HTTPS port, NeoPBX checks that the certificate comes from the maker and names this device. A device with a wrong or expired certificate gets no settings. Once a device has proved itself, it always needs its certificate.
+
+| Maker | What NeoPBX checks | Left out |
+|---|---|---|
+| Snom | The phone's certificate from Snom's authority | Old models without a certificate, and phones whose certificate is signed with SHA-1 |
+| Algo 8301, 8305 and 8373 | The device's certificate from Algo's authority | Devices made before 2019. **System** → **About** on the device shows whether it has a **Manufacturer Certificate** |
+| Yealink, Panasonic, Grandstream, Fanvil, Cisco ATA, Mitel, Alcatel-Lucent, AudioCodes, Auerswald, Mediatrix, Avaya | Nothing | All models. The makers do not publish everything the check needs |
+
+A device that is left out gets its settings by the other rules: its own URL, the time window after you add it, and the addresses it is known from. With **Device certificates** set to **Require** in the provisioning settings, a Snom or Algo device without a certificate gets no settings. The other makers' phones are not affected.
+
+If you loaded a certificate of your own onto an Algo device, NeoPBX refuses it. Delete `sipclient.pem` in the device's `certs` folder, and it uses Algo's again.
+
+The check of Algo devices follows Algo's manual and has not been confirmed on a real device yet.
+
 ## When a DECT base has not fetched its settings
 
 A change of one handset needs a new file for the whole base. The base's page says when its settings changed and the base has not fetched them yet, and since when. Until it does, its handsets work with the old settings. **Ask the base to fetch now** tells it again. The note goes away once the base has fetched everything.
@@ -97,7 +113,7 @@ A change of one handset needs a new file for the whole base. The base's page say
 
 | Vendor | What to check on your phone |
 |---|---|
-| Yealink | Confirm how the phone sends its MAC address and whether it fetches the new URL after the bootstrap reboot. Signing for RPS was checked against the vendor examples. Responses from a real RPS account still need confirmation. NeoPBX has no Yealink factory CA to verify device certificates. |
+| Yealink | Confirm how the phone sends its MAC address and whether it fetches the new URL after the bootstrap reboot. Signing for RPS was checked against the vendor examples. Responses from a real RPS account still need confirmation. NeoPBX cannot check Yealink's device certificates yet. |
 | Snom | Confirm the User-Agent, MAC substitution, optional SRTP and the programmable key types you use. The driver omits remote phonebook and multicast paging settings. NeoPBX checks supported Snom device certificates, but older SHA-1 chains fail validation. |
 | Fanvil | The per-MAC account file is implemented. Confirm exact User-Agent and file requests for the hardware revision. Parameter mappings for XML, automatic relocation and resync or reboot events still need confirmation. |
 | Grandstream | Confirm User-Agent, first-contact switching, codec settings, NOTIFY authentication, paging and expansion keys on the intended firmware. File probes vary by firmware and the catalog covers only listed models and revisions. |
