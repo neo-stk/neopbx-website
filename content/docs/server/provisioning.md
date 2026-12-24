@@ -70,7 +70,7 @@ The manager then accepts exactly these handsets, and each one rings for its exte
 
 ## Let phones check the server's certificate
 
-A phone checks the server's certificate when it fetches its settings and when it registers over TLS. With a certificate from a public authority, such as Let's Encrypt, there is nothing to do. With the server's own certificate or one from your company's authority, NeoPBX hands the authority to the phones with their settings, so the check stays on.
+A phone checks the server's certificate when it fetches its settings and when it registers over TLS. With a certificate from a public authority, such as Let's Encrypt, most phones know the authority already, and NeoPBX hands it to the ones that do not. With the server's own certificate or one from your company's authority, NeoPBX hands the authority to the phones with their settings, so the check stays on.
 
 | Phones | What happens |
 |---|---|
@@ -78,11 +78,16 @@ A phone checks the server's certificate when it fetches its settings and when it
 | Grandstream (other than the models below), Panasonic, Snom C520 and C620 | They take the authority at their first fetch, without checking the server that one time. Set them up in a network you trust. |
 | Avaya, Auerswald | They get the authority with their settings. Their manuals do not say how the first fetch behaves. |
 | Grandstream GXP21xx, GXP17xx, GHP63x, WP810, WP822, WP825 and WP856 | They cannot be given an authority. NeoPBX turns their check off as long as the certificate is not from a public authority. |
-| Fanvil, Snom DECT bases, Alcatel-Lucent, Mediatrix, Algo | Load the authority on the phone by hand. |
+| Algo | They load the authority after a restart. |
+| Fanvil, Snom DECT bases, Alcatel-Lucent, Mediatrix | Load the authority on the phone by hand. |
+
+Mitel phones and Cisco ATA also refuse a certificate from Let's Encrypt at the very first fetch, because it is not in their own list.
+
+The check of Panasonic, Snom C520 and C620 and Algo is off from the factory. NeoPBX turns it on once the phone has the authority, also with a certificate from a public authority.
 
 This follows the makers' manuals and has not been confirmed on real phones yet. The phone's page says when a phone cannot check the server, and **Admin** → **Home** counts these phones. For a company certificate, upload the whole chain including the authority's own certificate, or NeoPBX has nothing to hand out.
 
-Before you change from the server's own certificate to another one, keep in mind that phones refuse a server whose authority they do not have. Load the new authority by hand on Panasonic, Mitel, Cisco and Snom C520 and C620 phones first.
+When you change the certificate, NeoPBX hands the phones the new authority first and [waits until they have it](/docs/server/certificates#when-desk-phones-need-time-for-a-new-certificate).
 
 ## When a DECT base has not fetched its settings
 

@@ -34,9 +34,20 @@ A certificate that ends soon shows on **Admin** → **Home**. Owners and system 
 
 The server's own certificate is signed by an authority the server keeps in its data folder. Phones that have this authority go on trusting the server when the certificate is renewed. An encrypted backup holds it. After a restore without it, or a move to a new server without a backup, the server has a new authority, and **Admin** → **Home** counts the phones that need to be set up once more.
 
-If your server already used its own certificate before this version, it keeps that certificate for at least 30 days after the update and asks the phones to fetch the authority in that time. Leave them switched on. Grandstream GRP2610 to GRP2670, GXV33xx and GAC2570 phones hold one authority at a time and need the new one by hand after that.
+## When desk phones need time for a new certificate
 
-Before you change to another source, read [what your phones need first](/docs/server/provisioning#let-phones-check-the-servers-certificate). Some refuse the server after the change.
+A desk phone refuses a server whose certificate it cannot check. So a certificate from another authority, or one without the host name your phones use, waits after you choose, upload or order it. NeoPBX goes on with the old one, also for browsers and apps, hands the phones what they need for the new one and asks them to fetch it. As soon as every phone is ready, the new certificate comes into use by itself. Leave the phones switched on during that time. An ordinary renewal does not wait.
+
+**Settings** → **Certificates** lists the phones that are not ready, the reason and when each last fetched its settings. **Admin** → **Home** counts them.
+
+| Reason | What to do |
+|---|---|
+| Has not fetched the new authority yet | Switch the phone on, or restart it. NeoPBX asks it once a day. |
+| Holds only one authority | Go ahead, then load the new authority on the phone by hand. This applies to Panasonic, Snom C520 and Grandstream GAC2570. |
+| Cannot get the authority from NeoPBX | Load it on the phone by hand, then go ahead. |
+| Still uses a host name the new certificate does not name | Order or upload a certificate that names both host names. NeoPBX does this by itself for its own certificate and for ACME, as long as the old name still leads to the server. |
+
+**Use it now** puts the new certificate into use without waiting. The phones on the list then refuse the server until you load the authority on them. Without it, the new certificate takes over an hour before the old one ends, whether the phones are ready or not.
 
 ## Use a reverse proxy or SIP over TLS
 

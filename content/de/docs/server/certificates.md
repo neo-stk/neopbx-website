@@ -33,9 +33,20 @@ Ein Zertifikat, das bald abläuft, steht unter **Admin** → **Start**. Inhaber 
 
 Das eigene Zertifikat des Servers signiert eine Zertifizierungsstelle, die der Server in seinem Datenordner aufbewahrt. Telefone, die sie haben, vertrauen dem Server auch nach einer Erneuerung des Zertifikats. Ein verschlüsseltes Backup enthält sie. Nach einer Wiederherstellung ohne sie oder einem Umzug ohne Backup hat der Server eine neue, und **Admin** → **Start** zählt die Telefone, die du noch einmal einrichten musst.
 
-Hat dein Server schon vor dieser Version sein eigenes Zertifikat benutzt, behält er es nach dem Update noch mindestens 30 Tage und fordert die Telefone in dieser Zeit auf, die Zertifizierungsstelle abzurufen. Lass sie eingeschaltet. Grandstream GRP2610 bis GRP2670, GXV33xx und GAC2570 haben nur Platz für eine Zertifizierungsstelle und brauchen die neue danach von Hand.
+## Wenn Tischtelefone Zeit für ein neues Zertifikat brauchen {#when-desk-phones-need-time-for-a-new-certificate}
 
-Lies vor dem Wechsel zu einer anderen Quelle, [was deine Telefone vorher brauchen](/docs/server/provisioning#let-phones-check-the-servers-certificate). Manche lehnen den Server nach dem Wechsel ab.
+Ein Tischtelefon lehnt einen Server ab, dessen Zertifikat es nicht prüfen kann. Deshalb wartet ein Zertifikat einer anderen Stelle, oder eines ohne den Hostnamen deiner Telefone, nachdem du es ausgewählt, hochgeladen oder bestellt hast. NeoPBX verwendet das alte weiter, auch für Browser und Apps, gibt den Telefonen, was sie für das neue brauchen, und fordert sie auf, es abzurufen. Sobald jedes Telefon bereit ist, wird das neue Zertifikat von selbst verwendet. Lass die Telefone in dieser Zeit eingeschaltet. Eine gewöhnliche Erneuerung wartet nicht.
+
+**Einstellungen** → **Zertifikate** zeigt die Telefone, die noch nicht bereit sind, den Grund und wann jedes zuletzt seine Einstellungen abgerufen hat. **Admin** → **Start** zählt sie.
+
+| Grund | Was du tust |
+|---|---|
+| Hat die neue Zertifizierungsstelle noch nicht abgerufen | Schalte das Telefon ein oder starte es neu. NeoPBX fordert es einmal am Tag auf. |
+| Speichert nur eine Stelle | Verwende das neue Zertifikat und lade die neue Stelle danach von Hand ins Telefon. Das betrifft Panasonic, Snom C520 und Grandstream GAC2570. |
+| Kann die Stelle nicht von NeoPBX bekommen | Lade sie von Hand ins Telefon und verwende dann das neue Zertifikat. |
+| Verwendet noch einen Hostnamen, den das neue Zertifikat nicht nennt | Bestelle oder lade ein Zertifikat hoch, das beide Hostnamen nennt. Beim eigenen Zertifikat und bei ACME macht NeoPBX das selbst, solange der alte Name noch zum Server führt. |
+
+**Jetzt verwenden** nimmt das neue Zertifikat, ohne zu warten. Die Telefone auf der Liste lehnen den Server dann ab, bis du die Stelle von Hand geladen hast. Sonst übernimmt das neue Zertifikat eine Stunde, bevor das alte abläuft, auch wenn noch nicht alle Telefone bereit sind.
 
 ## Reverse Proxy oder SIP über TLS verwenden {#use-a-reverse-proxy-or-sip-over-tls}
 
