@@ -48,7 +48,7 @@ Falls der Trunk sich registriert, prüfe zuerst die Registrierung. Rufe dann ein
 
 Leitungen erreichen ihren Anbieter über IPv4. Ist **SIP und Ton über IPv6** in den [Netzwerkeinstellungen](/docs/server/asterisk#change-the-call-network) an, nutzt eine Leitung von selbst IPv6, wenn der Hostname ihres Anbieters nur eine IPv6-Adresse hat. Hat der Hostname beides, bleibt die Leitung bei IPv4. Schaltest du IPv6 für Telefone ein, wechselt also keine Leitung, die funktioniert. SRV-Einträge des Hostnamens zählen zuerst, außer die Leitung hat einen Port.
 
-Ändert dein Anbieter seine DNS-Einträge, folgt die Leitung innerhalb von etwa zwei Minuten. Laufende Anrufe bleiben, wo sie sind.
+Ändert dein Anbieter seine DNS-Einträge, folgt die Leitung innerhalb von etwa zwei Minuten. Laufende Anrufe bleiben, wo sie sind. Eine Leitung mit einem Hostnamen arbeitet weiter, auch wenn dein Namensserver nicht erreichbar ist: NeoPBX merkt sich die letzten Adressen, sodass ein DNS-Ausfall, ein Neustart oder ein Start vor der Internetverbindung die Leitung und ihre Notrufe nicht fallen lässt.
 
 Bedient dein Anbieter deinen Anschluss nur über IPv6, zum Beispiel bei DS-Lite, öffne die Leitung und stelle **Internetprotokoll** auf **IPv6**. Registrierung, Anrufe und Ton laufen dann über IPv6. Die Auswahl erscheint nur, solange IPv6 an ist.
 
