@@ -44,6 +44,26 @@ sudo bash /opt/neopbx/neopbx-docker.sh rollback
 
 Choose **Install &lt;version&gt;** on the Updates page. The server hands the update to a system service, which downloads the release, checks it, swaps the server and goes back to the version before if the new one does not start. The VM image also updates its system packages and backs up the data first.
 
+### Go back on a native install {#go-back-on-a-native-install}
+
+With SQLite, an update keeps the database from before it for 14 days. To go back to the version before with that database:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh rollback --with-database
+```
+
+Everything since the update is lost: settings, accounts, the call log, and the entries of new recordings, voicemail messages and faxes. The command says so and asks first. If the version before does not start, the newer one runs again with all its data.
+
+Without `--with-database`, the current database stays. That works only when the version before can open it. If it can't, nothing changes and the command says what to do instead.
+
+If a rollback is cut off, for example by a power failure, take back the newest database:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh rollback --undo
+```
+
+An update keeps no copy of a PostgreSQL database. [Take a backup](/docs/server/backup) before you update.
+
 ## Kubernetes
 
 A [Kubernetes installation](/docs/server/kubernetes) does not update from the console. Update it from the host with Helm and your values file. Updates that replace the Pod interrupt active calls.

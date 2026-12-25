@@ -47,4 +47,4 @@ Das native Verwaltungsskript zeigt beide Dienste, ihren Zustand und laufende Anr
 sudo bash /opt/neopbx/neopbx.sh status
 ```
 
-Das Skript kann die Dienste auch starten, stoppen, aktualisieren, ein Rollback durchführen und Protokolle anzeigen. Es tauscht Asterisk normalerweise nur aus, wenn keine Gespräche laufen. Bei SQLite behält es vor dem Update eine Kopie der Datenbank. [Sichere PostgreSQL](/docs/server/backup) vor einer Aktualisierung. Die [Anleitung zur nativen Installation](https://github.com/neo-stk/neopbx/blob/main/docs/install.md#update-and-rollback) beschreibt das Rollback.
+Das Skript kann die Dienste auch starten, stoppen, aktualisieren, ein Rollback durchführen und Protokolle anzeigen. Es tauscht Asterisk normalerweise nur aus, wenn keine Gespräche laufen. Bei SQLite behält es vor dem Update eine Kopie der Datenbank. [Sichere PostgreSQL](/docs/server/backup) vor einer Aktualisierung. Wie du zur Version davor zurückkehrst, steht unter [Zurück bei einer nativen Installation](/docs/server/updates#go-back-on-a-native-install).
