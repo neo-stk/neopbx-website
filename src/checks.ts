@@ -97,6 +97,20 @@ export function checkVersion({ dist, version }: CheckInput) {
 	return problems;
 }
 
+/* ---------- no page says there is no release once there is one ---------- */
+
+const NO_RELEASE = /NeoPBX has no release yet|NeoPBX ist noch nicht veröffentlicht|hat noch kein Release/g;
+
+export function checkReleaseTexts({ dist, version }: CheckInput) {
+	if (!version) return [];
+	const problems: string[] = [];
+	for (const rel of listFiles(dist).filter((f) => TEXT.test(f))) {
+		const raw = fs.readFileSync(path.join(dist, rel), 'utf8');
+		for (const m of raw.matchAll(NO_RELEASE)) problems.push(`${rel}:${lineOf(raw, m.index)}: says "${m[0]}", but ${version} is out`);
+	}
+	return problems;
+}
+
 /* ---------- readable without scripts ---------- */
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();

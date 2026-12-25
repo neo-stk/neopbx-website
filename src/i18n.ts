@@ -166,9 +166,9 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		home: 'Home',
 		docsTitle: '{name} documentation',
 		pageTitle: '{title} - {name} docs',
-		docsLead: 'Install a development build, set up the phone system or use the web caller. Find server guides, commands and API routes below.',
+		docsLead: 'Install NeoPBX, set up the phone system or use the web caller. Find server guides, commands and API routes below.',
 		writtenFor: 'Written for version {version}.',
-		docsDescription: 'Install a NeoPBX development build and find guides for calling, the web caller, account access, the server, commands and API.',
+		docsDescription: 'Install NeoPBX and find guides for calling, the web caller, account access, the server, commands and API.',
 		notFound: 'Page not found',
 		notFoundTitle: 'The part you wanted is missing',
 		notFoundLead: 'Page not found (404). The link may be mistyped, or the page has moved.',
@@ -241,9 +241,9 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		home: 'Startseite',
 		docsTitle: '{name}-Dokumentation',
 		pageTitle: '{title} - {name}-Doku',
-		docsLead: 'Installiere einen Entwicklungsstand, richte die Telefonanlage ein oder nutze das Web-Telefon. Unten findest du Serveranleitungen, Befehle und API-Routen.',
+		docsLead: 'Installiere NeoPBX, richte die Telefonanlage ein oder nutze das Web-Telefon. Unten findest du Serveranleitungen, Befehle und API-Routen.',
 		writtenFor: 'Geschrieben für Version {version}.',
-		docsDescription: 'Installiere einen NeoPBX-Entwicklungsstand und finde Anleitungen zu Telefonie, Web-Telefon, Konten, Server, Befehlen und API.',
+		docsDescription: 'Installiere NeoPBX und finde Anleitungen zu Telefonie, Web-Telefon, Konten, Server, Befehlen und API.',
 		notFound: 'Seite nicht gefunden',
 		notFoundTitle: 'Der Teil, den du suchst, fehlt',
 		notFoundLead: 'Seite nicht gefunden (404). Vielleicht ist der Link falsch geschrieben, oder die Seite ist umgezogen.',
@@ -287,7 +287,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		sections: {
 			'getting-started': {
 				label: 'Erste Schritte',
-				intro: 'NeoPBX ist noch nicht veröffentlicht. Installiere einen Entwicklungsstand und melde dich in der Konsole an.'
+				intro: 'Installiere NeoPBX und melde dich in der Konsole an.'
 			},
 			administration: {
 				label: 'Verwaltung',

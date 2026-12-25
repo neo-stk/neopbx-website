@@ -30,7 +30,7 @@ import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/
 import { formatBytes, formatDate, dayKey, formatProblems } from './src/format.ts';
 import { downloadPage, hasDownload } from './src/download.ts';
 import type { Locale, Strings } from './src/i18n.ts';
-import { checkVersion, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
+import { checkVersion, checkReleaseTexts, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
 import { checkCommands } from './src/commands.ts';
 import { AGENT_TOOLS } from './src/agents.ts';
@@ -1205,6 +1205,7 @@ async function build() {
 	const checked = { dist: DIST, siteUrl: SITE_URL, urls, version, production: PRODUCTION, aiCrawlers: config.aiCrawlers };
 	problems.push(
 		...checkVersion(checked),
+		...checkReleaseTexts(checked),
 		...checkWithoutScripts(checked),
 		...checkButtonNames(checked),
 		// Accessibility of the markup; a11y-test.ts checks what needs a browser

@@ -1,13 +1,13 @@
 ---
 title: Follow the work
-description: Where NeoPBX stands, where its code and every change to it are, how to hear about the first release, and how to report a problem.
+description: Where NeoPBX stands, where its code and every change to it are, how to hear about new releases, and how to report a problem.
 order: 3
 related: /docs/project/neodesk-and-asterisk
 icon: history
 ---
 
-NeoPBX is being built in the open. While it has no release, you can [install a
-development build](/docs/getting-started/install). Keep it off real calls.
+NeoPBX is being built in the open. For calls that matter, [install a
+release](/docs/getting-started/install). A development build is for testing.
 
 ## Where the work happens
 
@@ -19,7 +19,7 @@ development build](/docs/getting-started/install). Keep it off real calls.
 - [neo-stk/neopbx-website](https://github.com/neo-stk/neopbx-website):
   this website and its docs.
 
-## Hear about the first release
+## Hear about new releases {#hear-about-the-first-release}
 
 On the [repository's page](https://github.com/neo-stk/neopbx), choose
 **Watch**, then **Custom**, tick **Releases** and choose **Apply**. GitHub then
@@ -32,7 +32,7 @@ Open an issue in
 what you did, what you expected and what happened, and leave out passwords,
 keys and addresses.
 
-## Documentation for the development build {#how-the-docs-grow}
+## Documentation {#how-the-docs-grow}
 
 The [documentation](/docs/) covers installation, account administration and
 server settings.

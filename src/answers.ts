@@ -14,11 +14,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 	en: [
 		{
 			q: 'What is NeoPBX?',
-			a: 'A phone system you run yourself: a Go server with a web console, a web caller and apps, on top of Asterisk. It is planned so that everything can be done through the API, the command line and the web console. See [Follow the work](/docs/project/follow-the-work).'
+			a: 'A phone system you run yourself: a Go server with a web console, a web caller and apps, on top of Asterisk. One API is behind all of them and your own scripts. See [Install NeoPBX](/docs/getting-started/install).'
 		},
 		{
-			q: 'Can I use NeoPBX yet?',
-			a: 'You can try extensions, call routing and the web caller in a development build. NeoPBX has no release yet. See [Install a development build](/docs/getting-started/install).'
+			q: 'Can I use NeoPBX already?',
+			a: 'Yes. Install the newest release on Debian or Ubuntu with one command, or start the VM image. See [Install NeoPBX](/docs/getting-started/install).'
 		},
 		{
 			q: 'How does NeoPBX relate to NeoDesk and Asterisk?',
@@ -32,11 +32,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 	de: [
 		{
 			q: 'Was ist NeoPBX?',
-			a: 'Eine Telefonanlage, die du selbst betreibst: ein Go-Server mit Web-Konsole, Web-Telefon und Apps, auf Basis von Asterisk. Geplant ist, dass sich alles über die API, die Kommandozeile und die Web-Konsole erledigen lässt. Mehr unter [Die Arbeit verfolgen](/docs/project/follow-the-work).'
+			a: 'Eine Telefonanlage, die du selbst betreibst: ein Go-Server mit Web-Konsole, Web-Telefon und Apps, auf Basis von Asterisk. Hinter allen und deinen eigenen Skripten steht dieselbe API. Mehr unter [NeoPBX installieren](/docs/getting-started/install).'
 		},
 		{
 			q: 'Kann ich NeoPBX schon nutzen?',
-			a: 'Mit einem Entwicklungsstand kannst du Nebenstellen, Anrufwege und das Web-Telefon ausprobieren. NeoPBX ist noch nicht veröffentlicht. Mehr unter [Einen Entwicklungsstand installieren](/docs/getting-started/install).'
+			a: 'Ja. Installiere die neueste Version mit einem Befehl auf Debian oder Ubuntu oder starte das VM-Image. Mehr unter [NeoPBX installieren](/docs/getting-started/install).'
 		},
 		{
 			q: 'Wie hängt NeoPBX mit NeoDesk und Asterisk zusammen?',

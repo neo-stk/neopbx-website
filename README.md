@@ -85,7 +85,7 @@ offer, and any page that names a NeoPBX version fails the build.
 
 `NP_VERSION=1.0.0` sets the version by hand, `NP_VERSION=none` builds for no
 release. When GitHub can't be reached, the build warns and uses `version` in
-`site.config.ts`, which is `null` while there is no release.
+`site.config.ts`: the newest release, set by hand after each one.
 `NP_STARS=<n>` sets the star count of the header's GitHub button.
 
 ## Two hosts
@@ -280,7 +280,7 @@ The build checks the pages as it reads them and the files it wrote to
   `softwareVersion` or "Written for version" may name a version newer than the
   newest release, and while there is no release, none may name a version at
   all. No `{{VERSION}}` may be left, and while there is no release a page may
-  not use it.
+  not use it. Once there is one, no page may say that there is none.
 - Without scripts: `src/html.ts` parses every built page, without a browser.
   The main content and a navigation with links must not be empty, no code
   block may be empty, docs pages need their sidebar, and every tab needs a

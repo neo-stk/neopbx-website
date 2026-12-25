@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { compareVersions, versionProblem, checkVersion } from '../src/checks.ts';
+import { compareVersions, versionProblem, checkVersion, checkReleaseTexts } from '../src/checks.ts';
 import { makeUrls } from '../src/urls.ts';
 
 test('versions compare as semantic versioning orders them', () => {
@@ -29,11 +29,11 @@ test('while there is no release, every version is a problem', () => {
 });
 
 /** Builds a tiny dist/ with one page and runs the check on it */
-function check(text: string, version: string | null) {
+function check(text: string, version: string | null, run = checkVersion) {
 	const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'neopbx-check-'));
 	try {
 		fs.writeFileSync(path.join(dist, 'index.html'), text);
-		return checkVersion({ dist, siteUrl: 'https://neopbx.org', urls: makeUrls('https://neopbx.org', 'https://docs.neopbx.org'), version, production: true, aiCrawlers: [] });
+		return run({ dist, siteUrl: 'https://neopbx.org', urls: makeUrls('https://neopbx.org', 'https://docs.neopbx.org'), version, production: true, aiCrawlers: [] });
 	} finally {
 		fs.rmSync(dist, { recursive: true, force: true });
 	}
@@ -49,4 +49,11 @@ test('the check finds the version in prose, in a command and in structured data'
 
 test('a page with {{VERSION}} left in it is a problem', () => {
 	assert.equal(check('<p>{{VERSION}}</p>', '1.0.0').length, 1);
+});
+
+test('once there is a release, no page may say that there is none', () => {
+	const page = '<p>NeoPBX has no release yet.</p><p>NeoPBX ist noch nicht veröffentlicht.</p>';
+	assert.equal(check(page, '1.1.0', checkReleaseTexts).length, 2);
+	assert.equal(check(page, null, checkReleaseTexts).length, 0);
+	assert.equal(check('<p>NeoPBX 1.1.0 is out.</p>', '1.1.0', checkReleaseTexts).length, 0);
 });

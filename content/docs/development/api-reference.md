@@ -7,7 +7,7 @@ fold: true
 ---
 
 This reference describes {{API_OPERATIONS}} routes on the NeoPBX server.
-NeoPBX has no release yet. The API can still change. The areas below cover account access, call routing, live calls, the web caller, provisioning and server operations.
+The areas below cover account access, call routing, live calls, the web caller, provisioning and server operations.
 
 ## Base address
 

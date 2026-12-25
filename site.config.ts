@@ -13,9 +13,9 @@ const config: SiteConfig = {
 	license: 'https://www.gnu.org/licenses/agpl-3.0.html',
 	// The current NeoPBX version is the newest published release, read at build time
 	// (NP_VERSION overrides it, "none" for no release). This one is used, with a warning,
-	// when GitHub cannot be reached; null means there is no release yet.
+	// when GitHub cannot be reached: set it after each release. null is for none.
 	versionUrl: 'https://api.github.com/repos/neo-stk/neopbx/releases?per_page=30',
-	version: null,
+	version: '1.1.0',
 	// "Edit on GitHub" appears on docs pages once this points at the folder that holds
 	// content/docs in a repository
 	editBase: 'https://github.com/neo-stk/neopbx-website/edit/main/content/docs',
@@ -38,7 +38,7 @@ const config: SiteConfig = {
 		'meta-externalagent' // Meta: developers.facebook.com, web crawlers
 	],
 	summary:
-		'NeoPBX is a self-hosted phone system with Asterisk, SIP phones and a web caller. It has a web console, a command line and an HTTP API. The code is available under AGPL-3.0. NeoPBX has no release yet.',
+		'NeoPBX is a self-hosted phone system with Asterisk, SIP phones and a web caller. It has a web console, a command line and an HTTP API. The code is available under AGPL-3.0.',
 	// Docs pages that got another address, old slug to new slug. The old address of each, in
 	// every language, gets a page that sends the visitor on to the new one, and
 	// dist/redirects.txt lists them for the web server's 301s (README.md, Renamed pages).
@@ -49,7 +49,7 @@ const config: SiteConfig = {
 		{
 			slug: 'getting-started',
 			label: 'Getting started',
-			intro: 'NeoPBX has no release yet. Install a development build and sign in to the console.'
+			intro: 'Install NeoPBX and sign in to the console.'
 		},
 		{
 			slug: 'administration',

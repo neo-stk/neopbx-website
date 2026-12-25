@@ -26,7 +26,7 @@ const CASES: Record<string, [string, string][]> = {
 		['licence', '/docs/project/license/'],
 		['asterisk', '/docs/server/asterisk/'],
 		['neodesk and asterisk', '/docs/project/neodesk-and-asterisk/'],
-		['first release', '/docs/project/follow-the-work/#hear-about-the-first-release'],
+		['hear about new releases', '/docs/project/follow-the-work/#hear-about-the-first-release'],
 		// Whole words, a number from a table, a typo, another form of the word
 		['ports', '/docs/development/ports/'],
 		['emergency calls', '/docs/phone-system/emergency/'],
@@ -54,7 +54,8 @@ const CASES: Record<string, [string, string][]> = {
 		['Web-Telefon installieren und Audio einstellen', '/de/docs/web-caller/settings/'],
 		['Barrierefreiheit', '/de/docs/development/design/accessibility/'],
 		['Glossar', '/de/docs/development/design/writing/#glossary'],
-		['Release', '/de/docs/project/follow-the-work/#hear-about-the-first-release'],
+		['neue Versionen erfahren', '/de/docs/project/follow-the-work/#hear-about-the-first-release'],
+		['Release', '/de/docs/server/updates/'],
 		['Faxerkennung', '/de/docs/phone-system/fax/detection/'],
 		['Faxe senden', '/de/docs/web-caller/fax/']
 	]

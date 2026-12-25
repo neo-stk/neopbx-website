@@ -1,11 +1,11 @@
 ---
 title: Die Arbeit verfolgen
-description: Wo NeoPBX steht, wo der Code und jede Änderung daran liegen, wie du vom ersten Release erfährst und wie du ein Problem meldest.
+description: Wo NeoPBX steht, wo der Code und jede Änderung daran liegen, wie du von neuen Versionen erfährst und wie du ein Problem meldest.
 order: 3
 ---
 
-NeoPBX entsteht öffentlich. Bis zur ersten Veröffentlichung kannst du einen
-[Entwicklungsstand installieren](/docs/getting-started/install). Verwende ihn ohne echte Anrufe.
+NeoPBX entsteht öffentlich. Für echte Anrufe [installierst du eine veröffentlichte
+Version](/docs/getting-started/install). Ein Entwicklungsstand ist zum Testen da.
 
 ## Wo die Arbeit passiert {#where-the-work-happens}
 
@@ -17,7 +17,7 @@ NeoPBX entsteht öffentlich. Bis zur ersten Veröffentlichung kannst du einen
 - [neo-stk/neopbx-website](https://github.com/neo-stk/neopbx-website):
   diese Website und ihre Doku.
 
-## Vom ersten Release erfahren {#hear-about-the-first-release}
+## Von neuen Versionen erfahren {#hear-about-the-first-release}
 
 Wähl auf der [Seite des Repositorys](https://github.com/neo-stk/neopbx)
 **Watch**, dann **Custom**, setz den Haken bei **Releases** und wähl
@@ -30,7 +30,7 @@ Leg ein Issue in
 Schreib, was du getan hast, was du erwartet hast und was passiert ist, und
 lass Passwörter, Schlüssel und Adressen weg.
 
-## Dokumentation zum Entwicklungsstand {#how-the-docs-grow}
+## Dokumentation {#how-the-docs-grow}
 
 Die [Dokumentation](/docs/) führt von der Installation über die Kontoverwaltung
 bis zu den Servereinstellungen.
