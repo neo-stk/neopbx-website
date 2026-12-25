@@ -31,7 +31,7 @@ Die Liste ist leer, wenn sich im Netzwerk des Servers keine Drucker melden könn
 
 ## Ein einzelnes Fax drucken {#print-a-single-fax}
 
-**Drucken** in einem offenen Fax druckt es auf dem Drucker seines Postfachs, empfangen oder gesendet, für alle, die es lesen dürfen. Im Web-Telefon und in den Apps geht das auch, oder mit `neopbx fax print 17`. Gibt es mehr als einen Drucker, steht im Menü des Faxes **Auf anderem Drucker drucken**.
+**Drucken** in einem offenen Fax druckt es auf dem Drucker seines Postfachs, empfangen oder gesendet, für alle, die es lesen dürfen. Im Web-Telefon und in den Apps geht das auch, oder mit `neopbx fax print 17`. Ein API-Token braucht dafür `fax.send`. Jede Person kann in fünf Minuten 20 Faxe drucken. Gibt es mehr als einen Drucker, steht im Menü des Faxes **Auf anderem Drucker drucken**.
 
 ## Wenn der Drucker nicht druckt {#when-the-printer-does-not-print}
 
