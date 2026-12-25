@@ -27,7 +27,7 @@ Bei mehreren Firmen auf einem Server sind die Drucker für die Postfächer der e
 
 Das Fax wartet bis zu zwei Wochen und wird gedruckt, sobald der Computer an ist und die App läuft. Jedes Fax wird einmal gedruckt, auch wenn die App oder der Computer mittendrin ausging.
 
-Nach einem Tag sagt es die **Startseite** der Verwaltung. Darfst du das Postfach bearbeiten, öffne das Fax und wähle **Auf anderem Drucker drucken**. Sieh vorher am alten Drucker nach: Vielleicht kam das Fax dort noch heraus, bevor der Computer ausging.
+Nach einem Tag sagt es die **Startseite** der Verwaltung. Alle, die das Fax lesen dürfen, können es öffnen und **Auf anderem Drucker drucken** wählen, auch im Web-Telefon und in den Apps. Sieh vorher am alten Drucker nach: Vielleicht kam das Fax dort noch heraus, bevor der Computer ausging.
 
 | Die Meldung | Was du tust |
 |---|---|

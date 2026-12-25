@@ -28,7 +28,7 @@ With several companies on one server, the printers are for the boxes of the pers
 
 The fax waits for up to two weeks and prints once the computer is on and the app runs. Each fax is printed once, also when the app or the computer stopped in the middle.
 
-After a day, **Admin home** says so. If you may edit the box, open the fax and choose **Print on another printer**. Look at the old printer first: the fax may have come out there before the computer went off.
+After a day, **Admin home** says so. Everyone who may read the fax can open it and choose **Print on another printer**, also in the web caller and the apps. Look at the old printer first: the fax may have come out there before the computer went off.
 
 | The message | What to do |
 |---|---|

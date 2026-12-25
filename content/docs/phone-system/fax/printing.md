@@ -32,7 +32,7 @@ Open the box under **Supervisor**, **Calls**, **Fax boxes** and choose the print
 
 ## Print a single fax
 
-**Print** on an open fax prints it on its box's printer, received or sent, for everyone who may read it. The web caller and the apps have it too, or use `neopbx fax print 17`.
+**Print** on an open fax prints it on its box's printer, received or sent, for everyone who may read it. The web caller and the apps have it too, or use `neopbx fax print 17`. When there is more than one printer, the fax's menu has **Print on another printer**.
 
 ## When the printer does not print
 
