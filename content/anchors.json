@@ -1427,7 +1427,10 @@
 		"print-to-fax",
 		"when-the-sender-did-not-open",
 		"set-up-the-printer",
-		"updates"
+		"updates",
+		"calls-while-you-work-in-other-programs",
+		"phone-links",
+		"keyboard-shortcuts"
 	],
 	"web-caller/fax": [
 		"read-a-fax",

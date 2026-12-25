@@ -4,7 +4,7 @@ description: Erreicht der Server deinen Drucker nicht, druckt ein Computer im B�
 order: 8
 ---
 
-Ein Server im Rechenzentrum erreicht den Drucker in deinem B체ro nicht. Ein Computer, der ihn erreicht, kann f체r ihn drucken: Die neue NeoPBX-Desktop-App unter Windows, macOS oder Linux holt die Faxe und druckt sie auf den Druckern dieses Computers. Erreicht der Server den Drucker selbst, [f체ge ihn am Server hinzu](/docs/phone-system/fax/printing); dann muss kein Computer an sein.
+Ein Server im Rechenzentrum erreicht den Drucker in deinem B체ro nicht. Ein Computer, der ihn erreicht, kann f체r ihn drucken: Die NeoPBX-Desktop-App unter Windows oder Linux holt die Faxe und druckt sie auf den Druckern dieses Computers. Erreicht der Server den Drucker selbst, [f체ge ihn am Server hinzu](/docs/phone-system/fax/printing); dann muss kein Computer an sein.
 
 ## Einrichten {#set-it-up}
 

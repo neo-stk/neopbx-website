@@ -5,7 +5,7 @@ order: 8
 icon: receipt_long
 ---
 
-A server in a data centre does not reach the printer in your office. A computer that does can print for it: the new NeoPBX desktop app on Windows, macOS or Linux takes the faxes and prints them on that computer's printers. If the server reaches the printer itself, [add the printer to the server](/docs/phone-system/fax/printing) instead; then no computer has to be on.
+A server in a data centre does not reach the printer in your office. A computer that does can print for it: the NeoPBX desktop app on Windows or Linux takes the faxes and prints them on that computer's printers. If the server reaches the printer itself, [add the printer to the server](/docs/phone-system/fax/printing) instead; then no computer has to be on.
 
 ## Set it up
 
