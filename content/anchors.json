@@ -1188,7 +1188,8 @@
 		"set-weekly-hours-and-holidays",
 		"send-calls-by-the-schedule",
 		"open-or-close-by-hand",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"open-on-a-single-day"
 	],
 	"phone-system/outbound": [
 		"add-an-outbound-rule",
