@@ -13,7 +13,7 @@ without a compile step, and needs Node 22.18 or newer (CI uses the version in
 ```sh
 npm ci                 # once
 npm run build          # writes dist/, the same as node build.ts
-npm run serve          # builds, then serves dist/ on http://localhost:4173
+npm run serve          # builds, then serves dist/ on http://localhost:4173 (SERVE_HOST=0.0.0.0 for other computers)
 npm run typecheck      # checks the types with tsc; it writes nothing
 npm test               # the unit tests
 ```
