@@ -60,6 +60,12 @@ Bricht ein Rollback ab, zum Beispiel durch einen Stromausfall, holst du die neue
 sudo bash /opt/neopbx/neopbx.sh rollback --undo
 ```
 
+Steht auf der Startseite der Verwaltung danach **Dieses Asterisk ist nicht der Build, den dieser Server erwartet**, installierst du den richtigen so:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh update --download
+```
+
 Von einer PostgreSQL-Datenbank behält ein Update keine Kopie. [Sichere sie](/docs/server/backup), bevor du aktualisierst.
 
 ## Kubernetes {#kubernetes}

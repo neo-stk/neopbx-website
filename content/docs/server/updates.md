@@ -62,6 +62,12 @@ If a rollback is cut off, for example by a power failure, take back the newest d
 sudo bash /opt/neopbx/neopbx.sh rollback --undo
 ```
 
+If Admin Home then says **This Asterisk is not the build this server expects**, install the right one:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh update --download
+```
+
 An update keeps no copy of a PostgreSQL database. [Take a backup](/docs/server/backup) before you update.
 
 ## Kubernetes
