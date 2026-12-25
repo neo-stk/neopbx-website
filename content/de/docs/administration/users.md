@@ -20,7 +20,9 @@ Bei Konten, die sich über einen [Identitätsanbieter oder Verzeichnisdienst](/d
 
 Öffne in **Personen** das Menü **Mehr** und wähle **CSV importieren…**. Die erste Zeile nennt die Spalten: `username`, `email`, `first_name`, `last_name`, `department` und `role`. Ein Benutzer-Export aus 3CX geht auch. Importiere zuerst die Personen und dann [die Nebenstellen aus derselben Datei](/docs/phone-system/extensions#import-extensions-from-a-csv-file). Jede Nebenstelle findet ihre Person dann über die E-Mail-Adresse.
 
-Alle bekommen einen Passwortlink. NeoPBX verschickt ihn per Mail, wenn der Mailversand eingerichtet ist. Die übrigen Links zeigt die Konsole nach dem Import einmal an. Du kannst nur Rollen unter deiner eigenen vergeben, und ein Import vergibt nie eine Systemrolle.
+Alle bekommen einen Passwortlink. NeoPBX verschickt ihn per Mail, wenn der Mailversand eingerichtet ist. Schalte **Allen ihren Passwort-Link mailen** aus, wenn du die Links selbst weitergeben willst: Die Konsole zeigt jeden Link, der nicht verschickt wurde, nach dem Import einmal an. Diese Mails gehen nach allen anderen raus, eine Mail zum Zurücksetzen des Passworts wartet also nicht auf sie. Fehlt die Adresse der Konsole, sagt es die Vorschau, denn die Links in den Mails brauchen sie. Du kannst nur Rollen unter deiner eigenen vergeben, und ein Import vergibt nie eine Systemrolle.
+
+Bleiben Zeilen außen vor, gibt dir **Ausgelassene Zeilen speichern** eine Datei mit ihnen und dem Grund für jede. Korrigiere sie und importiere sie dann.
 
 **Als CSV exportieren** speichert die Personen der aktuellen Suche und Abteilung in denselben Spalten.
 
