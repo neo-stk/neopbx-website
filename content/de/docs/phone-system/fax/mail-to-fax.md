@@ -21,7 +21,7 @@ Mit Fax per Mail sendet eine Person ein Fax, indem sie das Dokument an eine Adre
 
 Eine Absenderzeile beweist nichts. Eine Mail wird nur dann ein Fax, wenn eins davon zutrifft:
 
-- **Die Prüfungen deines Mailservers.** Trag den Namen ein, den dein Mailserver in `Authentication-Results` schreibt. Eine Mail, deren DMARC, DKIM oder SPF für die Domain des Absenders besteht, wird angenommen. Das beweist die Domain, nicht die Person: Wer Mails für die Domain senden darf, kann im Namen eines Kollegen faxen. Nutz es nur für Domains, deren Mail du betreibst oder der du vertraust.
+- **Die Prüfungen deines Mailservers.** Trag den Namen ein, den dein Mailserver in `Authentication-Results` schreibt. Eine Mail wird angenommen, wenn dieser Header sagt, dass DKIM oder SPF für die Domain des Absenders bestanden ist. Ein bestandenes DMARC allein reicht nicht: Lass den Mailserver seine Ergebnisse für DKIM und SPF in denselben Header schreiben. Schreibt er einen Header je Filter, setz `NEOPBX_FAX_MAIL_ALL_AUTH_HEADERS=on`, aber nur, wenn er Header mit seinem eigenen Namen aus eingehenden Mails entfernt. Diese Prüfungen beweisen die Domain, nicht die Person: Wer Mails für die Domain senden darf, kann im Namen eines Kollegen faxen. Nutz es nur für Domains, deren Mail du betreibst oder der du vertraust.
 - **Ein Geheimnis in der Adresse.** Die Adresse jeder Person trägt ein eigenes Geheimnis. Es beweist die Mail allein, aber jeder, der die Adresse in einer Mail sieht, sieht das Geheimnis. `neopbx fax mail-new-secret` macht ein neues und beendet das alte.
 
 Ohne eins von beiden lässt sich Fax per Mail nicht einschalten.
