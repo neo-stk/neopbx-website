@@ -4,7 +4,7 @@ description: Richte neopbx ein, melde dich mit einem API-Token an, wähle Ausgab
 order: 1
 ---
 
-Die Kommandozeile `neopbx` nutzt dieselbe API wie die Konsole. Verwende sie mit einem Entwicklungsstand und einem [API-Token](/docs/administration/api-tokens). Die Befehlshilfe ist auf Englisch. Meldungen des Servers folgen der Sprache deines Kontos.
+Die Kommandozeile `neopbx` nutzt dieselbe API wie die Konsole. Verwende sie mit einem [API-Token](/docs/administration/api-tokens). Die Befehlshilfe ist auf Englisch. Meldungen des Servers folgen der Sprache deines Kontos.
 
 ## Kommandozeile installieren {#install-the-command-line}
 

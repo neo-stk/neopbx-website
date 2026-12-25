@@ -6,7 +6,7 @@ icon: terminal
 related: /docs/command-line/reference, /docs/administration/api-tokens
 ---
 
-The `neopbx` command line uses the same API as the console. Use it with a development build and an [API token](/docs/administration/api-tokens). The command help is in English. Messages from the server follow the language of your account.
+The `neopbx` command line uses the same API as the console. Use it with an [API token](/docs/administration/api-tokens). The command help is in English. Messages from the server follow the language of your account.
 
 ## Install the command line
 
