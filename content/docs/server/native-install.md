@@ -48,4 +48,4 @@ Use the native manager to see both services, their health and Asterisk's active 
 sudo bash /opt/neopbx/neopbx.sh status
 ```
 
-The manager also supports start, stop, logs, update and rollback. It normally waits for a quiet Asterisk before replacing it. The SQLite update path keeps a copy of the database from before the update. For PostgreSQL, [take a backup](/docs/server/backup) before updating. See the [native install instructions](https://github.com/neo-stk/neopbx/blob/main/docs/install.md#update-and-rollback) for rollback behaviour.
+The manager also supports start, stop, logs, update and rollback. It normally waits for a quiet Asterisk before replacing it. The SQLite update path keeps a copy of the database from before the update. For PostgreSQL, [take a backup](/docs/server/backup) before updating. To go back to the version before, see [Go back on a native install](/docs/server/updates#go-back-on-a-native-install).
