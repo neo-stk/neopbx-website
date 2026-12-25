@@ -52,7 +52,7 @@ A person's box belongs to the person, not the extension. When an extension chang
 
 ## Fax calls
 
-A call that became a fax looks like one on the live board, in the call list and in the call log: the fax mark and **Fax**, the box, the direction and, while it runs, the page. A fax call on the live board offers only **End**. A call that only sounded like a fax machine shows as "Missed call, sounded like a fax machine". The call reports count fax calls in their own column **Faxes**.
+A call that became a fax looks like one on the live board, in the call list and in the call log: the fax mark and **Fax**, the box, the direction and, while it runs, the page, a moving bar and about how long a sent fax still takes. A fax call on the live board offers only **End**. A call that only sounded like a fax machine shows as "Missed call, sounded like a fax machine". The call reports count fax calls in their own column **Faxes**.
 
 ![A fax being sent, on the live board](shot:docs-fax-live)
 

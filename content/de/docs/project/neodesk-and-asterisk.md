@@ -5,7 +5,7 @@ order: 2
 ---
 
 NeoPBX steht neben zwei anderen Projekten: NeoDesk, mit dem es Aussehen und
-Code teilt, und Asterisk, das seine Anrufe trägt. NeoPBX ist noch nicht veröffentlicht.
+Code teilt, und Asterisk, das seine Anrufe trägt.
 
 ## NeoDesk {#neodesk}
 
@@ -22,17 +22,16 @@ andere.
   und den allgemeinen Server-Code von NeoDesk einmal als Kopie, und jeder
   kopierte Ordner nennt den Commit von NeoDesk, aus dem er stammt. Die beiden
   Produkte hängen nicht vom Code des anderen ab.
-- **Zusammenarbeit:** Der Plan verbindet beide über allgemeine Teile, die
+- **Zusammenarbeit:** Beide sind über allgemeine Teile verbunden, die
   auch jedes andere System nutzen kann: eine Abfrage, die ein anderes System
   fragt, wem eine Telefonnummer gehört, eine API zum Anrufen, Webhooks für
-  Anrufereignisse und die Anmeldung über denselben OIDC-Anbieter. Damit lässt
-  sich ein Anrufer einer Person in NeoDesk zuordnen, und Telefonnummern in
-  NeoDesk können einen Anruf starten.
+  Anrufereignisse und die Anmeldung über denselben OIDC-Anbieter. Mit der
+  Abfrage kommt der Name eines Anrufers von den Personen in NeoDesk.
 
 ## Asterisk {#asterisk}
 
 [Asterisk](https://www.asterisk.org) ist eine Open-Source-Telefonie-Engine.
-Der Docker-Entwicklungsstand nutzt das Asterisk-Image von NeoPBX für SIP und Medien.
+Die Docker-Installation nutzt das Asterisk-Image von NeoPBX für SIP und Medien.
 NeoPBX schreibt die Konfiguration, verbindet sich über das Asterisk REST Interface
 (ARI) und verarbeitet Anrufe im Server. Die Konsole zeigt den
 [Zustand der Verbindung](/docs/server/asterisk).

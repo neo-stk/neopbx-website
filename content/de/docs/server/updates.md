@@ -42,6 +42,32 @@ sudo bash /opt/neopbx/neopbx-docker.sh rollback
 
 Wähle auf der Updates-Seite **&lt;Version&gt; installieren**. Der Server übergibt das Update an einen Systemdienst, der die Version herunterlädt, prüft, den Server austauscht und zur Version davor zurückkehrt, wenn die neue nicht startet. Das VM-Image aktualisiert dabei auch seine Systempakete und sichert vorher die Daten.
 
+### Zurück bei einer nativen Installation {#go-back-on-a-native-install}
+
+Mit SQLite behält ein Update die Datenbank von davor 14 Tage lang. So kehrst du mit dieser Datenbank zur Version davor zurück:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh rollback --with-database
+```
+
+Alles seit dem Update geht verloren: Einstellungen, Konten, die Anrufliste und die Einträge neuer Aufnahmen, Voicemails und Faxe. Der Befehl sagt das und fragt vorher nach. Startet die Version davor nicht, läuft die neuere mit all ihren Daten weiter.
+
+Ohne `--with-database` bleibt die jetzige Datenbank. Das geht nur, wenn die Version davor sie öffnen kann. Kann sie das nicht, ändert sich nichts, und der Befehl sagt, was stattdessen hilft.
+
+Bricht ein Rollback ab, zum Beispiel durch einen Stromausfall, holst du die neueste Datenbank so zurück:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh rollback --undo
+```
+
+Steht auf der Startseite der Verwaltung danach **Dieses Asterisk ist nicht der Build, den dieser Server erwartet**, installierst du den richtigen so:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh update --download
+```
+
+Von einer PostgreSQL-Datenbank behält ein Update keine Kopie. [Sichere sie](/docs/server/backup), bevor du aktualisierst.
+
 ## Kubernetes {#kubernetes}
 
 Eine [Kubernetes-Installation](/docs/server/kubernetes) aktualisiert sich nicht über die Konsole. Aktualisiere sie auf dem Host mit Helm und deiner Values-Datei. Updates, die den Pod ersetzen, unterbrechen laufende Gespräche.

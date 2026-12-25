@@ -50,7 +50,7 @@ Das Postfach einer Person gehört der Person, nicht der Nebenstelle. Wechselt ei
 
 ## Faxanrufe {#fax-calls}
 
-Ein Anruf, der zum Fax wurde, sieht unter **Live**, in der Anrufliste und im Anrufprotokoll wie eins aus: das Faxzeichen und **Fax**, das Postfach, die Richtung und, solange er läuft, die Seite. Ein laufender Faxanruf bietet unter **Live** nur **Beenden**. Ein Anruf, der nur wie ein Faxgerät klang, steht als „Verpasster Anruf, klang wie ein Faxgerät“ da. Die Anrufberichte zählen Faxanrufe in einer eigenen Spalte **Faxe**.
+Ein Anruf, der zum Fax wurde, sieht unter **Live**, in der Anrufliste und im Anrufprotokoll wie eins aus: das Faxzeichen und **Fax**, das Postfach, die Richtung und, solange er läuft, die Seite, ein Balken, der sich bewegt, und wie lange ein gesendetes Fax noch etwa dauert. Ein laufender Faxanruf bietet unter **Live** nur **Beenden**. Ein Anruf, der nur wie ein Faxgerät klang, steht als „Verpasster Anruf, klang wie ein Faxgerät“ da. Die Anrufberichte zählen Faxanrufe in einer eigenen Spalte **Faxe**.
 
 ![Ein Fax wird gesendet, unter Live](shot:docs-fax-live-de)
 

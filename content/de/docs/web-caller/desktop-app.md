@@ -23,7 +23,7 @@ Die neue NeoPBX-Desktop-App für Windows, macOS und Linux bringt den Drucker **N
 1. Druck und wähl den Drucker **NeoPBX Fax**. Wähl das Papier wie für einen Brief.
 2. Ein kleines Faxfenster öffnet sich vorn mit der ersten Seite, auch wenn NeoPBX im Infobereich ist. Ein Anruf läuft weiter.
 3. Blättere mit den Pfeilen durch die Seiten. Gib die Faxnummer unter **An** ein, oder tipp einen Namen und wähl die Faxnummer eines Kontakts oder einen der letzten Empfänger. **Von** erscheint, wenn du von mehr als einer Faxleitung senden kannst.
-4. Wähl **Fax senden** oder drück Enter. Das Fenster zeigt, dass das Fax gesendet wird, und schließt sich, sobald es unterwegs ist. Fehlt die Nummer oder stimmt sie nicht, steht das unter **An**.
+4. Wähl **Fax senden** oder drück Enter. Das Fenster bleibt und zeigt die Seite, wie lange das Fax noch etwa dauert, und **Fax stoppen**; es schließt sich, sobald das Fax raus ist. Ist es fehlgeschlagen, sagt es, warum, und bietet **Noch mal senden** an. Du kannst es jederzeit schließen: Das Fax läuft weiter, und die App zeigt es. Fehlt die Nummer oder stimmt sie nicht, steht das unter **An**.
 
 ![Das Faxfenster mit der ersten gedruckten Seite, An und Von, hell und dunkel](https://img.rath.li/neodeskapp/neopbx/pr-1681/popup-4b0d9161.png "820x776")
 

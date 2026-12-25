@@ -1,42 +1,50 @@
 ---
-title: Designer für Anrufabläufe
-seoTitle: Call Flows als Geschichte schreiben - NeoPBX-Doku
-description: Schreibe auf, was mit einem Anruf passiert, probiere einen Entwurf ohne Anruf aus und veröffentliche eine Version für Anrufer.
+title: Editor für Anrufabläufe
+seoTitle: Call Flows auf einer Karte bauen - NeoPBX-Doku
+description: Baue Schritt für Schritt auf einer Karte, was mit einem Anruf passiert, spiele zum Ausprobieren den Anrufer und veröffentliche eine Version.
 order: 24
 ---
 
 Nutze einen Call Flow, wenn der Weg eines Anrufers von mehreren Entscheidungen abhängt, etwa von den Öffnungszeiten, einem Tastendruck und der Antwort eines anderen Systems. Ein Flow hat eine interne Nummer. Nebenstellen können sie wählen, und eingehende Nummern, Regeln für eingehende Anrufe, Sprachmenüs und andere Flows können Anrufe an ihn schicken.
 
-Der Designer zeigt einen Flow als Geschichte, die sich von oben nach unten liest. Jeder Schritt ist ein Satz, etwa „Nach 4 bis 10 Ziffern fragen und der Reihe nach merken“ oder „Den Anruf durchstellen an 200“. Das Beispiel auf dieser Seite ist die Bestellhotline der Beispielfirma Fernhill IT: Anrufer geben ihre Bestellnummer ein, der Flow fragt das System des Shops und sagt, wo die Bestellung ist.
+Der Editor zeigt einen Flow als Karte, die sich von oben nach unten liest. Jeder Schritt sagt in Worten, was er tut, etwa dass er nach 4 bis 10 Ziffern fragt oder den Anruf zu 200 durchstellt. Das Beispiel auf dieser Seite ist die Bestellhotline der Beispielfirma Fernhill IT: Anrufer geben ihre Bestellnummer ein, der Flow fragt das System des Shops und sagt, wo die Bestellung ist.
 
-![Die Geschichte der Bestellhotline von Fernhill IT](shot:docs-flows)
+![Die Bestellhotline von Fernhill IT auf der Karte](shot:docs-flows)
 
 ## Einen Flow lesen {#read-a-flow}
 
-- Ein Schritt mit einem Weg weiter wird vom nächsten Satz auf derselben Ebene gefolgt.
-- Ein Schritt mit mehreren Wegen zeigt jeden Weg als eingerückten Zweig, überschrieben damit, wann er genommen wird. Mit dem Pfeil an der Überschrift klappst du den Zweig ein.
-- Wege, die zum selben Schritt führen, stehen nur einmal: dort, wo ein Anruf den Schritt zuerst trifft, mit der geringsten Einrückung. Jeder andere Weg dorthin ist eine Zeile „Weiter bei: …“. Wähle sie, um zum Schritt zu springen.
-- Ein Weg, der nirgendwohin führt, zeigt „Hier ist noch nichts festgelegt“. Der Anruf würde dort enden. Schritte, die kein Anruf erreicht, stehen zuletzt unter einer eigenen Überschrift.
-- Befunde der Prüfung erscheinen an dem Schritt, um den es geht. Befunde zum ganzen Flow stehen über der Geschichte.
-- **Nicht veröffentlichte Änderungen** über der Geschichte listet Schritt für Schritt, was der Entwurf gegenüber der veröffentlichten Version ändert.
-- **In diesem Ablauf suchen** findet Sätze, Ansagen, Bezeichnungen und Schritt-IDs. Mit Enter springst du zum nächsten Treffer.
+- An einer Linie steht, wann sie genommen wird: „Eingabe passt“, „Keine Taste“, „Drückt 1“, „Geschlossen“. Linien, die zum selben Schritt führen, laufen über ihm zusammen.
+- Ein Weg zurück zu einem früheren Schritt endet in einer Marke, die ihn nennt, etwa „Zurück zu: Nach einer Taste fragen“. Wähle die Marke, um dorthin zu springen.
+- Ein Weg, der nirgendwohin führt, endet in **Schritt hinzufügen**. Der Anruf würde dort enden. Veröffentlichen kannst du den Flow erst, wenn dort etwas folgt. Schritte, die kein Anruf erreicht, stehen neben dem Flow unter einer eigenen Überschrift.
+- Ein Problem erscheint als Marke am Schritt und in Worten an der Einstellung, wenn du den Schritt öffnest. Die Anzahl in der Leiste führt dich von einem Problem zum nächsten.
+- Dreh das Mausrad oder zieh am Hintergrund, um die Karte zu bewegen. Mit Strg und dem Mausrad änderst du die Größe. Die Knöpfe in der Ecke vergrößern, verkleinern und zeigen den ganzen Flow.
+- **Mehr** → **In diesem Ablauf suchen** findet Schritte nach ihren Worten, Namen und Einstellungen.
+
+Der Knopf neben **Mehr** zeigt denselben Flow als Liste. Auf dem Handy öffnet sich zuerst die Liste. In beiden funktioniert alles gleich.
+
+![Derselbe Flow als Liste auf dem Handy](shot:docs-flows-list)
 
 ## Einen Flow bauen {#build-a-flow}
 
-1. Öffne **Eingehende Anrufe** → **Anrufabläufe** und wähle **Call Flow hinzufügen**. Vergib eine Abteilung, einen Namen und eine freie interne Nummer. Unter **Beginnen mit** wählst du einen vorbereiteten Flow, eine Datei oder **Eine kurze Begrüßung**. Zu den vorbereiteten Flows gehören Geschäftszeiten, Menü, Warteschlange mit Rückruf, Bekannte Anrufer zuerst, Feiertage und geschlossene Tage, Umfrage nach dem Gespräch, Vor der Aufnahme fragen, Bestellstatus und Nachrichten außerhalb der Zeiten. Was nur du wissen kannst, etwa ein Ziel oder eine Mailadresse, bleibt leer, und die Prüfung nennt es beim Schritt.
-2. Wähle einen Satz, um den Schritt zu ändern. Seine Einstellungen öffnen sich darunter: zuerst die, die der Schritt braucht, der Rest unter **Weitere Einstellungen**. Eine Variable, die du in einer Einstellung nennst, wird angelegt, wenn dem Flow sie fehlt.
+1. Öffne **Eingehende Anrufe** → **Anrufabläufe** und wähle **Call Flow hinzufügen**. Vergib eine Abteilung, einen Namen und eine freie interne Nummer. Unter **Beginnen mit** wählst du einen vorbereiteten Flow, eine Datei oder **Ein leerer Ablauf**. Zu den vorbereiteten Flows gehören Geschäftszeiten, Menü, Warteschlange mit Rückruf, Bekannte Anrufer zuerst, Feiertage und geschlossene Tage, Umfrage nach dem Gespräch, Vor der Aufnahme fragen, Bestellstatus und Nachrichten außerhalb der Zeiten. Was nur du wissen kannst, etwa ein Ziel oder eine Mailadresse, bleibt leer, und die Prüfung nennt es beim Schritt.
+2. Wähle ein **+** an einer Linie oder **Schritt hinzufügen**, wo ein Weg endet. Die Liste **Was soll passieren?** öffnet sich genau dort, die häufigen Schritte zuerst. Tippe, um einen zu finden. Der neue Schritt ist sofort verbunden, und was danach kam, folgt auf ihn.
 
-   ![Die Einstellungen des Schritts, der nach Ziffern fragt, unter seinem Satz](shot:docs-flows-step)
+   ![Die Liste der Schritte, geöffnet an einer Linie](shot:docs-flows-add)
 
-3. Um einen Schritt hinzuzufügen, wähle das **+** am Ende einer Zeile. Das Blatt **Was soll passieren?** listet die Schritte in einfachen Worten, etwa **Etwas sagen**, **Nach einer Taste fragen**, **Den Anruf durchstellen**, **Geschäftszeiten prüfen** und **Ein anderes System fragen**. Es hat außerdem eine Suche und **Bei einem anderen Schritt weitermachen**. Ein neuer Schritt nimmt den Platz ein, an dem du ihn hinzugefügt hast, und jeder seiner Wege geht bei dem weiter, was danach kam. Der Flow funktioniert also weiter.
+3. Wähle einen Schritt, um ihn zu ändern. Seine Einstellungen öffnen sich an der Seite: zuerst die, die der Schritt braucht, der Rest unter **Weitere Einstellungen**. Die Karte ändert sich, während du tippst. Zieh am Rand des Bereichs, um ihn breiter zu machen.
 
-   ![Das Blatt, das fragt, was passieren soll](shot:docs-flows-add)
+   ![Die Einstellungen des Schritts, der nach Ziffern fragt](shot:docs-flows-step)
 
-4. Um einen Schritt zu entfernen, wähle ihn und drücke Entf. Ein Schritt mit einem Weg weiter wird herausgenommen, und die Wege um ihn werden verbunden. Bei einem Schritt mit Zweigen fragt die Konsole vorher, denn was nur von ihm aus folgt, geht mit.
+4. Um einen Schritt zu verschieben, zieh ihn auf ein anderes **+**. Um einen Weg zu einem vorhandenen Schritt zu führen, zieh seine Linie auf den Schritt, oder wähle das **+** und dann **Bei einem anderen Schritt weitermachen**.
+5. Mit einem Rechtsklick auf einen Schritt oder über sein Menü kopierst, schneidest, fügst, duplizierst, verschiebst oder entfernst du ihn. Entfernst du einen Schritt in der Mitte, wird verbunden, was übrig bleibt. Der Editor fragt vorher, wenn andere Schritte mitgehen würden.
 
-Kopieren, Ausschneiden und Einfügen nehmen einen Schritt mit allem mit, was nur von ihm aus folgt. Die Kopie liegt auch in der Zwischenablage, sodass du sie in einen anderen Flow und auf einen anderen Server einfügen kannst. Eingefügte Schritte bekommen freie IDs und bringen die Variablen mit, die sie nutzen. Rückgängig und Wiederholen findest du über der Geschichte.
+Bei dem, was ein Schritt sagt, schreibst du die Worte, die der Anrufer hören soll. Beim Tippen bietet der Editor die Ansagen an, von denen der Server Aufnahmen hat. Andere Worte spricht die [Sprachausgabe](/docs/server/prompts).
 
-Die Geschichte lässt sich mit der Tastatur bedienen: Pfeil nach oben und unten gehen von Zeile zu Zeile, Pfeil nach links klappt einen Zweig ein, Pfeil nach rechts klappt ihn aus, Enter öffnet einen Schritt, Einfg fügt einen hinzu, Entf entfernt einen, Strg+C, Strg+X und Strg+V kopieren, schneiden und fügen ein, Strg+Z und Strg+Y machen rückgängig und wiederholen, und Strg+F sucht.
+Eine Bedingung baust du aus einem Wert, einem Vergleich und dem, womit verglichen wird, zum Beispiel „die Nummer des Anrufers“, „beginnt mit“ und „+4930“. Für alles darüber hinaus wählst du **Als Ausdruck schreiben**.
+
+Eine Kopie liegt auch in der Zwischenablage, sodass du sie in einen anderen Flow und auf einen anderen Server einfügen kannst. Eingefügte Schritte bekommen freie IDs und bringen die Variablen mit, die sie nutzen.
+
+Der Editor lässt sich mit der Tastatur bedienen: Die Pfeile gehen von Schritt zu Schritt und zu jedem **+**, Enter öffnet, + fügt einen Schritt hinzu, M verschiebt einen, Entf entfernt einen, Strg+C, Strg+X, Strg+V und Strg+D kopieren, schneiden aus, fügen ein und duplizieren, Strg+Z und Strg+Y machen rückgängig und wiederholen, Strg+S speichert und Strg+F sucht. **Mehr** → **Tastatur** listet sie auf.
 
 Die Taste, die ein Anrufer in einem Menü drückt, steht im Anrufprotokoll. Bedeuten die Tasten mehr als eine Auswahl, etwa einen kurzen Code, öffne im Menü **Weitere Einstellungen** und hake **Taste nicht speichern** an. Das Protokoll, der Webhook und die Exporte lassen sie dann weg. Die folgenden Schritte stehen weiter darin. Leite die Tasten deshalb zum selben Schritt, wenn niemand sie unterscheiden soll.
 
@@ -44,9 +52,9 @@ Die Taste, die ein Anrufer in einem Menü drückt, steht im Anrufprotokoll. Bede
 
 Der Schritt **Eine Nachricht aufnehmen** behält, was der Anrufer nach dem Ton sagt. Die Nachricht ist eine Aufzeichnung der Abteilung des Flows: Wer deren Aufzeichnungen sehen darf, findet sie unter **Aufzeichnungen**, und sie wird verschlüsselt und archiviert wie jede andere [Aufzeichnung](/docs/phone-system/recording). Nachrichten bleiben 30 Tage. Das änderst du unter **Einstellungen** → **Aufzeichnungen** bei **Nachrichten aus Call Flows behalten (Tage)**. Die Änderung gilt für neue Nachrichten. Weder ein Update noch eine neue Einstellung löscht eine vorhandene früher. Eine Aufzeichnungsregel mit Hinweis spielt ihn vor der Nachricht ab. Nichts wird aufgenommen, wenn der Anrufer widerspricht, wenn niemand seine Nebenstelle aufzeichnen darf oder wenn der Speicher voll ist.
 
-Lässt sich eine Nachricht nicht aufnehmen, geht der Schritt bei **Wenn die Nachricht nicht aufgenommen werden konnte** weiter. Verbinde den Anrufer dort zum Beispiel mit einer Person. Lässt du den Weg offen, hört der Anrufer, dass der Dienst nicht erreichbar ist, und der Flow geht weiter, als wäre nichts aufgenommen worden. Gehen Nachrichten verloren, weil der Speicher voll ist, der Hinweis nicht abgespielt wird oder die Datei nicht gespeichert werden kann, zeigt die Admin-Startseite, wie viele es sind, und das [Ereignisprotokoll](/docs/administration/event-log) nennt den Grund.
+Lässt sich eine Nachricht nicht aufnehmen, geht der Schritt bei **Konnte nicht aufgenommen werden** weiter. Diesen Weg stellst du unter **Wohin es weitergeht** ein. Verbinde den Anrufer dort zum Beispiel mit einer Person. Lässt du den Weg offen, hört der Anrufer, dass der Dienst nicht erreichbar ist, und der Flow geht weiter, als wäre nichts aufgenommen worden. Gehen Nachrichten verloren, weil der Speicher voll ist, der Hinweis nicht abgespielt wird oder die Datei nicht gespeichert werden kann, zeigt die Admin-Startseite, wie viele es sind, und das [Ereignisprotokoll](/docs/administration/event-log) nennt den Grund.
 
-Um die Nachricht selbst zu verschicken, öffne den Schritt, der eine Mail sendet, und wähle sie unter **Aufnahme anhängen**.
+Fügst du nach einer Aufnahme einen Schritt hinzu, der eine Mail sendet, hängt die Nachricht schon an. Um das zu ändern, öffne den Schritt und wähle unter **Aufnahme anhängen**.
 
 ![Der Mail-Schritt mit angehängter Nachricht](shot:docs-flows-mail)
 
@@ -56,42 +64,42 @@ Um die Nachricht selbst zu verschicken, öffne den Schritt, der eine Mail sendet
 
 ## Vor dem Start ausprobieren {#try-it-before-it-is-live}
 
-Wähle **Entwurf speichern**, dann **Ausprobieren**. Der Server spielt den Anruf gegen eine simulierte Telefonanlage durch. Nichts erreicht ein Telefon, einen Anbieter oder einen Mailserver.
+Wähle **Ausprobieren**. Der Editor speichert den Entwurf und startet einen Anruf gegen eine simulierte Telefonanlage. Nichts erreicht ein Telefon, einen Anbieter oder einen Mailserver. Du bist der Anrufer:
 
-1. Wähle **Der gespeicherte Entwurf** oder **Die veröffentlichte Version**.
-2. Gib unter **Tasten, die der Anrufer drückt** eine Zeile für jedes Mal ein, wenn der Flow auf Tasten wartet.
-3. Stell die Nummer des Anrufers und die Zeit des Anrufs ein, wenn der Flow davon abhängt. Für einen Schritt, der ein anderes System fragt, gibst du Status und Inhalt der Antwort an, mit der getestet wird. Wähle **Die Anfragen wirklich senden** nur, wenn das echte System gefragt werden soll.
-4. Wähle **Starten**.
+1. Lies Zeile für Zeile, was der Anrufer hört. Die Karte markiert den Weg des Anrufs und den Schritt, an dem er steht.
+2. Drück Tasten auf dem Tastenfeld oder deiner Tastatur, oder wähle **Nichts drücken**. Bei einer Aufnahme sprichst du, schweigst oder legst auf.
+3. Erreicht der Anruf Öffnungszeiten, eine Warteschlange, eine Suche oder eine Anfrage an ein anderes System, wählst du, was er dort vorfindet. Bei einer Anfrage gibst du die Antwort ein, mit der getestet wird.
+4. **Zurück** nimmt deine letzte Antwort zurück. **Neu anrufen** beginnt von vorn.
 
-Das Ergebnis listet, was der Anrufer hört und drückt, den Weg durch den Flow und die Variablen am Ende, und du kannst den Weg Schritt für Schritt durchgehen. Die Geschichte und die Karte markieren den Weg.
+Am Ende siehst du, wie der Anruf ausging, welche Mails und Nachrichten er verschickt hätte und die Variablen.
 
-![Ein Testlauf mit den Tasten 4711 und der Antwort „shipped“](shot:docs-flows-try)
+![Ein Anruf mit den Tasten 4711 und der Antwort des Shops „shipped“](shot:docs-flows-try)
+
+Während du spielst, verlässt keine Anfrage den Server. Am Ende spielt **Die Anfragen wirklich senden** denselben Anruf noch einmal mit echten Anfragen an die anderen Systeme.
+
+Unter **Wer anruft und wann** stellst du die Nummer des Anrufers, die gewählte Nummer und die Zeit ein oder probierst die veröffentlichte Version aus. **Neu anrufen** nutzt diese Angaben.
 
 Um den Entwurf an einem echten Telefon zu hören, öffne **Mehr** und wähle **Mein Telefon mit dem Entwurf anrufen**. Dein Telefon klingelt, und beim Annehmen läuft der gespeicherte Entwurf. Anrufer von außen bekommen weiterhin die veröffentlichte Version.
 
 ## Für Anrufer veröffentlichen {#publish-for-callers}
 
-Wähle **Veröffentlichen…**, um den geprüften Entwurf freizugeben. Anrufer nutzen die veröffentlichte Version. Änderungen am Entwurf bleiben im Designer, bis du sie veröffentlichst. **Versionen** unter **Mehr** listet die Versionen, sodass du eine ältere veröffentlichen oder in den Entwurf zurückholen kannst.
+Wähle **Veröffentlichen…**, um den geprüften Entwurf freizugeben. Anrufer nutzen die veröffentlichte Version. Änderungen am Entwurf bleiben im Editor, bis du sie veröffentlichst. Der Dialog listet sie Schritt für Schritt auf. **Versionen** unter **Mehr** listet die Versionen, sodass du eine ältere veröffentlichen oder in den Entwurf zurückholen kannst.
 
 Setze den Flow als Ziel einer eingehenden Nummer, einer Regel oder einer Taste eines Sprachmenüs ein, oder wähle seine interne Nummer.
 
-Bei einem veröffentlichten Flow kann die Auswahl **Anrufe** über der Geschichte zeigen, wie viele echte Anrufe der letzten 7 oder 30 Tage durch jeden Schritt und jeden Weg kamen. Ein Entwurf, den du von deinem eigenen Telefon aus ausprobierst, zählt nicht mit.
-
-## Die Karte {#the-map}
-
-Der zweite Reiter, **Karte**, zeigt denselben Flow als Kästen und Linien. Das hilft, wenn viele Wege in einem Schritt zusammenlaufen, was die Geschichte als mehrere Zeilen „Weiter bei“ schreibt. Beide Ansichten bearbeiten denselben Flow.
-
-![Die Karte der Bestellhotline](shot:docs-flows-map)
+Bei einem veröffentlichten Flow kann **Mehr** zeigen, wie viele echte Anrufe der letzten 7 oder 30 Tage durch jeden Schritt und über jede Linie kamen. Ein Entwurf, den du von deinem eigenen Telefon aus ausprobierst, zählt nicht mit.
 
 ## Ein Sprachmenü in einen Flow umwandeln {#turn-a-voice-menu-into-a-flow}
 
 Öffne ein Sprachmenü unter **Menüs** und wähle **In einen Call Flow umwandeln**. NeoPBX erstellt einen Flow, der tut, was das Menü tut, auf einer eigenen Nummer. Das Blatt listet zuerst, was der Flow weglässt, etwa eine hochgeladene Ansage oder das Wählen einer Nebenstelle während des Menüs. Die Nummern, die Anrufe an das Menü schicken, kannst du auf den Flow umstellen.
 
-## Geheimnisse, Import und Export {#secrets-import-and-export}
+## Einstellungen, Geheimnisse, Import und Export {#flow-settings-secrets-import-and-export}
+
+Wohin ein Anruf geht, wenn etwas schiefläuft, stellst du bei **Wenn jemand anruft** ein. Variablen, Sprache, Zeitzone und Grenzen des Flows findest du unter **Mehr** → **Einstellungen des Ablaufs**.
 
 Hinterlege Zugangsdaten bei den Geheimnissen des Flows: Öffne **Mehr** und wähle **Geheimnisse**. **Datei exportieren** speichert den Flow als Datei, und **Datei importieren…** legt eine Datei von diesem oder einem anderen Server in den Entwurf.
 
-Löschst du ein Ziel, das ein veröffentlichter Flow benutzt, geht eine spätere Weiterleitung schief, und der Flow nimmt seine Ausweichroute. Gleichzeitige Zweige und automatisches Vorwählen im Predictive-Dialer-Verfahren sind im Designer nicht verfügbar.
+Löschst du ein Ziel, das ein veröffentlichter Flow benutzt, geht eine spätere Weiterleitung schief, und der Flow nimmt seine Ausweichroute. Gleichzeitige Zweige und automatisches Vorwählen im Predictive-Dialer-Verfahren sind im Editor nicht verfügbar.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 

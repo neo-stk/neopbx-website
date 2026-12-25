@@ -22,7 +22,7 @@ On top are what admins change: **New numbers take faxes**, **Forwarding by mail*
 | Error correction | `ecm` | on | Error correction. |
 | Use T.38 where the trunk offers it | `t38` | on | Off sends every fax as audio. |
 | T.38 for fax machines on analogue adapters | `adapter_t38` | on | Fax machines behind analogue adapters use T.38. |
-| Lowest speed, Highest speed | `min_rate_bps`, `max_rate_bps` | 2400, 14400 | The speeds the fax machines may agree on. |
+| Lowest speed, Highest speed | `min_rate_bps`, `max_rate_bps` | 2400, 14400 | The highest speed holds at 4800, 9600 or 14400 bit/s; 7200 allows 9600, and 12000 allows 14400. A lower one helps on lines that drop faxes. |
 | Resolution | `resolution` | Fine | Fine (204 by 196 dots per inch) or Normal (204 by 98) for faxes sent. |
 | Tries per fax, Minutes between tries | `attempts`, `retry_minutes` | 3, 5 | Tries of a fax whose reason may pass, and the minutes between them. |
 | Largest file in MB, Most pages of a file | `max_upload_bytes`, `max_pages` | 20 MB, 50 | The largest file and the most pages a fax to send may have, 1 to 50 MB and 1 to 200 pages. |

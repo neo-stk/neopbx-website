@@ -52,6 +52,8 @@ Every fax, sent or received, carries the same members in the API, the live event
 | `failed` | It ended without the fax; `error` says why |
 | `cancelled` | A person stopped it; `pages_done` went out before |
 
+While a page goes over, `page_elapsed_ms` says how long it is under way as the answer is made, `page_estimate_ms` how long it takes in all, and `left_ms` about how long a sent fax still takes. These are estimates: a page is over only when `pages_done` counts it. Each is 0 when it is not known.
+
 A fax also has `pages`, `rate_bps`, `t38`, `ecm`, `attempts`, `max_attempts` and `detail`, which holds Asterisk's own words for support. The codes of `error` and what to do about each are on [Fax problems](/docs/phone-system/fax/problems). A received fax shows only from its first page: a call that only sounded like a fax never becomes one.
 
 ## Live events and webhooks

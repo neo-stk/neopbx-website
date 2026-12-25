@@ -24,7 +24,7 @@ The new NeoPBX desktop app for Windows, macOS and Linux includes the printer **N
 1. Print and pick the printer **NeoPBX Fax**. Choose the paper as for a letter.
 2. A small fax window opens in front with the first page, also when NeoPBX is in the tray. A call stays connected.
 3. Turn the pages with the arrows. Type the fax number in **To**, or type a name and choose a contact's fax number or a recent recipient. **From** shows when you can send from more than one fax line.
-4. Choose **Send fax** or press Enter. The window says that the fax is being sent and closes once it is on its way. A missing or wrong number is explained under **To**.
+4. Choose **Send fax** or press Enter. The window stays and shows the page, about how long the fax still takes, and **Stop fax**; it closes once the fax is out. If the fax failed, it says why and offers **Send again**. You can close it at any time: the fax goes on, and the app shows it. A missing or wrong number is explained under **To**.
 
 ![The fax window with the first printed page, To and From, in light and dark](https://img.rath.li/neodeskapp/neopbx/pr-1681/popup-4b0d9161.png "820x776")
 

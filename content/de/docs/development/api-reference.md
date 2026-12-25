@@ -6,7 +6,7 @@ fold: true
 ---
 
 Diese Referenz beschreibt {{API_OPERATIONS}} Routen auf dem NeoPBX-Server.
-NeoPBX ist noch nicht veröffentlicht. Die API kann sich noch ändern. Die Bereiche unten enthalten Routen für Kontozugriff, Anrufwege, laufende Anrufe, das Web-Telefon, Provisionierung und Serverbetrieb.
+Die Bereiche unten enthalten Routen für Kontozugriff, Anrufwege, laufende Anrufe, das Web-Telefon, Provisionierung und Serverbetrieb.
 
 ## Basisadresse {#base-address}
 

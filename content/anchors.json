@@ -1063,7 +1063,8 @@
 		"the-map",
 		"turn-a-voice-menu-into-a-flow",
 		"secrets-import-and-export",
-		"take-messages"
+		"take-messages",
+		"flow-settings-secrets-import-and-export"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
