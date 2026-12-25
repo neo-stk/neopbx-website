@@ -27,15 +27,15 @@ If you have another extension by then, the call back also rings every device you
 
 When someone dials an emergency number, NeoPBX can tell colleagues who are there, so they can meet the ambulance and open the door. Under **Where the phones are and who is told** on the Emergency calls page, choose the main office or a site and enter its address, the people to tell and mail addresses.
 
-The people are called and get a message in the app, and the mail addresses get a mail. The notice says who called, from which extension and phone, which number they dialled, when, where the phone is and which number to call back. The emergency call never waits for the notice, and each emergency call gives one, even when the caller hangs up at once. Help lines such as 988 give none.
+The people are called and get a message in the app, and the mail addresses get a mail. The notice says who called, from which extension and phone, which number they dialled, when, where the phone is and which number to call back. The emergency call never waits for the notice, and each emergency call gives one, even when the caller hangs up at once. If the same person dials again within two minutes, the message and the mail come again, but nobody's phone rings a second time. Help lines such as 988 give no notice.
 
 A phone on another floor or in a room of its own can have its floor and room under **Phones with a place of their own**. An app or the web caller moves with its person, so it has a place only when you enter an address for it there.
 
 ## Send the address with the call
 
-Some providers pass the caller's address, floor and room on to the emergency service when the call brings them. On the trunk's page, turn on **Send the place with emergency calls**. It is off until you do, and it needs TCP or TLS: over UDP the call does not fit into one packet and may not arrive.
+Some providers pass the caller's address, floor and room on to the emergency service when the call brings them. On the trunk's page, turn on **Send the place with emergency calls**, after you asked your provider and with a test you arranged with them. It is off until you do, and it needs TCP or TLS: over UDP the call does not fit into one packet and may not arrive.
 
-If the provider refuses such a call, or nothing comes back from it within four seconds, NeoPBX places the call again at once over the same trunk without the address. The next trunk is not reached any later than before. Help lines get no address.
+If the provider refuses such a call, or nothing comes back from it within four seconds, NeoPBX places the call again at once over the same trunk without the address. The next trunk is not reached any later than before. If a silent provider takes the first call after all, NeoPBX ends it at once, and the emergency service may see that call beside the one that is up. Help lines get no address.
 
 ## In the United States
 
@@ -43,7 +43,7 @@ Rules for multi-line phone systems ([47 CFR 9.16](https://www.ecfr.gov/current/t
 
 1. Enter the address, people and mail addresses of the main office and of each site. The Emergency calls page names each place in the United States that lacks one of them.
 2. Enter the floor and room of phones that are not where the address says.
-3. Ask your provider whether it takes a location in the call. If so, set the trunk to TCP or TLS and turn on **Send the place with emergency calls**. [Telnyx](https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911) and [Twilio](https://www.twilio.com/docs/sip-trunking/emergency-calling) describe what they need. If not, register the address of your number with the provider.
+3. Ask your provider whether it takes a location in the call. If so, set the trunk to TCP or TLS, turn on **Send the place with emergency calls** and try it together with the provider. [Telnyx](https://developers.telnyx.com/docs/voice/sip-trunking/emergency-calling-dynamic-e911) and [Twilio](https://www.twilio.com/docs/sip-trunking/emergency-calling) describe what they need. If not, register the address of your number with the provider.
 
 Calls to 933, which some providers offer to read back the address of your number, are ordinary calls for NeoPBX. They tell nobody and carry no address, so they check only what the provider has on file.
 
