@@ -14,7 +14,7 @@ You need an account that may edit fax boxes or change the server's settings.
 1. On the computer, open **Settings** in the app, then **Fax**, and turn on **Print received faxes on this computer's printers**. The switch is for the phone system and the account you are signed in with.
 2. In the console, open the box under **Supervisor**, **Calls**, **Fax boxes** and choose one of the printers under **Print received faxes**. They carry the computer's name.
 
-Leave the app running, in the tray is enough. Under **Settings**, **Mail and fax**, **Printers** you can rename each printer and set both sides and copies. There is no test page for these printers: send a fax to the box to try it.
+Leave the app running, in the tray is enough. If you use several phone systems in the app, keep this one open: the app gets faxes only from the one it shows. Under **Settings**, **Mail and fax**, **Printers** you can rename each printer and set both sides and copies. There is no test page for these printers: send a fax to the box to try it.
 
 Printers that write files, such as Microsoft Print to PDF, and **NeoPBX Fax** itself are not offered.
 

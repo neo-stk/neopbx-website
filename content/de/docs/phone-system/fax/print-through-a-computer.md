@@ -13,7 +13,7 @@ Du brauchst ein Konto, das Faxpostfächer bearbeiten oder die Einstellungen des 
 1. Öffne am Computer in der App **Einstellungen**, dann **Fax**, und schalte **Empfangene Faxe auf den Druckern dieses Computers drucken** ein. Der Schalter gilt für die Telefonanlage und das Konto, mit denen du angemeldet bist.
 2. Öffne in der Konsole das Postfach unter **Supervisor**, **Anrufe**, **Faxpostfächer** und wähle unter **Empfangene Faxe drucken** einen der Drucker. Bei ihnen steht der Name des Computers.
 
-Lass die App laufen, im Infobereich genügt. Unter **Einstellungen**, **Mail und Fax**, **Drucker** kannst du jeden Drucker umbenennen und beidseitigen Druck und Kopien einstellen. Eine Testseite gibt es für diese Drucker nicht: Schick zum Ausprobieren ein Fax an das Postfach.
+Lass die App laufen, im Infobereich genügt. Nutzt du in der App mehrere Telefonanlagen, lass diese geöffnet: Die App holt Faxe nur von der, die sie zeigt. Unter **Einstellungen**, **Mail und Fax**, **Drucker** kannst du jeden Drucker umbenennen und beidseitigen Druck und Kopien einstellen. Eine Testseite gibt es für diese Drucker nicht: Schick zum Ausprobieren ein Fax an das Postfach.
 
 Drucker, die Dateien schreiben, wie Microsoft Print to PDF, und **NeoPBX Fax** selbst werden nicht angeboten.
 
