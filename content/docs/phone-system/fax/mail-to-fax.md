@@ -22,7 +22,7 @@ With mail to fax, a person sends a fax by mailing the document to an address of 
 
 A From line proves nothing, so a mail becomes a fax only when one of these holds:
 
-- **Your mail server's checks.** Enter the name your mail server writes into `Authentication-Results`. A mail is taken when that header says that DKIM or SPF passed for the sender's domain. A DMARC pass alone is not enough: have the mail server write its DKIM and SPF results into the same header. When it writes one header per filter, set `NEOPBX_FAX_MAIL_ALL_AUTH_HEADERS=on`, but only if it removes headers with its own name from incoming mail. These checks prove the domain, not the person: anyone who may send mail for the domain can send a fax in a colleague's name. Use it only for domains whose mail you run or trust.
+- **Your mail server's checks.** Enter the name your mail server writes into `Authentication-Results`. A mail whose DMARC, DKIM or SPF passes for the sender's domain is taken. This proves the domain, not the person: anyone who may send mail for the domain can send a fax in a colleague's name. Use it only for domains whose mail you run or trust.
 - **A secret in the address.** Each person's address carries a secret of their own. It proves the mail by itself, but everyone who sees the address in a mail sees the secret. `neopbx fax mail-new-secret` makes a new one and ends the old.
 
 Mail to fax cannot be turned on without one of the two.
