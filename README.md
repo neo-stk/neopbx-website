@@ -36,7 +36,7 @@ src/agents.ts        the tools for AI agents that llms.txt lists, once they exis
 src/og.ts            the link preview images
 src/layout.ts        the frame around every docs page, and the docs index
 src/chrome.ts        the header and footer of every page, home page included
-src/chrome.css       their styles; the build puts them in front of site.css and into the home page
+src/chrome.css       the fonts, and the styles of the header and footer; the build puts them in front of site.css and into the home page
 src/brand.ts         the brand page (/brand/, /de/brand/), its text in each language
 src/brand.css        its styles and the design examples' styles; the build adds them to docs.css
 src/design-previews.ts  the live examples on the design pages (::: preview <name>)
@@ -51,7 +51,7 @@ src/html.ts          a small HTML parser for the checks
 src/urls.ts          which host serves which page
 src/zip.ts           writes the zip of the logo files
 src/types.ts         the shapes the build passes around
-src/site.css         fonts, colours and base styles
+src/site.css         colours and base styles
 src/docs.css         the docs layout
 src/docs.js          search, copy buttons, "On this page", the sidebar panel on phones
 public/              copied to dist/ as is (web fonts, images, favicon)
