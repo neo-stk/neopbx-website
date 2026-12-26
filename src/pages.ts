@@ -20,16 +20,10 @@ export interface SitePage {
 	main: string;
 }
 
-/** What the pages link to and show, in the page's language */
+/** What the pages link to, in the page's language */
 export interface SitePageContext {
-	/** A docs page by its logical address (/docs/...), in the page's language */
-	docs: (p: string) => string;
 	/** One of these pages in the page's language */
 	page: (slug: SitePageSlug) => string;
-	/** The product's repository */
-	repo: string;
-	/** The page's language */
-	code: string;
 }
 
 /** Who runs the site: the imprint and the privacy page name them */
@@ -140,6 +134,6 @@ export const sitePages = (code: string, c: SitePageContext): SitePage[] => (BY_L
 
 /** The pages' names in a language, for the footer, without building them */
 export function sitePageTitles(code: string): Record<SitePageSlug, string> {
-	const blank: SitePageContext = { docs: (x) => x, page: (x) => `/${x}/`, repo: '', code: 'en' };
+	const blank: SitePageContext = { page: (x) => `/${x}/` };
 	return Object.fromEntries(sitePages(code, blank).map((x) => [x.slug, x.title])) as Record<SitePageSlug, string>;
 }

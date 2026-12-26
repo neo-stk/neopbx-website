@@ -800,15 +800,13 @@ async function build() {
 		for (const p of site.pages) offer(`/docs/${p.slug}/`, site.locale);
 	}
 	const versions = (p: string) => available.get(p) ?? [];
-	// What the site's small pages (src/pages.ts) link to and show, in one language
+	// What the site's small pages (src/pages.ts, src/download.ts) link to, in one language
 	const pageContext = (locale: Locale) => ({
 		docs: (p: string) => {
 			const [page, hash] = p.split('#');
 			return `${url(linkIn(locale)(page))}${hash ? `#${hash}` : ''}`;
 		},
-		page: (slug: SitePageSlug) => url(`${locale.prefix}/${slug}/`),
-		repo: config.repo,
-		code: locale.code
+		page: (slug: SitePageSlug) => url(`${locale.prefix}/${slug}/`)
 	});
 	// A docs link from a page: to the page in the same language when there is one, else to the default language's
 	const linkIn = (locale: Locale) => (href: string) => {
