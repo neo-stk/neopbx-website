@@ -788,10 +788,7 @@ async function build() {
 	const versions = (p: string) => available.get(p) ?? [];
 	// What the site's small pages (src/pages.ts, src/download.ts) link to, in one language
 	const pageContext = (locale: Locale) => ({
-		docs: (p: string) => {
-			const [page, hash] = p.split('#');
-			return `${url(linkIn(locale)(page))}${hash ? `#${hash}` : ''}`;
-		},
+		docs: (p: string) => url(linkIn(locale)(p)),
 		page: (slug: SitePageSlug) => url(`${locale.prefix}/${slug}/`)
 	});
 	// A docs link from a page: to the page in the same language when there is one, else to the default language's
@@ -1023,7 +1020,7 @@ async function build() {
 		// Short answers to what people ask, shown under "Questions" and as FAQPage data
 		const answers = answersOf(locale.code);
 		if (locale.default) llmsAnswers = answers;
-		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p.split('#')[0]) + (p.includes('#') ? `#${p.split('#')[1]}` : '')) : p);
+		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p)) : p);
 		const questions = answers
 			.map((x, i) => `        <div class="faq-item">\n          <h3 id="q${i + 1}">${esc(x.q)}</h3>\n          <p>${answerHtml(x.a, answerHref)}</p>\n        </div>`)
 			.join('\n');
