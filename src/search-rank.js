@@ -48,7 +48,8 @@
     ['restart', 'neustart', 'neustarten'],
     ['group', 'gruppe']
   ];
-  var synonymsOf = {};
+  // Without a prototype, or a search for "constructor" would find an inherited member
+  var synonymsOf = Object.create(null);
   SYNONYMS.forEach(function (group) {
     group.forEach(function (w) { synonymsOf[w] = (synonymsOf[w] || []).concat(group.filter(function (x) { return x !== w; })); });
   });
