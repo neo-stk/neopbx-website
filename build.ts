@@ -155,6 +155,13 @@ function slugger() {
 	};
 }
 
+/** A request to GitHub's API, with the token when there is one. */
+function github(address: string) {
+	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
+	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+	return fetch(address, { headers, signal: AbortSignal.timeout(8000) });
+}
+
 /**
  * The newest server and desktop releases of NeoPBX with their files, from GitHub's API, or
  * null when GitHub can't be reached. NP_RELEASES_FILE reads them from a file in the API's
@@ -163,10 +170,8 @@ function slugger() {
 async function loadReleases(): Promise<Releases | null> {
 	const file = process.env.NP_RELEASES_FILE?.trim();
 	if (file) return pickReleases(JSON.parse(read(file)) as unknown[]);
-	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 	try {
-		const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
+		const res = await github(config.versionUrl);
 		if (!res.ok) return null;
 		const releases = pickReleases((await res.json()) as unknown[]);
 		// Files GitHub gave no SHA-256 for take theirs from the release's own signed list
@@ -206,9 +211,7 @@ async function repoStars(): Promise<number | undefined> {
 	const given = process.env.NP_STARS?.trim();
 	if (given) return /^\d+$/.test(given) ? Number(given) : undefined;
 	try {
-		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		const res = await fetch(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'), { headers, signal: AbortSignal.timeout(8000) });
+		const res = await github(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'));
 		if (!res.ok) throw new Error(`${res.status}`);
 		const stars = ((await res.json()) as { stargazers_count?: unknown }).stargazers_count;
 		if (typeof stars !== 'number' || !Number.isInteger(stars) || stars < 0) throw new Error('no stargazers_count');
