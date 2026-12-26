@@ -1,7 +1,7 @@
 ---
 title: neopbx event-log
-description: 5 Befehle. Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen.
-order: 66
+description: 4 Befehle. Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen.
+order: 69
 quoted: true
 ---
 
@@ -57,20 +57,6 @@ neopbx event-log list --level error
 neopbx event-log list --source trunk --limit 20
 ```
 
-## neopbx event-log purge
-
-Delete every event of the event log.
-
-```text quoted
-neopbx event-log purge [flags]
-```
-
-Needs the permission server.config; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/event-log`.
-
-```bash quoted
-neopbx event-log purge --yes
-```
-
 ## neopbx event-log retention
 
 Show how many days the event log, the agents' states and the report runs are kept.
@@ -95,12 +81,12 @@ neopbx event-log set-retention [flags]
 
 | Flag | What it is |
 |---|---|
-| `--events N` | days the event log keeps an event, 1 to 3650 |
-| `--agent-states N` | days the agents' states are kept |
-| `--report-runs N` | days the runs of scheduled reports are kept |
+| `--events N` | days the event log keeps an event, 1 to 3650; less only in the browser |
+| `--agent-states N` | days the agents' states are kept; less only in the browser |
+| `--report-runs N` | days the runs of scheduled reports are kept; less only in the browser |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PUT /api/settings/logs`.
 
 ```bash quoted
-neopbx event-log set-retention --events 30
+neopbx event-log set-retention --events 365
 ```

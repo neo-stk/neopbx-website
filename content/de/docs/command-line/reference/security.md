@@ -1,7 +1,7 @@
 ---
 title: neopbx security
-description: 22 Befehle. Adressen sperren oder erlauben, automatische Sperren und Grenzen für externe Anrufe einstellen.
-order: 30
+description: 23 Befehle. Adressen sperren oder erlauben, automatische Sperren und Grenzen für externe Anrufe einstellen.
+order: 31
 quoted: true
 ---
 
@@ -62,6 +62,7 @@ neopbx security call-limits-set [flags]
 | `--allowed-countries A,B` | country calling codes like 49,43,41; empty allows every country |
 | `--max-outbound-calls N` | outside calls one extension may have at once; 0 is no limit |
 | `--max-call-seconds N` | how long an answered outside call may last; 0 is no limit |
+| `--max-internal-call-seconds N` | how long an answered internal or incoming call may last; 0 is no limit |
 | `--daily-national-minutes N` | minutes per day and extension to national numbers; 0 is no limit |
 | `--daily-mobile-minutes N` | minutes per day and extension to mobile numbers |
 | `--daily-international-minutes N` | minutes per day and extension abroad |
@@ -144,6 +145,7 @@ neopbx security department-limits-set <id> [flags]
 | `--allowed-countries A,B` | country calling codes; leave out for the server's list |
 | `--max-outbound-calls N` | outside calls at once per extension |
 | `--max-call-seconds N` | how long an answered outside call may last |
+| `--max-internal-call-seconds N` | how long an answered internal or incoming call may last |
 | `--daily-national-minutes N` | minutes per day to national numbers |
 | `--daily-mobile-minutes N` | minutes per day to mobile numbers |
 | `--daily-international-minutes N` | minutes per day abroad |
@@ -156,7 +158,7 @@ neopbx security department-limits-set 3 --allowed-countries 49 --max-outbound-ca
 
 ## neopbx security events
 
-List the security events: blocks, spared known addresses, expired entries and feed fetches.
+List the security events: blocks, spared known addresses, failures over UDP, sources over the limit of SIP requests, expired entries and feed fetches.
 
 ```text quoted
 neopbx security events [flags]
@@ -164,7 +166,7 @@ neopbx security events [flags]
 
 | Flag | What it is |
 |---|---|
-| `--kind blocked\|spared\|expired\|feed_fetched\|feed_failed` | only one kind |
+| `--kind blocked\|spared\|unproven\|limited\|expired\|feed_fetched\|feed_failed` | only one kind |
 | `--address ADDRESS` | only one address or network |
 | `--limit N` | how many rows one page holds (the server has a default and a maximum) |
 | `--offset N` | how many rows to skip |
@@ -362,6 +364,28 @@ Needs the permission server.config; changes something, so the token needs read a
 neopbx security remove 12 --yes
 ```
 
+## neopbx security remove-many
+
+Remove many entries at once: some by id, or every entry of a source.
+
+Give either --ids or --source. A selection with the allow entry that keeps the address this command connects from open is refused, and nothing is removed.
+
+```text quoted
+neopbx security remove-many [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--ids A,B` | the entries' ids, at most 500 |
+| `--source manual\|local\|sip_password\|sip_unknown_user\|sip_bad_request\|web_sign_in` | every entry of this source |
+
+Needs the permission server.config; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; changes who may do what. Calls `POST /api/security/addresses/remove`.
+
+```bash quoted
+neopbx security remove-many --source sip_password --yes
+neopbx security remove-many --ids 12,13 --yes
+```
+
 ## neopbx security settings
 
 Show the thresholds of the automatic blocks and the notices.
@@ -391,6 +415,8 @@ neopbx security settings-set [flags]
 | `--sip-bad-requests N` | malformed or refused SIP requests within the window; 0 is off |
 | `--sip-window-seconds N` | the window the SIP failures count in |
 | `--sip-block-seconds N` | how long a SIP block lasts; 0 until deleted |
+| `--sip-address-requests-per-second N` | SIP requests a second one address may send, registered phones not counted; at least 20, or 0 for no limit |
+| `--sip-phone-requests-per-second N` | SIP requests a second one phone may send; at least 10, or 0 for no limit |
 | `--web-failures N` | failed sign-ins within the window that block an address; 0 is off |
 | `--web-window-seconds N` | the window failed sign-ins count in |
 | `--web-block-seconds N` | how long a web block lasts; 0 until deleted |

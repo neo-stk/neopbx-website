@@ -1,6 +1,6 @@
 ---
 title: neopbx phones
-description: 25 commands. Desk phones: provisioning, keys, resync and reboot, the fetch log, models and vendors.
+description: 26 commands. Desk phones: provisioning, keys, resync and reboot, the fetch log, models and vendors.
 order: 18
 quoted: true
 icon: devices
@@ -45,7 +45,7 @@ neopbx phones create --mac MAC --model MODEL [flags]
 | `--device-id DEVICE_ID` | the device whose SIP identity the phone uses |
 | `--new-device JSON` | a new desk phone device for the phone instead of --device-id, as JSON: {"extension_id":"5","name":"Front desk"} |
 | `--keys JSON` | the programmable keys as a JSON list of {index, kind, value, label, line} |
-| `--settings JSON` | the phone's own settings as a JSON object (language, time_zone, codecs, firmware, syslog, ...) |
+| `--settings JSON` | the phone's own settings as a JSON object (language, time_zone, phonebook, firmware, syslog, key_transfer, ...) |
 
 Needs the permission device.edit; changes something, so the token needs read and write access. Calls `POST /api/phones`.
 
@@ -146,7 +146,7 @@ Needs the permission device.view; only reads. Calls `GET /api/phones/{id}`.
 
 ## neopbx phones handset
 
-Give a handset of a DECT base an extension.
+Give a handset of a DECT base an extension or its IPUI.
 
 Handset 1 uses the base's own device. The device must be in the base's department and on no other phone or handset. Another device in place of the handset's old one gives the base a new URL.
 
@@ -157,17 +157,19 @@ neopbx phones handset <id> <slot> [flags]
 | Argument | What it is |
 |---|---|
 | `<id>` | the base's id, from neopbx phones list |
-| `<slot>` | the handset's number on the base, from 2 |
+| `<slot>` | the handset's number on the base, from 2; 1 for its IPUI alone |
 
 | Flag | What it is |
 |---|---|
 | `--device-id DEVICE_ID` | the device whose SIP identity the handset uses |
 | `--new-device JSON` | a new desk phone device for the handset instead of --device-id, as JSON: {"extension_id":"5","name":"Warehouse"} |
+| `--ipui IPUI` | the handset's IPUI, 10 letters and digits, on a Yealink multi-cell system; alone it keeps the handset's extension |
 
 Needs the permission device.edit; changes something, so the token needs read and write access. Calls `PUT /api/phones/{id}/handsets/{slot}`.
 
 ```bash quoted
 neopbx phones handset 7 2 --device-id 18
+neopbx phones handset 7 2 --ipui 02A1B2C3D4
 neopbx phones handset 7 3 --new-device '{"extension_id":"5"}'
 ```
 
@@ -334,6 +336,22 @@ neopbx phones redirect <id> [flags]
 
 Needs the permission device.edit; changes something, so the token needs read and write access; runs something on the server or a phone. Calls `POST /api/phones/{id}/redirect`.
 
+## neopbx phones reset-certificate
+
+Reset one phone's certificate requirement.
+
+Also needs device.edit for the phone. The server's certificate policy and the phone's window stay as they are.
+
+```text quoted
+neopbx phones reset-certificate <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the phone's id, from neopbx phones list |
+
+Needs the permission server.config; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/phones/{id}/provisioning/reset-certificate`.
+
 ## neopbx phones resync
 
 Make the phone fetch its files now, through a SIP NOTIFY.
@@ -386,24 +404,26 @@ neopbx phones settings-set [flags]
 |---|---|
 | `--base-url BASE_URL` | the server's address as phones reach it, such as https://pbx.example.com |
 | `--sip-host SIP_HOST` | the name phones register to; empty takes the base URL's host |
-| `--transport udp\|tcp\|tls` | the phones' SIP transport |
-| `--srtp off\|optional\|required` | audio encryption, needs TLS |
+| `--transport udp\|tcp\|tls` | the transport of the device made for a new phone |
 | `--tls-min-version 1.2\|1.3` | the lowest TLS version |
 | `--register-seconds N` | the registration's expiry |
 | `--country COUNTRY` | the country of the call progress tones, such as DE |
-| `--codecs A,B` | codecs in order: opus, g722, pcma, pcmu, g729 |
 | `--first-contact window\|open` | who gets a phone's files after its window |
 | `--window-seconds N` | how long a provisioning window stays open |
 | `--client-certificates verify\|require` | require a valid device certificate where the vendor's authority is known |
 | `--resync-minutes N` | make phones fetch their files at this interval, 0 for never |
 | `--pnp` | answer SIP PnP, so starting phones find the MAC path |
 | `--pnp-interface PNP_INTERFACE` | the network interface for SIP PnP; empty for the system's choice |
+| `--key-transfer KEY_TRANSFER` | what an extension key does during a call: blind, attended, or empty to leave it to the phones |
+| `--phonebook` | phones that can load a phonebook load the server's (on by default on a new server) |
+| `--syslog-outside` | let phones send their log to a server outside the server's networks |
+| `--firmware-hosts A,B` | hosts phones may load firmware from over https, comma-separated, besides this server and the phone's maker |
 | `--yealink-rps JSON` | the Yealink RPS account: {"access_key_id":...,"access_key_secret":...} |
 
 Needs the permission server.config; changes something, so the token needs read and write access; changes who may do what. Calls `PATCH /api/provisioning/settings`.
 
 ```bash quoted
-neopbx phones settings-set --base-url https://pbx.example.com --transport tls --srtp optional
+neopbx phones settings-set --base-url https://pbx.example.com --transport tls
 ```
 
 ## neopbx phones sip
@@ -459,7 +479,7 @@ neopbx phones update <id> [flags]
 | `--model MODEL` | a model id from neopbx phones models, such as yealink-t54w |
 | `--device-id DEVICE_ID` | the device whose SIP identity the phone uses |
 | `--keys JSON` | the programmable keys as a JSON list of {index, kind, value, label, line} |
-| `--settings JSON` | the phone's own settings as a JSON object (language, time_zone, codecs, firmware, syslog, ...) |
+| `--settings JSON` | the phone's own settings as a JSON object (language, time_zone, phonebook, firmware, syslog, key_transfer, ...) |
 
 Needs the permission device.edit; changes something, so the token needs read and write access. Calls `PATCH /api/phones/{id}`.
 

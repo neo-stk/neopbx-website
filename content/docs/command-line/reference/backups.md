@@ -1,6 +1,6 @@
 ---
 title: neopbx backups
-description: 15 commands. Backups of the whole server: make, download, restore and delete them, their schedule and the targets they are copied to.
+description: 16 commands. Backups of the whole server: make, download, restore and delete them, their schedule and the targets they are copied to.
 order: 17
 quoted: true
 icon: backup
@@ -69,6 +69,28 @@ Needs the permission backup.run; only reads; the answer holds secrets. Calls `GE
 neopbx backups download neopbx-20261205-023000-scheduled-1a2b3c -o backup.tar
 ```
 
+## neopbx backups found-files
+
+List files a restored database does not know, on the server and its backup targets.
+
+To take them back in or delete them, open the console (Settings, Backup): that needs a signed-in person.
+
+```text quoted
+neopbx backups found-files [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission backup.view; only reads. Calls `GET /api/backups/found-files`.
+
+```bash quoted
+neopbx backups found-files --all
+```
+
 ## neopbx backups get
 
 Show one backup: its version, contents and size.
@@ -104,35 +126,6 @@ neopbx backups list
 neopbx backups list --all --value id
 ```
 
-## neopbx backups restore
-
-Restore a backup: the server checks it, makes a safety backup and restarts with it.
-
-Every session ends and the accounts, settings and keys are the backup's. A backup of a newer NeoPBX or with a wrong passphrase changes nothing; neopbx backups status says why.
-
-```text quoted
-neopbx backups restore <id> [flags]
-```
-
-| Argument | What it is |
-|---|---|
-| `<id>` | the backup's id, from neopbx backups list |
-
-| Flag | What it is |
-|---|---|
-| `--passphrase-stdin` | read the passphrase from standard input (its first line), so it stays out of the command line |
-| `--passphrase-fd N` | read the passphrase from the open file descriptor N, 3 or higher (its first line) |
-| `--passphrase PASSPHRASE` | the backup's passphrase |
-| `--secret-stdin` | read the secret from standard input (its first line), so it stays out of the command line |
-| `--secret-fd N` | read the secret from the open file descriptor N, 3 or higher (its first line) |
-| `--secret SECRET` | the old server's secret, for a backup without keys from another server |
-
-Needs the permission backup.restore; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; runs something on the server or a phone; changes who may do what. Calls `POST /api/backups/{id}/restore`.
-
-```text quoted
-neopbx backups restore neopbx-20261205-023000-scheduled-1a2b3c --passphrase-stdin --yes < passphrase.txt
-```
-
 ## neopbx backups schedule
 
 Show the backup schedule.
@@ -154,11 +147,11 @@ neopbx backups schedule-set [flags]
 | Flag | What it is |
 |---|---|
 | `--enabled` | true makes backups by themselves |
-| `--frequency hourly\|daily\|weekly` | how often |
+| `--frequency hourly\|daily\|weekly` | how often; more often only in the browser when the kept backups then reach less far back |
 | `--time TIME` | HH:MM in the server's time zone; hourly uses the minutes |
 | `--weekday N` | weekly: 0 Sunday to 6 Saturday |
-| `--keep-count N` | how many scheduled backups to keep (0: any number) |
-| `--keep-days N` | remove scheduled backups older than this many days (0: never) |
+| `--keep-count N` | how many scheduled backups to keep (0: any number); less only in the browser |
+| `--keep-days N` | remove scheduled backups older than this many days (0: never); less only in the browser |
 | `--leave-out A,B` | optional groups to leave out (recordings) |
 | `--target-ids A,B` | targets to copy each backup to |
 | `--passphrase-stdin` | read the passphrase from standard input (its first line), so it stays out of the command line |
@@ -221,11 +214,37 @@ neopbx backups target-add --name NAME --kind folder|sftp|s3 [flags]
 | `--secret-access-key SECRET_ACCESS_KEY` | s3: the secret key |
 | `--allowed-networks A,B` | private networks the target may reach (192.168.10.0/24) |
 
-Needs the permission backup.run; changes something, so the token needs read and write access. Calls `POST /api/backup-targets`.
+Needs the permission backup.restore; changes something, so the token needs read and write access. Calls `POST /api/backup-targets`.
 
 ```bash quoted
 neopbx backups target-add --name NAS --kind folder --path /mnt/nas/neopbx
 neopbx backups target-add --name Offsite --kind s3 --endpoint https://s3.eu-central-1.amazonaws.com --region eu-central-1 --bucket fernhill-pbx --access-key-id AKIA... --secret-access-key-stdin
+```
+
+## neopbx backups target-backups
+
+List the backups on a target that this server can open.
+
+Backups of other servers without their keys are left out; left_out counts them. Restoring one takes a signed-in person in the console.
+
+```text quoted
+neopbx backups target-backups <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the target's id, from neopbx backups target-list |
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission backup.restore; only reads. Calls `GET /api/backup-targets/{id}/backups`.
+
+```bash quoted
+neopbx backups target-backups 1
 ```
 
 ## neopbx backups target-change
@@ -268,7 +287,7 @@ neopbx backups target-change <id> [flags]
 | `--secret-access-key SECRET_ACCESS_KEY` | s3: the secret key |
 | `--allowed-networks A,B` | private networks the target may reach (192.168.10.0/24) |
 
-Needs the permission backup.run; changes something, so the token needs read and write access. Calls `PATCH /api/backup-targets/{id}`.
+Needs the permission backup.restore; changes something, so the token needs read and write access. Calls `PATCH /api/backup-targets/{id}`.
 
 ## neopbx backups target-delete
 
@@ -282,7 +301,7 @@ neopbx backups target-delete <id> [flags]
 |---|---|
 | `<id>` | the target's id, from neopbx backups target-list |
 
-Needs the permission backup.run; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/backup-targets/{id}`.
+Needs the permission backup.restore; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/backup-targets/{id}`.
 
 ## neopbx backups target-get
 
@@ -328,4 +347,4 @@ neopbx backups target-test <id> [flags]
 |---|---|
 | `<id>` | the target's id, from neopbx backups target-list |
 
-Needs the permission backup.run; changes something, so the token needs read and write access. Calls `POST /api/backup-targets/{id}/test`.
+Needs the permission backup.restore; changes something, so the token needs read and write access. Calls `POST /api/backup-targets/{id}/test`.

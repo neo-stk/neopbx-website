@@ -7,7 +7,7 @@ quoted: true
 icon: menu_book
 ---
 
-Look up 716 commands in 75 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
+Look up 799 commands in 81 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
 
 ## Groups
 
@@ -16,54 +16,57 @@ Look up 716 commands in 75 groups. Each group lists the arguments, flags, requir
 | [account](/docs/command-line/reference/account) | You: the account the token acts as. | 5 |
 | [api-tokens](/docs/command-line/reference/api-tokens) | API tokens for scripts, this command line and AI agents. | 3 |
 | [audit](/docs/command-line/reference/audit) | The audit log: who changed what, when and from where. | 1 |
-| [call-flows](/docs/command-line/reference/call-flows) | Call flows: voice applications built from components, with drafts, versions and test runs. | 21 |
-| [certificates](/docs/command-line/reference/certificates) | The server's certificate for HTTPS and SIP over TLS: its source, uploads and Let's Encrypt. | 6 |
+| [call-flows](/docs/command-line/reference/call-flows) | Call flows: voice applications built from components, with drafts, versions and test runs. | 24 |
+| [certificates](/docs/command-line/reference/certificates) | The server's certificate for HTTPS and SIP over TLS: its source, uploads and Let's Encrypt. | 7 |
 | [departments](/docs/command-line/reference/departments) | Departments and their members, with each member's role. | 10 |
-| [ldap](/docs/command-line/reference/ldap) | Sign-in with the password of an LDAP directory or Active Directory: its settings and a connection test. | 3 |
+| [ldap](/docs/command-line/reference/ldap) | Sign-in with the password of an LDAP directory or Active Directory: its settings and a connection test. | 4 |
 | [notifications](/docs/command-line/reference/notifications) | The notifications of the account the token acts as. | 3 |
-| [oidc](/docs/command-line/reference/oidc) | Sign-in through OpenID Connect identity providers: the providers and their settings. | 10 |
+| [oidc](/docs/command-line/reference/oidc) | Sign-in through OpenID Connect identity providers: the providers and their settings. | 11 |
 | [panel-access](/docs/command-line/reference/panel-access) | Which console sections a role or an account may read or change. | 4 |
 | [pbx](/docs/command-line/reference/pbx) | Asterisk under the server: the link's state, writing its configuration and restarting it. | 4 |
 | [roles](/docs/command-line/reference/roles) | Built-in and custom roles with their permissions. | 7 |
-| [server](/docs/command-line/reference/server) | The server itself: whether it runs, its version, its API description, its languages and its metrics. | 7 |
+| [server](/docs/command-line/reference/server) | The server itself: whether it runs, its version, its API description, its languages and its metrics. | 8 |
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers an account is signed in on. | 4 |
-| [settings](/docs/command-line/reference/settings) | Server settings: general, network for calls, appearance, sign-in. | 17 |
-| [users](/docs/command-line/reference/users) | Accounts: create, change, disable, delete, and their system role. | 25 |
-| [backups](/docs/command-line/reference/backups) | Backups of the whole server: make, download, restore and delete them, their schedule and the targets they are copied to. | 15 |
-| [phones](/docs/command-line/reference/phones) | Desk phones: provisioning, keys, resync and reboot, the fetch log, models and vendors. | 25 |
+| [settings](/docs/command-line/reference/settings) | Server settings: general, network for calls, appearance, sign-in. | 18 |
+| [users](/docs/command-line/reference/users) | Accounts: create, change, disable, delete, and their system role. | 31 |
+| [backups](/docs/command-line/reference/backups) | Backups of the whole server: make, download, restore and delete them, their schedule and the targets they are copied to. | 16 |
+| [phones](/docs/command-line/reference/phones) | Desk phones: provisioning, keys, resync and reboot, the fetch log, models and vendors. | 26 |
+| [announcements](/docs/command-line/reference/announcements) | Announcements of your own: recordings with a name, played by queues, menus, call flows and holidays. | 8 |
 | [prompt-sets](/docs/command-line/reference/prompt-sets) | Prompt sets: recordings admins upload that take the place of the sound packs' prompts. | 5 |
-| [prompts](/docs/command-line/reference/prompts) | What the phone system says: the prompt catalogue, the sound packs and the recordings of each prompt set. | 8 |
-| [extensions](/docs/command-line/reference/extensions) | Extensions: the internal numbers of people, with their departments and accounts. | 7 |
-| [devices](/docs/command-line/reference/devices) | Devices of extensions: phones, web callers and apps, each with its own SIP login. | 11 |
+| [prompts](/docs/command-line/reference/prompts) | What the phone system says: the prompt catalogue, the sound packs and the recordings of each prompt set. | 12 |
+| [extensions](/docs/command-line/reference/extensions) | Extensions: the internal numbers of people, with their departments and accounts. | 9 |
+| [devices](/docs/command-line/reference/devices) | Devices of extensions: phones, web callers and apps, each with its own SIP login. | 12 |
 | [numbers](/docs/command-line/reference/numbers) | The number space: which internal numbers are taken and which are free. | 4 |
 | [trunks](/docs/command-line/reference/trunks) | Trunks to providers, the provider templates they are made from, and the departments that may use them. | 14 |
-| [dids](/docs/command-line/reference/dids) | DIDs: the providers' numbers that reach the server, and where their calls go. | 8 |
+| [dids](/docs/command-line/reference/dids) | DIDs: the providers' numbers that reach the server, and where their calls go. | 9 |
 | [call-rules](/docs/command-line/reference/call-rules) | Inbound and outbound rules, blocked numbers and refused ranges, with the dry run of a number. | 19 |
-| [emergency](/docs/command-line/reference/emergency) | The emergency route and the calling settings: country, area code, journal retention. | 8 |
-| [calls](/docs/command-line/reference/calls) | The call journal, the calls up now, and making, holding, transferring, merging and ending calls. | 19 |
+| [emergency](/docs/command-line/reference/emergency) | The emergency route and the calling settings: country, area code, journal retention. | 9 |
+| [calls](/docs/command-line/reference/calls) | The call journal, the calls up now, and making, holding, transferring, merging and ending calls. | 25 |
 | [queues](/docs/command-line/reference/queues) | Call queues: callers wait with music while agents are offered their calls. | 18 |
-| [security](/docs/command-line/reference/security) | Attack protection: blocked and allowed addresses, the thresholds of automatic blocks, address feeds, the security events, the password rules and the limits of outside calls. | 22 |
+| [security](/docs/command-line/reference/security) | Attack protection: blocked and allowed addresses, the thresholds of automatic blocks, address feeds, the security events, the password rules and the limits of outside calls. | 23 |
 | [ring-groups](/docs/command-line/reference/ring-groups) | Ring groups: a number that rings its members by a strategy. | 5 |
 | [paging-groups](/docs/command-line/reference/paging-groups) | Paging groups: a number that speaks through its members' phones, one way. | 5 |
 | [intercom](/docs/command-line/reference/intercom) | Intercom: the code that calls an extension and lets it answer by itself. | 2 |
 | [statuses](/docs/command-line/reference/statuses) | Statuses of extensions: available, away, do not disturb and two of your own, with a message and an end. | 6 |
-| [forwarding](/docs/command-line/reference/forwarding) | Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule. | 9 |
+| [forwarding](/docs/command-line/reference/forwarding) | Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule. | 10 |
 | [dial-codes](/docs/command-line/reference/dial-codes) | The dial codes phones use to start features, such as *32 for do not disturb. | 2 |
 | [presence](/docs/command-line/reference/presence) | BLF and presence: what extensions are doing right now. | 2 |
 | [office-hours](/docs/command-line/reference/office-hours) | Office hours: weekly hours, breaks, holidays and public holiday sets, opened or closed by hand. | 10 |
 | [ivr-menus](/docs/command-line/reference/ivr-menus) | Digital receptionists: IVR menus with greetings, keys and office hours. | 8 |
-| [parking](/docs/command-line/reference/parking) | Shared parking slots, the calls parked on them, and parking and retrieving calls. | 9 |
-| [conferences](/docs/command-line/reference/conferences) | Audio conference rooms, who is in them, and the moderator's actions. | 12 |
+| [parking](/docs/command-line/reference/parking) | Shared parking slots, the calls parked on them, and parking and retrieving calls. | 10 |
+| [conferences](/docs/command-line/reference/conferences) | Audio conference rooms, who is in them, and the moderator's actions. | 16 |
+| [doors](/docs/command-line/reference/doors) | Door stations: who may open the door from a call, the code it opens on, and its camera. | 5 |
 | [hot-desking](/docs/command-line/reference/hot-desking) | Shared desk phones people log in at with a dial code and their PIN. | 10 |
-| [phonebook](/docs/command-line/reference/phonebook) | The personal and the company phonebooks: people and companies outside the phone system. | 8 |
+| [phonebook](/docs/command-line/reference/phonebook) | The personal and the company phonebooks: people and companies outside the phone system. | 11 |
 | [webcaller](/docs/command-line/reference/webcaller) | The web caller: what it offers you, the browsers that get your calls by push, and the push settings. | 7 |
 | [my-devices](/docs/command-line/reference/my-devices) | Your own devices: the browsers, desktop apps and phone apps you call from, and the desk phones of your extension. | 3 |
-| [my-calls](/docs/command-line/reference/my-calls) | Your live calls on all your devices, and moving one to another device of yours. | 6 |
-| [recordings](/docs/command-line/reference/recordings) | Call recordings: list, play, download and delete them, and the recording settings. | 7 |
+| [my-calls](/docs/command-line/reference/my-calls) | Your live calls on all your devices, and moving one to another device of yours. | 8 |
+| [queue-missed](/docs/command-line/reference/queue-missed) | Abandoned queue calls to follow up, and marking them handled. | 2 |
+| [recordings](/docs/command-line/reference/recordings) | Call recordings: list, play, download and delete them, and the recording settings. | 9 |
 | [recording-rules](/docs/command-line/reference/recording-rules) | Recording rules: which calls are recorded, with announcement, control and retention. | 5 |
 | [speech](/docs/command-line/reference/speech) | Transcripts, summaries and the speech engines: the local engine and an OpenAI-compatible service. | 15 |
 | [voicemail](/docs/command-line/reference/voicemail) | Voicemail: boxes, messages, greetings and the settings. | 23 |
-| [meetings](/docs/command-line/reference/meetings) | Video meetings: your meetings and personal room, their participants, recordings and settings. | 19 |
+| [meetings](/docs/command-line/reference/meetings) | Video meetings: your meetings and personal room, their participants, recordings and settings. | 20 |
 | [webhooks](/docs/command-line/reference/webhooks) | Webhooks: signed HTTP deliveries of events to other systems, and their delivery log. | 10 |
 | [events](/docs/command-line/reference/events) | The catalogue of events that webhooks and the API's events socket send. | 1 |
 | [route-points](/docs/command-line/reference/route-points) | Route points: numbers whose calls an application decides through the call control API. | 8 |
@@ -72,21 +75,24 @@ Look up 716 commands in 75 groups. Each group lists the arguments, flags, requir
 | [wallboards](/docs/command-line/reference/wallboards) | Wallboards of queues and their kiosk links. | 8 |
 | [switchboard](/docs/command-line/reference/switchboard) | The receptionist's view: extensions, their calls and the calls that wait. | 1 |
 | [bridges](/docs/command-line/reference/bridges) | Bridges to other phone systems: pairing codes, the prefix to dial, what calls from there reach, their state. | 9 |
-| [sites](/docs/command-line/reference/sites) | Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state. | 12 |
+| [sites](/docs/command-line/reference/sites) | Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state. | 13 |
 | [media](/docs/command-line/reference/media) | Media settings: codecs, SRTP, TLS, DTMF and NAT per device kind, for trunks and per device or trunk; STUN, TURN and the tone zone. | 8 |
 | [music](/docs/command-line/reference/music) | Music on hold: classes, their files, how they play, and the class of each department. | 11 |
-| [fax](/docs/command-line/reference/fax) | Fax: boxes, faxes received and sent, fax detection and the settings. | 31 |
+| [fax](/docs/command-line/reference/fax) | Fax: boxes, faxes received and sent, fax detection and the settings. | 41 |
 | [reports](/docs/command-line/reference/reports) | Reports over the calls, queues, agents, groups, trunks and the audit log, as tables, CSV and PDF. | 4 |
 | [report-schedules](/docs/command-line/reference/report-schedules) | Reports mailed on a schedule as CSV or PDF, and their runs. | 7 |
-| [event-log](/docs/command-line/reference/event-log) | The server's event log and how long the logs are kept. | 5 |
-| [chat](/docs/command-line/reference/chat) | Team chat, conversations with people outside the company, SMS numbers, quick replies and the chat settings. | 40 |
-| [lookup](/docs/command-line/reference/lookup) | Lookup providers: the systems the server asks who a number belongs to, NeoDesk first. | 10 |
-| [live-chat](/docs/command-line/reference/live-chat) | The live chat widget on websites: widgets, their embed code, visitors and department visitor blocks. | 15 |
+| [event-log](/docs/command-line/reference/event-log) | The server's event log and how long the logs are kept. | 4 |
+| [call-records](/docs/command-line/reference/call-records) | The call record output: a record of each ended call to a file or a TCP address. | 4 |
+| [chat](/docs/command-line/reference/chat) | Team chat, conversations with people outside the company, SMS numbers, quick replies and the chat settings. | 41 |
+| [lookup](/docs/command-line/reference/lookup) | Lookup providers: the systems the server asks who a number belongs to, NeoDesk first. | 13 |
+| [live-chat](/docs/command-line/reference/live-chat) | The live chat widget on websites: widgets, their embed code, visitors and department visitor blocks. | 17 |
 | [updates](/docs/command-line/reference/updates) | Updates of the server: what is available, installing a signed release, the channel. | 7 |
+| [ssh](/docs/command-line/reference/ssh) | SSH on the VM image: whether it is on, switching it on with keys and off. | 2 |
+| [os](/docs/command-line/reference/os) | The VM image's own system: Debian's waiting updates, a waiting restart, the clock, and the update window. | 2 |
 | [storage](/docs/command-line/reference/storage) | What the server keeps on disk, how long, and how full the disks are. | 4 |
 | [alerts](/docs/command-line/reference/alerts) | System notifications: which events of the event log are mailed to the admins. | 3 |
 | [mail-templates](/docs/command-line/reference/mail-templates) | The texts of the mails the server sends, per mail and language. | 5 |
-| [standby](/docs/command-line/reference/standby) | The standby server: the role, the settings, a sync and a takeover. | 4 |
+| [standby](/docs/command-line/reference/standby) | The standby server: its role, settings and state, and a sync. | 2 |
 | [discord](/docs/command-line/reference/discord) | Discord voice channels callers can dial: the bots, the channels and who may call in. | 16 |
 
 ## Commands of the command line itself

@@ -1,7 +1,7 @@
 ---
 title: neopbx events
 description: 1 command. The catalogue of events that webhooks and the API's events socket send.
-order: 53
+order: 56
 quoted: true
 icon: api
 ---

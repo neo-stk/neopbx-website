@@ -1,7 +1,7 @@
 ---
 title: neopbx conferences
-description: 12 commands. Audio conference rooms, who is in them, and the moderator's actions.
-order: 41
+description: 16 commands. Audio conference rooms, who is in them, and the moderator's actions.
+order: 42
 quoted: true
 icon: groups
 ---
@@ -39,6 +39,7 @@ neopbx conferences add --number NUMBER --name NAME [flags]
 | `--opens-at OPENS_AT` | when the room starts to take callers, RFC 3339; empty for always |
 | `--closes-at CLOSES_AT` | when the room stops taking callers, RFC 3339; empty for never |
 | `--moderators A,B` | extension ids that are moderators without a PIN |
+| `--call-list JSON` | who the room calls when it opens, as JSON: extension_id or number, name and role; [] calls nobody |
 
 Needs the permission conference.edit; changes something, so the token needs read and write access. Calls `POST /api/conference-rooms`.
 
@@ -84,10 +85,10 @@ neopbx conferences end 1 --yes
 
 ## neopbx conferences invite
 
-Call an extension into a room.
+Call an extension or a number into a room.
 
 ```text quoted
-neopbx conferences invite <id> --extension EXTENSION [flags]
+neopbx conferences invite <id> [flags]
 ```
 
 | Argument | What it is |
@@ -96,13 +97,16 @@ neopbx conferences invite <id> --extension EXTENSION [flags]
 
 | Flag | What it is |
 |---|---|
-| `--extension EXTENSION` | the extension to call (required) |
+| `--extension EXTENSION` | the extension to call |
+| `--number NUMBER` | a number to call instead, with your own extension's rules, caller ID and limits |
+| `--name NAME` | what the room shows for the number |
 | `--role participant\|moderator` | participant or moderator |
 
 Needs a signed-in account; changes something, so the token needs read and write access; runs something on the server or a phone. Calls `POST /api/conference-rooms/{id}/participants`.
 
 ```bash quoted
 neopbx conferences invite 1 --extension 7
+neopbx conferences invite 1 --number +493023125990 --name Dana
 ```
 
 ## neopbx conferences list
@@ -146,6 +150,28 @@ Needs a signed-in account; changes something, so the token needs read and write 
 ```bash quoted
 neopbx conferences lock 1 --locked
 neopbx conferences lock 1 --locked=false
+```
+
+## neopbx conferences mine
+
+List the conference rooms you moderate.
+
+The rooms your extension moderates and joins without a PIN, by number, with how many people are in each.
+
+```text quoted
+neopbx conferences mine [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs a signed-in account; only reads. Calls `GET /api/me/conference-rooms`.
+
+```bash quoted
+neopbx conferences mine
 ```
 
 ## neopbx conferences mute
@@ -211,9 +237,31 @@ Needs a signed-in account; only reads. Calls `GET /api/conference-rooms/{id}/par
 neopbx conferences participants 1
 ```
 
+## neopbx conferences record
+
+Start or stop recording a room, as its recording rule allows.
+
+```text quoted
+neopbx conferences record <id> --action start|stop [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the room's id, from neopbx conferences list |
+
+| Flag | What it is |
+|---|---|
+| `--action start\|stop` | start or stop (required) |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/conference-rooms/{id}/recording`.
+
+```bash quoted
+neopbx conferences record 1 --action start
+```
+
 ## neopbx conferences remove
 
-Remove a person from a room.
+Remove a person from a room, or stop calling one in.
 
 ```text quoted
 neopbx conferences remove <id> <call_id> [flags]
@@ -228,6 +276,20 @@ Needs a signed-in account; changes something, so the token needs read and write 
 
 ```bash quoted
 neopbx conferences remove 1 3f2a9c1e0b7d4a55 --yes
+```
+
+## neopbx conferences settings
+
+Show the limits of the conference rooms.
+
+```text quoted
+neopbx conferences settings [flags]
+```
+
+Needs the permission conference.view; only reads. Calls `GET /api/conference-rooms/settings`.
+
+```bash quoted
+neopbx conferences settings
 ```
 
 ## neopbx conferences show
@@ -281,10 +343,31 @@ neopbx conferences update <id> [flags]
 | `--opens-at OPENS_AT` | when the room starts to take callers, RFC 3339; empty for always |
 | `--closes-at CLOSES_AT` | when the room stops taking callers, RFC 3339; empty for never |
 | `--moderators A,B` | extension ids that are moderators without a PIN |
+| `--call-list JSON` | who the room calls when it opens, as JSON: extension_id or number, name and role; [] calls nobody |
 
 Needs the permission conference.edit; changes something, so the token needs read and write access. Calls `PATCH /api/conference-rooms/{id}`.
 
 ```bash quoted
 neopbx conferences update 1 --mute-on-join
 neopbx conferences update 1 --participant-pin ""
+neopbx conferences update 1 --opens-at 2027-01-11T09:00:00Z --call-list '[{"extension_id":"7"},{"number":"+493023125990","name":"Dana"}]'
+```
+
+## neopbx conferences update-settings
+
+Change the limits of the conference rooms. Give only what changes.
+
+```text quoted
+neopbx conferences update-settings [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--max-participants N` | the most people in any room, 2 to 200 |
+| `--max-scheduled-calls N` | how many people schedules may call in 24 hours; 0 for none |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/conference-rooms/settings`.
+
+```bash quoted
+neopbx conferences update-settings --max-scheduled-calls 50
 ```

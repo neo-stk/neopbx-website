@@ -1,7 +1,7 @@
 ---
 title: neopbx my-devices
 description: 3 commands. Your own devices: the browsers, desktop apps and phone apps you call from, and the desk phones of your extension.
-order: 45
+order: 47
 quoted: true
 icon: devices
 ---

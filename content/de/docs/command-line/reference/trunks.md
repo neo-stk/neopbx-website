@@ -1,7 +1,7 @@
 ---
 title: neopbx trunks
 description: 14 Befehle. SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen.
-order: 24
+order: 25
 quoted: true
 ---
 
@@ -53,13 +53,13 @@ neopbx trunks create --name NAME [flags]
 | `--transport TRANSPORT` | udp, tcp or tls; the template's recommendation when left out |
 | `--inputs-stdin` | read the inputs from standard input (its first line), so it stays out of the command line |
 | `--inputs-fd N` | read the inputs from the open file descriptor N, 3 or higher (its first line) |
-| `--inputs JSON` | the template's fields as JSON: login, auth_login, domain, host, proxy |
+| `--inputs JSON` | the template's fields as JSON: login, auth_login, domain, host, proxy; bulk_registration (true or false) where the variant signs in for all numbers at once; ip_version (ipv4 or ipv6) |
 | `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
 | `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
 | `--password PASSWORD` | the SIP password |
 | `--settings-stdin` | read the settings from standard input (its first line), so it stays out of the command line |
 | `--settings-fd N` | read the settings from the open file descriptor N, 3 or higher (its first line) |
-| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source and more |
+| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source, ip_version (ipv4 or ipv6) and more |
 | `--main-number MAIN_NUMBER` | the number (E.164) presented when an extension's own may not be |
 | `--call-limit N` | calls at once; 0 for no limit |
 | `--inbound` | false refuses calls from the provider |
@@ -202,7 +202,7 @@ neopbx trunks providers --country DE
 
 Have Asterisk send a trunk's registration again now.
 
-The provider answers after the command returns; neopbx trunks status shows the result.
+The provider answers after the command returns; neopbx trunks status shows the result. On NeoPBX's Asterisk a trunk takes one sign-in at a time: while its last one waits for the provider's answer, at most 70 seconds, the command is refused with trunk_sign_in_under_way (exit 6) and the trunk signs in by itself.
 
 ```text quoted
 neopbx trunks register <id> [flags]
@@ -313,13 +313,13 @@ neopbx trunks update <id> [flags]
 | `--transport TRANSPORT` | udp, tcp or tls; the template's recommendation when left out |
 | `--inputs-stdin` | read the inputs from standard input (its first line), so it stays out of the command line |
 | `--inputs-fd N` | read the inputs from the open file descriptor N, 3 or higher (its first line) |
-| `--inputs JSON` | the template's fields as JSON: login, auth_login, domain, host, proxy |
+| `--inputs JSON` | the template's fields as JSON: login, auth_login, domain, host, proxy; bulk_registration (true or false) where the variant signs in for all numbers at once; ip_version (ipv4 or ipv6) |
 | `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
 | `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
 | `--password PASSWORD` | the SIP password |
 | `--settings-stdin` | read the settings from standard input (its first line), so it stays out of the command line |
 | `--settings-fd N` | read the settings from the open file descriptor N, 3 or higher (its first line) |
-| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source and more |
+| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source, ip_version (ipv4 or ipv6) and more |
 | `--main-number MAIN_NUMBER` | the number (E.164) presented when an extension's own may not be |
 | `--call-limit N` | calls at once; 0 for no limit |
 | `--inbound` | false refuses calls from the provider |

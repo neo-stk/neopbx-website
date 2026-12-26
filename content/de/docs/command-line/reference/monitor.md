@@ -1,7 +1,7 @@
 ---
 title: neopbx monitor
 description: 6 Befehle. Gespräche mithören, flüstern und sich zuschalten.
-order: 55
+order: 58
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neopbx supervisor
 description: 5 Befehle. Warteschlangen, Agenten und wartende Anrufer im Monitor sehen.
-order: 56
+order: 59
 quoted: true
 ---
 

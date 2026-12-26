@@ -1,6 +1,6 @@
 ---
 title: neopbx certificates
-description: 6 commands. The server's certificate for HTTPS and SIP over TLS: its source, uploads and Let's Encrypt.
+description: 7 commands. The server's certificate for HTTPS and SIP over TLS: its source, uploads and Let's Encrypt.
 order: 5
 quoted: true
 icon: verified_user
@@ -133,4 +133,20 @@ Needs the permission server.config; changes something, so the token needs read a
 
 ```bash quoted
 neopbx certificates use --source acme
+```
+
+## neopbx certificates use-now
+
+Use the certificate that waits for desk phones now.
+
+The server keeps its old certificate until every desk phone can check the new one. This puts the new one into use anyway. Phones that are not ready refuse the server until its authority is loaded on them.
+
+```text quoted
+neopbx certificates use-now [flags]
+```
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `POST /api/certificates/use-now`.
+
+```bash quoted
+neopbx certificates use-now
 ```

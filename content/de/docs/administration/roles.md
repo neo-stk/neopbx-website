@@ -18,7 +18,7 @@ Die Tabelle beschreibt die Standardrechte für die Bereiche, die du heute nutzen
 | Systemadmin | Server | Verwaltet Server, Konten, Abteilungen, Rollen und Audit-Log. Aufzeichnungen, Berichte und Mithören sind von den Standardrechten ausgenommen. |
 | Manager | Abteilung | Verwaltet Konten, Abteilungsmitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
 | Gruppenadmin | Abteilung | Verwaltet Konten, Abteilungseinstellungen, Mitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
-| Rezeption | Abteilung | Kann Konten und Abteilungen im eigenen Bereich sehen. Die Rolle hat auch Rechte für Aufgaben wie das Anzeigen des Status anderer Personen. |
+| Rezeption | Abteilung | Kann Konten und Abteilungen im eigenen Bereich sehen. Die Rolle hat auch Rechte für Aufgaben wie das Setzen des Status anderer Personen. Deren Weiterleitung ändert nur, wer **Weiterleitung anderer ändern** hat. Diese Rolle hat das Recht nicht von sich aus. |
 | Benutzer | Abteilung | Nutzt das eigene Konto. Die Rolle hat auch Rechte für Bereiche wie das gemeinsame Telefonbuch. |
 
 Ein Administrator kann Abteilungsrollen unter seinem Rang vergeben und Konten verwalten, die in allen ihren Abteilungen unter seinem Rang liegen. Eine serverweite Berechtigung kann Konten mit niedrigerem Höchstrang erreichen. Der Inhaber kann jede Rolle vergeben. Deine eigene Mitgliedschaft kannst du nicht ändern.
@@ -28,6 +28,10 @@ Ein Administrator kann Abteilungsrollen unter seinem Rang vergeben und Konten ve
 Wähle **Neue Rolle**, vergib einen Namen und wähle unter **Basiert auf** eine Grundrolle. Sie bestimmt Rang, Geltungsbereich und Obergrenze der Berechtigungen. Wähle in den Details der Rolle die Rechte aus, die sie haben soll. Abteilungsrollen können nur Abteilungsrechte erhalten. Vergib vor dem Löschen einer eigenen Rolle allen Konten mit dieser Rolle eine andere.
 
 Du kannst auch die Berechtigungen vorgegebener Rollen innerhalb ihrer Grenzen ändern. Die Rolle Inhaber ist fest.
+
+## Personen, die Türen öffnen {#people-who-open-doors}
+
+Wenn die Nebenstelle einer Person eine Tür öffnet oder die Person Türen einrichten darf, brauchst du für Folgendes auch **Türen einrichten und festlegen, wer sie öffnen darf**: Passwortlink, App-Einladung, andere E-Mail-Adresse, andere Anmeldequelle, Ausschalten des zweiten Faktors und **Anmelden als**. Manager haben das Recht nicht von sich aus. Ein Inhaber oder Systemadmin hilft diesen Personen oder gibt Managern das Recht.
 
 ## Panelzugriff {#panel-access}
 

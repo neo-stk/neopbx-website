@@ -1,7 +1,7 @@
 ---
 title: neopbx fax
-description: 31 commands. Fax: boxes, faxes received and sent, fax detection and the settings.
-order: 63
+description: 41 commands. Fax: boxes, faxes received and sent, fax detection and the settings.
+order: 66
 quoted: true
 icon: receipt_long
 ---
@@ -33,6 +33,7 @@ neopbx fax box-create --name NAME [flags]
 | `--mail-to A,B` | addresses that get every received fax as a PDF, comma separated |
 | `--mail-members` | mail received faxes to the people who read the box too |
 | `--members A,B` | the accounts that read a shared box, comma separated ids |
+| `--printer PRINTER` | the printer received faxes are printed on, its id from neopbx fax printer-list; empty for none |
 
 Needs the permission fax.edit; changes something, so the token needs read and write access. Calls `POST /api/fax/boxes`.
 
@@ -127,6 +128,7 @@ neopbx fax box-update <id> [flags]
 | `--mail-to A,B` | addresses that get every received fax as a PDF, comma separated |
 | `--mail-members` | mail received faxes to the people who read the box too |
 | `--members A,B` | the accounts that read a shared box, comma separated ids |
+| `--printer PRINTER` | the printer received faxes are printed on, its id from neopbx fax printer-list; empty for none |
 
 Needs the permission fax.edit; changes something, so the token needs read and write access. Calls `PATCH /api/fax/boxes/{id}`.
 
@@ -484,7 +486,7 @@ neopbx fax mail-set [flags]
 | `--authserv-id AUTHSERV_ID` | the receiving server's name in its Authentication-Results header; empty trusts none |
 | `--secrets` | a person's secret in the address proves their mails |
 | `--cover` | the mail's text becomes the cover page |
-| `--max-per-hour N` | the most faxes a person sends by mail in an hour |
+| `--max-per-hour N` | the most mails a person sends to the fax mailbox in an hour, refused ones included |
 | `--poll-seconds N` | how often the mailbox is read |
 | `--delete` | delete handled mails; false only marks them read |
 
@@ -560,6 +562,214 @@ Needs a signed-in account; changes something, so the token needs read and write 
 neopbx fax preview --box 3 --number 030 23125950 --file contract.pdf --file note.png --value data.pages
 ```
 
+## neopbx fax print
+
+Print a fax on its box's printer, or on another one.
+
+One that waits for the printer or is being printed is not printed twice. With --printer a fax that waits moves there, and one on a computer that has been off for more than a day is printed there again; look first whether it came out. A token needs fax.send. You print at most 20 faxes in five minutes.
+
+```text quoted
+neopbx fax print <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the fax's id, from neopbx fax list |
+
+| Flag | What it is |
+|---|---|
+| `--printer PRINTER` | another printer's id, from neopbx fax printers |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/faxes/{id}/print`.
+
+```bash quoted
+neopbx fax print 17
+neopbx fax print 17 --printer 2
+```
+
+## neopbx fax printer-add
+
+Add a printer. The server finds its port and path itself.
+
+```text quoted
+neopbx fax printer-add --address ADDRESS [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--address ADDRESS` | its name or IP address, or a whole address such as ipps://printer.example.com/ipp/print (required) |
+| `--name NAME` | its name; a new printer takes the one it gives itself |
+| `--username USERNAME` | the login the printer asks for |
+| `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
+| `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
+| `--password PASSWORD` | its password |
+| `--department DEPARTMENT` | the department whose boxes may print on it; empty for all |
+| `--two-sided` | print on both sides |
+| `--copies N` | copies of each fax, 1 to 10 |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `POST /api/fax/printers`.
+
+```bash quoted
+neopbx fax printer-add --address printer.example.com
+neopbx fax printer-add --address 192.0.2.20 --name Office --two-sided
+```
+
+## neopbx fax printer-find
+
+Look for printers in the server's network.
+
+```text quoted
+neopbx fax printer-find [flags]
+```
+
+Needs the permission server.config; only reads. Calls `GET /api/fax/printers/found`.
+
+```bash quoted
+neopbx fax printer-find
+```
+
+## neopbx fax printer-list
+
+List the printers for faxes with what keeps them from printing.
+
+```text quoted
+neopbx fax printer-list [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs a signed-in account; only reads. Calls `GET /api/fax/printers`.
+
+```bash quoted
+neopbx fax printer-list
+```
+
+## neopbx fax printer-remove
+
+Delete a printer. Its boxes print no more.
+
+```text quoted
+neopbx fax printer-remove <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the printer's id, from neopbx fax printer-list |
+
+Needs the permission server.config; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/fax/printers/{id}`.
+
+```bash quoted
+neopbx fax printer-remove 2 --yes
+```
+
+## neopbx fax printer-show
+
+Show a printer.
+
+```text quoted
+neopbx fax printer-show <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the printer's id, from neopbx fax printer-list |
+
+Needs the permission server.config; only reads. Calls `GET /api/fax/printers/{id}`.
+
+```bash quoted
+neopbx fax printer-show 2
+```
+
+## neopbx fax printer-test
+
+Print a test page and show what the printer answers.
+
+```text quoted
+neopbx fax printer-test <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the printer's id, from neopbx fax printer-list |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `POST /api/fax/printers/{id}/test`.
+
+```bash quoted
+neopbx fax printer-test 2
+```
+
+## neopbx fax printer-trust
+
+Trust the new certificate of a printer.
+
+Only when you changed or reset the printer.
+
+```text quoted
+neopbx fax printer-trust <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the printer's id, from neopbx fax printer-list |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `POST /api/fax/printers/{id}/trust`.
+
+```bash quoted
+neopbx fax printer-trust 2
+```
+
+## neopbx fax printer-update
+
+Change a printer. Give only what changes.
+
+```text quoted
+neopbx fax printer-update <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the printer's id, from neopbx fax printer-list |
+
+| Flag | What it is |
+|---|---|
+| `--address ADDRESS` | its name or IP address, or a whole address such as ipps://printer.example.com/ipp/print |
+| `--name NAME` | its name; a new printer takes the one it gives itself |
+| `--username USERNAME` | the login the printer asks for |
+| `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
+| `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
+| `--password PASSWORD` | its password |
+| `--department DEPARTMENT` | the department whose boxes may print on it; empty for all |
+| `--two-sided` | print on both sides |
+| `--copies N` | copies of each fax, 1 to 10 |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/fax/printers/{id}`.
+
+```bash quoted
+neopbx fax printer-update 2 --copies 2
+```
+
+## neopbx fax printers
+
+List the printers a fax can go to instead of its box's.
+
+```text quoted
+neopbx fax printers <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the fax's id, from neopbx fax list |
+
+Needs a signed-in account; only reads. Calls `GET /api/faxes/{id}/printers`.
+
+```bash quoted
+neopbx fax printers 17
+```
+
 ## neopbx fax retry
 
 Send a fax that failed or was cancelled again.
@@ -632,12 +842,11 @@ neopbx fax settings-set [flags]
 | Flag | What it is |
 |---|---|
 | `--ecm` | error correction |
-| `--min-rate 2400\|4800\|7200\|9600\|12000\|14400` | the lowest speed in bit/s |
-| `--max-rate 2400\|4800\|7200\|9600\|12000\|14400` | the highest speed in bit/s |
+| `--max-rate 4800\|9600\|14400` | the highest speed in bit/s |
 | `--t38` | use T.38 where the trunk and the other end offer it |
 | `--adapter-t38` | T.38 on analogue adapters |
 | `--resolution fine\|normal` | the resolution of pages sent |
-| `--retention-days N` | delete faxes older than this, 0 keeps them |
+| `--retention-days N` | delete faxes older than this, 0 keeps them; less only in the browser |
 | `--max-upload-bytes N` | the largest file to send |
 | `--max-pages N` | the most pages of a file to send |
 | `--attempts N` | how often a fax is tried |
@@ -650,6 +859,9 @@ neopbx fax settings-set [flags]
 | `--forward-domains A,B` | the domains a fax may be forwarded to with --forward domains |
 | `--forward-addresses N` | how many addresses one forward goes to |
 | `--forwards-per-hour N` | how many faxes a person forwards in an hour |
+| `--archive-target-id ARCHIVE_TARGET_ID` | the backup target faxes are copied to; empty for none (needs backup.view). Once set, only changed in the browser |
+| `--archive-after-days N` | copy faxes this old; 0 at the next hourly run |
+| `--archive-keep` | keep the copies when the faxes get too old for the server; off only in the browser |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/fax/settings`.
 
@@ -664,7 +876,7 @@ neopbx fax settings-set --forward domains --forward-domains fernhill.example,sup
 
 Show one fax and how far it got; --follow watches it until it ended.
 
-stage is queued, retry_wait, dialling, connected, sending, receiving, done, failed or cancelled. While it sends or receives, page is the page going over now and pages_done the pages that went over whole. A fax that waits for its next try names the reason in error, the time in next_attempt_at and its try as attempts + 1 of max_attempts. With --follow it prints a line at each change until the fax is done (exit 0), failed or cancelled (exit 1).
+stage is queued, retry_wait, dialling, connected, sending, receiving, done, failed or cancelled. While it sends or receives, page is the page going over now and pages_done the pages that went over whole; with --json, page_elapsed_ms and page_estimate_ms say how far that page is and left_ms about how long a sent fax still takes. A fax that waits for its next try names the reason in error (its code) and error_text (in words), the time in next_attempt_at and its try as attempts + 1 of max_attempts. With --follow it prints a line at each change until the fax is done (exit 0), failed or cancelled (exit 1).
 
 ```text quoted
 neopbx fax show <id> [flags]

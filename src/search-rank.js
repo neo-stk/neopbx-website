@@ -24,7 +24,7 @@
 
   // Words the docs say in another way. Each group is one meaning.
   var SYNONYMS = [
-    ['update', 'upgrade', 'aktualisieren', 'aktualisierung'],
+    ['update', 'updates', 'upgrade', 'release', 'aktualisieren', 'aktualisierung'],
     ['delete', 'remove', 'löschen', 'entfernen'],
     ['login', 'signin', 'logon', 'sign', 'anmelden', 'anmeldung'],
     ['sso', 'oidc', 'saml'],

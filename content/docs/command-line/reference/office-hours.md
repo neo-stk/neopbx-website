@@ -1,7 +1,7 @@
 ---
 title: neopbx office-hours
 description: 10 commands. Office hours: weekly hours, breaks, holidays and public holiday sets, opened or closed by hand.
-order: 38
+order: 39
 quoted: true
 icon: schedule
 ---
@@ -24,7 +24,7 @@ neopbx office-hours create --name NAME [flags]
 | `--department DEPARTMENT` | the department the office hours belong to |
 | `--time-zone TIME_ZONE` | an IANA zone such as Europe/Berlin; empty takes the department's |
 | `--department-hours` | these are the department's own office hours |
-| `--code CODE` | 1 to 4 digits for the feature codes *31*, *32* and *33*; empty for none |
+| `--code CODE` | 1 to 4 digits dialled after the office hours dial codes (*51*, *52* and *53* by default); empty for none |
 | `--hours JSON` | the weekly hours as JSON: [{"day":"monday","start":"08:00","end":"17:00"}] |
 | `--breaks JSON` | the breaks, in the form of --hours |
 | `--holidays JSON` | their own holidays as JSON: [{"name":"Company outing","date":"2027-06-09","end_date":"","yearly":false}] |
@@ -222,7 +222,7 @@ neopbx office-hours update <id> [flags]
 | `--department DEPARTMENT` | the department the office hours belong to |
 | `--time-zone TIME_ZONE` | an IANA zone such as Europe/Berlin; empty takes the department's |
 | `--department-hours` | these are the department's own office hours |
-| `--code CODE` | 1 to 4 digits for the feature codes *31*, *32* and *33*; empty for none |
+| `--code CODE` | 1 to 4 digits dialled after the office hours dial codes (*51*, *52* and *53* by default); empty for none |
 | `--hours JSON` | the weekly hours as JSON: [{"day":"monday","start":"08:00","end":"17:00"}] |
 | `--breaks JSON` | the breaks, in the form of --hours |
 | `--holidays JSON` | their own holidays as JSON: [{"name":"Company outing","date":"2027-06-09","end_date":"","yearly":false}] |

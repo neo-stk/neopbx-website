@@ -1,24 +1,49 @@
 ---
 title: Desktop-App
-description: Nutze das Web-Telefon im Infobereich und wähle über Telefonlinks oder ein Tastenkürzel.
+description: Telefoniere unter Windows und Linux, aus dem Infobereich, über Telefonlinks und Tastenkürzel, und druck als Fax.
 order: 7
 ---
 
-Die Desktop-App öffnet das Web-Telefon in einem eigenen Fenster unter Linux, macOS oder Windows. Sie öffnet auch Telefonlinks und zeigt eingehende Anrufe in einem kleinen Fenster an, wenn du gerade mit einer anderen App arbeitest.
+Die Desktop-App ist dein Telefon auf einem Computer mit Windows oder Linux: Anrufe, Team, Kontakte, Voicemail, Faxe und Chat in einem Fenster. Sie klingelt aus dem Infobereich, während du mit anderen Programmen arbeitest.
 
 ## App verbinden {#connect-the-app}
 
-1. Installiere die App für dein System von der [Download-Seite](/de/download/): einen Installer oder ein MSI für Windows, ein deb, rpm oder AppImage für Linux. Die App nutzt denselben Server und dasselbe Konto wie das Web-Telefon.
-2. Gib beim ersten Start die Adresse der Konsole ein, etwa https://pbx.example.com. Die App öffnet das Web-Telefon. Melde dich an und erlaube den Mikrofonzugriff.
-3. Öffne im Menü im Infobereich **Einstellungen…**. Lege fest, ob die App mit der Anmeldung startet, Telefonlinks öffnet oder beim Klingeln eine Webseite aufruft.
+1. Installiere die App für dein System von der [Download-Seite](/de/download/): einen Installer oder ein MSI für Windows, ein deb, rpm oder AppImage für Linux.
+2. Gib beim ersten Start die Adresse deiner Telefonanlage ein, etwa https://pbx.example.com, und melde dich mit deinem Konto an. Hast du eine Einrichtungsdatei bekommen, wähl stattdessen **Einrichtungsdatei importieren**. Meldet sich deine Organisation über einen Identitätsanbieter an, öffnet sich dessen Seite in deinem Browser und führt zurück zur App.
+3. Ruf jemanden an. Unter Windows sagt dir die App, wenn das Mikrofon in den Datenschutzeinstellungen für Apps ausgeschaltet ist.
+
+Zum Telefonieren brauchst du eine Nebenstelle. Du kannst mehrere Telefonanlagen hinzufügen und wählen, über welche ein Anruf rausgeht. Unter Linux liegt deine Anmeldung im Schlüsselbund (GNOME Keyring oder KWallet), darum muss einer davon laufen.
 
 Verbindet sich die App wegen des Zertifikats nicht, nennt sie den Grund: Es ist abgelaufen oder gilt noch nicht, es gehört zu einem anderen Server, oder dieser Computer vertraut der ausstellenden Stelle nicht. Die App vertraut dem, was der Computer vertraut. Eine eigene Zertifizierungsstelle funktioniert also, sobald sie im Zertifikatsspeicher des Systems installiert ist. Siehe [Zertifikate](/docs/server/certificates).
 
-Zum Telefonieren brauchst du eine Nebenstelle und ein eingerichtetes Web-Telefon. Wenn du das Fenster schließt, bleibt die App im Infobereich. Im Menü beendest du sie mit **Beenden**. Ein Telefonlink übernimmt die Nummer ins Wählfeld. Mit Enter rufst du an. Strg+Umschalt+D bzw. auf macOS Befehl+Umschalt+D wählt unter Linux die markierte Nummer und unter Windows oder macOS die zuvor kopierte Nummer.
+## Anrufe, während du mit anderen Programmen arbeitest {#calls-while-you-work-in-other-programs}
+
+- **Infobereich:** Schließt du das Fenster, läuft die App im Infobereich weiter. Beim ersten Mal fragt sie, ob du das willst; später änderst du es in den **Einstellungen** mit **Nach dem Schließen weiterlaufen**. Das Menü zeigt, ob du bereit zum Telefonieren bist, setzt deinen Status, ruft eine der letzten drei Personen zurück und hat **NeoPBX zeigen**, **Einstellungen…** und **Beenden**. Unter GNOME braucht der Infobereich die Erweiterung AppIndicator. Ohne Infobereich beendet das Schließen die App.
+- **Eingehende Anrufe:** Ist die App im Infobereich, zeigt ein kleines Fenster am Bildschirmrand, wer anruft, mit **Ablehnen** und **Annehmen**. Liegt ihr Fenster hinter anderen, zeigt Linux eine Benachrichtigung mit denselben zwei Knöpfen, und unter Windows blinkt der Knopf in der Taskleiste.
+- **Bei Anmeldung starten** in den **Einstellungen** startet die App im Infobereich, wenn du dich am Computer anmeldest.
+- **Am Bildschirmrand andocken** hält eine schmale Leiste mit deinen Favoriten am Bildschirmrand, unter Windows und unter Linux mit X11.
+- **Seite für eingehende Anrufe** öffnet eine Webadresse mit der Nummer des Anrufers in deinem Browser, zum Beispiel eine Suche in deinem Kundensystem, wenn es klingelt oder wenn du annimmst.
+
+## Telefonlinks {#phone-links}
+
+Schalte in den **Einstellungen** **Telefonlinks mit NeoPBX öffnen** ein. Ein Klick auf eine Nummer auf einer Webseite (`tel:`, `callto:` oder `sip:`) öffnet dann ein Blatt mit der Nummer, **Anrufen** und **Ins Tastenfeld übernehmen**. Ein Link ruft nie von selbst an.
+
+## Tastenkürzel {#keyboard-shortcuts}
+
+Sie gelten auch, während ein anderes Programm vorn ist. Ändern oder entfernen kannst du sie in den **Einstellungen** unter **Tastenkürzel**.
+
+| Tastenkürzel | Was es tut |
+| --- | --- |
+| Strg+Umschalt+Leertaste | Zeigt NeoPBX, bereit für einen Namen oder eine Nummer |
+| Strg+Umschalt+D | Ruft die Nummer an, die du unter Linux markiert oder unter Windows kopiert hast |
+| Strg+Umschalt+A | Nimmt an |
+| Strg+Umschalt+E | Legt auf oder lehnt einen klingelnden Anruf ab |
+
+Linux-Desktops mit Wayland geben Apps keine Tastenkürzel, solange ein anderes Programm vorn ist. Die **Einstellungen** sagen das dort.
 
 ## Als Fax drucken {#print-to-fax}
 
-Die neue NeoPBX-Desktop-App für Windows, macOS und Linux bringt den Drucker **NeoPBX Fax** mit. Auch mit der älteren App, die das Web-Telefon anzeigt, kannst du diesen Drucker nutzen.
+Die Desktop-App bringt den Drucker **NeoPBX Fax** mit. Damit kann jedes Programm, das druckt, ein Fax senden.
 
 1. Druck und wähl den Drucker **NeoPBX Fax**. Wähl das Papier wie für einen Brief.
 2. Ein kleines Faxfenster öffnet sich vorn mit der ersten Seite, auch wenn NeoPBX im Infobereich ist. Ein Anruf läuft weiter.
@@ -27,7 +52,7 @@ Die neue NeoPBX-Desktop-App für Windows, macOS und Linux bringt den Drucker **N
 
 ![Das Faxfenster mit der ersten gedruckten Seite, An und Von, hell und dunkel](https://img.rath.li/neodeskapp/neopbx/pr-1681/popup-4b0d9161.png "820x776")
 
-**Weitere Optionen** öffnet **Neues Fax** im Hauptfenster mit den Seiten, dem Empfänger und der Leitung. Dort kannst du auch ein Deckblatt hinzufügen. **Verwerfen** löscht den Ausdruck. In der älteren App kommt NeoPBX stattdessen mit **Neues Fax** und den gedruckten Seiten nach vorn.
+**Weitere Optionen** öffnet **Neues Fax** im Hauptfenster mit den Seiten, dem Empfänger und der Leitung. Dort kannst du auch ein Deckblatt hinzufügen. **Verwerfen** löscht den Ausdruck.
 
 Eine Benachrichtigung sagt, wann das Fax raus ist, oder warum es scheiterte und was du tun kannst. Wähl sie, um das Fax im Reiter **Fax** zu öffnen. **Neues Fax** funktioniert wie unter [Ein Fax senden](/docs/web-caller/fax#send-a-fax).
 
@@ -37,7 +62,7 @@ NeoPBX sendet deinen Ausdruck erst, wenn du **Fax senden** wählst. Bis dahin wa
 
 - Wenn du das Faxfenster schließt oder Esc drückst, bleibt der Ausdruck unter **Fax**. **Öffnen** holt das Fenster dort zurück.
 - Ein zweiter Ausdruck wartet, solange das Fenster offen ist. Das Fenster sagt „Ein weiterer Ausdruck ist da“ und bietet **Seiten hinzufügen** für ein Dokument, das in Teilen gedruckt wurde. **Neues Fax** sagt „1 weiterer Ausdruck wartet“ und bietet **Seiten zu diesem Fax hinzufügen**.
-- Auch wenn du **Neues Fax** schließt, ohne zu senden, bleibt der Ausdruck unter **Fax**, in der neuen wie in der älteren App. Nur **Verwerfen** oder ein gesendetes Fax entfernt ihn.
+- Auch wenn du **Neues Fax** schließt, ohne zu senden, bleibt der Ausdruck unter **Fax**. Nur **Verwerfen** oder ein gesendetes Fax entfernt ihn.
 - Hast du gedruckt, während die App geschlossen oder du abgemeldet warst? Öffne NeoPBX und melde dich an. Die App bietet dir die Ausdrucke an, statt sie von selbst zu öffnen. Auch im Menü im Infobereich siehst du, wie viele Ausdrucke warten.
 - Der Reiter **Fax** zeigt eine Zeile wie „2 Ausdrucke warten seit 08:15“ mit **Öffnen** und **Verwerfen**. **Verwerfen** fragt vorher.
 - Beendest du NeoPBX, während Ausdrucke warten, fragt die App vorher: **Zurück** behält sie, **Beenden und verwerfen** löscht sie.
@@ -49,9 +74,9 @@ Ausdrucke, die NeoPBX schon übernommen hat, bleiben nur, solange die App läuft
 
 ### Den Drucker einrichten {#set-up-the-printer}
 
-Melde dich an einer Telefonanlage an, an der du eine Nebenstelle und ein Faxpostfach hast, aus dem du senden darfst. Öffne in der neuen App die **Einstellungen**, auch über **Einstellungen…** im Menü im Infobereich. Wähl dort **Fax** oder tipp „Drucker“ in **Einstellungen durchsuchen**. **Faxdrucker** zeigt, ob der Drucker bereit ist, und schaltet ihn aus. Er ist standardmäßig eingeschaltet. Wenn du den Schalter nicht ändern kannst, hat deine Administration ihn möglicherweise festgelegt. **Benachrichtigungen** darunter schaltet die Fax-Benachrichtigungen ein oder aus.
+Melde dich an einer Telefonanlage an, an der du eine Nebenstelle und ein Faxpostfach hast, aus dem du senden darfst. Öffne in der App die **Einstellungen**, auch über **Einstellungen…** im Menü im Infobereich. Wähl dort **Fax** oder tipp „Drucker“ in **Einstellungen durchsuchen**. **Faxdrucker** zeigt, ob der Drucker bereit ist, und schaltet ihn aus. Er ist standardmäßig eingeschaltet. Wenn du den Schalter nicht ändern kannst, hat deine Administration ihn möglicherweise festgelegt. **Benachrichtigungen** darunter schaltet die Fax-Benachrichtigungen ein oder aus.
 
-Die neue App richtet den Drucker selbst ein, wenn dein Konto bereits Drucker hinzufügen darf. Sonst sagt **Faxdrucker** das und bietet **Drucker einrichten** an: Eine Administratorin oder ein Admin bestätigt das einmal. Lässt sich der Drucker später nicht entfernen, wähl dort **Drucker entfernen**. Du musst keinen Treiber installieren.
+Die App richtet den Drucker selbst ein, wenn dein Konto bereits Drucker hinzufügen darf. Sonst sagt **Faxdrucker** das und bietet **Drucker einrichten** an: Eine Administratorin oder ein Admin bestätigt das einmal. Lässt sich der Drucker später nicht entfernen, wähl dort **Drucker entfernen**. Du musst keinen Treiber installieren.
 
 ## Im Terminal starten {#start-from-a-terminal}
 
@@ -62,11 +87,13 @@ Mit `--hidden` startet die App im Infobereich. Öffne unter Linux zum Beispiel d
 ./NeoPBX.AppImage --hidden
 ```
 
-Manche Wayland-Desktops unterstützen das globale Tastenkürzel nicht. Die Webseite für eingehende Anrufe kann schon beim Klingeln aufgehen.
-
 ## Updates {#updates}
 
-Die App sucht eine Minute nach dem Start und dann alle sechs Stunden nach einer neuen Version und prüft ihre Dateien mit dem Release-Schlüssel von NeoPBX. Sie installiert das Update, wenn du sie im Infobereich beendest oder in den **Einstellungen** **Version … installieren** wählst, nie während eines Anrufs oder während ein Fax übergeben wird.
+Die App sucht bald nach dem Start und dann etwa alle sechs Stunden nach einer neuen Version und prüft ihre Dateien mit dem Release-Schlüssel von NeoPBX. Wie sie installiert wird, hängt vom Paket ab:
+
+- **Windows-Installer und AppImage:** Die App installiert das Update, wenn du sie im Infobereich beendest oder in den **Einstellungen** **Version … installieren** wählst, nie während eines Anrufs oder während ein Fax übergeben wird. Das AppImage muss in einem Ordner liegen, den du ändern darfst.
+- **MSI:** Eine Administratorin oder ein Administrator des Computers wählt **Version … installieren** und bestätigt die Nachfrage des Systems. Allen anderen sagen die **Einstellungen**, dass die Version da ist.
+- **deb und rpm:** Die **Einstellungen** sagen, dass die Version da ist. Eine Administratorin oder ein Administrator installiert das neue Paket von der [Download-Seite](/de/download/).
 
 Ein Release-Kandidat wie 1.0.0-rc.1 aktualisiert sich auf seine Version, hier 1.0.0, sobald sie erscheint. Neuere Kandidaten bietet nur der Update-Kanal `prerelease` an. Den setzt eine Administratorin oder ein Administrator für alle Personen am Computer in der Richtliniendatei, ebenso das Abschalten der Updates:
 

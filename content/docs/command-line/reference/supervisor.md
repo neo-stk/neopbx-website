@@ -1,7 +1,7 @@
 ---
 title: neopbx supervisor
 description: 5 commands. The live queue monitor: queues, their agents and who waits.
-order: 56
+order: 59
 quoted: true
 icon: monitoring
 ---

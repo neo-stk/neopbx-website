@@ -15,7 +15,7 @@ const config: SiteConfig = {
 	// (NP_VERSION overrides it, "none" for no release). This one is used, with a warning,
 	// when GitHub cannot be reached: set it after each release. null is for none.
 	versionUrl: 'https://api.github.com/repos/neo-stk/neopbx/releases?per_page=30',
-	version: '1.1.0',
+	version: '1.2.0',
 	// "Edit on GitHub" appears on docs pages once this points at the folder that holds
 	// content/docs in a repository
 	editBase: 'https://github.com/neo-stk/neopbx-website/edit/main/content/docs',

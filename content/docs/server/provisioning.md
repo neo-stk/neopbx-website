@@ -26,6 +26,22 @@ neopbx phones models
 
 Check the configuration preview for settings a model omits. Use resync or reboot when the phone supports it.
 
+## When a phone asks for its URL again
+
+A phone set up over DHCP or SIP PnP gets its URL only while its window is open. The window opens for a day when you add the phone. Phones that have their URL go on working and fetch their settings from it.
+
+Open the phone and select **Open the window**:
+
+- after a factory reset
+- after **Get a new URL**
+- after you move the phone to another device
+
+A phone that waits for its window is on **Home** under **Needs attention**. After a new URL most phones look for it only after a factory reset. You can also enter the new URL on the phone.
+
+After the update from 1.1.0, restart Avaya phones once, because they fetch their settings only at a start. Give a phone a new URL only when its **Fetch log** has said "The phone got its configuration." since the update.
+
+To move a phone to another phone system, reset it to factory settings. Yealink, Avaya and Mitel phones and the Snom C520 and C620 keep to NeoPBX once they are set up, whatever DHCP or SIP PnP names.
+
 ## Add a phone found on the network
 
 With **Answer SIP PnP** on in the **Provisioning settings**, **Found on the network** lists the phones that asked for their address in the last 24 hours. **Add phone** fills in the model and MAC address. A phone gets nothing before you add it, since anyone on the network can announce one. The tab needs a role for every department.

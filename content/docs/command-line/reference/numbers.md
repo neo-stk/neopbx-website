@@ -1,7 +1,7 @@
 ---
 title: neopbx numbers
 description: 4 commands. The number space: which internal numbers are taken and which are free.
-order: 23
+order: 24
 quoted: true
 icon: pin
 ---
@@ -82,10 +82,13 @@ neopbx numbers space [flags]
 | Flag | What it is |
 |---|---|
 | `--department DEPARTMENT` | the department; the default one when left out |
+| `--runs N` | how many runs of free numbers, 1 to 1000; 100 when left out |
+| `--skip-runs N` | how many runs of free numbers to skip |
 
 Needs the permission extension.view; only reads. Calls `GET /api/numbers/space`.
 
 ```bash quoted
 neopbx numbers space
+neopbx numbers space --department 3 --runs 500 --skip-runs 100
 neopbx numbers space --department 3 --json
 ```

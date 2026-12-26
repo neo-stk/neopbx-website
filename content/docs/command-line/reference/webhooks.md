@@ -1,7 +1,7 @@
 ---
 title: neopbx webhooks
 description: 10 commands. Webhooks: signed HTTP deliveries of events to other systems, and their delivery log.
-order: 52
+order: 55
 quoted: true
 icon: link
 ---
@@ -28,6 +28,7 @@ neopbx webhooks create --name NAME --target TARGET --events A,B [flags]
 | `--department DEPARTMENT` | only the events of this department; empty for all |
 | `--allowed-networks A,B` | private networks the address may lie in, like 10.20.0.0/16 |
 | `--enabled` | on or off |
+| `--send-sentiment` | add the mood score of a recorded call to call.record; needs recording.view |
 
 Needs the permission integration.edit; changes something, so the token needs read and write access; the answer holds secrets. Calls `POST /api/webhooks`.
 
@@ -210,6 +211,7 @@ neopbx webhooks update <id> [flags]
 | `--department DEPARTMENT` | only the events of this department; empty for all |
 | `--allowed-networks A,B` | private networks the address may lie in, like 10.20.0.0/16 |
 | `--enabled` | on or off |
+| `--send-sentiment` | add the mood score of a recorded call to call.record; needs recording.view |
 
 Needs the permission integration.edit; changes something, so the token needs read and write access. Calls `PATCH /api/webhooks/{id}`.
 

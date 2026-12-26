@@ -1,7 +1,7 @@
 ---
 title: neopbx chat
-description: 40 commands. Team chat, conversations with people outside the company, SMS numbers, quick replies and the chat settings.
-order: 67
+description: 41 commands. Team chat, conversations with people outside the company, SMS numbers, quick replies and the chat settings.
+order: 71
 quoted: true
 icon: chat
 ---
@@ -90,6 +90,20 @@ neopbx chat contacts [flags]
 | `--all` | read every page from --offset on and show all rows |
 
 Needs the permission chat.edit; only reads. Calls `GET /api/chat/contacts`.
+
+## neopbx chat decline
+
+Hand a chat a queue offers you on to the next agent.
+
+```text quoted
+neopbx chat decline <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the conversation's id, from neopbx chat list |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/chat/conversations/{id}/decline`.
 
 ## neopbx chat delete
 
@@ -193,6 +207,7 @@ neopbx chat list [flags]
 |---|---|
 | `--show team\|external\|waiting\|mine\|closed` | which conversations |
 | `--search SEARCH` | part of a title, a person's name or a contact's number |
+| `--blocked hidden\|only` | missed live chats of blocked addresses, with --show closed: leave them out, or list only them |
 | `--limit N` | how many rows one page holds (the server has a default and a maximum) |
 | `--offset N` | how many rows to skip |
 | `--all` | read every page from --offset on and show all rows |
@@ -508,18 +523,22 @@ neopbx chat settings-set [flags]
 
 | Flag | What it is |
 |---|---|
-| `--retention-days N` | delete messages older than this; 0 keeps them |
+| `--retention-days N` | delete messages older than this; 0 keeps them; less only in the browser |
 | `--close-after-days N` | close external conversations quiet for this long; 0 never |
 | `--edit-minutes N` | how long authors may change a message |
 | `--max-file-bytes N` | the largest file |
 | `--digest-minutes N` | mail unread messages after this long; 0 never |
 | `--clamd-address CLAMD_ADDRESS` | a clamd that checks uploads: host:port or a socket path |
-| `--visitor-retention-days N` | delete website visitors and their chats this long after they were last seen |
+| `--visitor-retention-days N` | delete website visitors and their chats this long after they were last seen; less only in the browser |
+| `--archive-target ARCHIVE_TARGET` | the backup target the chat is archived to every day; empty for none (needs backup.view). Written unencrypted when the backup schedule has no passphrase. Once set, only changed in the browser |
+| `--archive-team-chats` | archive the chats of colleagues with each other too (needs backup.view) |
+| `--archive-without-encryption` | go on unencrypted with an archive that stopped because the backup schedule lost its passphrase (needs backup.view) |
 
 Needs the permission chat.edit; changes something, so the token needs read and write access. Calls `PATCH /api/chat/settings`.
 
 ```bash quoted
-neopbx chat settings-set --retention-days 365 --digest-minutes 60
+neopbx chat settings-set --retention-days 0 --digest-minutes 60
+neopbx chat settings-set --archive-target 3
 ```
 
 ## neopbx chat show
@@ -559,6 +578,10 @@ neopbx chat sms-number-add --did DID [flags]
 | `--did DID` | the number (DID) id, from neopbx dids list (required) |
 | `--destination JSON` | where its messages go, as JSON: {"kind":"ring_group","id":"2"} |
 | `--enabled` | the number takes SMS |
+| `--notice-after N` | minutes an SMS conversation waits with nobody taking or answering it before its supervisors get a mail, 1 to 1440; 0 sends none (the default) |
+| `--schedule SCHEDULE` | the office hours the number follows (a schedule's id); empty for none, always open |
+| `--closed-destination JSON` | where a conversation that starts while the office hours are not open waits, as JSON: {"kind":"ring_group","id":"2"}, or null for the number's destination |
+| `--closed-reply CLOSED_REPLY` | the auto reply a person who writes while the office hours are not open gets, once per closed stretch, as an SMS that costs like any other; at most 1530 characters, only with a schedule; empty sends none (the default) |
 
 Needs the permission chat.edit; changes something, so the token needs read and write access. Calls `POST /api/chat/sms/numbers`.
 
@@ -582,7 +605,7 @@ Needs the permission chat.edit; changes something, so the token needs read and w
 
 ## neopbx chat sms-number-update
 
-Change where an SMS number sends its messages, or turn it off.
+Change where an SMS number sends its messages, its office hours, or turn it off.
 
 ```text quoted
 neopbx chat sms-number-update <id> [flags]
@@ -596,6 +619,10 @@ neopbx chat sms-number-update <id> [flags]
 |---|---|
 | `--destination JSON` | where its messages go, as JSON: {"kind":"ring_group","id":"2"} |
 | `--enabled` | the number takes SMS |
+| `--notice-after N` | minutes an SMS conversation waits with nobody taking or answering it before its supervisors get a mail, 1 to 1440; 0 sends none (the default) |
+| `--schedule SCHEDULE` | the office hours the number follows (a schedule's id); empty for none, always open |
+| `--closed-destination JSON` | where a conversation that starts while the office hours are not open waits, as JSON: {"kind":"ring_group","id":"2"}, or null for the number's destination |
+| `--closed-reply CLOSED_REPLY` | the auto reply a person who writes while the office hours are not open gets, once per closed stretch, as an SMS that costs like any other; at most 1530 characters, only with a schedule; empty sends none (the default) |
 
 Needs the permission chat.edit; changes something, so the token needs read and write access. Calls `PATCH /api/chat/sms/numbers/{id}`.
 

@@ -1,7 +1,7 @@
 ---
 title: neopbx intercom
 description: 2 commands. Intercom: the code that calls an extension and lets it answer by itself.
-order: 33
+order: 34
 quoted: true
 icon: cell_tower
 ---
@@ -26,7 +26,7 @@ neopbx intercom set [flags]
 Needs the permission ringgroup.edit; changes something, so the token needs read and write access. Calls `PATCH /api/intercom/settings`.
 
 ```bash quoted
-neopbx intercom set --code '*9' --scope department
+neopbx intercom set --code '*90' --scope department
 ```
 
 ## neopbx intercom show

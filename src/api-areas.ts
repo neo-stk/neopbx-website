@@ -181,6 +181,10 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 		en: { title: 'Music on hold', description: 'Manage music classes, files and department defaults.' },
 		de: { title: 'Wartemusik', description: 'Verwalte Musikklassen, Dateien und Vorgaben je Abteilung.' }
 	},
+	doors: {
+		en: { title: 'Door stations', description: 'Set up door stations, open a door from a call or read the camera picture.' },
+		de: { title: 'Türstationen', description: 'Richte Türstationen ein, öffne eine Tür aus einem Gespräch oder rufe das Kamerabild ab.' }
+	},
 	parking: {
 		en: { title: 'Call parking', description: 'Manage parking slots, park calls and retrieve them.' },
 		de: { title: 'Anrufe parken', description: 'Verwalte Parkplätze, parke Anrufe und hole sie zurück.' }
