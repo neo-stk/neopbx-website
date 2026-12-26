@@ -42,8 +42,8 @@ export const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}_]
 
 export const KIND = { heading: 1, command: 2, setting: 3 } as const;
 
-/** A heading's id as the build makes it from its text; docs.js does the same to restore an elided id. */
-const slug = (text: string) => text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+/** A heading's id: lower case, punctuation dropped, spaces as hyphens, as GitHub does it. search-rank.js does the same to restore an elided id. */
+export const slug = (text: string) => text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const ownId = (text: string, id: string) => (slug(text) === id ? '' : id);
 
 /** [title, section, address relative to the docs' root, description, the page's words] */

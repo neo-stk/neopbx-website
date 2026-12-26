@@ -19,7 +19,7 @@ import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
 import { zipFolder } from './src/zip.ts';
-import { HEADING_ATTRS_LINE, buildIndex, indexFiles, checkCommandReference } from './src/search.ts';
+import { HEADING_ATTRS_LINE, buildIndex, indexFiles, checkCommandReference, slug } from './src/search.ts';
 import { answersOf, answerHtml, answerText, answerMarkdown } from './src/answers.ts';
 import type { Answer } from './src/answers.ts';
 import type { PreviewItem } from './src/layout.ts';
@@ -129,15 +129,6 @@ function pngSize(file: string) {
 	return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
 }
 
-/** A heading's id: lower case, punctuation dropped, spaces as hyphens, as GitHub does it. */
-function slugify(text: string) {
-	return text
-		.toLowerCase()
-		.trim()
-		.replace(/[^\p{L}\p{N}\s_-]/gu, '')
-		.replace(/\s/g, '-');
-}
-
 /** Takes the {#id alias=a,b} block off the end of a heading and returns what it says. */
 function headingAttrs(children: Token[]): { id?: string; aliases: string[]; bad?: string } {
 	const last = children[children.length - 1];
@@ -157,7 +148,7 @@ function headingAttrs(children: Token[]): { id?: string; aliases: string[]; bad?
 function slugger() {
 	const seen = new Map<string, number>();
 	return (text: string) => {
-		const base = slugify(text) || 'section';
+		const base = slug(text) || 'section';
 		const n = seen.get(base) ?? 0;
 		seen.set(base, n + 1);
 		return n ? `${base}-${n}` : base;
