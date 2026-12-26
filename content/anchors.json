@@ -1198,7 +1198,10 @@
 	"phone-system/emergency": [
 		"set-the-emergency-route",
 		"check-the-route-without-calling",
-		"what-works-while-neopbx-is-down"
+		"what-works-while-neopbx-is-down",
+		"tell-people-on-site",
+		"send-the-address-with-the-call",
+		"in-the-united-states"
 	],
 	"phone-system/extensions": [
 		"add-an-extension",
