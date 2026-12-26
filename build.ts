@@ -24,7 +24,7 @@ import { answersOf, answerHtml, answerText, answerMarkdown } from './src/answers
 import type { Answer } from './src/answers.ts';
 import type { PreviewItem } from './src/layout.ts';
 import { render as renderPreview } from './src/og.ts';
-import type { OgData, OgTemplate } from './src/og.ts';
+import type { OgData } from './src/og.ts';
 import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
 import { formatBytes, formatDate, dayKey, formatProblems } from './src/format.ts';
@@ -299,7 +299,6 @@ function loadPages(dir: string, locale: Locale, version: string | null): Page[] 
 			title: data.title ?? slug,
 			description: data.description ?? '',
 			order: Number(data.order ?? 99),
-			og: data.og,
 			icon: data.icon,
 			seoTitle: data.seoTitle,
 			related: data.related ? data.related.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
@@ -909,7 +908,6 @@ async function build() {
 	// from the same list.
 	const previews: { path: string; title: string; data: OgData }[] = [];
 	const preview = (p: string, title: string, data: OgData) => previews.push({ path: p, title, data });
-	const TEMPLATES: OgTemplate[] = ['docs'];
 	for (const site of sites) {
 		const { locale, t } = site;
 		const h = homeStringsOf(locale.code);
@@ -924,9 +922,7 @@ async function build() {
 		}
 		for (const s of site.sections) preview(`${locale.prefix}/docs/${s.slug}/`, s.label, { template: 'landing', title: s.label });
 		for (const page of site.pages) {
-			const template = (page.og ?? 'docs') as OgTemplate;
-			if (!TEMPLATES.includes(template)) problems.push(`${page.rel}: og: ${page.og} is not a template; use ${TEMPLATES.join(', ')}`);
-			preview(`${locale.prefix}/docs/${page.slug}/`, page.title, { template, title: page.title });
+			preview(`${locale.prefix}/docs/${page.slug}/`, page.title, { template: 'docs', title: page.title });
 		}
 	}
 	/** The image file of a page: /docs/a/b/ has og/docs/a/b.png, a home page og/index.png or og/de/index.png */
@@ -1021,16 +1017,6 @@ async function build() {
 		write(imageOf(p.path), out.png);
 		items.push({ page: p.path, title: p.title, image: `/${imageOf(p.path)}`, template: p.data.template, bytes: out.png.length });
 	}
-	// The templates no page uses yet, with sample text, for the contact sheet only
-	const samples: [OgTemplate, OgData][] = [['docs', { template: 'docs', title: 'Sample title of a docs page, long enough to wrap' }]];
-	const templates: PreviewItem[] = samples
-		.filter(([name]) => !previews.some((p) => p.data.template === name))
-		.map(([name, data]) => {
-			const out = renderPreview(data, CACHE);
-			titleProblem(`og/templates/${name}.png`, data.title, out.problem);
-			write(`og/templates/${name}.png`, out.png);
-			return { title: `Sample: ${data.title}`, image: `/og/templates/${name}.png`, template: name, bytes: out.png.length };
-		});
 	write(
 		'og/index.html',
 		contactSheetPage({
@@ -1045,8 +1031,7 @@ async function build() {
 			t: main.t,
 			versions,
 			previewOf,
-			items,
-			templates
+			items
 		})
 	);
 	// Screenshots as PNG, for the link to the full picture, and as WebP for the page

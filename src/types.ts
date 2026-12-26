@@ -62,8 +62,6 @@ export interface Page {
 	blockHeadings?: Set<string>;
 	links: string[];
 	html: string;
-	/** The link preview template, from front matter `og`; docs by default */
-	og?: string;
 	/** Front matter `icon`: a glyph in src/icons, shown before the page's row in section lists; translations take the English page's */
 	icon?: string;
 	/** Front matter `seoTitle`: the whole <title>, when the page's title alone is not what people search for */

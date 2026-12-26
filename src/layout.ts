@@ -520,8 +520,8 @@ function howTo(shared: Shared, page: Page) {
 }
 
 export interface PreviewItem {
-	/** The page's address, or none for a template that no page uses yet */
-	page?: string;
+	/** The page's address */
+	page: string;
 	title: string;
 	image: string;
 	template: string;
@@ -529,25 +529,17 @@ export interface PreviewItem {
 }
 
 /** The page that shows every link preview image with its title. Not in the sitemap, noindex. */
-export function contactSheetPage(shared: Shared & { items: PreviewItem[]; templates: PreviewItem[] }) {
+export function contactSheetPage(shared: Shared & { items: PreviewItem[] }) {
 	const figure = (p: PreviewItem) => `      <figure class="og-item">
         <img src="${esc(p.image)}" width="600" height="315" alt="${esc(`The link preview of ${p.title}`)}" loading="lazy" decoding="async">
-        <figcaption>${p.page ? `<a href="${esc(shared.urls.url(p.page))}">${esc(p.title)}</a>` : esc(p.title)}<span>${esc(p.template)}, ${formatBytes(p.bytes, 'en')}</span></figcaption>
+        <figcaption><a href="${esc(shared.urls.url(p.page))}">${esc(p.title)}</a><span>${esc(p.template)}, ${formatBytes(p.bytes, 'en')}</span></figcaption>
       </figure>`;
 	const main = `    <h1>Link preview images</h1>
     <p class="lead">Every page's link preview, 1200 by 630 pixels, with the title the page gives it. ${shared.items.length} images.</p>
     <div class="og-grid">
 ${shared.items.map(figure).join('\n')}
     </div>
-${
-	shared.templates.length
-		? `    <h2>Templates no page uses yet</h2>
-    <p>These show sample text.</p>
-    <div class="og-grid">
-${shared.templates.map(figure).join('\n')}
-    </div>`
-		: ''
-}`;
+`;
 	return frame({ ...shared, title: 'Link preview images', description: 'Every link preview image of the site with the title it shows.', path: '/og/', current: '', main, noindex: true });
 }
 
