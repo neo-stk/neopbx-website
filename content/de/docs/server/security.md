@@ -16,6 +16,21 @@ Um viele Einträge auf einmal zu entfernen, hakst du sie an und wählst **Entfer
 
 Der Server prüft die Quelladresse des Konsolen- und SIP-Verkehrs, den er verarbeitet. Wenn du einen Reverse-Proxy einsetzt, hinterlege [vertrauenswürdige Proxys](/docs/server/settings#listener-storage-and-console), damit die Konsole die tatsächliche Clientadresse erkennt. Erlaubte Adressen haben Vorrang vor gesperrten. NeoPBX verhindert, dass du deine aktuelle Adresse aussperrst. Laufende Gespräche können weitergehen. Den Medienverkehr schützt weiterhin deine Netzwerk-Firewall.
 
+## Was eine automatische Sperre abschaltet {#what-an-automatic-block-shuts-off}
+
+| Grund | Was gesperrt ist | Was weitergeht |
+|---|---|---|
+| Fehlgeschlagene SIP-Anfragen | SIP von dieser Adresse | Konsole, Web-Telefon und Apps |
+| Fehlgeschlagene Anmeldungen | SIP und jede neue Anmeldung von dieser Adresse | Konsole, Web-Telefon und Apps für alle, die dort schon angemeldet sind |
+
+Ein Eintrag, den du oder ein Feed angelegt hat, sperrt alles.
+
+- Fehlgeschlagene SIP-Anfragen zählen nur über TCP und TLS. Über UDP sperren sie niemanden und stehen unter **Ereignisse** als **Absender nicht belegt**. Willst du eine solche Adresse sperren, trage sie von Hand ein oder nimm einen Feed.
+- Die Adressen deiner Leitungen, registrierter Telefone und der Gateways von Standorten werden nie automatisch gesperrt.
+- Wer an einer gesperrten Adresse als Administrator angemeldet ist, kann den Eintrag dort entfernen und gibt dafür das eigene Passwort noch einmal ein.
+
+Ein Telefon, das sich im letzten Tag nicht von einer gesperrten Adresse registriert hat, kann von dort nicht anrufen, auch keinen Notruf. Entferne den Eintrag, um es durchzulassen.
+
 ## SIP-Anfragen begrenzen {#limit-sip-requests}
 
 NeoPBX zählt die SIP-Anfragen jeder Adresse und jedes Telefons, bevor es ein Passwort prüft. Beide Grenzen stellst du unter **Automatische Sperren** ein. Ohne Änderung sind es 30 Anfragen pro Sekunde für ein Telefon und 100 für eine Adresse. Auf einmal darf so viel kommen wie sonst in zehn Sekunden, damit ein Büro alle Telefone gleichzeitig starten kann. Mit 0 schaltest du eine Grenze aus. Weniger als 10 pro Telefon und 20 pro Adresse lehnt NeoPBX ab, weil ein Büro sonst nach einem Ausfall sehr lange braucht, bis es wieder erreichbar ist.

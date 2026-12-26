@@ -1,7 +1,7 @@
 ---
 title: neopbx extensions
-description: 7 commands. Extensions: the internal numbers of people, with their departments and accounts.
-order: 21
+description: 9 commands. Extensions: the internal numbers of people, with their departments and accounts.
+order: 22
 quoted: true
 icon: person
 ---
@@ -46,6 +46,12 @@ neopbx extensions create --number NUMBER --name NAME [flags]
 | `--outbound-caller-id OUTBOUND_CALLER_ID` | the number (E.164) outside calls present |
 | `--emergency-caller-id EMERGENCY_CALLER_ID` | the number (E.164) emergency calls carry |
 | `--outbound-calls all\|national\|internal` | which outside numbers it may call |
+| `--hide-in-phonebook` | leave it out of the lists people pick colleagues from |
+| `--prompt-set PROMPT_SET` | id of the prompt set it hears and its voicemail speaks with; empty for its department's |
+| `--recording-mail` | mail its person a link to each new recording of their calls |
+| `--recording-transcripts server\|on\|off` | transcripts of its recordings: as the server is set, on or off; on needs server.config |
+| `--voicemail-transcripts server\|on\|off` | transcripts of its voicemail messages: as the server is set, on or off; on needs server.config |
+| `--show-number department\|always\|never` | whether outside calls show its number; department takes its department's default |
 | `--ring-seconds N` | how long its devices ring; 0 for the server's default |
 
 Needs the permission extension.edit; changes something, so the token needs read and write access. Calls `POST /api/extensions`.
@@ -91,6 +97,30 @@ Needs the permission extension.delete; changes something, so the token needs rea
 
 ```bash quoted
 neopbx extensions delete 5 --yes
+```
+
+## neopbx extensions import
+
+Add extensions from a CSV file in the layout of 3CX's user export.
+
+Reads Number, FirstName, LastName, EmailAddress (links the account with that address), OutboundCallerID, DID (several joined with a colon; points numbers that exist at the extension), Department and Disabled, and NeoPBX's own OutboundCalls, EmergencyCallerID, RingSeconds and ShowNumber. Other columns are named and not read. At most 1000 rows.
+
+```text quoted
+neopbx extensions import --file PATH [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--department DEPARTMENT` | the department of rows that name none |
+| `--check` | only say what would happen to each row |
+| `--good-rows` | import the rows that check out when others are refused; without it one refused row keeps the whole file out |
+| `--file PATH` | the file to upload |
+
+Needs the permission extension.edit; changes something, so the token needs read and write access. Calls `POST /api/extensions/import`.
+
+```bash quoted
+neopbx extensions import --file users.csv
+neopbx extensions import --file users.csv --good-rows --yes
 ```
 
 ## neopbx extensions list
@@ -160,10 +190,51 @@ neopbx extensions update <id> [flags]
 | `--outbound-caller-id OUTBOUND_CALLER_ID` | the number (E.164) outside calls present |
 | `--emergency-caller-id EMERGENCY_CALLER_ID` | the number (E.164) emergency calls carry |
 | `--outbound-calls all\|national\|internal` | which outside numbers it may call |
+| `--hide-in-phonebook` | leave it out of the lists people pick colleagues from |
+| `--prompt-set PROMPT_SET` | id of the prompt set it hears and its voicemail speaks with; empty for its department's |
+| `--recording-mail` | mail its person a link to each new recording of their calls |
+| `--recording-transcripts server\|on\|off` | transcripts of its recordings: as the server is set, on or off; on needs server.config |
+| `--voicemail-transcripts server\|on\|off` | transcripts of its voicemail messages: as the server is set, on or off; on needs server.config |
+| `--show-number department\|always\|never` | whether outside calls show its number; department takes its department's default |
 | `--ring-seconds N` | how long its devices ring; 0 for the server's default |
 
 Needs the permission extension.edit; changes something, so the token needs read and write access. Calls `PATCH /api/extensions/{id}`.
 
 ```bash quoted
 neopbx extensions update 5 --outbound-calls national
+```
+
+## neopbx extensions update-many
+
+Change several extensions at once. Give only what changes.
+
+All or nothing: when one extension cannot take the change, none is changed and the error names it. An extension you may not change answers as one that does not exist.
+
+```text quoted
+neopbx extensions update-many --ids A,B [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--ids A,B` | the extensions' ids, from neopbx extensions list (required) |
+| `--department DEPARTMENT` | the department they move to |
+| `--enabled` | false keeps the extensions but lets nobody call from them or to them |
+| `--outbound-calls all\|national\|internal` | which outside numbers they may call |
+| `--hide-in-phonebook` | leave them out of the lists people pick colleagues from |
+| `--recording-mail` | mail its person a link to each new recording of their calls |
+| `--recording-transcripts server\|on\|off` | transcripts of its recordings: as the server is set, on or off; on needs server.config |
+| `--voicemail-transcripts server\|on\|off` | transcripts of its voicemail messages: as the server is set, on or off; on needs server.config |
+| `--show-number department\|always\|never` | whether outside calls show their number; department takes the department's default |
+| `--ring-seconds N` | how long their devices ring; 0 for the server's default |
+| `--forwarding JSON` | what one status does with calls: status and the parts of its profile that change |
+| `--greeting JSON` | the voicemail greeting: kind (unavailable or busy) and from_extension_id, whose greeting is copied; empty for the default prompt |
+| `--check` | only say what would happen to each, and change nothing |
+
+Needs the permission extension.edit; changes something, so the token needs read and write access. Calls `POST /api/extensions/bulk/update`.
+
+```bash quoted
+neopbx extensions update-many --ids 5,6,7 --outbound-calls national
+neopbx extensions update-many --ids 5,6,7 --department 2 --check
+neopbx extensions update-many --ids 5,6,7 --forwarding '{"status":"away","forward":{"no_answer":{"internal":{"kind":"voicemail","id":""},"external":{"kind":"voicemail","id":""}}}}'
+neopbx extensions update-many --ids 5,6,7 --greeting '{"kind":"unavailable","from_extension_id":"5"}'
 ```

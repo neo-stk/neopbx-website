@@ -1,7 +1,7 @@
 ---
 title: neopbx dids
-description: 8 Befehle. Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe.
-order: 25
+description: 9 Befehle. Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe.
+order: 26
 quoted: true
 ---
 
@@ -23,6 +23,7 @@ neopbx dids create --number NUMBER --trunk TRUNK [flags]
 | `--trunk TRUNK` | the trunk's id (required) |
 | `--department DEPARTMENT` | the department that owns it |
 | `--name NAME` | a name for the number |
+| `--show-name SHOW_NAME` | where the number's name goes with the caller's on ringing devices: off, before or after (off by default) |
 | `--destination JSON` | where its calls go, as JSON: {"kind":"extension","id":"5"} |
 | `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
 | `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
@@ -52,6 +53,7 @@ neopbx dids create-range --first FIRST --last LAST --trunk TRUNK [flags]
 | `--trunk TRUNK` | the trunk's id (required) |
 | `--department DEPARTMENT` | the department that owns them |
 | `--name NAME` | a name for the numbers |
+| `--show-name SHOW_NAME` | where the number's name goes with the caller's on ringing devices: off, before or after (off by default) |
 | `--destination JSON` | where their calls go, as JSON: {"kind":"extension","id":"5"} |
 
 Needs the permission number.edit; changes something, so the token needs read and write access. Calls `POST /api/dids/range`.
@@ -76,6 +78,31 @@ Needs the permission number.edit; changes something, so the token needs read and
 
 ```bash quoted
 neopbx dids delete 4 --yes
+```
+
+## neopbx dids import
+
+Add numbers from a CSV file.
+
+Reads number, name, trunk, department and destination (the internal number its calls go to). Trunk and department are names; the flags give the ones for rows that name none. Numbers may be written with a plus, with 00 or with the national prefix. At most 1000 rows.
+
+```text quoted
+neopbx dids import --file PATH [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--trunk TRUNK` | the id of the trunk of rows that name none |
+| `--department DEPARTMENT` | the department of rows that name none |
+| `--check` | only say what would happen to each row |
+| `--good-rows` | import the rows that check out when others are refused; without it one refused row keeps the whole file out |
+| `--file PATH` | the file to upload |
+
+Needs the permission number.edit; changes something, so the token needs read and write access. Calls `POST /api/dids/import`.
+
+```bash quoted
+neopbx dids import --file numbers.csv --trunk 2
+neopbx dids import --file numbers.csv --trunk 2 --yes
 ```
 
 ## neopbx dids list
@@ -184,6 +211,7 @@ neopbx dids update <id> [flags]
 | `--trunk TRUNK` | the trunk's id |
 | `--department DEPARTMENT` | the department that owns it |
 | `--name NAME` | a name for the number |
+| `--show-name SHOW_NAME` | where the number's name goes with the caller's on ringing devices: off, before or after (off by default) |
 | `--destination JSON` | where its calls go, as JSON: {"kind":"extension","id":"5"} |
 | `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
 | `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |

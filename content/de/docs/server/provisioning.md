@@ -25,6 +25,22 @@ neopbx phones models
 
 In der Konfigurationsvorschau siehst du ausgelassene Einstellungen. Wenn das Telefon es unterstützt, kannst du einen neuen Abruf oder Neustart anstoßen.
 
+## Wenn ein Telefon wieder nach seiner URL fragt {#when-a-phone-asks-for-its-url-again}
+
+Ein Telefon, das über DHCP oder SIP PnP eingerichtet ist, bekommt seine URL nur, solange sein Fenster offen ist. Beim Hinzufügen öffnet sich das Fenster für einen Tag. Telefone, die ihre URL haben, funktionieren weiter und rufen ihre Einstellungen dort ab.
+
+Öffne das Telefon und wähle **Fenster öffnen**:
+
+- nach dem Zurücksetzen auf Werkseinstellungen
+- nach **Neue URL erzeugen**
+- nachdem du das Telefon einem anderen Gerät zugewiesen hast
+
+Ein Telefon, das auf sein Fenster wartet, steht auf der **Startseite** unter **Handlungsbedarf**. Nach einer neuen URL suchen die meisten Telefone erst, wenn sie auf Werkseinstellungen zurückgesetzt sind. Du kannst die neue URL auch am Telefon eingeben.
+
+Starte Avaya-Telefone nach dem Update von 1.1.0 einmal neu, denn sie rufen ihre Einstellungen nur beim Start ab. Gib einem Telefon erst dann eine neue URL, wenn im **Abrufprotokoll** seit dem Update „Das Telefon bekam seine Konfiguration.“ steht.
+
+Soll ein Telefon an eine andere Telefonanlage, setze es auf Werkseinstellungen zurück. Telefone von Yealink, Avaya und Mitel sowie Snom C520 und C620 bleiben nach dem Einrichten bei NeoPBX, egal was DHCP oder SIP PnP nennt.
+
 ## Ein im Netz gefundenes Telefon hinzufügen {#add-a-phone-found-on-the-network}
 
 Ist in den **Provisioning-Einstellungen** **Auf SIP PnP antworten** eingeschaltet, zeigt **Im Netz gefunden** die Telefone, die in den letzten 24 Stunden nach ihrer Adresse gefragt haben. **Telefon hinzufügen** trägt Modell und MAC-Adresse ein. Bevor du es hinzufügst, bekommt ein Telefon nichts, denn im Netz kann sich jeder als Telefon melden. Den Reiter siehst du mit einer Rolle für alle Abteilungen.

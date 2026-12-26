@@ -1,7 +1,7 @@
 ---
 title: neopbx updates
 description: 7 commands. Updates of the server: what is available, installing a signed release, the channel.
-order: 70
+order: 74
 quoted: true
 icon: update
 ---

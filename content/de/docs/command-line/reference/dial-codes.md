@@ -1,7 +1,7 @@
 ---
 title: neopbx dial-codes
 description: 2 Befehle. Wahlcodes, mit denen Telefone Funktionen aufrufen.
-order: 36
+order: 37
 quoted: true
 ---
 

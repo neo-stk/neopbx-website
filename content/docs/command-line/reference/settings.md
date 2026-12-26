@@ -1,6 +1,6 @@
 ---
 title: neopbx settings
-description: 17 commands. Server settings: general, network for calls, appearance, sign-in.
+description: 18 commands. Server settings: general, network for calls, appearance, sign-in.
 order: 15
 quoted: true
 icon: settings
@@ -109,7 +109,7 @@ neopbx settings general-set --time-zone Europe/Berlin --default-language de
 
 Show the mail settings: server, connection, sender and which security notices go out.
 
-The password is never shown; password_set says whether one is stored. Changing the settings needs a step-up in the browser (Settings, Mail), which API tokens cannot do.
+The password is never shown; password_set says whether one is stored. neopbx settings mail-set changes the sender and the notices; the mail server itself is changed in the console.
 
 ```text quoted
 neopbx settings mail [flags]
@@ -143,6 +143,29 @@ Needs the permission server.config; only reads. Calls `GET /api/settings/mail/ou
 ```bash quoted
 neopbx settings mail-outbox
 neopbx settings mail-outbox --all --json
+```
+
+## neopbx settings mail-set
+
+Change the mail sender or which security notices go out.
+
+An API token can change the sender's address and name and the notice switches; settings you leave out stay as they are. The mail server, port, connection type, user name and password decide where password reset links go: they are changed in the console (Settings, Mail, after a step-up), or with a token only while the server allows it under Settings, Server, API tokens.
+
+```text quoted
+neopbx settings mail-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--from-address FROM_ADDRESS` | the sender's mail address |
+| `--from-name FROM_NAME` | the sender's name |
+| `--notices JSON` | replace the security notice switches with a JSON object; omitted notices are on |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `PUT /api/settings/mail`.
+
+```bash quoted
+neopbx settings mail-set --from-address it@example.com --from-name 'Fernhill IT'
+neopbx settings mail-set --notices '{"new_sign_in":false}'
 ```
 
 ## neopbx settings mail-test
@@ -186,7 +209,7 @@ neopbx settings network --value automatic_local_networks
 
 Change the network settings for calls. Give only what changes.
 
-The server checks the values, saves them and applies Asterisk's configuration at once. The SIP ports, the external address and the local networks take effect after a restart of Asterisk: the answer's apply.restart_needed says so; run neopbx pbx restart.
+The server checks the values, saves them and applies Asterisk's configuration at once. The SIP ports, IPv6, the external address and the local networks take effect after a restart of Asterisk: the answer's apply.restart_needed says so; run neopbx pbx restart.
 
 ```text quoted
 neopbx settings network-set [flags]
@@ -198,6 +221,7 @@ neopbx settings network-set [flags]
 | `--sip-tls-port N` | SIP over TLS |
 | `--rtp-port-start N` | the first UDP port for audio |
 | `--rtp-port-end N` | the last UDP port for audio |
+| `--ipv6 IPV6` | SIP and audio over IPv6 too: off, on, or auto (on when the server has a public IPv6 address) |
 | `--external-address EXTERNAL_ADDRESS` | the public IPv4 address or host name with an IPv4 address (empty clears it) |
 | `--local-networks A,B` | networks in CIDR form that reach the server without NAT |
 

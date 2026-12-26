@@ -1,6 +1,6 @@
 ---
 title: neopbx ldap
-description: 3 commands. Sign-in with the password of an LDAP directory or Active Directory: its settings and a connection test.
+description: 4 commands. Sign-in with the password of an LDAP directory or Active Directory: its settings and a connection test.
 order: 7
 quoted: true
 icon: account_tree
@@ -14,7 +14,7 @@ Sign-in with the password of an LDAP directory or Active Directory: its settings
 
 Change the directory's settings; only the flags given change.
 
-Certificates are verified unless --skip-verify true is given. Rules that give a system role need the owner's token.
+Certificates are verified unless --skip-verify true is given. Rules that give a system role need the owner's token. The server must allow it: Settings, Server, API tokens (off on a new server); each change is mailed to the owners.
 
 ```text quoted
 neopbx ldap change [flags]
@@ -44,6 +44,8 @@ neopbx ldap change [flags]
 | `--attr-entry-id ATTR_ENTRY_ID` | the attribute of an entry's unique id; empty finds entryUUID or objectGUID |
 | `--hold-back-percent N` | disable nobody when this share of the directory accounts or more looks gone at once, 1 to 100 |
 | `--unchecked-alert-hours N` | tell admins of accounts whose entry could not be checked for longer, 1 to 720 |
+| `--sync-hours N` | update names, mail addresses and roles from the directory this often, in hours up to 168; 0 is never |
+| `--sync-create` | whether the sync makes accounts for people who never signed in |
 | `--timeout-seconds N` | connect and request timeout, 1 to 60 |
 | `--allowed-networks A,B` | private addresses and networks the server may reach the directory in |
 | `--auto-create` | make an account at the first sign-in |
@@ -70,6 +72,28 @@ Needs the permission integration.view; only reads. Calls `GET /api/settings/ldap
 ```bash quoted
 neopbx ldap show
 neopbx ldap show --value enabled
+```
+
+## neopbx ldap sync
+
+Sync the accounts with the directory now, or with --dry-run say what a sync would do.
+
+Names, mail addresses and roles follow the directory; with sync_create on, people who never signed in get accounts. It changes nothing when the directory does not answer or its answer looks incomplete (held). The server must allow it: Settings, Server, API tokens (off on a new server).
+
+```text quoted
+neopbx ldap sync [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--dry-run` | change nothing and say what a sync would do |
+| `--accept-role-changes` | change roles also when so many accounts are affected that the sync would hold back |
+
+Needs the permission integration.edit; changes something, so the token needs read and write access; changes who may do what. Calls `POST /api/settings/ldap/sync`.
+
+```bash quoted
+neopbx ldap sync --dry-run true
+neopbx ldap sync
 ```
 
 ## neopbx ldap test
@@ -106,6 +130,8 @@ neopbx ldap test [flags]
 | `--attr-entry-id ATTR_ENTRY_ID` | the attribute of an entry's unique id; empty finds entryUUID or objectGUID |
 | `--hold-back-percent N` | disable nobody when this share of the directory accounts or more looks gone at once, 1 to 100 |
 | `--unchecked-alert-hours N` | tell admins of accounts whose entry could not be checked for longer, 1 to 720 |
+| `--sync-hours N` | update names, mail addresses and roles from the directory this often, in hours up to 168; 0 is never |
+| `--sync-create` | whether the sync makes accounts for people who never signed in |
 | `--timeout-seconds N` | connect and request timeout, 1 to 60 |
 | `--allowed-networks A,B` | private addresses and networks the server may reach the directory in |
 | `--auto-create` | make an account at the first sign-in |

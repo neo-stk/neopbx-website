@@ -1,7 +1,7 @@
 ---
 title: neopbx updates
 description: 7 Befehle. Updates des Servers: was verfügbar ist, eine signierte Version installieren, der Kanal.
-order: 70
+order: 74
 quoted: true
 ---
 

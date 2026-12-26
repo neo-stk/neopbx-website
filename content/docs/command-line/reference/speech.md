@@ -1,7 +1,7 @@
 ---
 title: neopbx speech
 description: 15 commands. Transcripts, summaries and the speech engines: the local engine and an OpenAI-compatible service.
-order: 49
+order: 52
 quoted: true
 icon: translate
 ---
@@ -138,7 +138,8 @@ neopbx speech set [flags]
 | `--text-generation off\|openai` | the engine of summaries |
 | `--summarize-voicemail` | summaries of voicemail messages |
 | `--summarize-recordings` | summaries of recordings |
-| `--summary-departments A,B` | department ids that get summaries |
+| `--score-sentiment` | score the mood of recorded calls, in the departments that get summaries |
+| `--summary-departments A,B` | department ids that get summaries and sentiment scores |
 | `--summary-prompt SUMMARY_PROMPT` | instructions for a summary; empty for the built-in ones |
 | `--text-to-speech off\|openai` | the engine that speaks texts |
 | `--local JSON` | the local engine: model, threads, nice, max_jobs, time_budget_seconds, max_audio_seconds |

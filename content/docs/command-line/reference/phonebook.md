@@ -1,7 +1,7 @@
 ---
 title: neopbx phonebook
-description: 8 commands. The personal and the company phonebooks: people and companies outside the phone system.
-order: 43
+description: 11 commands. The personal and the company phonebooks: people and companies outside the phone system.
+order: 45
 quoted: true
 icon: menu_book
 ---
@@ -54,6 +54,24 @@ Needs a signed-in account; changes something, so the token needs read and write 
 neopbx phonebook delete 12 --yes
 ```
 
+## neopbx phonebook delete-many
+
+Delete several phonebook entries at once, all or none.
+
+```text quoted
+neopbx phonebook delete-many --ids A,B [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--ids A,B` | the entries' ids, comma separated (required) |
+
+Needs a signed-in account; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/phonebook/delete`.
+
+```bash quoted
+neopbx phonebook delete-many --ids 12,13,14 --yes
+```
+
 ## neopbx phonebook export
 
 Save a phonebook as CSV or vCard (use --output).
@@ -100,7 +118,7 @@ neopbx phonebook import --file contacts.vcf
 
 ## neopbx phonebook list
 
-List the phonebook entries you see, by name.
+List the phonebook entries you see.
 
 Your own entries and the company entries of the departments you see.
 
@@ -112,6 +130,7 @@ neopbx phonebook list [flags]
 |---|---|
 | `--scope personal\|company` | only this book |
 | `--search SEARCH` | part of a name, the company or digits of a number |
+| `--department DEPARTMENT` | only the company entries of this department |
 | `--limit N` | how many rows one page holds (the server has a default and a maximum) |
 | `--offset N` | how many rows to skip |
 | `--all` | read every page from --offset on and show all rows |
@@ -139,6 +158,37 @@ Needs a signed-in account; only reads. Calls `GET /api/phonebook/lookup`.
 
 ```bash quoted
 neopbx phonebook lookup --number 030 23125200
+```
+
+## neopbx phonebook settings
+
+Show how a caller's number is matched and how the lists are sorted.
+
+```text quoted
+neopbx phonebook settings [flags]
+```
+
+Needs the permission server.config; only reads. Calls `GET /api/phonebook/settings`.
+
+## neopbx phonebook settings-set
+
+Change how a caller's number is matched and how the lists are sorted. Give only what changes.
+
+With --match-digits 8 a caller whose whole number is in no phonebook gets the name of the entry whose number ends in the same 8 digits.
+
+```text quoted
+neopbx phonebook settings-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--match-digits N` | how many last digits name a caller, 5 to 15; 0 for the whole number only |
+| `--sort last_name\|first_name\|company` | the order of the lists |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/phonebook/settings`.
+
+```bash quoted
+neopbx phonebook settings-set --match-digits 8 --sort company
 ```
 
 ## neopbx phonebook show

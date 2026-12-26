@@ -1,7 +1,7 @@
 ---
 title: neopbx wallboards
 description: 8 commands. Wallboards of queues and their kiosk links.
-order: 57
+order: 60
 quoted: true
 icon: dashboard
 ---

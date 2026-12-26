@@ -1,7 +1,7 @@
 ---
 title: neopbx emergency
-description: 8 commands. The emergency route and the calling settings: country, area code, journal retention.
-order: 27
+description: 9 commands. The emergency route and the calling settings: country, area code, journal retention.
+order: 28
 quoted: true
 icon: warning
 ---
@@ -9,6 +9,27 @@ icon: warning
 The emergency route and the calling settings: country, area code, journal retention.
 
 `neopbx emergency --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx emergency check
+
+Say whether a dialled number is an emergency call for you.
+
+Reads the number as the call engine does when you dial it: your department's outside lines, the country of your device's site and the server's. Nothing is dialled.
+
+```text quoted
+neopbx emergency check --number NUMBER [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--number NUMBER` | the number as dialled (required) |
+| `--device DEVICE` | one of your devices, for the country of its site |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/emergency/check`.
+
+```bash quoted
+neopbx emergency check --number 9112
+```
 
 ## neopbx emergency countries
 
@@ -69,7 +90,7 @@ neopbx emergency numbers
 
 ## neopbx emergency set
 
-Set the server's emergency trunk and caller ID.
+Set the server's emergency trunk, caller ID and ring time per line.
 
 ```text quoted
 neopbx emergency set [flags]
@@ -79,11 +100,13 @@ neopbx emergency set [flags]
 |---|---|
 | `--trunk TRUNK` | the emergency trunk's id |
 | `--caller-id CALLER_ID` | the number (E.164) emergency calls carry |
+| `--ring-seconds N` | seconds an emergency call rings on one line before it tries the next, 15 to 120 |
 
 Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `PUT /api/emergency`.
 
 ```bash quoted
 neopbx emergency set --trunk 2 --caller-id +493023125000
+neopbx emergency set --ring-seconds 30
 ```
 
 ## neopbx emergency set-department
@@ -149,11 +172,11 @@ neopbx emergency update-settings [flags]
 |---|---|
 | `--country COUNTRY` | the country whose number plan applies, DE |
 | `--area-code AREA_CODE` | the area code for local numbers, 30 |
-| `--journal-retention-days N` | how long calls stay in the journal; 0 keeps them |
+| `--journal-retention-days N` | how long calls stay in the journal; 0 keeps them; fewer days only in the browser |
 | `--fallback-extension FALLBACK_EXTENSION` | the extension the failsafe rings for inbound calls |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/calling/settings`.
 
 ```bash quoted
-neopbx emergency update-settings --area-code 30 --journal-retention-days 180
+neopbx emergency update-settings --area-code 30 --journal-retention-days 730
 ```

@@ -1,7 +1,7 @@
 ---
 title: neopbx devices
-description: 11 commands. Devices of extensions: phones, web callers and apps, each with its own SIP login.
-order: 22
+description: 12 commands. Devices of extensions: phones, web callers and apps, each with its own SIP login.
+order: 23
 quoted: true
 icon: devices
 ---
@@ -135,6 +135,26 @@ Needs the permission device.edit; changes something, so the token needs read and
 
 ```bash quoted
 neopbx devices new-password 9 --yes --value sip_password
+```
+
+## neopbx devices new-passwords
+
+Give every device of several extensions a new SIP password and show them.
+
+Web callers and apps signed in through the server keep their short-lived credentials. One extension you may not change refuses the whole request. Each device counts against the same hourly limit as neopbx devices password, and a provisioned phone fetches its file with the new password.
+
+```text quoted
+neopbx devices new-passwords --extensions A,B [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--extensions A,B` | the extensions' ids (required) |
+
+Needs the permission device.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; the answer holds secrets. Calls `POST /api/devices/passwords`.
+
+```bash quoted
+neopbx devices new-passwords --extensions 5,6,7 --yes
 ```
 
 ## neopbx devices password

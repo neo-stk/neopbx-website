@@ -1,7 +1,7 @@
 ---
 title: neopbx live-chat
-description: 15 commands. The live chat widget on websites: widgets, their embed code, visitors and department visitor blocks.
-order: 69
+description: 17 commands. The live chat widget on websites: widgets, their embed code, visitors and department visitor blocks.
+order: 73
 quoted: true
 icon: forum
 ---
@@ -33,6 +33,31 @@ Needs the permission chat.edit; changes something, so the token needs read and w
 
 ```bash quoted
 neopbx live-chat block 12 --hours 48 --reason spam --yes
+```
+
+## neopbx live-chat block-waiting
+
+Block the visitors whose chats wait on a widget.
+
+Blocks the address of every visitor whose chat nobody answered yet on the widget, an IPv6 address by its /64, from the widget's department's live chat widgets until the block ends, and ends their chats. Addresses blocked already are skipped. For a widget that a flood keeps full (neopbx live-chat busy).
+
+```text quoted
+neopbx live-chat block-waiting <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the widget's id, from neopbx live-chat busy |
+
+| Flag | What it is |
+|---|---|
+| `--reason REASON` | why, at most 200 characters |
+| `--hours N` | 1 to 720; 24 when left out |
+
+Needs the permission chat.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/live-chat/widgets/{id}/block-waiting`.
+
+```bash quoted
+neopbx live-chat block-waiting 1 --hours 24 --reason flood --yes
 ```
 
 ## neopbx live-chat blocks
@@ -74,6 +99,24 @@ neopbx live-chat busy [flags]
 | `--all` | read every page from --offset on and show all rows |
 
 Needs a signed-in account; only reads. Calls `GET /api/live-chat/busy`.
+
+## neopbx live-chat conversation-contact
+
+Show who the lookup providers know under a visitor's e-mail address.
+
+```text quoted
+neopbx live-chat conversation-contact <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the conversation's id |
+
+Needs a signed-in account; only reads. Calls `GET /api/live-chat/conversations/{id}/contact`.
+
+```bash quoted
+neopbx live-chat conversation-contact 40
+```
 
 ## neopbx live-chat conversation-visitor
 
@@ -121,6 +164,8 @@ neopbx live-chat create --name NAME [flags]
 | `--transcript` | let visitors have the chat mailed |
 | `--challenge proof_of_work\|off` | what a browser must do before a session |
 | `--limits JSON` | the limits per address and widget as JSON |
+| `--visitor-files N` | MB of files the widget's visitors may upload a day together, 0 to 10000; 0 takes none (200 by default) |
+| `--offer-call-after N` | seconds a visitor's chat waits for an agent before the widget offers a call, 30 to 1800; 0 offers none (the default); needs calls on |
 
 Needs the permission chat.edit; changes something, so the token needs read and write access. Calls `POST /api/live-chat/widgets`.
 
@@ -293,6 +338,8 @@ neopbx live-chat update <id> [flags]
 | `--transcript` | let visitors have the chat mailed |
 | `--challenge proof_of_work\|off` | what a browser must do before a session |
 | `--limits JSON` | the limits per address and widget as JSON |
+| `--visitor-files N` | MB of files the widget's visitors may upload a day together, 0 to 10000; 0 takes none (200 by default) |
+| `--offer-call-after N` | seconds a visitor's chat waits for an agent before the widget offers a call, 30 to 1800; 0 offers none (the default); needs calls on |
 
 Needs the permission chat.edit; changes something, so the token needs read and write access. Calls `PATCH /api/live-chat/widgets/{id}`.
 
@@ -331,6 +378,7 @@ neopbx live-chat visitors [flags]
 |---|---|
 | `--widget WIDGET` | only this widget's |
 | `--active` | only visitors on the site now |
+| `--blocked hidden\|only` | missed chats of blocked addresses: leave them out, or list only them |
 | `--limit N` | how many rows one page holds (the server has a default and a maximum) |
 | `--offset N` | how many rows to skip |
 | `--all` | read every page from --offset on and show all rows |

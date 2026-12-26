@@ -1,6 +1,6 @@
 ---
 title: neopbx users
-description: 25 commands. Accounts: create, change, disable, delete, and their system role.
+description: 31 commands. Accounts: create, change, disable, delete, and their system role.
 order: 16
 quoted: true
 icon: badge
@@ -133,6 +133,12 @@ List the accounts with a profile picture whose name you see, with their extensio
 neopbx users avatars [flags]
 ```
 
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
 Needs a signed-in account; only reads. Calls `GET /api/users/avatars`.
 
 ```bash quoted
@@ -247,6 +253,28 @@ Needs the permission account.edit; changes something, so the token needs read an
 neopbx users enable 15
 ```
 
+## neopbx users export
+
+Save the accounts you may see as CSV (use --output).
+
+The columns users import reads, then the other departments and the status.
+
+```text quoted
+neopbx users export [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--search SEARCH` | only accounts whose username, name or mail address holds this |
+| `--status active\|disabled` | only active or disabled accounts |
+| `--department-id DEPARTMENT_ID` | only members of this department |
+
+Needs the permission account.view; only reads. Calls `GET /api/users/export`.
+
+```bash quoted
+neopbx users export -o people.csv
+```
+
 ## neopbx users fax
 
 Show which of a person's numbers take faxes.
@@ -307,6 +335,31 @@ Needs the permission number.edit; changes something, so the token needs read and
 neopbx users fax-on 15
 ```
 
+## neopbx users import
+
+Add accounts from a CSV file, each with a one-time password link.
+
+Reads username, email, first_name, last_name, department, role, language and time_zone, and the columns of 3CX's user export (EmailAddress, FirstName, LastName, Department, Role). Without a username the account gets one from its address or name. Without a role it gets user; a system role is refused. The links are shown this once and mailed unless --send-mail is false. At most 1000 rows.
+
+```text quoted
+neopbx users import --file PATH [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--department DEPARTMENT` | the department of rows that name none |
+| `--send-mail` | false sends no mail with the password link |
+| `--check` | only say what would happen to each row |
+| `--good-rows` | import the rows that check out when others are refused; without it one refused row keeps the whole file out |
+| `--file PATH` | the file to upload |
+
+Needs the permission account.create; changes something, so the token needs read and write access; changes who may do what; the answer holds secrets. Calls `POST /api/users/import`.
+
+```bash quoted
+neopbx users import --file people.csv
+neopbx users import --file people.csv --send-mail false --yes
+```
+
 ## neopbx users list
 
 List the accounts you may see, with their status and system role.
@@ -317,6 +370,7 @@ neopbx users list [flags]
 
 | Flag | What it is |
 |---|---|
+| `--sort username\|-username\|name\|-name\|email\|-email\|last_sign_in\|-last_sign_in\|created\|-created` | the order; with a minus in front from the end |
 | `--search SEARCH` | only accounts whose username, name or mail address holds this |
 | `--status active\|disabled` | only active or disabled accounts |
 | `--department-id DEPARTMENT_ID` | only members of this department |
@@ -329,6 +383,26 @@ Needs the permission account.view; only reads. Calls `GET /api/users`.
 ```bash quoted
 neopbx users list --search anna
 neopbx users list --department-id 2 --all --value username
+```
+
+## neopbx users passkeys
+
+List an account's passkeys.
+
+Removing one needs a step-up: use the person's page in the console.
+
+```text quoted
+neopbx users passkeys <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+Needs the permission account.edit; only reads. Calls `GET /api/users/{id}/passkeys`.
+
+```bash quoted
+neopbx users passkeys 15
 ```
 
 ## neopbx users password-link
@@ -368,6 +442,7 @@ neopbx users reach [flags]
 
 | Flag | What it is |
 |---|---|
+| `--sort name\|-name\|extension\|-extension\|last_sign_in\|-last_sign_in` | the order; with a minus in front from the end |
 | `--search SEARCH` | only people whose name, username, mail address, extension or direct number holds this |
 | `--department-id DEPARTMENT_ID` | only members of this department |
 | `--status active\|disabled` | only active or disabled accounts |
@@ -479,6 +554,55 @@ Needs the permission account.view; only reads. Calls `GET /api/users/{id}`.
 neopbx users show 15
 ```
 
+## neopbx users sign-in-changes
+
+Show an account's address, where it signs in and what other parties did to how it signs in since it was made.
+
+Password links made, a password set through a link or on the server, the address set or confirmed by someone else, app invitations made, used and finished, a sign-in provider linked, the second factor removed: what to look at before giving the account a system role. Only whoever may give a system role.
+
+```text quoted
+neopbx users sign-in-changes <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+Needs the permission role.assign; only reads. Calls `GET /api/users/{id}/sign-in-changes`.
+
+```bash quoted
+neopbx users sign-in-changes 15
+```
+
+## neopbx users sign-in-source
+
+Change where an account signs in: a password here, the directory or an identity provider.
+
+Every way into the account from before ends: sessions, app sign-ins, API tokens, passkeys, the second factor and the password. With local, make a password link afterwards. It takes account.edit in every department.
+
+```text quoted
+neopbx users sign-in-source <id> --source SOURCE [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+| Flag | What it is |
+|---|---|
+| `--source SOURCE` | local, ldap (the directory) or oidc (a provider) (required) |
+| `--provider-id PROVIDER_ID` | the provider's id, for oidc, from neopbx oidc list |
+| `--subject SUBJECT` | the provider's ID of the person (sub), for oidc |
+| `--dn DN` | the directory entry, for ldap; left out finds it by the username |
+
+Needs the permission account.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; changes who may do what. Calls `PUT /api/users/{id}/sign-in-source`.
+
+```bash quoted
+neopbx users sign-in-source 15 --source oidc --provider-id 1 --subject 8f2c1b7e --yes
+neopbx users sign-in-source 15 --source ldap --yes
+neopbx users sign-in-source 15 --source local --yes
+```
+
 ## neopbx users system-role
 
 Give an account a system role, valid in every department, or take it away.
@@ -535,6 +659,32 @@ Needs the permission account.edit; changes something, so the token needs read an
 neopbx users update 15 --last-name Meyer
 neopbx users update 15 --language de --time-zone Europe/Berlin
 neopbx users update 15 --email-confirmed=true
+```
+
+## neopbx users update-many
+
+Disable, enable or move several accounts at once.
+
+All or nothing: when one account cannot take the change, none is changed and the error names it. An account you may not change, your own included, answers as one that does not exist. Accounts with a system role are changed one by one.
+
+```text quoted
+neopbx users update-many --ids A,B [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--ids A,B` | the accounts' ids, from neopbx users list (required) |
+| `--enabled` | false disables the accounts and signs them out, true enables them |
+| `--department DEPARTMENT` | the department they join |
+| `--role ROLE` | their role in that department; without it they keep the one they have there, or become user |
+| `--move` | take them out of their other departments |
+| `--check` | only say what would happen to each, and change nothing |
+
+Needs a signed-in account; changes something, so the token needs read and write access; changes who may do what. Calls `POST /api/users/bulk/update`.
+
+```bash quoted
+neopbx users update-many --ids 14,15 --enabled false
+neopbx users update-many --ids 14,15 --department 2 --role receptionist --move true
 ```
 
 ## neopbx users withdraw-app-invitation

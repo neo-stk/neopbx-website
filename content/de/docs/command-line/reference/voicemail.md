@@ -1,7 +1,7 @@
 ---
 title: neopbx voicemail
 description: 23 Befehle. Mailboxen, Nachrichten, Ansagen und Abhöreinstellungen verwalten.
-order: 50
+order: 53
 quoted: true
 ---
 
@@ -332,6 +332,8 @@ neopbx voicemail set-box <id> [flags]
 | `--number NUMBER` | a shared box's number |
 | `--operator JSON` | where * during the greeting goes, as {"kind":"extension","id":"4"} |
 | `--max-messages N` | messages the box keeps; 0 for the server's setting |
+| `--dial-out` | the dial-in menu calls any number as the box's extension |
+| `--transcripts server\|on\|off` | transcripts of its messages: as the server is set, on or off; the box's owner only turns them off, on needs server.config |
 | `--members A,B` | extension ids of a shared box's members |
 
 Needs a signed-in account; changes something, so the token needs read and write access. Calls `PATCH /api/voicemail/boxes/{id}`.
@@ -381,18 +383,21 @@ neopbx voicemail set-settings [flags]
 | `--pin-min-length N` | the shortest PIN |
 | `--pin-max-failures N` | wrong PINs before the lockout |
 | `--pin-lockout-seconds N` | how long the lockout lasts |
-| `--retention-days N` | delete older messages; 0 keeps them |
+| `--retention-days N` | delete older messages; 0 keeps them; less only in the browser |
 | `--quota-bytes N` | all voicemail together; 0 is no limit |
 | `--warn-percent N` | mail the admins at this share of the quota |
 | `--callback` | the menu may call a caller back from the box's own extension's phones |
 | `--callback-outside` | the menu may call back also when reached from outside or another extension |
 | `--attach-max-bytes N` | larger recordings go by link |
 | `--default-delivery none\|notify\|attach\|attach_delete` | the delivery of new boxes |
+| `--archive-target-id ARCHIVE_TARGET_ID` | the backup target messages are copied to; empty for none. Once set, only changed in the browser |
+| `--archive-after-days N` | copy messages this old; 0 at the next hourly run |
+| `--archive-keep` | keep the copies when the messages get too old for the server; off only in the browser |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/voicemail/settings`.
 
 ```bash quoted
-neopbx voicemail set-settings --retention-days 90 --callback true
+neopbx voicemail set-settings --retention-days 0 --callback true
 ```
 
 ## neopbx voicemail settings
@@ -434,6 +439,7 @@ neopbx voicemail upload-greeting <id> <kind> --file PATH [flags]
 
 | Flag | What it is |
 |---|---|
+| `--recorded` | the file is a recording made just now: the console shows Recorded instead of Uploaded |
 | `--file PATH` | the file to upload |
 
 Needs a signed-in account; changes something, so the token needs read and write access. Calls `PUT /api/voicemail/boxes/{id}/greetings/{kind}`.

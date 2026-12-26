@@ -1,7 +1,7 @@
 ---
 title: neopbx hot-desking
 description: 10 commands. Shared desk phones people log in at with a dial code and their PIN.
-order: 42
+order: 44
 quoted: true
 icon: devices
 ---
@@ -112,7 +112,7 @@ neopbx hot-desking settings
 
 ## neopbx hot-desking share
 
-Make a desk phone a shared desk phone, or change its logout time.
+Make a desk phone a shared desk phone, or change its logout time and what it calls while nobody is logged in.
 
 ```text quoted
 neopbx hot-desking share <device_id> [flags]
@@ -125,11 +125,13 @@ neopbx hot-desking share <device_id> [flags]
 | Flag | What it is |
 |---|---|
 | `--logout-time LOGOUT_TIME` | HH:MM: the phone logs out every day then; empty for none |
+| `--idle-calls emergency\|all` | what it may call while nobody is logged in: emergency (emergency numbers alone, for a new shared phone) or all (what its home extension may call) |
 
 Needs the permission device.edit; changes something, so the token needs read and write access. Calls `PUT /api/hotdesk/devices/{device_id}`.
 
 ```bash quoted
 neopbx hot-desking share 12 --logout-time 18:00
+neopbx hot-desking share 12 --idle-calls all
 ```
 
 ## neopbx hot-desking show

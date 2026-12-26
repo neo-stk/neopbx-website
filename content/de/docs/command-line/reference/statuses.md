@@ -1,7 +1,7 @@
 ---
 title: neopbx statuses
 description: 6 Befehle. Status von Nebenstellen mit Nachricht und optionaler Dauer.
-order: 34
+order: 35
 quoted: true
 ---
 

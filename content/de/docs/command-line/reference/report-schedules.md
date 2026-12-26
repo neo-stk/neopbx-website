@@ -1,7 +1,7 @@
 ---
 title: neopbx report-schedules
 description: 7 Befehle. Berichte nach Zeitplan per Mail verschicken.
-order: 65
+order: 68
 quoted: true
 ---
 
@@ -13,10 +13,10 @@ Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx r
 
 Schedule a report by mail.
 
-Each run covers the day, week or month before it in each recipient's time zone and goes to each recipient in their language. The report runs with what you may see.
+Each run covers the hour, day, week or month before it in each recipient's time zone and goes to each recipient in their language. The report runs with what you may see.
 
 ```text quoted
-neopbx report-schedules create --name NAME --report REPORT --frequency daily|weekly|monthly --recipients A,B [flags]
+neopbx report-schedules create --name NAME --report REPORT --frequency hourly|daily|weekly|monthly --recipients A,B [flags]
 ```
 
 | Flag | What it is |
@@ -25,7 +25,7 @@ neopbx report-schedules create --name NAME --report REPORT --frequency daily|wee
 | `--report REPORT` | the report's id, from neopbx reports list (required) |
 | `--params JSON` | the report's parameters as a JSON object of query names, such as {"department_id":"2"} |
 | `--format csv\|pdf` | the file the mail carries |
-| `--frequency daily\|weekly\|monthly` | how often it goes out (required) |
+| `--frequency hourly\|daily\|weekly\|monthly` | how often it goes out (required) |
 | `--hour N` | the hour it goes out, 0 to 23 |
 | `--weekday N` | for weekly: 1 is Monday, 7 Sunday |
 | `--month-day N` | for monthly: the day, 1 to 28 |
@@ -158,7 +158,7 @@ neopbx report-schedules update <id> [flags]
 | `--report REPORT` | the report's id, from neopbx reports list |
 | `--params JSON` | the report's parameters as a JSON object of query names, such as {"department_id":"2"} |
 | `--format csv\|pdf` | the file the mail carries |
-| `--frequency daily\|weekly\|monthly` | how often it goes out |
+| `--frequency hourly\|daily\|weekly\|monthly` | how often it goes out |
 | `--hour N` | the hour it goes out, 0 to 23 |
 | `--weekday N` | for weekly: 1 is Monday, 7 Sunday |
 | `--month-day N` | for monthly: the day, 1 to 28 |

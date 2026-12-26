@@ -1,7 +1,7 @@
 ---
 title: neopbx switchboard
 description: 1 Befehl. Nebenstellen und wartende Anrufe in der Vermittlung sehen.
-order: 58
+order: 61
 quoted: true
 ---
 

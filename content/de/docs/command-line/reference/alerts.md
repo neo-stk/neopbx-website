@@ -1,7 +1,7 @@
 ---
 title: neopbx alerts
 description: 3 Befehle. Systembenachrichtigungen: welche Ereignisse des Ereignisprotokolls an die Admins gemailt werden.
-order: 72
+order: 78
 quoted: true
 ---
 

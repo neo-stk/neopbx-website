@@ -1,7 +1,7 @@
 ---
 title: neopbx discord
 description: 16 commands. Discord voice channels callers can dial: the bots, the channels and who may call in.
-order: 75
+order: 81
 quoted: true
 icon: groups
 ---

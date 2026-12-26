@@ -1,7 +1,7 @@
 ---
 title: neopbx reports
 description: 4 commands. Reports over the calls, queues, agents, groups, trunks and the audit log, as tables, CSV and PDF.
-order: 64
+order: 67
 quoted: true
 icon: bar_chart
 ---
@@ -34,6 +34,8 @@ neopbx reports export <id> [flags]
 | `--extension EXTENSION` | only this extension |
 | `--queue QUEUE` | only this queue |
 | `--trunk TRUNK` | only this trunk |
+| `--inbound-rule INBOUND_RULE` | only calls this inbound rule sent on |
+| `--tag TAG` | only calls a call flow gave this tag |
 | `--ring-group RING_GROUP` | only this ring group |
 | `--ivr-menu IVR_MENU` | only this IVR menu |
 | `--direction internal\|inbound\|outbound\|emergency` | only calls of this direction |
@@ -108,6 +110,8 @@ neopbx reports run <id> [flags]
 | `--extension EXTENSION` | only this extension |
 | `--queue QUEUE` | only this queue |
 | `--trunk TRUNK` | only this trunk |
+| `--inbound-rule INBOUND_RULE` | only calls this inbound rule sent on |
+| `--tag TAG` | only calls a call flow gave this tag |
 | `--ring-group RING_GROUP` | only this ring group |
 | `--ivr-menu IVR_MENU` | only this IVR menu |
 | `--direction internal\|inbound\|outbound\|emergency` | only calls of this direction |

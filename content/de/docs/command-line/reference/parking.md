@@ -1,7 +1,7 @@
 ---
 title: neopbx parking
-description: 9 Befehle. Parkplätze und Wahlcodes verwalten, Anrufe parken und zurückholen.
-order: 40
+description: 10 Befehle. Parkplätze und Wahlcodes verwalten, Anrufe parken und zurückholen.
+order: 41
 quoted: true
 ---
 
@@ -69,6 +69,28 @@ Needs the permission parking.view; only reads. Calls `GET /api/park-slots`.
 
 ```bash quoted
 neopbx parking list
+```
+
+## neopbx parking mine
+
+List the parked calls you may take back.
+
+The calls parked now on the slots your extension may take a call back from, oldest first, with the slot each waits on. Empty while the server runs without Asterisk.
+
+```text quoted
+neopbx parking mine [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs a signed-in account; only reads. Calls `GET /api/me/parked`.
+
+```bash quoted
+neopbx parking mine
 ```
 
 ## neopbx parking park
