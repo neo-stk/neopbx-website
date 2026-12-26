@@ -569,12 +569,7 @@ export function notFoundPage(shared: Shared, path = '/404.html') {
 	return frame({ ...shared, title: t.notFound, description: t.notFoundDescription, path, current: '', main, noindex: true, display: true, plain: true, bare: true, ...(path.startsWith('/docs/') ? {} : { fullTitle: `${t.notFound} - ${shared.config.name}` }) });
 }
 
-/** The brand page: the logo files and how to use them (src/brand.ts). */
-export function brandPage(shared: Shared & { path: string; main: string; title: string; fullTitle: string; description: string }) {
-	return frame({ ...shared, current: '', plain: true, display: true });
-}
-
-/** One of the site's small pages, the imprint or the privacy page (src/pages.ts). */
+/** A page without the docs' sidebar: the brand page (src/brand.ts), the download page (src/download.ts), the imprint and the privacy page (src/pages.ts). */
 export function sitePage(shared: Shared & { slug: string; main: string; title: string; fullTitle: string; description: string }) {
 	return frame({ ...shared, path: `/${shared.slug}/`, current: '', plain: true, display: true });
 }

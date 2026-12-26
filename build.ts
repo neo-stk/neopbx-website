@@ -11,10 +11,10 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, brandPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
-import { brandPages, hasBrand, brandProblems, BRAND_SLUGS, brandPath } from './src/brand.ts';
+import { brandPages, hasBrand, brandProblems } from './src/brand.ts';
 import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages.ts';
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
@@ -793,7 +793,7 @@ async function build() {
 		offer('/', site.locale);
 		offer('/docs/', site.locale);
 		offer('/docs/all/', site.locale);
-		if (hasBrand(site.locale.code)) for (const slug of BRAND_SLUGS) offer(brandPath(slug), site.locale);
+		if (hasBrand(site.locale.code)) offer('/brand/', site.locale);
 		if (hasSitePages(site.locale.code)) for (const slug of SITE_PAGES) offer(`/${slug}/`, site.locale);
 		if (hasDownload(site.locale.code)) offer('/download/', site.locale);
 		for (const s of site.sections) offer(`/docs/${s.slug}/`, site.locale);
@@ -978,7 +978,7 @@ async function build() {
 		write(out('docs/index.html'), docsIndexPage(shared));
 		// The brand guide: /brand/ with the logo files of public/brand/files and their zip, and its pages
 		if (!hasBrand(locale.code)) problems.push(`src/brand.ts: no brand guide text for ${locale.label}`);
-		else for (const b of brandPages(locale.code, locale.prefix, brandZip.length)) write(out(`${b.path.slice(1)}index.html`), brandPage({ ...shared, path: b.path, title: b.title, fullTitle: b.pageTitle, description: b.description, main: b.main }));
+		else for (const b of brandPages(locale.code, locale.prefix, brandZip.length)) write(out(`${b.path.slice(1)}index.html`), sitePage({ ...shared, slug: 'brand', title: b.title, fullTitle: b.pageTitle, description: b.description, main: b.main }));
 		// The imprint and the website's privacy page
 		if (!hasSitePages(locale.code)) problems.push(`src/pages.ts: no pages for ${locale.label}`);
 		else for (const x of sitePages(locale.code, pageContext(locale))) write(out(`${x.slug}/index.html`), sitePage({ ...shared, slug: x.slug, title: x.title, fullTitle: x.pageTitle, description: x.description, main: x.main }));
