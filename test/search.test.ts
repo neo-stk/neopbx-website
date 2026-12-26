@@ -130,7 +130,6 @@ test('a query of only short or filler words still searches', () => {
 
 test('quoted API pages are indexed without requiring a command reference', () => {
 	const api: Page = {
-		file: 'content/openapi.json',
 		rel: 'content/openapi.json',
 		locale: 'en',
 		slug: 'development/api-reference/system',

@@ -43,7 +43,6 @@ export interface Strings {
 	results: string;
 	site: string;
 	more: string;
-	language: string;
 	onThisPage: string;
 	/** The name of the breadcrumb above a docs page */
 	breadcrumb: string;
@@ -148,7 +147,6 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		results: 'Results',
 		site: 'Site',
 		more: 'More',
-		language: 'Language',
 		onThisPage: 'On this page',
 		updated: 'Updated',
 		copyMarkdown: 'Copy as Markdown',
@@ -223,7 +221,6 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		results: 'Ergebnisse',
 		site: 'Website',
 		more: 'Mehr',
-		language: 'Sprache',
 		onThisPage: 'Auf dieser Seite',
 		updated: 'Geändert am',
 		copyMarkdown: 'Als Markdown kopieren',

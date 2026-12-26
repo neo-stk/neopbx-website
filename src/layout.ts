@@ -2,7 +2,7 @@
 import { SITE_PAGES, sitePageTitles } from './pages.ts';
 import type { SitePageSlug } from './pages.ts';
 import type { Page, Pager, Section, Shared } from './types.ts';
-import { DEFAULT_LOCALE, fill } from './i18n.ts';
+import { fill } from './i18n.ts';
 import type { Strings } from './i18n.ts';
 import { siteHeader, siteFooter } from './chrome.ts';
 import { plain } from './search.ts';
@@ -573,5 +573,3 @@ export function notFoundPage(shared: Shared, path = '/404.html') {
 export function sitePage(shared: Shared & { slug: string; main: string; title: string; fullTitle: string; description: string }) {
 	return frame({ ...shared, path: `/${shared.slug}/`, current: '', plain: true, display: true });
 }
-
-export { DEFAULT_LOCALE };

@@ -289,7 +289,6 @@ function loadPages(dir: string, locale: Locale, version: string | null): Page[] 
 		// Units, clock and dates in prose follow the Formats rules in README.md
 		for (const p of formatProblems(body.trimStart())) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}": ${p.message}`);
 		pages.push({
-			file,
 			rel,
 			blockHeadings: blockHeadings(blockLines),
 			locale: locale.code,
@@ -365,7 +364,6 @@ function addApiReference(pages: Page[], locale: Locale) {
 	const updated = updatedOf(OPENAPI);
 	for (const m of made) {
 		pages.push({
-			file: OPENAPI,
 			rel,
 			locale: locale.code,
 			slug: m.slug,

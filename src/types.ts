@@ -42,7 +42,6 @@ export interface Heading {
 }
 
 export interface Page {
-	file: string;
 	rel: string;
 	/** The language code of the page */
 	locale: string;
