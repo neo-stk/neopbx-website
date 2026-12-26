@@ -65,6 +65,7 @@ shots.ts             takes every screenshot in light and dark from a running con
 openapi-sync.ts      copies the OpenAPI description from a checkout of the product
 cli-reference.ts     writes the command reference from the product's clidocs output
 test/                unit tests (npm test)
+browser-test.ts      what the three browser tests below share
 search-test.ts       checks in a headless browser that search finds the expected pages
 sidebar-test.ts      checks in a headless browser that the docs sidebar stays in place
 a11y-test.ts         checks accessibility in a headless browser: axe-core, keyboard, screen reader states
