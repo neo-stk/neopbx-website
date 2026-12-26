@@ -19,7 +19,7 @@ import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
 import { zipFolder } from './src/zip.ts';
-import { HEADING_ATTRS_LINE, buildIndex, indexFiles, checkIndex } from './src/search.ts';
+import { HEADING_ATTRS_LINE, buildIndex, indexFiles, checkCommandReference } from './src/search.ts';
 import { answersOf, answerHtml, answerText, answerMarkdown } from './src/answers.ts';
 import type { Answer } from './src/answers.ts';
 import type { PreviewItem } from './src/layout.ts';
@@ -961,7 +961,7 @@ async function build() {
 		write(out('docs/search.json'), files.json);
 		write(out('docs/search.json.gz'), files.gz);
 		searchSizes.push(`${locale.label} ${index.p.length} pages, ${index.e.length} entries, ${formatBytes(files.json.length, 'en')} (${formatBytes(files.gz.length, 'en')} gzipped)`);
-		problems.push(...checkIndex(index, site.reading, addressOf, `${out('docs/search.json')}`));
+		problems.push(...checkCommandReference(site.reading, out('docs/search.json')));
 		// Every page in one list: the search without scripts
 		write(out('docs/all/index.html'), allPagesPage(shared));
 		write(
