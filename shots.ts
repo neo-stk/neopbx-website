@@ -26,20 +26,12 @@ interface Box {
 	width: number;
 	height: number;
 }
-interface Annotation {
-	/** mask covers the target, for a secret such as a QR code */
-	type: 'box' | 'arrow' | 'mask';
-	target: string;
-	label: string;
-	side?: 'above' | 'below' | 'left';
-}
 type Step = Record<string, any>;
 interface Shot {
 	name: string;
 	path: string;
 	signedIn?: boolean;
 	steps?: Step[];
-	annotations?: Annotation[];
 	/** A viewport for this shot instead of the one of shots.json */
 	viewport?: { width: number; height: number };
 	/** A device scale for this shot instead of the one of shots.json */
@@ -59,12 +51,6 @@ interface ShotsConfig {
 	viewport: { width: number; height: number };
 	scale: number;
 	shots: Shot[];
-}
-interface Item {
-	type: string;
-	box: Box;
-	text: string;
-	side?: string;
 }
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -149,61 +135,6 @@ async function runStep(page: PwPage, step: Step) {
 	}
 }
 
-// Draws the annotations on top of the page: a box around the target, or an
-// arrow pointing at it, each with a short label, or a mask that hides it.
-function draw({ items, theme }: { items: Item[]; theme: string }) {
-	const color = theme === 'dark' ? '#a3e635' : '#4d8f06';
-	const ink = theme === 'dark' ? '#141616' : '#ffffff';
-	const layer = document.createElement('div');
-	layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483647';
-	// In the page from the start, so the labels can be measured
-	document.body.appendChild(layer);
-	const vw = window.innerWidth, vh = window.innerHeight;
-	const label = (text: string, x: number, y: number) => {
-		const el = document.createElement('div');
-		el.textContent = text;
-		el.style.cssText = `position:absolute;left:${x}px;top:${y}px;background:${color};color:${ink};font:600 15px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:6px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)`;
-		layer.appendChild(el);
-		const r = el.getBoundingClientRect();
-		el.style.left = Math.max(8, Math.min(x, vw - r.width - 8)) + 'px';
-		el.style.top = Math.max(8, Math.min(y, vh - r.height - 8)) + 'px';
-		return el.getBoundingClientRect();
-	};
-	for (const { type, box: b, text, side } of items) {
-		if (type === 'mask') {
-			const el = document.createElement('div');
-			el.textContent = text;
-			el.style.cssText = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.width}px;height:${b.height}px;display:flex;align-items:center;justify-content:center;text-align:center;background:${theme === 'dark' ? '#2a2e2e' : '#e4e7e7'};color:${theme === 'dark' ? '#c9cfcf' : '#4a5252'};font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;border-radius:6px`;
-			layer.appendChild(el);
-		} else if (type === 'box') {
-			const pad = 6;
-			const el = document.createElement('div');
-			el.style.cssText = `position:absolute;left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + 2 * pad}px;height:${b.height + 2 * pad}px;border:3px solid ${color};border-radius:12px;box-sizing:border-box`;
-			layer.appendChild(el);
-			if (side === 'left') {
-				// Measured first, then moved next to the box's left edge
-				const r = label(text, 0, 0);
-				label(text, b.x - pad - r.width - 12, b.y + b.height / 2 - r.height / 2);
-				layer.removeChild(layer.children[layer.children.length - 2]);
-			} else {
-				label(text, b.x - pad, side === 'above' ? b.y - pad - 40 : b.y + b.height + pad + 8);
-			}
-		} else {
-			// The label sits away from the target; the arrow runs from it to the target's edge
-			const below = side !== 'above';
-			const tx = b.x + b.width / 2, ty = below ? b.y + b.height + 4 : b.y - 4;
-			const r = label(text, tx - 160, below ? ty + 90 : ty - 120);
-			const sx = Math.min(Math.max(tx, r.left + 20), r.right - 20), sy = below ? r.top - 4 : r.bottom + 4;
-			const ns = 'http://www.w3.org/2000/svg';
-			const svg = document.createElementNS(ns, 'svg');
-			svg.setAttribute('width', String(vw)); svg.setAttribute('height', String(vh));
-			svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
-			svg.innerHTML = `<defs><marker id="np-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker></defs><line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${color}" stroke-width="4" stroke-linecap="round" marker-end="url(#np-head)"/>`;
-			layer.insertBefore(svg, layer.firstChild);
-		}
-	}
-}
-
 // Send requests from the browser so they share the console's session and host resolver.
 // They run from a console page: an API answer's own CSP (default-src 'none') blocks fetch.
 async function callApi(context: Context, calls: [string, string, unknown?][]) {
@@ -267,15 +198,6 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 	// No text cursor or hover state in the picture
 	await page.mouse.move(0, (shot.viewport ?? config.viewport).height - 1);
 	await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
-	if (shot.annotations?.length) {
-		const items: Item[] = [];
-		for (const a of shot.annotations) {
-			const box = await page.locator(a.target).first().boundingBox();
-			if (!box) throw new Error(`${shot.name}: annotation target not visible: ${a.target}`);
-			items.push({ type: a.type, box, text: a.label, side: a.side });
-		}
-		await page.evaluate(draw, { items, theme });
-	}
 	const file = path.join(OUT, `${shot.name}-${theme}.png`);
 	if (shot.clip && typeof shot.clip === 'object') {
 		await page.screenshot({ animations: 'disabled', path: file, clip: shot.clip });

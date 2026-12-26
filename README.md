@@ -60,7 +60,7 @@ fonts/               the TrueType fonts the build itself uses, not served
 site.config.ts       site address, repository, sections and their order
 build.ts             the generator
 deploy.sh            builds for beta or production and uploads to the web server
-shots.json           the console screenshots: page, steps to reach the state, annotations
+shots.json           the console screenshots: page, steps to reach the state
 shots.ts             takes every screenshot in light and dark from a running console
 openapi-sync.ts      copies the OpenAPI description from a checkout of the product
 cli-reference.ts     writes the command reference from the product's clidocs output
@@ -459,8 +459,8 @@ Screenshots come from a running NeoPBX console and are in
 `content/screenshots/` in a dark and a light version. To add one:
 
 1. Describe it in `shots.json`: its `name`, the `path` of the console page,
-   the `steps` that reach the state, and any `annotations`. The `about` field
-   there lists every kind of step.
+   and the `steps` that reach the state. The `about` field there lists every
+   kind of step.
 2. Take it from a console with sample data, never with real customer data or
    secrets in view:
 
@@ -480,8 +480,9 @@ Screenshots come from a running NeoPBX console and are in
    ```
 
 The page shows the version that fits the reader's theme. The alt text says
-what the picture shows, in one sentence. A shot that would show a secret hides
-it with a `mask` annotation, and a password a shot types goes in as `env:NAME`
+what the picture shows, in one sentence. A shot that would show a secret puts a
+placeholder over it with a `replaceText` step or leaves it out with a `clip`,
+and a password a shot types goes in as `env:NAME`
 from an environment variable, never into `shots.json`. A run of every shot
 deletes the screenshots `shots.json` no longer names.
 
