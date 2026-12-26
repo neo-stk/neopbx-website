@@ -70,6 +70,10 @@ test('a synonym finds the page', () => {
 	assert.equal(top('upgrade'), 'Updating');
 });
 
+test('a word every JavaScript object has is searched like any other', () => {
+	for (const word of ['constructor', '__proto__', 'valueOf']) assert.doesNotThrow(() => labels(word), word);
+});
+
 test('a word that is part of a German compound finds it from five letters', () => {
 	assert.ok(labels('gruppen').includes('Geräte'));
 });

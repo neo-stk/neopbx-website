@@ -739,7 +739,6 @@ interface Site {
 
 async function build() {
 	const started = Date.now();
-	problems.length = 0;
 	const searchSizes: string[] = [];
 	const releases = await loadReleases();
 	const version = currentVersion(releases);
