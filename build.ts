@@ -922,10 +922,12 @@ async function build() {
 	const imageOf = (p: string) => `og${p === '/' || LOCALES.some((l) => l.prefix && p === `${l.prefix}/`) ? `${p}index` : p.replace(/\/$/, '')}.png`;
 	const byPath = new Map(previews.map((p) => [p.path, { url: `${SITE_URL}/${imageOf(p.path)}`, alt: `${config.name}: ${p.data.title}` }]));
 	const previewOf = (p: string) => byPath.get(p);
+	/** What every page of a language is made with */
+	const sharedOf = ({ locale, t, sections }: Site): Shared => ({ config, sections, assets, version, siteUrl: SITE_URL, urls, production: PRODUCTION, locale, t, versions, previewOf });
 
 	for (const site of sites) {
 		const { locale, t } = site;
-		const shared: Shared = { config, sections: site.sections, assets, version, siteUrl: SITE_URL, urls, production: PRODUCTION, locale, t, versions, previewOf };
+		const shared = sharedOf(site);
 		// Files of another language go under its prefix: de/docs/...
 		const out = (file: string) => `${locale.prefix.replace(/^\//, '')}${locale.prefix ? '/' : ''}${file}`;
 		const labelOf = (slug: string) => site.sections.find((s) => s.slug === slug)?.label ?? slug;
@@ -1010,23 +1012,7 @@ async function build() {
 		write(imageOf(p.path), out.png);
 		items.push({ page: p.path, title: p.title, image: `/${imageOf(p.path)}`, template: p.data.template, bytes: out.png.length });
 	}
-	write(
-		'og/index.html',
-		contactSheetPage({
-			config,
-			sections: main.sections,
-			assets,
-			version,
-			siteUrl: SITE_URL,
-			urls,
-			production: PRODUCTION,
-			locale: DEFAULT_LOCALE,
-			t: main.t,
-			versions,
-			previewOf,
-			items
-		})
-	);
+	write('og/index.html', contactSheetPage({ ...sharedOf(main), items }));
 	// Screenshots as PNG, for the link to the full picture, and as WebP for the page
 	for (const name of usedShots) {
 		for (const theme of ['dark', 'light']) {
