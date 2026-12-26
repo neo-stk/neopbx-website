@@ -9,14 +9,12 @@ export type SitePageSlug = (typeof SITE_PAGES)[number];
 
 export interface SitePage {
 	slug: SitePageSlug;
-	/** The h1, and the name in the footer */
+	/** The h1, the name in the footer and the title on the link preview image */
 	title: string;
 	/** <title>, at most 60 characters, unlike any other page's */
 	pageTitle: string;
 	/** The meta description, at most 155 characters */
 	description: string;
-	/** The title on the link preview image; no other page has the same */
-	previewTitle: string;
 	main: string;
 }
 
@@ -43,7 +41,6 @@ function en(c: SitePageContext): SitePage[] {
 			title: 'Imprint',
 			pageTitle: 'Imprint - NeoPBX',
 			description: 'Who runs neopbx.org and the NeoPBX project: Rath & Blume GbR in Hildesheim, Germany, with the address and how to reach us.',
-			previewTitle: 'Imprint',
 			main: [
 				head('Imprint', 'Who runs neopbx.org and the NeoPBX project.'),
 				h2('provider', 'Provider'),
@@ -59,7 +56,6 @@ function en(c: SitePageContext): SitePage[] {
 			title: 'Privacy of this website',
 			pageTitle: 'Privacy of this website - NeoPBX',
 			description: 'What neopbx.org records about a visit: the web server\'s log, and what happens when you follow a link or write to us.',
-			previewTitle: 'Privacy of this website',
 			main: [
 				head('Privacy of this website', 'What neopbx.org and docs.neopbx.org record about a visit.'),
 				h2('who', 'Who is responsible'),
@@ -87,7 +83,6 @@ function de(c: SitePageContext): SitePage[] {
 			title: 'Impressum',
 			pageTitle: 'Impressum - NeoPBX',
 			description: 'Wer neopbx.org und das Projekt NeoPBX betreibt: die Rath & Blume GbR in Hildesheim, mit Anschrift und Kontakt.',
-			previewTitle: 'Impressum',
 			main: [
 				head('Impressum', 'Wer neopbx.org und das Projekt NeoPBX betreibt.'),
 				h2('provider', 'Anbieter'),
@@ -103,7 +98,6 @@ function de(c: SitePageContext): SitePage[] {
 			title: 'Datenschutz dieser Website',
 			pageTitle: 'Datenschutz dieser Website - NeoPBX',
 			description: 'Was neopbx.org über einen Besuch aufzeichnet: das Log des Webservers, und was bei Links und E-Mails passiert.',
-			previewTitle: 'Datenschutz dieser Website',
 			main: [
 				head('Datenschutz dieser Website', 'Was neopbx.org und docs.neopbx.org über einen Besuch aufzeichnen.'),
 				h2('who', 'Wer verantwortlich ist'),

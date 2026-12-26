@@ -39,13 +39,11 @@ export interface DownloadPage {
 	pageTitle: string;
 	/** The meta description, at most 155 characters */
 	description: string;
-	previewTitle: string;
 	main: string;
 }
 
 interface Words {
 	title: string;
-	pageTitle: string;
 	description: string;
 	/** {version}, {date}, {notes} */
 	release: string;
@@ -87,7 +85,6 @@ interface Words {
 const WORDS: Record<string, Words> = {
 	en: {
 		title: 'Download NeoPBX',
-		pageTitle: 'Download NeoPBX',
 		description: 'Install the NeoPBX server with Docker, natively or as a VM image, and get the desktop app for Windows and Linux, each with its SHA-256.',
 		release: 'NeoPBX {version}, released {date}. {notes}',
 		releaseCandidate: 'A release candidate: try it before the release.',
@@ -128,7 +125,6 @@ const WORDS: Record<string, Words> = {
 	},
 	de: {
 		title: 'NeoPBX herunterladen',
-		pageTitle: 'NeoPBX herunterladen',
 		description: 'Installiere den NeoPBX-Server mit Docker, nativ oder als VM-Image, und hol dir die Desktop-App für Windows und Linux, jeweils mit SHA-256.',
 		release: 'NeoPBX {version}, veröffentlicht am {date}. {notes}',
 		releaseCandidate: 'Ein Release-Kandidat: zum Ausprobieren vor der Veröffentlichung.',
@@ -254,7 +250,7 @@ export function downloadPage(c: DownloadContext): DownloadPage {
 	const head = [`<h1 class="display">${esc(w.title)}</h1>`];
 	if (!version) {
 		head.push(`<p class="lead">${esc(w.noRelease)} ${link(c.docs('/docs/getting-started/install'), w.installGuide)}</p>`);
-		return { title: w.title, pageTitle: w.pageTitle, description: w.description, previewTitle: w.title, main: `<div class="prose download">\n${head.join('\n')}\n</div>` };
+		return { title: w.title, pageTitle: w.title, description: w.description, main: `<div class="prose download">\n${head.join('\n')}\n</div>` };
 	}
 	const notes = server ? link(server.page, w.notes) : link(`${c.repo}/releases`, w.notes);
 	const dated = server ? c.date(server.published) : '';
@@ -267,5 +263,5 @@ export function downloadPage(c: DownloadContext): DownloadPage {
 		`<h2 id="check">${esc(w.checkTitle)}</h2>`,
 		`<p>${fill(w.check, { updates: link(c.docs('/docs/server/updates'), w.more) })}</p>`
 	].join('\n');
-	return { title: w.title, pageTitle: w.pageTitle, description: w.description, previewTitle: w.title, main: `<div class="prose download">\n${main}\n</div>` };
+	return { title: w.title, pageTitle: w.title, description: w.description, main: `<div class="prose download">\n${main}\n</div>` };
 }

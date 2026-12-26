@@ -913,10 +913,10 @@ async function build() {
 		preview(`${locale.prefix}/docs/`, fill(t.docsTitle, { name: config.name }), { template: 'landing', title: t.documentation });
 		preview(`${locale.prefix}/docs/all/`, t.allPages, { template: 'landing', title: t.allPages });
 		if (hasBrand(locale.code)) for (const b of brandPages(locale.code, locale.prefix, 0)) preview(`${locale.prefix}${b.path}`, b.title, { template: 'landing', title: b.title });
-		if (hasSitePages(locale.code)) for (const x of sitePages(locale.code, pageContext(locale))) preview(`${locale.prefix}/${x.slug}/`, x.previewTitle, { template: 'landing', title: x.previewTitle });
+		if (hasSitePages(locale.code)) for (const x of sitePages(locale.code, pageContext(locale))) preview(`${locale.prefix}/${x.slug}/`, x.title, { template: 'landing', title: x.title });
 		if (hasDownload(locale.code)) {
 			const d = downloadPage({ code: locale.code, docs: pageContext(locale).docs, repo: config.repo, releases, version, copy: { copy: '', copied: '', copyFailed: '', copyCode: '', codeBlock: '' }, size: String, date: String });
-			preview(`${locale.prefix}/download/`, d.title, { template: 'landing', title: d.previewTitle });
+			preview(`${locale.prefix}/download/`, d.title, { template: 'landing', title: d.title });
 		}
 		for (const s of site.sections) preview(`${locale.prefix}/docs/${s.slug}/`, s.label, { template: 'landing', title: s.label });
 		for (const page of site.pages) {
