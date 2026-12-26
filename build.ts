@@ -11,7 +11,7 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags } from './src/layout.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
 import { brandPages, hasBrand, brandProblems } from './src/brand.ts';
@@ -40,7 +40,7 @@ import { missingHomeStrings, homeStringsOf } from './src/home.ts';
 import type { HomeStrings } from './src/home.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
-import { swatch } from './src/brand-shared.ts';
+import { esc, link, swatch } from './src/brand-shared.ts';
 import { releaseBlocks, blockHeadings, pickReleases, addSums, isFullRelease, type Releases } from './src/release.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -77,8 +77,6 @@ function write(rel: string, data: string | Buffer) {
 }
 /** The page at a renamed page's old address: it sends the visitor to the new address at once, with the hash */
 function redirectPage(lang: string, to: string, title: string, note: string) {
-	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-	const link = `<a href="${esc(to)}">${esc(title)}</a>`;
 	return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -91,7 +89,7 @@ function redirectPage(lang: string, to: string, title: string, note: string) {
 <script>location.replace(${JSON.stringify(to)} + location.hash);</script>
 </head>
 <body>
-<main><p>${note.replace('{page}', link)}</p></main>
+<main><p>${note.replace('{page}', link(to, title))}</p></main>
 </body>
 </html>
 `;

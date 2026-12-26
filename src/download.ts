@@ -4,9 +4,8 @@
 // (src/release.ts), so the page follows each new release without an edit. While there is
 // no release it says so and names no version.
 
+import { esc, link } from './brand-shared.ts';
 import type { Release, ReleaseFile, Releases } from './release.ts';
-
-const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** The words of the copy buttons, the same as on the docs pages */
 export interface CopyWords {
@@ -189,8 +188,6 @@ function fileTable(c: DownloadContext, w: Words, rows: { what: string; file: Rel
 		.join('\n');
 	return `<div class="table-wrap"><table class="dl-files"><thead><tr><th scope="col">${esc(w.file)}</th><th scope="col">${esc(w.size)}</th><th scope="col">${esc(w.sha)}</th></tr></thead><tbody>\n${body}\n</tbody></table></div>`;
 }
-
-const link = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
 
 function serverPart(c: DownloadContext, w: Words, r: Release | null, version: string): string {
 	const base = `${c.repo}/releases/download/v${version}`;
