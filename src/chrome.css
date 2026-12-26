@@ -1,6 +1,6 @@
-/* What every page shares: the fonts, the header and the footer (src/chrome.ts), and the page
-   edge they share with the content. The build puts this file in front of site.css and into
-   the home page's own styles, so both read the same rules. */
+/* What every page shares: the fonts, the colours, the header and the footer
+   (src/chrome.ts), and the page edge they share with the content. The build puts this file
+   in front of site.css and into the home page's own styles, so both read the same rules. */
 @font-face {
   font-family: "Funnel Display";
   src: url("/fonts/FunnelDisplay-latin.woff2") format("woff2");
@@ -19,6 +19,40 @@
   src: url("/fonts/IBMPlexMono-latin-400.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
+}
+
+:root {
+  --bg: #141616;
+  --text: #e4e7e7;
+  --muted: #a3abad;
+  --rule: #2c3131;
+  /* The edge of a control, such as a button with an icon: 3:1 on the background */
+  --control: #6a7474;
+  --blue: #58a6ff;
+  --lime: #a3e635;
+  --teal: #3fd0c4;
+  --on-blue: #0c1b1e;
+  --display: "Funnel Display", "IBM Plex Sans", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+.only-light { display: none !important; }
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --text: #1b1e1f;
+    --muted: #566064;
+    --rule: #dde1e2;
+    --control: #7e888b;
+    --blue: #1f6feb;
+    --lime: #3d7a06;
+    --teal: #0b7a74;
+    --on-blue: #ffffff;
+    color-scheme: light;
+  }
+  .only-dark { display: none !important; }
+  .only-light { display: block !important; }
 }
 
 :root {
