@@ -284,8 +284,7 @@ The build checks the pages as it reads them and the files it wrote to
   not use it. Once there is one, no page may say that there is none.
 - Without scripts: `src/html.ts` parses every built page, without a browser.
   The main content and a navigation with links must not be empty, no code
-  block may be empty, docs pages need their sidebar, and every tab needs a
-  panel of its own.
+  block may be empty, and docs pages need their sidebar.
 - Buttons: every button has an aria-label or text of its own.
 - Accessibility of the markup: a skip link on every page, headings that aren't
   links to themselves, aria-label only where it names something, names that
