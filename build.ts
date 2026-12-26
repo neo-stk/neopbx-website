@@ -34,7 +34,7 @@ import { checkVersion, checkReleaseTexts, checkWithoutScripts, checkButtonNames,
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
 import { checkCommands } from './src/commands.ts';
 import { AGENT_TOOLS } from './src/agents.ts';
-import { apiReference, counts as apiCounts, REFERENCE as API_REFERENCE } from './src/openapi.ts';
+import { apiReference, operations as apiOperations, REFERENCE as API_REFERENCE } from './src/openapi.ts';
 import type { OpenAPI } from './src/openapi.ts';
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
 import type { HomeStrings } from './src/home.ts';
@@ -358,10 +358,9 @@ function addApiReference(pages: Page[], locale: Locale) {
 	const { pages: made, areas, problems: apiProblems } = apiReference(spec, locale.code, () => undefined);
 	problems.push(...apiProblems.map((p) => `content/openapi.json: ${p}`));
 	if (!index.body.includes('<!-- api-areas -->')) problems.push(`${index.rel}: no <!-- api-areas --> for the list of the reference's pages`);
-	const n = apiCounts(spec);
 	index.body = index.body
 		.replace('<!-- api-areas -->', areas)
-		.replaceAll('{{API_OPERATIONS}}', String(n.operations));
+		.replaceAll('{{API_OPERATIONS}}', String(apiOperations(spec).length));
 	const rel = 'content/openapi.json';
 	const updated = updatedOf(OPENAPI);
 	for (const m of made) {
