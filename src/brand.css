@@ -84,8 +84,6 @@
 .ds p { margin: 0; }
 .ds .ds-theme { margin: -4px 0 16px; color: var(--ds-muted); font-size: 12px; }
 .ds :focus-visible, .ds .is-focus { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
-.plain .article .ds-rules { margin: 0 0 8px; padding-left: 22px; max-width: 68ch; color: var(--muted); font-size: 15px; }
-.ds-rules li { margin: 4px 0; }
 .ds-icon { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
 .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -129,9 +127,6 @@
 .ds-check input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--ds-accent); }
 .ds-check-label { font-weight: 500; }
 .ds-check .ds-hint { grid-column: 2; }
-.ds-choices { margin: 16px 0; padding: 0; border: 0; min-width: 0; }
-.ds-choices legend { margin-bottom: 8px; padding: 0; }
-.ds-choices .ds-check-label { font-weight: 400; }
 .ds-search { position: relative; }
 .ds-search .ds-icon { position: absolute; left: 8px; top: 8px; color: var(--ds-muted); }
 .ds-search .ds-input { padding-left: 34px; }
@@ -147,9 +142,7 @@
 .ds-tab.is-selected { border-bottom-color: var(--ds-text); color: var(--ds-text); font-weight: 600; }
 
 /* Status and tags */
-.ds-inline, .ds-tone-list { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
-.ds-inline + .ds-inline { margin-top: 16px; }
-.ds-tag-set { gap: 4px; }
+.ds-tone-list { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
 .ds-status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .ds-status::before { content: ""; flex-shrink: 0; box-sizing: border-box; width: 8px; height: 8px; border: 2px solid var(--ds-muted); border-radius: 50%; }
 .ds-status.is-good::before { border-color: var(--ds-success); background: var(--ds-success); }
@@ -176,8 +169,6 @@
 .ds-avatar { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 4px; background: color-mix(in srgb, var(--ds-accent) 16%, transparent); color: var(--ds-text); font-size: 11px; font-weight: 600; }
 
 /* Tables and row lists */
-.ds .ds-count { margin-bottom: 8px; color: var(--ds-muted); }
-.ds-count strong { color: var(--ds-text); font-weight: 600; }
 .ds-table-wrap { position: relative; overflow-x: auto; }
 .plain .article .ds-table td { white-space: nowrap; }
 .ds-table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -196,23 +187,6 @@
 .ds-row-main { flex: 1; min-width: 0; }
 .ds-row-title { font-weight: 500; }
 .ds-list-row .ds-icon { color: var(--ds-muted); }
-
-/* Notices and states */
-.ds .ds-notice { margin-bottom: 12px; padding: 8px 12px; border-left: 3px solid var(--ds-info); background: var(--ds-subtle); }
-.ds-notice.is-warning { border-left-color: var(--ds-warning); }
-.ds-state { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; color: var(--ds-muted); }
-.ds-state + .ds-state { border-top: 1px solid var(--ds-rule); }
-.ds .ds-state.is-error { color: var(--ds-danger); }
-
-/* Code and meters */
-.ds-code { border-radius: 4px; background: var(--ds-subtle); }
-.ds-code-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 0 12px; color: var(--ds-muted); font-size: 13px; }
-.ds-code pre { margin: 0; padding: 8px 12px 14px; overflow-x: auto; background: none; }
-.ds-code pre code { padding: 0; background: none; color: var(--ds-text); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
-.ds-meter { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
-.ds-meter-bar { flex: 1; max-width: 240px; height: 6px; border-radius: 3px; background: var(--ds-hover); overflow: hidden; }
-.ds-meter-bar span { display: block; height: 100%; background: var(--ds-accent); }
-.ds-meter-value { color: var(--ds-muted); font-variant-numeric: tabular-nums; }
 
 /* Menus and dialogs, over the dimmed page */
 .ds-pair-dim .ds { background-color: var(--ds-bg); background-image: linear-gradient(var(--ds-dim), var(--ds-dim)); }
