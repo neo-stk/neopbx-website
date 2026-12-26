@@ -1,10 +1,10 @@
 // The HTML around the docs: one frame, and the kinds of page inside it.
 import { SITE_PAGES, sitePageTitles } from './pages.ts';
-import type { SitePageSlug } from './pages.ts';
 import type { Page, Pager, Section, Shared } from './types.ts';
 import { fill } from './i18n.ts';
 import type { Strings } from './i18n.ts';
 import { siteHeader, siteFooter } from './chrome.ts';
+import type { ChromeOptions } from './chrome.ts';
 import { plain } from './search.ts';
 import { iconSvg } from './icons.ts';
 import { esc } from './brand-shared.ts';
@@ -195,29 +195,37 @@ export function scrollRegions(html: string, t: Pick<Strings, 'codeBlock' | 'tabl
 	});
 }
 
+/**
+ * What the header and the footer of a page show. `address` turns a logical address into the
+ * one a visitor uses; the home page keeps the addresses of its own host relative.
+ */
+export function chromeOf(shared: Shared, path: string, address: (p: string) => string = shared.urls.url): ChromeOptions {
+	const { config, t, locale } = shared;
+	const own = (p: string) => address(logical(shared, p));
+	return {
+		config,
+		t,
+		locale,
+		home: own('/'),
+		docs: own('/docs/'),
+		brand: own('/brand/'),
+		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: own(`/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as ChromeOptions['pages'],
+		languages: shared.versions(path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: address(`${l.prefix}${path}`) })),
+		path
+	};
+}
+
 function frame(o: FrameOptions) {
 	const { config, assets, production, locale, t, title, description, current, toc = '', markdown, jsonLd, type = 'website', noindex = false } = o;
 	const main = scrollRegions(o.main, t);
 	const full = o.fullTitle ?? fill(t.pageTitle, { title, name: config.name });
 	const own = logical(o, o.path);
 	const canonical = o.urls.url(own);
-	const docsHome = inLocale(o, '/docs/');
 	// The search dialog is on the docs host's pages; elsewhere search is the link to all pages
 	const docsHost = o.urls.isDocsFile(o.urls.distOf(own.slice(1)));
 	// The docs add the button that opens the sidebar on narrow screens, and search
 	const tools = o.plain ? '' : `<button type="button" class="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="${esc(t.contents)}">${CONTENTS_ICON}</button>${searchButton(o)}`;
-	const chrome = {
-		config,
-		t,
-		locale,
-		home: inLocale(o, '/'),
-		docs: docsHome,
-		brand: inLocale(o, '/brand/'),
-		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: inLocale(o, `/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-		languages: noindex ? [] : o.versions(o.path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: o.urls.url(`${l.prefix}${o.path}`) })),
-		tools,
-		path: o.path
-	};
+	const chrome = { ...chromeOf(o, o.path), tools, ...(noindex ? { languages: [] } : {}) };
 	return `<!doctype html>
 <html lang="${locale.code}">
 <head>

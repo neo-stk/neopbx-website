@@ -11,11 +11,11 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, languageAddresses, socialTags } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, chromeOf, hreflangLinks, languageAddresses, socialTags } from './src/layout.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
 import { brandPages, hasBrand, brandProblems } from './src/brand.ts';
-import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages.ts';
+import { SITE_PAGES, hasSitePages, sitePages } from './src/pages.ts';
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
 import { zipFolder } from './src/zip.ts';
@@ -1011,7 +1011,6 @@ async function build() {
 	for (const site of sites) {
 		const { locale } = site;
 		const h = homeStringsOf(locale.code);
-		const home = { siteUrl: SITE_URL, urls, versions, locale, t: site.t };
 		// Short answers to what people ask, shown under "Questions" and as FAQPage data
 		const answers = answersOf(locale.code);
 		if (locale.default) llmsAnswers = answers;
@@ -1050,17 +1049,9 @@ async function build() {
 			inLanguage: locale.code,
 			mainEntity: answers.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: answerText(x.a) } }))
 		};
-		const chrome = {
-			config,
-			t: site.t,
-			locale,
-			home: `${locale.prefix}/`,
-			docs: url(`${locale.prefix}/docs/`),
-			brand: `${locale.prefix}/brand/`,
-			pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: `${locale.prefix}/${slug}/`, title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` })),
-			path: '/'
-		};
+		const shared = sharedOf(site);
+		// Links into the docs get the docs' own address below
+		const chrome = chromeOf(shared, '/', (p) => p);
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
 			.replace('{{HEADER}}', siteHeader(chrome))
@@ -1077,7 +1068,7 @@ async function build() {
 			.replaceAll('{{PREFIX}}', locale.prefix)
 			.replaceAll('{{SITE_URL}}', SITE_URL)
 			.replace('{{ROBOTS}}', PRODUCTION ? '' : '<meta name="robots" content="noindex">\n')
-			.replace('{{HREFLANG}}', hreflangLinks(home, '/'))
+			.replace('{{HREFLANG}}', hreflangLinks(shared, '/'))
 			// Links into the docs go to the docs' own address
 			.replace(/href="(\/(?:[a-z]{2}\/)?docs\b[^"]*)"/g, (_, p: string) => `href="${url(p)}"`);
 		for (const m of page.matchAll(/\{\{[\w:]+\}\}/g)) problems.push(`src/home.html: ${m[0]} was not filled in for ${locale.label}`);
