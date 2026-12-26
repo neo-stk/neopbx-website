@@ -8,16 +8,8 @@
 import { esc, swatch, contrast, ratio, table } from './brand-shared.ts';
 import { formatBytes } from './format.ts';
 
-/** The guide's pages. NeoPBX has one; the list keeps the build's loop the same for more. */
-export const BRAND_SLUGS = [''] as const;
-export type BrandSlug = (typeof BRAND_SLUGS)[number];
-
-/** The address of a guide page, without the language prefix. */
-export const brandPath = (slug: BrandSlug) => (slug ? `/brand/${slug}/` : '/brand/');
-
 /** A page of the guide as the build needs it. */
 export interface BrandPage {
-	slug: BrandSlug;
 	path: string;
 	/** h1, link preview title */
 	title: string;
@@ -257,7 +249,7 @@ export const hasBrand = (code: string) => code in LOGO;
 /** Every page of the guide in one language; prefix is the language's, such as /de. */
 export function brandPages(code: string, _prefix: string, zipBytes: number): BrandPage[] {
 	const b = LOGO[code] ?? LOGO.en;
-	return [{ slug: '', path: brandPath(''), title: b.title, pageTitle: b.pageTitle, description: b.description, main: logoMain(code, zipBytes), sources: ['src/brand.ts', 'src/brand-shared.ts', 'src/brand.css', 'public/brand/files'] }];
+	return [{ path: '/brand/', title: b.title, pageTitle: b.pageTitle, description: b.description, main: logoMain(code, zipBytes), sources: ['src/brand.ts', 'src/brand-shared.ts', 'src/brand.css', 'public/brand/files'] }];
 }
 
 /**

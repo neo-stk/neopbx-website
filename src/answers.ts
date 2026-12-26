@@ -5,6 +5,8 @@
 //
 // An answer is plain text with [links](/docs/...) and `code`.
 
+import { esc } from './brand-shared.ts';
+
 export interface Answer {
 	q: string;
 	a: string;
@@ -54,13 +56,11 @@ export function answersOf(code: string): Answer[] {
 	return ANSWERS[code] ?? ANSWERS.en;
 }
 
-const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
 /** An answer as HTML; `href` turns a link's address into the one a visitor uses. */
 export function answerHtml(a: string, href: (p: string) => string) {
-	return escHtml(a)
+	return esc(a)
 		.replace(/`([^`]+)`/g, '<code>$1</code>')
-		.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text: string, p: string) => `<a class="teal" href="${escHtml(href(p.replace(/&amp;/g, '&')))}"${/^https?:/.test(p) ? ' rel="noopener"' : ''}>${text}</a>`);
+		.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text: string, p: string) => `<a class="teal" href="${esc(href(p.replace(/&amp;/g, '&')))}"${/^https?:/.test(p) ? ' rel="noopener"' : ''}>${text}</a>`);
 }
 
 /** An answer as plain text, for structured data. */

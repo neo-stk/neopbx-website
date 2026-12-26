@@ -1,7 +1,7 @@
 // Tests of the API reference made from a small OpenAPI description.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { apiReference, counts, headingId, REFERENCE, type OpenAPI } from '../src/openapi.ts';
+import { apiReference, headingId, operations, REFERENCE, type OpenAPI } from '../src/openapi.ts';
 
 const spec: OpenAPI = {
 	openapi: '3.1.0',
@@ -71,7 +71,7 @@ test('the German list uses translated area titles and descriptions and keeps the
 	assert.doesNotMatch(areas, /unused/);
 	assert.equal(pages[0].title, 'Konten');
 	assert.match(pages[0].body, /^## Routen \{#routes\}\n\n\| Route \| Was sie macht \| Berechtigung \|$/m);
-	assert.deepEqual(counts(spec), { operations: 5 });
+	assert.equal(operations(spec).length, 5);
 });
 
 test('a tag in use needs a title and description in the requested language', () => {

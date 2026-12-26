@@ -429,8 +429,3 @@ export function apiReference(spec: OpenAPI, lang: string, iconOf: IconOf): { pag
 	].join('\n\n');
 	return { pages, areas, problems };
 }
-
-/** Counts for the reference's own page. */
-export function counts(spec: OpenAPI): { operations: number } {
-	return { operations: operations(spec).length };
-}

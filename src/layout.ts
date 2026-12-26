@@ -1,15 +1,14 @@
 // The HTML around the docs: one frame, and the kinds of page inside it.
 import { SITE_PAGES, sitePageTitles } from './pages.ts';
-import type { SitePageSlug } from './pages.ts';
 import type { Page, Pager, Section, Shared } from './types.ts';
-import { DEFAULT_LOCALE, fill } from './i18n.ts';
+import { fill } from './i18n.ts';
 import type { Strings } from './i18n.ts';
 import { siteHeader, siteFooter } from './chrome.ts';
+import type { ChromeOptions } from './chrome.ts';
 import { plain } from './search.ts';
 import { iconSvg } from './icons.ts';
+import { esc } from './brand-shared.ts';
 import { formatBytes, formatDate } from './format.ts';
-
-export const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const SEARCH_ICON =
 	'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg>';
@@ -31,17 +30,21 @@ const logical = (shared: Pick<Shared, 'locale'>, p: string) => `${shared.locale.
 const inLocale = (shared: Shared, p: string) => shared.urls.url(logical(shared, p));
 
 /**
- * The <link rel="alternate" hreflang> tags of a page: one for every language that has it,
- * and x-default for the default language's version.
+ * The addresses of a page's language versions, by language code, and x-default for the
+ * default language's version. Empty when no language has the page.
  */
-export function hreflangLinks(shared: Pick<Shared, 'urls' | 'versions'>, p: string) {
+export function languageAddresses(shared: Pick<Shared, 'urls' | 'versions'>, p: string): [string, string][] {
 	const versions = shared.versions(p);
-	if (!versions.length) return '';
-	const links = versions.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${esc(shared.urls.url(`${l.prefix}${p}`))}">`);
+	if (!versions.length) return [];
 	const fallback = versions.find((l) => l.default) ?? versions[0];
-	links.push(`<link rel="alternate" hreflang="x-default" href="${esc(shared.urls.url(`${fallback.prefix}${p}`))}">`);
-	return links.join('\n');
+	return [...versions.map((l): [string, string] => [l.code, shared.urls.url(`${l.prefix}${p}`)]), ['x-default', shared.urls.url(`${fallback.prefix}${p}`)]];
 }
+
+/** The <link rel="alternate" hreflang> tags of a page. */
+export const hreflangLinks = (shared: Pick<Shared, 'urls' | 'versions'>, p: string) =>
+	languageAddresses(shared, p)
+		.map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${esc(href)}">`)
+		.join('\n');
 
 /**
  * The Open Graph and Twitter tags of a page: title, description, address, type, site name,
@@ -192,29 +195,37 @@ export function scrollRegions(html: string, t: Pick<Strings, 'codeBlock' | 'tabl
 	});
 }
 
+/**
+ * What the header and the footer of a page show. `address` turns a logical address into the
+ * one a visitor uses; the home page keeps the addresses of its own host relative.
+ */
+export function chromeOf(shared: Shared, path: string, address: (p: string) => string = shared.urls.url): ChromeOptions {
+	const { config, t, locale } = shared;
+	const own = (p: string) => address(logical(shared, p));
+	return {
+		config,
+		t,
+		locale,
+		home: own('/'),
+		docs: own('/docs/'),
+		brand: own('/brand/'),
+		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: own(`/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as ChromeOptions['pages'],
+		languages: shared.versions(path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: address(`${l.prefix}${path}`) })),
+		path
+	};
+}
+
 function frame(o: FrameOptions) {
 	const { config, assets, production, locale, t, title, description, current, toc = '', markdown, jsonLd, type = 'website', noindex = false } = o;
 	const main = scrollRegions(o.main, t);
 	const full = o.fullTitle ?? fill(t.pageTitle, { title, name: config.name });
 	const own = logical(o, o.path);
 	const canonical = o.urls.url(own);
-	const docsHome = inLocale(o, '/docs/');
 	// The search dialog is on the docs host's pages; elsewhere search is the link to all pages
 	const docsHost = o.urls.isDocsFile(o.urls.distOf(own.slice(1)));
 	// The docs add the button that opens the sidebar on narrow screens, and search
 	const tools = o.plain ? '' : `<button type="button" class="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="${esc(t.contents)}">${CONTENTS_ICON}</button>${searchButton(o)}`;
-	const chrome = {
-		config,
-		t,
-		locale,
-		home: inLocale(o, '/'),
-		docs: docsHome,
-		brand: inLocale(o, '/brand/'),
-		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: inLocale(o, `/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-		languages: noindex ? [] : o.versions(o.path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: o.urls.url(`${l.prefix}${o.path}`) })),
-		tools,
-		path: o.path
-	};
+	const chrome = { ...chromeOf(o, o.path), tools, ...(noindex ? { languages: [] } : {}) };
 	return `<!doctype html>
 <html lang="${locale.code}">
 <head>
@@ -520,8 +531,8 @@ function howTo(shared: Shared, page: Page) {
 }
 
 export interface PreviewItem {
-	/** The page's address, or none for a template that no page uses yet */
-	page?: string;
+	/** The page's address */
+	page: string;
 	title: string;
 	image: string;
 	template: string;
@@ -529,25 +540,17 @@ export interface PreviewItem {
 }
 
 /** The page that shows every link preview image with its title. Not in the sitemap, noindex. */
-export function contactSheetPage(shared: Shared & { items: PreviewItem[]; templates: PreviewItem[] }) {
+export function contactSheetPage(shared: Shared & { items: PreviewItem[] }) {
 	const figure = (p: PreviewItem) => `      <figure class="og-item">
         <img src="${esc(p.image)}" width="600" height="315" alt="${esc(`The link preview of ${p.title}`)}" loading="lazy" decoding="async">
-        <figcaption>${p.page ? `<a href="${esc(shared.urls.url(p.page))}">${esc(p.title)}</a>` : esc(p.title)}<span>${esc(p.template)}, ${formatBytes(p.bytes, 'en')}</span></figcaption>
+        <figcaption><a href="${esc(shared.urls.url(p.page))}">${esc(p.title)}</a><span>${esc(p.template)}, ${formatBytes(p.bytes, 'en')}</span></figcaption>
       </figure>`;
 	const main = `    <h1>Link preview images</h1>
     <p class="lead">Every page's link preview, 1200 by 630 pixels, with the title the page gives it. ${shared.items.length} images.</p>
     <div class="og-grid">
 ${shared.items.map(figure).join('\n')}
     </div>
-${
-	shared.templates.length
-		? `    <h2>Templates no page uses yet</h2>
-    <p>These show sample text.</p>
-    <div class="og-grid">
-${shared.templates.map(figure).join('\n')}
-    </div>`
-		: ''
-}`;
+`;
 	return frame({ ...shared, title: 'Link preview images', description: 'Every link preview image of the site with the title it shows.', path: '/og/', current: '', main, noindex: true });
 }
 
@@ -577,14 +580,7 @@ export function notFoundPage(shared: Shared, path = '/404.html') {
 	return frame({ ...shared, title: t.notFound, description: t.notFoundDescription, path, current: '', main, noindex: true, display: true, plain: true, bare: true, ...(path.startsWith('/docs/') ? {} : { fullTitle: `${t.notFound} - ${shared.config.name}` }) });
 }
 
-/** The brand page: the logo files and how to use them (src/brand.ts). */
-export function brandPage(shared: Shared & { path: string; main: string; title: string; fullTitle: string; description: string }) {
-	return frame({ ...shared, current: '', plain: true, display: true });
-}
-
-/** One of the site's small pages, the imprint or the privacy page (src/pages.ts). */
+/** A page without the docs' sidebar: the brand page (src/brand.ts), the download page (src/download.ts), the imprint and the privacy page (src/pages.ts). */
 export function sitePage(shared: Shared & { slug: string; main: string; title: string; fullTitle: string; description: string }) {
 	return frame({ ...shared, path: `/${shared.slug}/`, current: '', plain: true, display: true });
 }
-
-export { DEFAULT_LOCALE };

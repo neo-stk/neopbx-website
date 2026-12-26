@@ -68,11 +68,8 @@ const lineOf = (t: Token) => (lastLine = t.map ? t.map[0] + 1 : lastLine);
 
 /** The text of the paragraph or list item before and after a block, for the placeholder line. */
 function textAround(tokens: Token[], i: number): string {
-	const before: string[] = [];
-	for (let k = i - 1; k >= 0 && before.length < 1; k--) if (tokens[k].type === 'inline') before.push(tokens[k].content);
-	const after: string[] = [];
-	for (let k = i + 1; k < tokens.length && after.length < 1; k++) if (tokens[k].type === 'inline') after.push(tokens[k].content);
-	return [...before, ...after].join('\n');
+	const inline = (t: Token) => t.type === 'inline';
+	return [tokens.slice(0, i).findLast(inline), tokens.slice(i + 1).find(inline)].map((t) => t?.content ?? '').join('\n');
 }
 
 const asText = (kids: Token[]) => kids.map((n) => (n.type === 'code_inline' ? '`' + n.content + '`' : n.content)).join('');

@@ -36,7 +36,7 @@ src/agents.ts        the tools for AI agents that llms.txt lists, once they exis
 src/og.ts            the link preview images
 src/layout.ts        the frame around every docs page, and the docs index
 src/chrome.ts        the header and footer of every page, home page included
-src/chrome.css       their styles; the build puts them in front of site.css and into the home page
+src/chrome.css       the fonts, the colours, and the styles of the header and footer; the build puts them in front of site.css and into the home page
 src/brand.ts         the brand page (/brand/, /de/brand/), its text in each language
 src/brand.css        its styles and the design examples' styles; the build adds them to docs.css
 src/design-previews.ts  the live examples on the design pages (::: preview <name>)
@@ -51,7 +51,7 @@ src/html.ts          a small HTML parser for the checks
 src/urls.ts          which host serves which page
 src/zip.ts           writes the zip of the logo files
 src/types.ts         the shapes the build passes around
-src/site.css         fonts, colours and base styles
+src/site.css         base styles, and the colours only the docs use
 src/docs.css         the docs layout
 src/docs.js          search, copy buttons, "On this page", the sidebar panel on phones
 public/              copied to dist/ as is (web fonts, images, favicon)
@@ -60,11 +60,12 @@ fonts/               the TrueType fonts the build itself uses, not served
 site.config.ts       site address, repository, sections and their order
 build.ts             the generator
 deploy.sh            builds for beta or production and uploads to the web server
-shots.json           the console screenshots: page, steps to reach the state, annotations
+shots.json           the console screenshots: page, steps to reach the state
 shots.ts             takes every screenshot in light and dark from a running console
 openapi-sync.ts      copies the OpenAPI description from a checkout of the product
 cli-reference.ts     writes the command reference from the product's clidocs output
 test/                unit tests (npm test)
+browser-test.ts      what the three browser tests below share
 search-test.ts       checks in a headless browser that search finds the expected pages
 sidebar-test.ts      checks in a headless browser that the docs sidebar stays in place
 a11y-test.ts         checks accessibility in a headless browser: axe-core, keyboard, screen reader states
@@ -283,8 +284,7 @@ The build checks the pages as it reads them and the files it wrote to
   not use it. Once there is one, no page may say that there is none.
 - Without scripts: `src/html.ts` parses every built page, without a browser.
   The main content and a navigation with links must not be empty, no code
-  block may be empty, docs pages need their sidebar, and every tab needs a
-  panel of its own.
+  block may be empty, and docs pages need their sidebar.
 - Buttons: every button has an aria-label or text of its own.
 - Accessibility of the markup: a skip link on every page, headings that aren't
   links to themselves, aria-label only where it names something, names that
@@ -458,8 +458,8 @@ Screenshots come from a running NeoPBX console and are in
 `content/screenshots/` in a dark and a light version. To add one:
 
 1. Describe it in `shots.json`: its `name`, the `path` of the console page,
-   the `steps` that reach the state, and any `annotations`. The `about` field
-   there lists every kind of step.
+   and the `steps` that reach the state. The `about` field there lists every
+   kind of step.
 2. Take it from a console with sample data, never with real customer data or
    secrets in view:
 
@@ -479,8 +479,9 @@ Screenshots come from a running NeoPBX console and are in
    ```
 
 The page shows the version that fits the reader's theme. The alt text says
-what the picture shows, in one sentence. A shot that would show a secret hides
-it with a `mask` annotation, and a password a shot types goes in as `env:NAME`
+what the picture shows, in one sentence. A shot that would show a secret puts a
+placeholder over it with a `replaceText` step or leaves it out with a `clip`,
+and a password a shot types goes in as `env:NAME`
 from an environment variable, never into `shots.json`. A run of every shot
 deletes the screenshots `shots.json` no longer names.
 

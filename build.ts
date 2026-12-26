@@ -11,20 +11,20 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, brandPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, chromeOf, hreflangLinks, languageAddresses, socialTags } from './src/layout.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
-import { brandPages, hasBrand, brandProblems, BRAND_SLUGS, brandPath } from './src/brand.ts';
-import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages.ts';
+import { brandPages, hasBrand, brandProblems } from './src/brand.ts';
+import { SITE_PAGES, hasSitePages, sitePages } from './src/pages.ts';
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
 import { zipFolder } from './src/zip.ts';
-import { HEADING_ATTRS_LINE, buildIndex, indexFiles, checkIndex } from './src/search.ts';
+import { HEADING_ATTRS_LINE, buildIndex, indexFiles, checkCommandReference, slug } from './src/search.ts';
 import { answersOf, answerHtml, answerText, answerMarkdown } from './src/answers.ts';
 import type { Answer } from './src/answers.ts';
 import type { PreviewItem } from './src/layout.ts';
 import { render as renderPreview } from './src/og.ts';
-import type { OgData, OgTemplate } from './src/og.ts';
+import type { OgData } from './src/og.ts';
 import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
 import { formatBytes, formatDate, dayKey, formatProblems } from './src/format.ts';
@@ -34,13 +34,13 @@ import { checkVersion, checkReleaseTexts, checkWithoutScripts, checkButtonNames,
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
 import { checkCommands } from './src/commands.ts';
 import { AGENT_TOOLS } from './src/agents.ts';
-import { apiReference, counts as apiCounts, REFERENCE as API_REFERENCE } from './src/openapi.ts';
+import { apiReference, operations as apiOperations, REFERENCE as API_REFERENCE } from './src/openapi.ts';
 import type { OpenAPI } from './src/openapi.ts';
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
 import type { HomeStrings } from './src/home.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
-import { swatch } from './src/brand-shared.ts';
+import { esc, link, swatch } from './src/brand-shared.ts';
 import { releaseBlocks, blockHeadings, pickReleases, addSums, isFullRelease, type Releases } from './src/release.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -77,8 +77,6 @@ function write(rel: string, data: string | Buffer) {
 }
 /** The page at a renamed page's old address: it sends the visitor to the new address at once, with the hash */
 function redirectPage(lang: string, to: string, title: string, note: string) {
-	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-	const link = `<a href="${esc(to)}">${esc(title)}</a>`;
 	return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -91,18 +89,10 @@ function redirectPage(lang: string, to: string, title: string, note: string) {
 <script>location.replace(${JSON.stringify(to)} + location.hash);</script>
 </head>
 <body>
-<main><p>${note.replace('{page}', link)}</p></main>
+<main><p>${note.replace('{page}', link(to, title))}</p></main>
 </body>
 </html>
 `;
-}
-function copyDir(from: string, to: string) {
-	if (!fs.existsSync(from)) return;
-	fs.mkdirSync(to, { recursive: true });
-	for (const e of fs.readdirSync(from, { withFileTypes: true })) {
-		if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name));
-		else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name));
-	}
 }
 const hashOf = (data: string | Buffer) => crypto.createHash('sha256').update(data).digest('hex').slice(0, 10);
 /**
@@ -131,15 +121,6 @@ function pngSize(file: string) {
 	return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
 }
 
-/** A heading's id: lower case, punctuation dropped, spaces as hyphens, as GitHub does it. */
-function slugify(text: string) {
-	return text
-		.toLowerCase()
-		.trim()
-		.replace(/[^\p{L}\p{N}\s_-]/gu, '')
-		.replace(/\s/g, '-');
-}
-
 /** Takes the {#id alias=a,b} block off the end of a heading and returns what it says. */
 function headingAttrs(children: Token[]): { id?: string; aliases: string[]; bad?: string } {
 	const last = children[children.length - 1];
@@ -159,11 +140,18 @@ function headingAttrs(children: Token[]): { id?: string; aliases: string[]; bad?
 function slugger() {
 	const seen = new Map<string, number>();
 	return (text: string) => {
-		const base = slugify(text) || 'section';
+		const base = slug(text) || 'section';
 		const n = seen.get(base) ?? 0;
 		seen.set(base, n + 1);
 		return n ? `${base}-${n}` : base;
 	};
+}
+
+/** A request to GitHub's API, with the token when there is one. */
+function github(address: string) {
+	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
+	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+	return fetch(address, { headers, signal: AbortSignal.timeout(8000) });
 }
 
 /**
@@ -174,10 +162,8 @@ function slugger() {
 async function loadReleases(): Promise<Releases | null> {
 	const file = process.env.NP_RELEASES_FILE?.trim();
 	if (file) return pickReleases(JSON.parse(read(file)) as unknown[]);
-	const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-	if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 	try {
-		const res = await fetch(config.versionUrl, { headers, signal: AbortSignal.timeout(8000) });
+		const res = await github(config.versionUrl);
 		if (!res.ok) return null;
 		const releases = pickReleases((await res.json()) as unknown[]);
 		// Files GitHub gave no SHA-256 for take theirs from the release's own signed list
@@ -217,9 +203,7 @@ async function repoStars(): Promise<number | undefined> {
 	const given = process.env.NP_STARS?.trim();
 	if (given) return /^\d+$/.test(given) ? Number(given) : undefined;
 	try {
-		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
-		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-		const res = await fetch(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'), { headers, signal: AbortSignal.timeout(8000) });
+		const res = await github(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'));
 		if (!res.ok) throw new Error(`${res.status}`);
 		const stars = ((await res.json()) as { stargazers_count?: unknown }).stargazers_count;
 		if (typeof stars !== 'number' || !Number.isInteger(stars) || stars < 0) throw new Error('no stargazers_count');
@@ -289,7 +273,6 @@ function loadPages(dir: string, locale: Locale, version: string | null): Page[] 
 		// Units, clock and dates in prose follow the Formats rules in README.md
 		for (const p of formatProblems(body.trimStart())) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}": ${p.message}`);
 		pages.push({
-			file,
 			rel,
 			blockHeadings: blockHeadings(blockLines),
 			locale: locale.code,
@@ -299,7 +282,6 @@ function loadPages(dir: string, locale: Locale, version: string | null): Page[] 
 			title: data.title ?? slug,
 			description: data.description ?? '',
 			order: Number(data.order ?? 99),
-			og: data.og,
 			icon: data.icon,
 			seoTitle: data.seoTitle,
 			related: data.related ? data.related.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
@@ -359,15 +341,13 @@ function addApiReference(pages: Page[], locale: Locale) {
 	const { pages: made, areas, problems: apiProblems } = apiReference(spec, locale.code, () => undefined);
 	problems.push(...apiProblems.map((p) => `content/openapi.json: ${p}`));
 	if (!index.body.includes('<!-- api-areas -->')) problems.push(`${index.rel}: no <!-- api-areas --> for the list of the reference's pages`);
-	const n = apiCounts(spec);
 	index.body = index.body
 		.replace('<!-- api-areas -->', areas)
-		.replaceAll('{{API_OPERATIONS}}', String(n.operations));
+		.replaceAll('{{API_OPERATIONS}}', String(apiOperations(spec).length));
 	const rel = 'content/openapi.json';
 	const updated = updatedOf(OPENAPI);
 	for (const m of made) {
 		pages.push({
-			file: OPENAPI,
 			rel,
 			locale: locale.code,
 			slug: m.slug,
@@ -794,22 +774,17 @@ async function build() {
 		offer('/', site.locale);
 		offer('/docs/', site.locale);
 		offer('/docs/all/', site.locale);
-		if (hasBrand(site.locale.code)) for (const slug of BRAND_SLUGS) offer(brandPath(slug), site.locale);
+		if (hasBrand(site.locale.code)) offer('/brand/', site.locale);
 		if (hasSitePages(site.locale.code)) for (const slug of SITE_PAGES) offer(`/${slug}/`, site.locale);
 		if (hasDownload(site.locale.code)) offer('/download/', site.locale);
 		for (const s of site.sections) offer(`/docs/${s.slug}/`, site.locale);
 		for (const p of site.pages) offer(`/docs/${p.slug}/`, site.locale);
 	}
 	const versions = (p: string) => available.get(p) ?? [];
-	// What the site's small pages (src/pages.ts) link to and show, in one language
+	// What the site's small pages (src/pages.ts, src/download.ts) link to, in one language
 	const pageContext = (locale: Locale) => ({
-		docs: (p: string) => {
-			const [page, hash] = p.split('#');
-			return `${url(linkIn(locale)(page))}${hash ? `#${hash}` : ''}`;
-		},
-		page: (slug: SitePageSlug) => url(`${locale.prefix}/${slug}/`),
-		repo: config.repo,
-		code: locale.code
+		docs: (p: string) => url(linkIn(locale)(p)),
+		page: (slug: SitePageSlug) => url(`${locale.prefix}/${slug}/`)
 	});
 	// A docs link from a page: to the page in the same language when there is one, else to the default language's
 	const linkIn = (locale: Locale) => (href: string) => {
@@ -818,7 +793,7 @@ async function build() {
 	};
 
 	fs.rmSync(DIST, { recursive: true, force: true });
-	copyDir(at('public'), DIST);
+	fs.cpSync(at('public'), DIST, { recursive: true });
 	// Every logo file in one archive, the same bytes for the same files
 	const brandZip = zipFolder(at('public/brand/files'), 'neopbx-logo');
 	write('brand/neopbx-logo.zip', brandZip);
@@ -909,7 +884,6 @@ async function build() {
 	// from the same list.
 	const previews: { path: string; title: string; data: OgData }[] = [];
 	const preview = (p: string, title: string, data: OgData) => previews.push({ path: p, title, data });
-	const TEMPLATES: OgTemplate[] = ['docs'];
 	for (const site of sites) {
 		const { locale, t } = site;
 		const h = homeStringsOf(locale.code);
@@ -917,26 +891,26 @@ async function build() {
 		preview(`${locale.prefix}/docs/`, fill(t.docsTitle, { name: config.name }), { template: 'landing', title: t.documentation });
 		preview(`${locale.prefix}/docs/all/`, t.allPages, { template: 'landing', title: t.allPages });
 		if (hasBrand(locale.code)) for (const b of brandPages(locale.code, locale.prefix, 0)) preview(`${locale.prefix}${b.path}`, b.title, { template: 'landing', title: b.title });
-		if (hasSitePages(locale.code)) for (const x of sitePages(locale.code, pageContext(locale))) preview(`${locale.prefix}/${x.slug}/`, x.previewTitle, { template: 'landing', title: x.previewTitle });
+		if (hasSitePages(locale.code)) for (const x of sitePages(locale.code, pageContext(locale))) preview(`${locale.prefix}/${x.slug}/`, x.title, { template: 'landing', title: x.title });
 		if (hasDownload(locale.code)) {
 			const d = downloadPage({ code: locale.code, docs: pageContext(locale).docs, repo: config.repo, releases, version, copy: { copy: '', copied: '', copyFailed: '', copyCode: '', codeBlock: '' }, size: String, date: String });
-			preview(`${locale.prefix}/download/`, d.title, { template: 'landing', title: d.previewTitle });
+			preview(`${locale.prefix}/download/`, d.title, { template: 'landing', title: d.title });
 		}
 		for (const s of site.sections) preview(`${locale.prefix}/docs/${s.slug}/`, s.label, { template: 'landing', title: s.label });
 		for (const page of site.pages) {
-			const template = (page.og ?? 'docs') as OgTemplate;
-			if (!TEMPLATES.includes(template)) problems.push(`${page.rel}: og: ${page.og} is not a template; use ${TEMPLATES.join(', ')}`);
-			preview(`${locale.prefix}/docs/${page.slug}/`, page.title, { template, title: page.title });
+			preview(`${locale.prefix}/docs/${page.slug}/`, page.title, { template: 'docs', title: page.title });
 		}
 	}
 	/** The image file of a page: /docs/a/b/ has og/docs/a/b.png, a home page og/index.png or og/de/index.png */
 	const imageOf = (p: string) => `og${p === '/' || LOCALES.some((l) => l.prefix && p === `${l.prefix}/`) ? `${p}index` : p.replace(/\/$/, '')}.png`;
 	const byPath = new Map(previews.map((p) => [p.path, { url: `${SITE_URL}/${imageOf(p.path)}`, alt: `${config.name}: ${p.data.title}` }]));
 	const previewOf = (p: string) => byPath.get(p);
+	/** What every page of a language is made with */
+	const sharedOf = ({ locale, t, sections }: Site): Shared => ({ config, sections, assets, version, siteUrl: SITE_URL, urls, production: PRODUCTION, locale, t, versions, previewOf });
 
 	for (const site of sites) {
 		const { locale, t } = site;
-		const shared: Shared = { config, sections: site.sections, assets, version, siteUrl: SITE_URL, urls, production: PRODUCTION, locale, t, versions, previewOf };
+		const shared = sharedOf(site);
 		// Files of another language go under its prefix: de/docs/...
 		const out = (file: string) => `${locale.prefix.replace(/^\//, '')}${locale.prefix ? '/' : ''}${file}`;
 		const labelOf = (slug: string) => site.sections.find((s) => s.slug === slug)?.label ?? slug;
@@ -965,7 +939,7 @@ async function build() {
 		write(out('docs/search.json'), files.json);
 		write(out('docs/search.json.gz'), files.gz);
 		searchSizes.push(`${locale.label} ${index.p.length} pages, ${index.e.length} entries, ${formatBytes(files.json.length, 'en')} (${formatBytes(files.gz.length, 'en')} gzipped)`);
-		problems.push(...checkIndex(index, site.reading, addressOf, `${out('docs/search.json')}`));
+		problems.push(...checkCommandReference(site.reading, out('docs/search.json')));
 		// Every page in one list: the search without scripts
 		write(out('docs/all/index.html'), allPagesPage(shared));
 		write(
@@ -982,7 +956,7 @@ async function build() {
 		write(out('docs/index.html'), docsIndexPage(shared));
 		// The brand guide: /brand/ with the logo files of public/brand/files and their zip, and its pages
 		if (!hasBrand(locale.code)) problems.push(`src/brand.ts: no brand guide text for ${locale.label}`);
-		else for (const b of brandPages(locale.code, locale.prefix, brandZip.length)) write(out(`${b.path.slice(1)}index.html`), brandPage({ ...shared, path: b.path, title: b.title, fullTitle: b.pageTitle, description: b.description, main: b.main }));
+		else for (const b of brandPages(locale.code, locale.prefix, brandZip.length)) write(out(`${b.path.slice(1)}index.html`), sitePage({ ...shared, slug: 'brand', title: b.title, fullTitle: b.pageTitle, description: b.description, main: b.main }));
 		// The imprint and the website's privacy page
 		if (!hasSitePages(locale.code)) problems.push(`src/pages.ts: no pages for ${locale.label}`);
 		else for (const x of sitePages(locale.code, pageContext(locale))) write(out(`${x.slug}/index.html`), sitePage({ ...shared, slug: x.slug, title: x.title, fullTitle: x.pageTitle, description: x.description, main: x.main }));
@@ -1021,34 +995,7 @@ async function build() {
 		write(imageOf(p.path), out.png);
 		items.push({ page: p.path, title: p.title, image: `/${imageOf(p.path)}`, template: p.data.template, bytes: out.png.length });
 	}
-	// The templates no page uses yet, with sample text, for the contact sheet only
-	const samples: [OgTemplate, OgData][] = [['docs', { template: 'docs', title: 'Sample title of a docs page, long enough to wrap' }]];
-	const templates: PreviewItem[] = samples
-		.filter(([name]) => !previews.some((p) => p.data.template === name))
-		.map(([name, data]) => {
-			const out = renderPreview(data, CACHE);
-			titleProblem(`og/templates/${name}.png`, data.title, out.problem);
-			write(`og/templates/${name}.png`, out.png);
-			return { title: `Sample: ${data.title}`, image: `/og/templates/${name}.png`, template: name, bytes: out.png.length };
-		});
-	write(
-		'og/index.html',
-		contactSheetPage({
-			config,
-			sections: main.sections,
-			assets,
-			version,
-			siteUrl: SITE_URL,
-			urls,
-			production: PRODUCTION,
-			locale: DEFAULT_LOCALE,
-			t: main.t,
-			versions,
-			previewOf,
-			items,
-			templates
-		})
-	);
+	write('og/index.html', contactSheetPage({ ...sharedOf(main), items }));
 	// Screenshots as PNG, for the link to the full picture, and as WebP for the page
 	for (const name of usedShots) {
 		for (const theme of ['dark', 'light']) {
@@ -1064,11 +1011,10 @@ async function build() {
 	for (const site of sites) {
 		const { locale } = site;
 		const h = homeStringsOf(locale.code);
-		const home = { siteUrl: SITE_URL, urls, versions, locale, t: site.t };
 		// Short answers to what people ask, shown under "Questions" and as FAQPage data
 		const answers = answersOf(locale.code);
 		if (locale.default) llmsAnswers = answers;
-		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p.split('#')[0]) + (p.includes('#') ? `#${p.split('#')[1]}` : '')) : p);
+		const answerHref = (p: string) => (p.startsWith('/') ? url(linkIn(locale)(p)) : p);
 		const questions = answers
 			.map((x, i) => `        <div class="faq-item">\n          <h3 id="q${i + 1}">${esc(x.q)}</h3>\n          <p>${answerHtml(x.a, answerHref)}</p>\n        </div>`)
 			.join('\n');
@@ -1103,17 +1049,9 @@ async function build() {
 			inLanguage: locale.code,
 			mainEntity: answers.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: answerText(x.a) } }))
 		};
-		const chrome = {
-			config,
-			t: site.t,
-			locale,
-			home: `${locale.prefix}/`,
-			docs: url(`${locale.prefix}/docs/`),
-			brand: `${locale.prefix}/brand/`,
-			pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: `${locale.prefix}/${slug}/`, title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` })),
-			path: '/'
-		};
+		const shared = sharedOf(site);
+		// Links into the docs get the docs' own address below
+		const chrome = chromeOf(shared, '/', (p) => p);
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
 			.replace('{{HEADER}}', siteHeader(chrome))
@@ -1130,7 +1068,7 @@ async function build() {
 			.replaceAll('{{PREFIX}}', locale.prefix)
 			.replaceAll('{{SITE_URL}}', SITE_URL)
 			.replace('{{ROBOTS}}', PRODUCTION ? '' : '<meta name="robots" content="noindex">\n')
-			.replace('{{HREFLANG}}', hreflangLinks(home, '/'))
+			.replace('{{HREFLANG}}', hreflangLinks(shared, '/'))
 			// Links into the docs go to the docs' own address
 			.replace(/href="(\/(?:[a-z]{2}\/)?docs\b[^"]*)"/g, (_, p: string) => `href="${url(p)}"`);
 		for (const m of page.matchAll(/\{\{[\w:]+\}\}/g)) problems.push(`src/home.html: ${m[0]} was not filled in for ${locale.label}`);
@@ -1182,10 +1120,8 @@ async function build() {
 	const alternates = (u: string) => {
 		const locale = LOCALES.find((l) => l.prefix && (u === `${l.prefix}/` || u.startsWith(`${l.prefix}/`))) ?? DEFAULT_LOCALE;
 		const bare = u.slice(locale.prefix.length) || '/';
-		const langs = versions(bare);
-		if (langs.length < 2) return '';
-		const fallback = langs.find((l) => l.default) ?? langs[0];
-		return [...langs.map((l) => [l.code, url(`${l.prefix}${bare}`)]), ['x-default', url(`${fallback.prefix}${bare}`)]]
+		if (versions(bare).length < 2) return '';
+		return languageAddresses({ urls, versions }, bare)
 			.map(([code, href]) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`)
 			.join('');
 	};
