@@ -5,6 +5,7 @@
 // no release it says so and names no version.
 
 import { esc, link } from './brand-shared.ts';
+import { fill } from './i18n.ts';
 import type { Release, ReleaseFile, Releases } from './release.ts';
 
 /** The words of the copy buttons, the same as on the docs pages */
@@ -165,8 +166,6 @@ const WORDS: Record<string, Words> = {
 };
 
 export const hasDownload = (code: string) => code in WORDS;
-
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? v[k] : m));
 
 function codeBlock(c: DownloadContext, lines: string[]): string {
 	const code = lines.map((l) => esc(l)).join('\n');
