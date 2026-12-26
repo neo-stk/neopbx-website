@@ -30,17 +30,21 @@ const logical = (shared: Pick<Shared, 'locale'>, p: string) => `${shared.locale.
 const inLocale = (shared: Shared, p: string) => shared.urls.url(logical(shared, p));
 
 /**
- * The <link rel="alternate" hreflang> tags of a page: one for every language that has it,
- * and x-default for the default language's version.
+ * The addresses of a page's language versions, by language code, and x-default for the
+ * default language's version. Empty when no language has the page.
  */
-export function hreflangLinks(shared: Pick<Shared, 'urls' | 'versions'>, p: string) {
+export function languageAddresses(shared: Pick<Shared, 'urls' | 'versions'>, p: string): [string, string][] {
 	const versions = shared.versions(p);
-	if (!versions.length) return '';
-	const links = versions.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${esc(shared.urls.url(`${l.prefix}${p}`))}">`);
+	if (!versions.length) return [];
 	const fallback = versions.find((l) => l.default) ?? versions[0];
-	links.push(`<link rel="alternate" hreflang="x-default" href="${esc(shared.urls.url(`${fallback.prefix}${p}`))}">`);
-	return links.join('\n');
+	return [...versions.map((l): [string, string] => [l.code, shared.urls.url(`${l.prefix}${p}`)]), ['x-default', shared.urls.url(`${fallback.prefix}${p}`)]];
 }
+
+/** The <link rel="alternate" hreflang> tags of a page. */
+export const hreflangLinks = (shared: Pick<Shared, 'urls' | 'versions'>, p: string) =>
+	languageAddresses(shared, p)
+		.map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${esc(href)}">`)
+		.join('\n');
 
 /**
  * The Open Graph and Twitter tags of a page: title, description, address, type, site name,

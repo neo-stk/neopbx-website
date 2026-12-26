@@ -11,7 +11,7 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, languageAddresses, socialTags } from './src/layout.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
 import { brandPages, hasBrand, brandProblems } from './src/brand.ts';
@@ -1137,10 +1137,8 @@ async function build() {
 	const alternates = (u: string) => {
 		const locale = LOCALES.find((l) => l.prefix && (u === `${l.prefix}/` || u.startsWith(`${l.prefix}/`))) ?? DEFAULT_LOCALE;
 		const bare = u.slice(locale.prefix.length) || '/';
-		const langs = versions(bare);
-		if (langs.length < 2) return '';
-		const fallback = langs.find((l) => l.default) ?? langs[0];
-		return [...langs.map((l) => [l.code, url(`${l.prefix}${bare}`)]), ['x-default', url(`${fallback.prefix}${bare}`)]]
+		if (versions(bare).length < 2) return '';
+		return languageAddresses({ urls, versions }, bare)
 			.map(([code, href]) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`)
 			.join('');
 	};
