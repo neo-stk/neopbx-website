@@ -7,7 +7,6 @@
 // as NP_ADMIN_USER (default e2e_owner) with the password from NP_ADMIN_PASSWORD_FILE
 // or NP_ADMIN_PASSWORD, and writes content/screenshots/<name>-<theme>.png.
 // A run of every shot also deletes the screenshots shots.json no longer names.
-// While shots.json names no shots it says so and does nothing, without a console.
 // Playwright comes from PLAYWRIGHT_MODULE, or the playwright package installed next to this file.
 
 import fs from 'node:fs';
@@ -57,10 +56,6 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 
 const config = JSON.parse(fs.readFileSync(path.join(root, 'shots.json'), 'utf8')) as ShotsConfig;
-if (!config.shots.length) {
-	console.log('shots.json names no shots yet; nothing to take.');
-	process.exit(0);
-}
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(o?: object): Promise<Browser> } };
 const OUT = path.join(root, 'content/screenshots');
 const BASE = (process.env.NP_URL || config.base).replace(/\/$/, '');

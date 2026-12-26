@@ -33,10 +33,6 @@ if (ref) {
 		console.error(`${checkout} has no neopbx-server/go.mod: give the folder of a checkout of neo-stk/neopbx`);
 		process.exit(2);
 	}
-	if (!fs.existsSync(from)) {
-		console.log(`${from} does not exist: there is nothing to copy.`);
-		process.exit(0);
-	}
 	data = fs.readFileSync(from);
 }
 let spec: { openapi?: string; paths?: Record<string, unknown> };

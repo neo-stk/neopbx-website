@@ -17,8 +17,6 @@
 // recorded heading ids of these pages from content/anchors.json: the next build records the
 // ids of the commands that exist now. The section "command-line" is in site.config.ts
 // already; it shows once it has pages.
-//
-// While the product has no clidocs yet, the first form says so and changes nothing.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -203,10 +201,6 @@ function clidocsFolder(given: string | undefined): string {
 	if (!server || !fs.existsSync(path.join(server, 'go.mod'))) {
 		console.error('Usage: node cli-reference.ts <neopbx-checkout | folder that go run ./cmd/clidocs -out wrote>');
 		process.exit(2);
-	}
-	if (!fs.existsSync(path.join(server, 'cmd', 'clidocs'))) {
-		console.log(`${server}/cmd/clidocs does not exist yet: the product has no command reference, so there is nothing to write.`);
-		process.exit(0);
 	}
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'neopbx-clidocs-'));
 	const version = fs.readFileSync(path.join(given, 'VERSION'), 'utf8').trim();
