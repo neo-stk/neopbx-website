@@ -23,7 +23,7 @@ Der Server prüft die Quelladresse des Konsolen- und SIP-Verkehrs, den er verarb
 | Fehlgeschlagene SIP-Anfragen | SIP von dieser Adresse | Konsole, Web-Telefon und Apps |
 | Fehlgeschlagene Anmeldungen | SIP und jede neue Anmeldung von dieser Adresse | Konsole, Web-Telefon und Apps für alle, die dort schon angemeldet sind |
 
-Ein Eintrag, den du oder ein Feed angelegt hat, sperrt alles.
+Ein Eintrag, den du oder ein Feed angelegt hat, sperrt SIP, Konsole, Web-Telefon und Apps, auch für alle, die dort angemeldet sind.
 
 - Fehlgeschlagene SIP-Anfragen zählen nur über TCP und TLS. Über UDP sperren sie niemanden und stehen unter **Ereignisse** als **Absender nicht belegt**. Willst du eine solche Adresse sperren, trage sie von Hand ein oder nimm einen Feed.
 - Die Adressen deiner Leitungen, registrierter Telefone und der Gateways von Standorten werden nie automatisch gesperrt.

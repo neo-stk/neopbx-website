@@ -24,7 +24,7 @@ The server checks the source address of console traffic and SIP traffic it handl
 | Failed SIP requests | SIP from this address | The console, the web caller and the apps |
 | Failed sign-ins | SIP, and every new sign-in from this address | Whoever is signed in there already, in the console, the web caller and the apps |
 
-An entry you or a feed made shuts off everything.
+An entry you or a feed made shuts off SIP, the console, the web caller and the apps, also for people who are signed in there.
 
 - Failed SIP requests count only over TCP and TLS. Failures over UDP block nobody and are listed under **Events** as **Sender not proven**. To block such an address, add it by hand or use a feed.
 - The addresses of your lines, of registered phones and of the gateways of remote sites are never blocked automatically.
