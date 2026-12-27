@@ -62,8 +62,10 @@ neopbx trunks create --name NAME [flags]
 | `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source, ip_version (ipv4 or ipv6) and more |
 | `--main-number MAIN_NUMBER` | the number (E.164) presented when an extension's own may not be |
 | `--call-limit N` | calls at once; 0 for no limit |
+| `--emergency-location` | send the caller's address, floor and room with emergency calls; needs TCP or TLS |
 | `--inbound` | false refuses calls from the provider |
 | `--outbound` | false sends no calls to the provider |
+| `--foreign-numbers` | the provider lets calls show numbers that are not the line's |
 | `--enabled` | false takes the trunk out of Asterisk |
 | `--default-destination JSON` | where calls to an unknown number go, as JSON: {"kind":"extension","id":"5"} |
 
@@ -322,8 +324,10 @@ neopbx trunks update <id> [flags]
 | `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source, ip_version (ipv4 or ipv6) and more |
 | `--main-number MAIN_NUMBER` | the number (E.164) presented when an extension's own may not be |
 | `--call-limit N` | calls at once; 0 for no limit |
+| `--emergency-location` | send the caller's address, floor and room with emergency calls; needs TCP or TLS |
 | `--inbound` | false refuses calls from the provider |
 | `--outbound` | false sends no calls to the provider |
+| `--foreign-numbers` | the provider lets calls show numbers that are not the line's |
 | `--enabled` | false takes the trunk out of Asterisk |
 | `--default-destination JSON` | where calls to an unknown number go, as JSON: {"kind":"extension","id":"5"} |
 

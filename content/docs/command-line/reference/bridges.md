@@ -54,6 +54,8 @@ neopbx bridges create --name NAME [flags]
 | `--inbound` | false refuses calls from the other side |
 | `--outbound` | false sends no calls to the other side |
 | `--outside-calls` | true lets the other side place outside calls over this server's lines |
+| `--outside-daily-minutes N` | minutes a day those calls may take together, needed with --outside-calls |
+| `--outside-call-limit N` | how many of those calls may be up at once (default 3) |
 | `--share-presence` | true shows the other side whether the extensions it reaches are free, ringing or busy |
 | `--host HOST` | the other server's host name or address (address mode) |
 | `--port N` | the other server's SIP port; 0 for the default |
@@ -149,6 +151,8 @@ neopbx bridges pair (--code-stdin | --code-fd N | --code CODE) [flags]
 | `--inbound` | false refuses calls from the other side |
 | `--outbound` | false sends no calls to the other side |
 | `--outside-calls` | true lets the other side place outside calls over this server's lines |
+| `--outside-daily-minutes N` | minutes a day those calls may take together, needed with --outside-calls |
+| `--outside-call-limit N` | how many of those calls may be up at once (default 3) |
 | `--share-presence` | true shows the other side whether the extensions it reaches are free, ringing or busy |
 
 Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `POST /api/bridges/pair`.
@@ -220,6 +224,8 @@ neopbx bridges update <id> [flags]
 | `--inbound` | false refuses calls from the other side |
 | `--outbound` | false sends no calls to the other side |
 | `--outside-calls` | true lets the other side place outside calls over this server's lines |
+| `--outside-daily-minutes N` | minutes a day those calls may take together, needed with --outside-calls |
+| `--outside-call-limit N` | how many of those calls may be up at once (default 3) |
 | `--share-presence` | true shows the other side whether the extensions it reaches are free, ringing or busy |
 | `--host HOST` | the other server's host name or address (address mode) |
 | `--port N` | the other server's SIP port; 0 for the default |

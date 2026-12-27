@@ -7,7 +7,7 @@ quoted: true
 icon: menu_book
 ---
 
-Look up 799 commands in 81 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
+Look up 803 commands in 81 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
 
 ## Groups
 
@@ -40,7 +40,7 @@ Look up 799 commands in 81 groups. Each group lists the arguments, flags, requir
 | [trunks](/docs/command-line/reference/trunks) | Trunks to providers, the provider templates they are made from, and the departments that may use them. | 14 |
 | [dids](/docs/command-line/reference/dids) | DIDs: the providers' numbers that reach the server, and where their calls go. | 9 |
 | [call-rules](/docs/command-line/reference/call-rules) | Inbound and outbound rules, blocked numbers and refused ranges, with the dry run of a number. | 19 |
-| [emergency](/docs/command-line/reference/emergency) | The emergency route and the calling settings: country, area code, journal retention. | 9 |
+| [emergency](/docs/command-line/reference/emergency) | The emergency route and the calling settings: country, area code, journal retention. | 12 |
 | [calls](/docs/command-line/reference/calls) | The call journal, the calls up now, and making, holding, transferring, merging and ending calls. | 25 |
 | [queues](/docs/command-line/reference/queues) | Call queues: callers wait with music while agents are offered their calls. | 18 |
 | [security](/docs/command-line/reference/security) | Attack protection: blocked and allowed addresses, the thresholds of automatic blocks, address feeds, the security events, the password rules and the limits of outside calls. | 23 |
@@ -48,10 +48,10 @@ Look up 799 commands in 81 groups. Each group lists the arguments, flags, requir
 | [paging-groups](/docs/command-line/reference/paging-groups) | Paging groups: a number that speaks through its members' phones, one way. | 5 |
 | [intercom](/docs/command-line/reference/intercom) | Intercom: the code that calls an extension and lets it answer by itself. | 2 |
 | [statuses](/docs/command-line/reference/statuses) | Statuses of extensions: available, away, do not disturb and two of your own, with a message and an end. | 6 |
-| [forwarding](/docs/command-line/reference/forwarding) | Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule. | 10 |
+| [forwarding](/docs/command-line/reference/forwarding) | Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule. | 11 |
 | [dial-codes](/docs/command-line/reference/dial-codes) | The dial codes phones use to start features, such as *32 for do not disturb. | 2 |
 | [presence](/docs/command-line/reference/presence) | BLF and presence: what extensions are doing right now. | 2 |
-| [office-hours](/docs/command-line/reference/office-hours) | Office hours: weekly hours, breaks, holidays and public holiday sets, opened or closed by hand. | 10 |
+| [office-hours](/docs/command-line/reference/office-hours) | Office hours: weekly hours, breaks, holidays, public holiday sets and single open days, opened or closed by hand. | 10 |
 | [ivr-menus](/docs/command-line/reference/ivr-menus) | Digital receptionists: IVR menus with greetings, keys and office hours. | 8 |
 | [parking](/docs/command-line/reference/parking) | Shared parking slots, the calls parked on them, and parking and retrieving calls. | 10 |
 | [conferences](/docs/command-line/reference/conferences) | Audio conference rooms, who is in them, and the moderator's actions. | 16 |

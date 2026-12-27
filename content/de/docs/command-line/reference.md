@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Schlage 799 Befehle in 81 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+Schlage 803 Befehle in 81 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
 
 Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
 
@@ -41,7 +41,7 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [trunks](/docs/command-line/reference/trunks) | SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen. | 14 |
 | [dids](/docs/command-line/reference/dids) | Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe. | 9 |
 | [call-rules](/docs/command-line/reference/call-rules) | Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern. | 19 |
-| [emergency](/docs/command-line/reference/emergency) | Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste. | 9 |
+| [emergency](/docs/command-line/reference/emergency) | Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste. | 12 |
 | [calls](/docs/command-line/reference/calls) | Die Anrufliste, laufende Anrufe und Befehle zum Starten und Beenden von Anrufen. | 25 |
 | [queues](/docs/command-line/reference/queues) | Warteschlangen mit ihren Einstellungen, Agenten und aktuellen Anrufen. | 18 |
 | [security](/docs/command-line/reference/security) | Adressen sperren oder erlauben, automatische Sperren und Grenzen für externe Anrufe einstellen. | 23 |
@@ -49,7 +49,7 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [paging-groups](/docs/command-line/reference/paging-groups) | Nummern, die Durchsagen über die Telefone einer Gruppe abspielen. | 5 |
 | [intercom](/docs/command-line/reference/intercom) | Wahlcode und erlaubte Anrufer für Intercom. | 2 |
 | [statuses](/docs/command-line/reference/statuses) | Status von Nebenstellen mit Nachricht und optionaler Dauer. | 6 |
-| [forwarding](/docs/command-line/reference/forwarding) | Weiterleitungen je Status für unbeantwortete und besetzte Anrufe sowie nicht registrierte Geräte, Ausnahmen und Zeitpläne. | 10 |
+| [forwarding](/docs/command-line/reference/forwarding) | Weiterleitungen je Status für unbeantwortete und besetzte Anrufe sowie nicht registrierte Geräte, Ausnahmen und Zeitpläne. | 11 |
 | [dial-codes](/docs/command-line/reference/dial-codes) | Wahlcodes, mit denen Telefone Funktionen aufrufen. | 2 |
 | [presence](/docs/command-line/reference/presence) | Besetztlampen und Präsenz der Nebenstellen. | 2 |
 | [office-hours](/docs/command-line/reference/office-hours) | Bürozeiten, Pausen und Feiertage verwalten und den aktuellen Zustand von Hand ändern. | 10 |
