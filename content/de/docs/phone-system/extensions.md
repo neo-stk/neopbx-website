@@ -26,9 +26,9 @@ Prüfe nach der Anmeldung am Telefon den Registrierungsstatus auf der Seite der 
 
 ## Nebenstellen aus einer CSV-Datei importieren {#import-extensions-from-a-csv-file}
 
-Öffne **Geräte** und dann **Räume und Türen**. Wähle unter **Mehr** den Punkt **CSV importieren…** und dann die Datei. NeoPBX liest die Spalten des Benutzer-Exports von 3CX: `Number`, `FirstName`, `LastName`, `EmailAddress`, `OutboundCallerID`, `DID`, `Department` und `Disabled`. Eine E-Mail-Adresse verknüpft die Nebenstelle mit dem Konto dieser Adresse. Eine Rufnummer, die hier schon angelegt ist, führt danach zur neuen Nebenstelle.
+Öffne **Geräte** und dann **Räume und Türen**. Wähle unter **Mehr** den Punkt **CSV importieren…** und dann die Datei. NeoPBX liest die Spalten des Benutzer-Exports von 3CX: `Number`, `FirstName`, `LastName`, `EmailAddress`, `OutboundCallerID`, `DID`, `Department` und `Disabled`. Eine E-Mail-Adresse verknüpft die Nebenstelle mit dem Konto dieser Adresse. Eine Rufnummer, die hier schon angelegt ist und noch nirgendwohin führt, führt danach zur neuen Nebenstelle. Führt sie schon irgendwohin, behält sie ihr Ziel, und die Vorschau nennt sie.
 
-Die Vorschau zeigt für jede Zeile, was passiert und warum eine Zeile außen vor bleibt. Erst mit **Importieren** wird etwas hinzugefügt. Eine Datei darf bis zu 1.000 Zeilen haben, getrennt durch Kommas oder Semikolons. Formatiere Rufnummern in der Tabellenkalkulation vorher als Text. Sonst rundet sie sie zu etwas wie `4,9E+11`, und die letzten Ziffern fehlen.
+Die Vorschau zeigt für jede Zeile, was passiert und warum eine Zeile außen vor bleibt. Erst mit **Importieren** wird etwas hinzugefügt. **Ausgelassene Zeilen speichern** gibt dir eine Datei mit diesen Zeilen und den Gründen, zum Korrigieren und Importieren. Eine Datei darf bis zu 1.000 Zeilen haben, getrennt durch Kommas oder Semikolons. Formatiere Rufnummern in der Tabellenkalkulation vorher als Text. Sonst rundet sie sie zu etwas wie `4,9E+11`, und die letzten Ziffern fehlen.
 
 Auf der Kommandozeile zeigt dieser Befehl dieselbe Vorschau und fragt vor dem Import nach:
 

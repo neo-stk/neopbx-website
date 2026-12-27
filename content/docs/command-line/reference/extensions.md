@@ -52,6 +52,7 @@ neopbx extensions create --number NUMBER --name NAME [flags]
 | `--recording-transcripts server\|on\|off` | transcripts of its recordings: as the server is set, on or off; on needs server.config |
 | `--voicemail-transcripts server\|on\|off` | transcripts of its voicemail messages: as the server is set, on or off; on needs server.config |
 | `--show-number department\|always\|never` | whether outside calls show its number; department takes its department's default |
+| `--forwarded-caller server\|own\|caller` | what a call it forwards outside shows: as the server is set, our number or the caller's |
 | `--ring-seconds N` | how long its devices ring; 0 for the server's default |
 
 Needs the permission extension.edit; changes something, so the token needs read and write access. Calls `POST /api/extensions`.
@@ -196,6 +197,7 @@ neopbx extensions update <id> [flags]
 | `--recording-transcripts server\|on\|off` | transcripts of its recordings: as the server is set, on or off; on needs server.config |
 | `--voicemail-transcripts server\|on\|off` | transcripts of its voicemail messages: as the server is set, on or off; on needs server.config |
 | `--show-number department\|always\|never` | whether outside calls show its number; department takes its department's default |
+| `--forwarded-caller server\|own\|caller` | what a call it forwards outside shows: as the server is set, our number or the caller's |
 | `--ring-seconds N` | how long its devices ring; 0 for the server's default |
 
 Needs the permission extension.edit; changes something, so the token needs read and write access. Calls `PATCH /api/extensions/{id}`.

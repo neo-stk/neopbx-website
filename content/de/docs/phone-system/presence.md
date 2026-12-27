@@ -4,7 +4,7 @@ description: Sieh, wer klingelt oder telefoniert, belege BLF-Tasten und hole kli
 order: 13
 ---
 
-Die Präsenz zeigt den gesetzten Status und was die Nebenstelle gerade tut. Die Leitung kann frei sein, klingeln, selbst einen Ruf aufbauen, im Gespräch sein, halten oder offline sein. Wen du sehen kannst, hängt von deinen Abteilungen und Berechtigungen ab.
+Die Präsenz zeigt den gesetzten Status und was die Nebenstelle gerade tut. Die Leitung kann frei sein, klingeln, selbst einen Ruf aufbauen, im Gespräch sein, halten oder offline sein. Wen du sehen kannst, hängt von deinen Abteilungen und von der Berechtigung **Status anderer sehen** ab. Sie allein entscheidet, auch darüber, ob du siehst, dass jemand telefoniert. Alle eingebauten Rollen haben sie. Eine eigene Rolle oder ein API-Token ohne sie (`presence.view`) sieht keinen Status.
 
 ## BLF einrichten {#set-up-blf}
 

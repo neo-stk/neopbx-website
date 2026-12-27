@@ -5,7 +5,7 @@ order: 13
 icon: monitoring
 ---
 
-Presence shows the status a colleague set and what their extension is doing. A line can be idle, ringing, calling, on a call, on hold or offline. Who you can see depends on your departments and permissions.
+Presence shows the status a colleague set and what their extension is doing. A line can be idle, ringing, calling, on a call, on hold or offline. Who you can see depends on your departments and on the permission **See the status of others**. It alone decides, also whether you see that someone is on a call. All built-in roles have it. A custom role or an API token without it (`presence.view`) sees no statuses.
 
 ## Set up BLF
 

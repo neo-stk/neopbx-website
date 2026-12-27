@@ -16,7 +16,7 @@ NeoPBX verwendet die erste passende Regel mit einem geeigneten Trunk. Ein ausges
 
 ## Die angezeigte Rufnummer wählen {#choose-the-number-people-see}
 
-**Angezeigte Rufnummer** legt für eine Regel fest, was ihre Anrufe zeigen: die Nummer der Nebenstelle, die Hauptnummer des Trunks, der den Anruf nimmt, oder eine der Nummern auf den Trunks der Regel. Ein Trunk ohne die gewählte Nummer zeigt seine Hauptnummer. NeoPBX zeigt nie eine Nummer, die deine Trunks nicht haben. Die Regel hat Vorrang vor einer Nummer, die jemand im Web-Telefon auswählt. Für Notrufe und Anrufe bei Hilfetelefonen gilt sie nie.
+**Angezeigte Rufnummer** legt für eine Regel fest, was ihre Anrufe zeigen: die Nummer der Nebenstelle, die Hauptnummer des Trunks, der den Anruf nimmt, oder eine der Nummern auf den Trunks der Regel. Ein Trunk ohne die gewählte Nummer zeigt seine Hauptnummer. Eine Regel zeigt nie eine Nummer, die deine Trunks nicht haben. Die Regel hat Vorrang vor einer Nummer, die jemand im Web-Telefon auswählt. Für Notrufe und Anrufe bei Hilfetelefonen gilt sie nie. Ein weitergeleiteter Anruf kann stattdessen die Nummer des Anrufers zeigen: siehe [Die Nummer eines weitergeleiteten Anrufs wählen](/docs/phone-system/statuses#choose-the-number-a-forwarded-call-shows).
 
 ![Eine ausgehende Regel mit ihren Trunks und der angezeigten Rufnummer](shot:calling-outbound-rule)
 

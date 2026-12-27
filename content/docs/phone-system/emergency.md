@@ -23,6 +23,24 @@ An emergency call in the web caller or an app goes on until you or the emergency
 
 If you have another extension by then, the call back also rings every device you have there, even if your old extension was deleted or switched off. Whoever has your old extension now can decline the call for themselves only. If you signed out in the app or browser you called from, or your account was switched off, that app or browser no longer rings.
 
+## Tell people on site
+
+Open **Call rules** → **Emergency calls** and go to **Where the phones are and who is told**. The main office and each site have an address there with floor and room, and people and mail addresses under **Who is told**.
+
+When a phone there dials an emergency number, the people are called and get a message in the app, and the addresses get a mail. Each says who called, from which phone, where it is and the number to call back. The emergency call never waits for any of it. Somebody who is on an emergency call themselves gets only the message. Help lines such as 988 tell nobody.
+
+Under **Phones with a place of their own**, give a phone its floor and room, or an address if it is not at its site. An app or the web caller goes where its person goes. Without an address of its own here, it has no known place.
+
+## Send the address with the call
+
+A trunk can send the address, floor and room to the emergency service. Ask your provider whether it takes a location, then turn on **Send the place with emergency calls** on the trunk and try it together with them.
+
+- The trunk needs TCP or TLS. Over UDP such a call may not arrive.
+- It needs the current Asterisk build. A native install gets it with [an update from the command line](/docs/server/updates#the-native-install-and-the-vm-image).
+- If the provider refuses the call or does not answer it within 4 seconds, the call goes out again over the same trunk without the address.
+
+In the United States, somebody on site has to learn about a 911 call, and the call has to carry the address. The page names each place there that has no address or nobody to tell.
+
 ## Check the route without calling
 
 Use **Try an emergency call** with the source extension and emergency number. The result shows the trunks and caller IDs NeoPBX would use. It places no call and cannot check whether a provider would accept it.

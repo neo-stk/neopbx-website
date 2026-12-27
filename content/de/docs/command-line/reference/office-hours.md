@@ -28,6 +28,7 @@ neopbx office-hours create --name NAME [flags]
 | `--breaks JSON` | the breaks, in the form of --hours |
 | `--holidays JSON` | their own holidays as JSON: [{"name":"Company outing","date":"2027-06-09","end_date":"","yearly":false}] |
 | `--holiday-sets A,B` | public holiday sets, such as de,de-by |
+| `--open-days JSON` | single days with hours of their own as JSON: [{"name":"Advent Saturday","date":"2026-12-19","end_date":"","yearly":false,"hours":[{"start":"09:00","end":"14:00"}]}] |
 
 Needs the permission officehours.edit; changes something, so the token needs read and write access. Calls `POST /api/schedules`.
 
@@ -226,10 +227,12 @@ neopbx office-hours update <id> [flags]
 | `--breaks JSON` | the breaks, in the form of --hours |
 | `--holidays JSON` | their own holidays as JSON: [{"name":"Company outing","date":"2027-06-09","end_date":"","yearly":false}] |
 | `--holiday-sets A,B` | public holiday sets, such as de,de-by |
+| `--open-days JSON` | single days with hours of their own as JSON: [{"name":"Advent Saturday","date":"2026-12-19","end_date":"","yearly":false,"hours":[{"start":"09:00","end":"14:00"}]}] |
 
 Needs the permission officehours.edit; changes something, so the token needs read and write access. Calls `PATCH /api/schedules/{id}`.
 
 ```bash quoted
 neopbx office-hours update 3 --holiday-sets de,de-by
 neopbx office-hours update 3 --code 1
+neopbx office-hours update 3 --open-days '[{"name":"Advent Saturday","date":"2026-12-19","end_date":"","yearly":false,"hours":[{"start":"09:00","end":"14:00"}]}]'
 ```

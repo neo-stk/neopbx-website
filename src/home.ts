@@ -45,7 +45,7 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		title: 'NeoPBX: a phone system you run yourself',
 		description: 'NeoPBX is a phone system you run yourself, with an API, a command line and a web console, on top of Asterisk. Open source under AGPL-3.0.',
 		heroTitle: 'A phone system you <span class="blue">run yourself</span>',
-		heroLead: 'Calls, voicemail, faxes and conference rooms on your own server, on top of Asterisk. With a web console, a web caller and desktop apps for Windows and Linux.',
+		heroLead: 'Calls, voicemail, faxes and conference rooms on your own server, on top of Asterisk. With a web console, a web caller and apps for Windows, Linux and Android.',
 		download: 'Download',
 		readDocs: 'Read the docs',
 		whatItIs: 'What it is',
@@ -72,7 +72,7 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		summary:
 			'NeoPBX ist eine Telefonanlage, die du selbst betreibst: ein Go-Server mit Web-Konsole, Web-Telefon und Apps, auf Basis von Asterisk. Hinter der Web-Konsole, der Kommandozeile und den Apps steht dieselbe API. NeoPBX ist Open Source unter der AGPL-3.0.',
 		heroTitle: 'Eine Telefonanlage, die du <span class="blue">selbst betreibst</span>',
-		heroLead: 'Anrufe, Voicemail, Fax und Konferenzräume auf deinem eigenen Server, auf Basis von Asterisk. Mit Web-Konsole, Web-Telefon und Desktop-Apps für Windows und Linux.',
+		heroLead: 'Anrufe, Voicemail, Fax und Konferenzräume auf deinem eigenen Server, auf Basis von Asterisk. Mit Web-Konsole, Web-Telefon und Apps für Windows, Linux und Android.',
 		download: 'Herunterladen',
 		readDocs: 'Zur Doku',
 		whatItIs: 'Was es ist',

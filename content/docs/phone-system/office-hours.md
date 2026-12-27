@@ -1,6 +1,6 @@
 ---
 title: Office hours and holidays
-description: Route calls by weekly hours, breaks, holidays and temporary overrides.
+description: Route calls by weekly hours, breaks, holidays, single open days and temporary overrides.
 order: 10
 icon: schedule
 ---
@@ -15,6 +15,12 @@ Open **Office hours** and select **Add office hours**. Pick a department and, if
 
 Add your own holidays, including consecutive or yearly dates, or choose public holiday sets. The catalog has a set for every country a server can be in, and new office hours start with the one of your country. Germany also has one for each federal state, and the United Kingdom one each for England and Wales, Scotland and Northern Ireland: select yours. The United Kingdom's own set holds only the days all parts keep, and Spain's only the days all communities keep. Add local holidays that your chosen set does not include. A holiday of your own can name an [announcement](/docs/server/prompts#add-your-own-announcement), which a digital receptionist plays before the call goes on.
 
+## Open on a single day
+
+To open on one Saturday before Christmas, select **Add open day** on the schedule's page. Give the day a name, a date and its own hours, and save. It starts with the next Saturday and the hours of a normal weekday. A last day makes it several days in a row, and **Every year on these days** brings it back each year.
+
+On an open day only its own hours count: not the weekly hours, not the breaks and not a holiday on the same date. Outside its hours the schedule is closed. A date takes one open day.
+
 ## Send calls by the schedule
 
 Select the schedule on a number, inbound rule or [digital receptionist](/docs/phone-system/receptionists). Set the closed destination and optionally separate destinations for breaks and holidays. If those are empty, they use the closed destination. An inbound rule with no applicable destination outside hours is skipped. A receptionist with no applicable destination outside hours still plays its menu.
@@ -23,7 +29,7 @@ Mark a schedule as its department's own office hours and people can use it for t
 
 ## Open or close by hand
 
-Use **Open now…** or **Close now…** on the schedule. Set an end time or leave the override in place until you clear it. An active override takes precedence over holidays, then breaks, then regular office hours.
+Use **Open now…** or **Close now…** on the schedule. Set an end time or leave the override in place until you clear it. An active override takes precedence over open days, then holidays, then breaks, then regular office hours.
 
 ## Permissions and command line
 

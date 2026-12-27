@@ -32,6 +32,33 @@ Ausnahmen gelten vor den Regeln für den aktuellen Status. Nutze sie für ein be
 
 Mit **Hier wieder klingeln, wenn dort niemand abnimmt** kommt ein Anruf zu dir zurück, wenn ihn am Ziel der Ausnahme niemand annimmt.
 
+## Anrufe mit einem Code umleiten {#forward-your-calls-by-dial-code}
+
+Bist du einen Tag nicht im Büro, leitest du deine Anrufe am Telefon um. Diese Umleitungen gelten in jedem Status, bis du sie ausschaltest:
+
+| Wählen | Leitet um | Ausschalten |
+|---|---|---|
+| `*21*` und die Nummer | alle Anrufe | `#21` |
+| `*61*` und die Nummer | nicht angenommene Anrufe | `#61` |
+| `*68*` und die Nummer | Anrufe, während du telefonierst, und solche, die du ablehnst | `#68` |
+
+Ohne Nummer nimmt der Code die zuletzt benutzte. An einem Telefon, dessen Taste `#` wählt, schaltest du die Umleitung mit dem Code und deiner eigenen Nummer aus, an Nebenstelle 201 zum Beispiel mit `*21*201`.
+
+Anrufe an eine Ringgruppe oder eine Warteschlange klingeln weiter an deinen Geräten. An einem Telefon ohne Person, etwa im Besprechungsraum, leiten die Codes nur an eine Nebenstelle um. Eine externe Nummer kann eine Administratorin oder ein Administrator dafür in der Konsole einstellen.
+
+Dasselbe findest du unter **Rufumleitung** auf der Seite **Status und Weiterleitung**. Das Web-Telefon und die Apps zeigen eine aktive Umleitung und schalten sie mit einem Tippen aus. Eine Nummer, die deine Nebenstelle nicht anrufen darf, eine Notrufnummer oder ein Hilfetelefon kann nicht das Ziel sein. Deine Geräte klingeln trotzdem bei einem möglichen Rückruf der Rettungskräfte und wenn dich die Person anruft, an die deine Anrufe gehen.
+
+Eine Administratorin oder ein Administrator kann die Codes unter **Wählcodes** ändern. War einer deiner eigenen Codes einem neuen im Weg, bleibt deiner, und der neue ist dort ausgeschaltet.
+
+## Die Nummer eines weitergeleiteten Anrufs wählen {#choose-the-number-a-forwarded-call-shows}
+
+Ein Anruf, der an ein Handy oder eine andere externe Nummer weitergeht, zeigt deine Nummer. Er kann stattdessen zeigen, wer anruft:
+
+1. Stell **Was ein weitergeleiteter Anruf zeigt** auf **Die Nummer des Anrufers**, für den ganzen Server in den Anrufeinstellungen oder für eine Nebenstelle auf ihrer Weiterleitungsseite.
+2. Schalte an der Leitung **Der Anbieter erlaubt andere Nummern als unsere** ein. Anbieter nennen das oft CLIP no screening. Bei easybell wählst du es vorher im Kundenportal. An Leitungen von htp Business FleX ist es schon an.
+
+Lehnt der Anbieter die Nummer des Anrufers ab, geht der Anruf noch einmal mit deiner raus. Wer seine Nummer unterdrückt, bleibt verborgen, und deine Nummer erscheint. Sie erscheint auch bei Anrufen aus dem Team und über eine Brücke. Notrufe zeigen immer ihre eigene Rufnummer.
+
 ## Nach den Geschäftszeiten richten {#follow-the-office-hours}
 
 Hat deine Abteilung eigene [Geschäftszeiten](/docs/phone-system/office-hours), kann eine Ausnahme während dieser Zeiten, außerhalb, in Pausen oder an Feiertagen gelten. Eine Ausnahme mit eigenen Tagen und Uhrzeiten kann Feiertage auslassen.

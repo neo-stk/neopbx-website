@@ -22,6 +22,24 @@ Ein Notruf im Web-Telefon oder in einer App geht weiter, bis du oder die Leitste
 
 Hast du inzwischen eine andere Nebenstelle, klingelt der Rückruf auch auf allen Geräten, die du dort hast, selbst wenn deine alte Nebenstelle gelöscht oder ausgeschaltet wurde. Wer deine alte Nebenstelle jetzt hat, lehnt den Anruf nur für sich selbst ab. Hast du dich in der App oder dem Browser, aus dem du angerufen hast, abgemeldet oder wurde dein Konto deaktiviert, klingelt es dort nicht mehr.
 
+## Leuten vor Ort Bescheid geben {#tell-people-on-site}
+
+Öffne **Anrufregeln** → **Notrufe** und geh zu **Wo die Telefone stehen und wer Bescheid bekommt**. Das Hauptbüro und jeder Standort haben dort eine Adresse mit Etage und Raum und unter **Wer Bescheid bekommt** Personen und Mailadressen.
+
+Wählt ein Telefon dort eine Notrufnummer, werden die Personen angerufen und bekommen eine Nachricht in der App, die Adressen bekommen eine Mail. Darin steht, wer angerufen hat, von welchem Telefon, wo es steht und welche Nummer ihr zurückrufen könnt. Der Notruf wartet auf nichts davon. Wer selbst gerade einen Notruf führt, bekommt nur die Nachricht. Bei Hilfetelefonen wie der 988 bekommt niemand Bescheid.
+
+Unter **Telefone mit eigenem Ort** gibst du einem Telefon Etage und Raum oder eine Adresse, wenn es nicht an seinem Standort steht. Eine App oder das Web-Telefon ist da, wo die Person ist. Ohne eigene Adresse an dieser Stelle ist der Ort nicht bekannt.
+
+## Die Adresse mitschicken {#send-the-address-with-the-call}
+
+Ein Trunk kann Adresse, Etage und Raum an die Notrufstelle mitschicken. Frag deinen Anbieter, ob er einen Standort annimmt, schalte dann beim Trunk **Ort bei Notrufen mitschicken** ein und probiere es mit ihm zusammen aus.
+
+- Der Trunk braucht TCP oder TLS. Über UDP kommt so ein Anruf vielleicht nicht an.
+- Es braucht den aktuellen Asterisk-Build. Eine native Installation bekommt ihn mit [einem Update über die Kommandozeile](/docs/server/updates#the-native-install-and-the-vm-image).
+- Lehnt der Anbieter den Anruf ab oder antwortet er nicht innerhalb von 4 Sekunden, geht der Anruf über denselben Trunk noch einmal ohne die Adresse hinaus.
+
+In den USA muss jemand vor Ort von einem Anruf bei der 911 erfahren, und der Anruf muss die Adresse mitbringen. Die Seite nennt jeden Ort dort, dem die Adresse fehlt oder für den niemand Bescheid bekommt.
+
 ## Den Notrufweg ohne Anruf prüfen {#check-the-route-without-calling}
 
 Wähle unter **Notruf ausprobieren** die anrufende Nebenstelle und die Notrufnummer. Das Ergebnis zeigt die Trunks und Rufnummern, die NeoPBX verwenden würde. Die Prüfung löst keinen Anruf aus und kann nicht feststellen, ob ein Anbieter ihn annehmen würde.

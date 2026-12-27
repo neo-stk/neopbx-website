@@ -1,6 +1,6 @@
 ---
 title: neopbx forwarding
-description: 10 commands. Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule.
+description: 11 commands. Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule.
 order: 36
 quoted: true
 icon: alt_route
@@ -59,6 +59,31 @@ Needs a signed-in account; changes something, so the token needs read and write 
 
 ```bash quoted
 neopbx forwarding add-schedule 5 --days '[1,2,3,4,5]' --time 12:00 --status custom_1
+```
+
+## neopbx forwarding calls
+
+Forward an extension's calls to a number in every status, or stop it.
+
+```text quoted
+neopbx forwarding calls <id> <case> --enabled [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the extension's id, from neopbx extensions list or neopbx statuses mine |
+| `<case>` | all, no_answer or busy |
+
+| Flag | What it is |
+|---|---|
+| `--enabled` | true forwards the calls, false stops it (required) |
+| `--number NUMBER` | an extension's or an outside number; without it the one used last |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `PUT /api/extensions/{id}/forwarding/calls/{case}`.
+
+```bash quoted
+neopbx forwarding calls 5 all --enabled true --number "0171 39200001"
+neopbx forwarding calls 5 all --enabled false
 ```
 
 ## neopbx forwarding change-exception
@@ -202,6 +227,8 @@ neopbx forwarding set <id> [flags]
 | `--mobile-confirm` | the mobile must accept a call with 1 first |
 | `--custom-1-name CUSTOM_1_NAME` | this extension's name of the first custom status |
 | `--custom-2-name CUSTOM_2_NAME` | this extension's name of the second custom status |
+| `--forwarded-caller server\|own\|caller` | what a call that goes on outside shows: as the server is set, our number or the caller's |
+| `--phone-forwards-outside server\|on\|off` | whether the phone of an extension without a person may forward to outside numbers by dial code: as the server is set, on or off |
 | `--profiles JSON` | status profiles as a JSON list, as forwarding get shows them |
 | `--office-hours JSON` | the statuses the department's office hours set, as JSON: {"enabled":true,"open":"available","closed":"dnd","break":"away"} |
 

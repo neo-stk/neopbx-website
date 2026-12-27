@@ -1,6 +1,6 @@
 ---
 title: neopbx emergency
-description: 9 commands. The emergency route and the calling settings: country, area code, journal retention.
+description: 12 commands. The emergency route and the calling settings: country, area code, journal retention.
 order: 28
 quoted: true
 icon: warning
@@ -88,6 +88,20 @@ Needs a signed-in account; only reads. Calls `GET /api/emergency/numbers`.
 neopbx emergency numbers
 ```
 
+## neopbx emergency places
+
+Show where the phones are and who is told about an emergency call from there.
+
+```text quoted
+neopbx emergency places [flags]
+```
+
+Needs the permission trunk.edit; only reads. Calls `GET /api/emergency/places`.
+
+```bash quoted
+neopbx emergency places
+```
+
 ## neopbx emergency set
 
 Set the server's emergency trunk, caller ID and ring time per line.
@@ -132,6 +146,57 @@ Needs the permission route.edit; changes something, so the token needs read and 
 neopbx emergency set-department 3 --caller-id +493023125300
 ```
 
+## neopbx emergency set-phone
+
+Set where one phone is, when its site's address does not say it.
+
+Only a floor or a room refines the site's address; a street address takes its place.
+
+```text quoted
+neopbx emergency set-phone <id> --location JSON [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the device's id, from neopbx devices list |
+
+| Flag | What it is |
+|---|---|
+| `--location JSON` | as in neopbx emergency set-place; {} for none of its own (required) |
+
+Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `PUT /api/emergency/phones/{id}`.
+
+```bash quoted
+neopbx emergency set-phone 12 --location '{"floor":"7","room":"712"}'
+```
+
+## neopbx emergency set-place
+
+Set where the phones of a site are and who is told when somebody there dials an emergency number.
+
+Give only what changes. The people are called and get a message in the app, the addresses get a mail. The address goes out with the call over lines with --emergency-location.
+
+```text quoted
+neopbx emergency set-place <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the site's id, from neopbx sites list, or main for phones at no site |
+
+| Flag | What it is |
+|---|---|
+| `--location JSON` | the address, floor and room as JSON: {"house_number":"350","street":"Fifth Avenue","city":"New York","state":"NY","postal_code":"10118","country":"US","floor":"3"} |
+| `--people A,B` | the ids of the extensions to tell; empty for nobody |
+| `--addresses A,B` | the mail addresses to tell; empty for none |
+
+Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `PUT /api/emergency/places/{id}`.
+
+```bash quoted
+neopbx emergency set-place main --people 4,7 --addresses front.desk@example.com
+neopbx emergency set-place main --location '{"house_number":"350","street":"Fifth Avenue","city":"New York","state":"NY","postal_code":"10118","country":"US","floor":"3"}'
+```
+
 ## neopbx emergency settings
 
 Show the calling settings: country, area code, journal retention, inbound fallback.
@@ -174,6 +239,8 @@ neopbx emergency update-settings [flags]
 | `--area-code AREA_CODE` | the area code for local numbers, 30 |
 | `--journal-retention-days N` | how long calls stay in the journal; 0 keeps them; fewer days only in the browser |
 | `--fallback-extension FALLBACK_EXTENSION` | the extension the failsafe rings for inbound calls |
+| `--forwarded-caller own\|caller` | what a call forwarded outside shows: our number or the caller's |
+| `--phones-forward-outside` | phones of extensions without a person may forward to outside numbers by dial code |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/calling/settings`.
 

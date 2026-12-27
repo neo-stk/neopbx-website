@@ -27,9 +27,9 @@ Look at the registration state on the extension's page after signing in on the p
 
 ## Import extensions from a CSV file
 
-Open **Devices**, then **Rooms and doors**. Under **More**, choose **Import CSV…** and pick the file. NeoPBX reads the columns of 3CX's user export: `Number`, `FirstName`, `LastName`, `EmailAddress`, `OutboundCallerID`, `DID`, `Department` and `Disabled`. An email address links the extension to the account with that address. A DID that is already set up here then leads to the new extension.
+Open **Devices**, then **Rooms and doors**. Under **More**, choose **Import CSV…** and pick the file. NeoPBX reads the columns of 3CX's user export: `Number`, `FirstName`, `LastName`, `EmailAddress`, `OutboundCallerID`, `DID`, `Department` and `Disabled`. An email address links the extension to the account with that address. A DID that is already set up here and leads nowhere yet then leads to the new extension. One that leads somewhere keeps its destination, and the preview names it.
 
-The preview shows what will happen to each row and why a row is left out. Nothing is added until you select **Import**. A file can hold up to 1,000 rows, separated by commas or semicolons. Format phone numbers as text in the spreadsheet first. Otherwise it rounds them to something like `4.9E+11`, and the last digits are lost.
+The preview shows what will happen to each row and why a row is left out. Nothing is added until you select **Import**. **Save the rows left out** gives you a file with those rows and the reasons, to correct and import. A file can hold up to 1,000 rows, separated by commas or semicolons. Format phone numbers as text in the spreadsheet first. Otherwise it rounds them to something like `4.9E+11`, and the last digits are lost.
 
 On the command line, this shows the same preview and asks before it imports:
 

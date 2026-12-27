@@ -17,7 +17,7 @@ NeoPBX uses the first matching rule with an eligible trunk. It can skip a trunk 
 
 ## Choose the number people see
 
-**Number shown** in a rule decides what its calls show: the extension's own number, the main number of the trunk that takes the call, or one of the numbers on the rule's trunks. A trunk that doesn't have the chosen number shows its main number. NeoPBX never shows a number your trunks don't have. The rule wins over a number someone picks in the web caller. Emergency calls and calls to help lines never follow it.
+**Number shown** in a rule decides what its calls show: the extension's own number, the main number of the trunk that takes the call, or one of the numbers on the rule's trunks. A trunk that doesn't have the chosen number shows its main number. A rule never shows a number your trunks don't have. The rule wins over a number someone picks in the web caller. Emergency calls and calls to help lines never follow it. A forwarded call can show the caller's number instead: see [Choose the number a forwarded call shows](/docs/phone-system/statuses#choose-the-number-a-forwarded-call-shows).
 
 ![An outbound rule with its trunks and the number it shows](shot:calling-outbound-rule)
 

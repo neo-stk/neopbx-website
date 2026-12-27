@@ -92,9 +92,11 @@ Pass `--hidden` to an installed executable to start in the tray. For example, fr
 
 The app looks for a new release soon after it starts and about every six hours, and checks its files with the NeoPBX release key. How it is installed depends on the package:
 
-- **Windows installer and AppImage:** the app installs the update when you quit from the tray or choose **Install version …** in **Settings**, never during a call or while a fax is being handed over. The AppImage has to be in a folder you can change.
+- **Windows installer and AppImage:** the app installs the update by itself when nobody uses it: after ten minutes without a call, a fax, a key or a click, and not in the hour after an emergency call. It comes back as it was, in the tray or with its window. **Restart now** installs it at once, and so does quitting from the tray, never during a call. The AppImage has to be in a folder you can change.
 - **MSI:** an administrator of the computer chooses **Install version …** and confirms the system's prompt. For everyone else, **Settings** says that the version is out.
-- **deb and rpm:** **Settings** says that the version is out. An administrator installs the new package from the [download page](/download/).
+- **deb and rpm:** choose **Install version …** in **Settings** and enter an administrator's password. The app comes back when it is done. Where this is not possible, for example in a remote session, **Settings** says that the version is out, and an administrator installs the new package from the [download page](/download/).
+
+Turn off **Install updates while NeoPBX is not in use** in **Settings** if the app should wait until you quit it or choose **Restart now**.
 
 A release candidate, such as 1.0.0-rc.1, updates to its release, here 1.0.0, once that is out. Only the update channel `prerelease` also offers newer candidates. An administrator sets it, or switches updates off, in the policy file for every person on the computer:
 
@@ -107,4 +109,4 @@ A release candidate, such as 1.0.0-rc.1, updates to its release, here 1.0.0, onc
 { "update_channel": "prerelease" }
 ```
 
-`"update_channel": "stable"` takes releases only, and `"updates": false` turns updates off. The app reads the file only when an administrator owns it.
+`"update_channel": "stable"` takes releases only, and `"updates": false` turns updates off. `"update_install": "on_quit"` keeps the app from installing updates by itself, for everyone on the computer. The app reads the file only when an administrator owns it.

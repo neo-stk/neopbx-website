@@ -91,9 +91,11 @@ Mit `--hidden` startet die App im Infobereich. Öffne unter Linux zum Beispiel d
 
 Die App sucht bald nach dem Start und dann etwa alle sechs Stunden nach einer neuen Version und prüft ihre Dateien mit dem Release-Schlüssel von NeoPBX. Wie sie installiert wird, hängt vom Paket ab:
 
-- **Windows-Installer und AppImage:** Die App installiert das Update, wenn du sie im Infobereich beendest oder in den **Einstellungen** **Version … installieren** wählst, nie während eines Anrufs oder während ein Fax übergeben wird. Das AppImage muss in einem Ordner liegen, den du ändern darfst.
+- **Windows-Installer und AppImage:** Die App installiert das Update von selbst, wenn niemand sie benutzt: nach zehn Minuten ohne Anruf, Fax, Taste oder Klick, und nicht in der Stunde nach einem Notruf. Danach ist sie wieder da wie vorher, im Infobereich oder mit ihrem Fenster. **Jetzt neu starten** installiert es sofort, ebenso das Beenden im Infobereich, nie während eines Anrufs. Das AppImage muss in einem Ordner liegen, den du ändern darfst.
 - **MSI:** Eine Administratorin oder ein Administrator des Computers wählt **Version … installieren** und bestätigt die Nachfrage des Systems. Allen anderen sagen die **Einstellungen**, dass die Version da ist.
-- **deb und rpm:** Die **Einstellungen** sagen, dass die Version da ist. Eine Administratorin oder ein Administrator installiert das neue Paket von der [Download-Seite](/de/download/).
+- **deb und rpm:** Wähl in den **Einstellungen** **Version … installieren** und gib das Passwort einer Administratorin oder eines Administrators ein. Danach ist die App wieder da. Wo das nicht geht, etwa in einer Fernsitzung, sagen die **Einstellungen**, dass die Version da ist. Dann installiert eine Administratorin oder ein Administrator das neue Paket von der [Download-Seite](/de/download/).
+
+Schalte in den **Einstellungen** **Updates installieren, während NeoPBX nicht benutzt wird** aus, wenn die App warten soll, bis du sie beendest oder **Jetzt neu starten** wählst.
 
 Ein Release-Kandidat wie 1.0.0-rc.1 aktualisiert sich auf seine Version, hier 1.0.0, sobald sie erscheint. Neuere Kandidaten bietet nur der Update-Kanal `prerelease` an. Den setzt eine Administratorin oder ein Administrator für alle Personen am Computer in der Richtliniendatei, ebenso das Abschalten der Updates:
 
@@ -106,4 +108,4 @@ Ein Release-Kandidat wie 1.0.0-rc.1 aktualisiert sich auf seine Version, hier 1.
 { "update_channel": "prerelease" }
 ```
 
-`"update_channel": "stable"` nimmt nur Versionen ohne Kandidaten, `"updates": false` schaltet Updates ab. Die App liest die Datei nur, wenn sie einer Administratorin oder einem Administrator gehört.
+`"update_channel": "stable"` nimmt nur Versionen ohne Kandidaten, `"updates": false` schaltet Updates ab. Mit `"update_install": "on_quit"` installiert die App Updates für niemanden am Computer mehr von selbst. Die App liest die Datei nur, wenn sie einer Administratorin oder einem Administrator gehört.

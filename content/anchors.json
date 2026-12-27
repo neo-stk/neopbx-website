@@ -380,8 +380,11 @@
 		"neopbx-emergency-countries",
 		"neopbx-emergency-dry-run",
 		"neopbx-emergency-numbers",
+		"neopbx-emergency-places",
 		"neopbx-emergency-set",
 		"neopbx-emergency-set-department",
+		"neopbx-emergency-set-phone",
+		"neopbx-emergency-set-place",
 		"neopbx-emergency-settings",
 		"neopbx-emergency-show",
 		"neopbx-emergency-update-settings"
@@ -452,6 +455,7 @@
 	"command-line/reference/forwarding": [
 		"neopbx-forwarding-add-exception",
 		"neopbx-forwarding-add-schedule",
+		"neopbx-forwarding-calls",
 		"neopbx-forwarding-change-exception",
 		"neopbx-forwarding-delete-exception",
 		"neopbx-forwarding-delete-schedule",
@@ -1199,7 +1203,9 @@
 	"phone-system/emergency": [
 		"set-the-emergency-route",
 		"check-the-route-without-calling",
-		"what-works-while-neopbx-is-down"
+		"what-works-while-neopbx-is-down",
+		"tell-people-on-site",
+		"send-the-address-with-the-call"
 	],
 	"phone-system/extensions": [
 		"add-an-extension",
@@ -1298,7 +1304,8 @@
 		"set-weekly-hours-and-holidays",
 		"send-calls-by-the-schedule",
 		"open-or-close-by-hand",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"open-on-a-single-day"
 	],
 	"phone-system/outbound": [
 		"add-an-outbound-rule",
@@ -1352,7 +1359,9 @@
 		"decide-what-rings",
 		"set-forwarding-and-exceptions",
 		"after-an-emergency-call",
-		"follow-the-office-hours"
+		"follow-the-office-hours",
+		"forward-your-calls-by-dial-code",
+		"choose-the-number-a-forwarded-call-shows"
 	],
 	"phone-system/supervision": [
 		"assign-a-queue-supervisor",
@@ -1501,6 +1510,11 @@
 	],
 	"server/updates": [],
 	"server/vm-image": [],
+	"web-caller/android-app": [
+		"install-the-app",
+		"calls-when-the-app-is-closed",
+		"updates"
+	],
 	"web-caller/calls": [
 		"make-or-answer-a-call",
 		"transfer-a-call"

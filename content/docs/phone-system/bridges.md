@@ -22,6 +22,8 @@ An [outbound rule](/docs/phone-system/outbound) can name a bridge next to your t
 
 The other server has to allow this. Its administrator edits the bridge there and turns on **Let the other side call outside numbers over this server's trunks**. It is off by default because those calls are billed there. That server's outbound rules, blocked numbers and call limits apply to them, and the whole bridge counts as one caller for the limits.
 
+Turning it on takes your password and a number of **Minutes of these calls per day**. **These calls at once** limits how many run at the same time, 3 at first. A bridge that already allowed these calls before 1.3.0 keeps working, and Admin Home asks for the daily limit. A call that came in over a bridge never goes out over another one, so connect those two servers directly.
+
 Emergency calls and calls to help lines never cross a bridge. They need a trunk on the server where the caller is.
 
 ## Show who is free on the other server

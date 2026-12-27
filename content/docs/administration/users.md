@@ -22,7 +22,9 @@ For accounts that sign in through an [identity provider or directory](/docs/admi
 
 In **People**, open **More** and choose **Import CSV…**. The first row names the columns: `username`, `email`, `first_name`, `last_name`, `department` and `role`. A user export from 3CX works too. Import the people first, then [the extensions from the same file](/docs/phone-system/extensions#import-extensions-from-a-csv-file), and each extension finds its person by email address.
 
-Everyone gets a password link. NeoPBX sends it by mail when mail is set up. The console shows the other links once after the import. You can only give roles below your own, and an import never gives a system role.
+Everyone gets a password link. NeoPBX sends it by mail when mail is set up. Turn off **Mail everyone their password link** to pass the links on yourself: the console shows every link that was not mailed once after the import. These mails go out behind all others, so a password reset doesn't wait for them. If the console address is missing, the preview says so, because the links in the mails need it. You can only give roles below your own, and an import never gives a system role.
+
+If rows are left out, **Save the rows left out** gives you a file with them and the reason for each. Correct it and import it.
 
 **Export CSV** saves the people of the current search and department in the same columns.
 
