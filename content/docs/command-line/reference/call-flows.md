@@ -1,6 +1,6 @@
 ---
 title: neopbx call-flows
-description: 21 commands. Call flows: voice applications built from components, with drafts, versions and test runs.
+description: 24 commands. Call flows: voice applications built from components, with drafts, versions and test runs.
 order: 4
 quoted: true
 icon: flowchart
@@ -9,6 +9,24 @@ icon: flowchart
 Call flows: voice applications built from components, with drafts, versions and test runs.
 
 `neopbx call-flows --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx call-flows call-me
+
+Ring your own phone and run the flow's draft when you answer, as a call to its number would.
+
+```text quoted
+neopbx call-flows call-me <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the flow's id, from neopbx call-flows list |
+
+Needs the permission callflow.edit; changes something, so the token needs read and write access. Calls `POST /api/call-flows/{id}/call-me`.
+
+```bash quoted
+neopbx call-flows call-me 3
+```
 
 ## neopbx call-flows check
 
@@ -103,6 +121,54 @@ Needs the permission callflow.edit; changes something, so the token needs read a
 
 ```bash quoted
 neopbx call-flows delete-secret 3 api_key --yes
+```
+
+## neopbx call-flows figures
+
+Count how a flow's calls of the last 7 or 30 days went: per step, per way and how they ended.
+
+```text quoted
+neopbx call-flows figures <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the flow's id, from neopbx call-flows list |
+
+| Flag | What it is |
+|---|---|
+| `--days N` | 7 or 30 days, 7 by default |
+
+Needs the permission callflow.view; only reads. Calls `GET /api/call-flows/{id}/figures`.
+
+```bash quoted
+neopbx call-flows figures 3
+neopbx call-flows figures 3 --days 30 --value steps
+```
+
+## neopbx call-flows from-menu
+
+Make a call flow that does what a voice menu does, publish it when it checks clean, and optionally move the menu's numbers to it.
+
+```text quoted
+neopbx call-flows from-menu --menu MENU [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--menu MENU` | the voice menu's id, from neopbx ivr-menus list (required) |
+| `--number NUMBER` | the flow's internal number; not needed with --dry-run |
+| `--name NAME` | a name; empty takes the menu's |
+| `--move-numbers` | send the numbers that point at the menu to the flow |
+| `--accept-left A,B` | what the flow leaves out, as --dry-run says it; needed to move the numbers when the flow leaves anything out |
+| `--dry-run` | make nothing and say what the flow would leave out |
+
+Needs the permission callflow.edit; changes something, so the token needs read and write access. Calls `POST /api/call-flows/from-menu`.
+
+```bash quoted
+neopbx call-flows from-menu --menu 3 --number 702
+neopbx call-flows from-menu --menu 3 --dry-run
+neopbx call-flows from-menu --menu 3 --number 702 --move-numbers --accept-left direct_dial
 ```
 
 ## neopbx call-flows list
@@ -274,7 +340,7 @@ neopbx call-flows set-secret 3 api_key --secret-stdin < key.txt
 
 ## neopbx call-flows settings
 
-Show which networks the HTTP requests of flows may reach.
+Show which networks the HTTP requests of flows may reach, and the caps on their messages.
 
 ```text quoted
 neopbx call-flows settings [flags]
@@ -288,7 +354,7 @@ neopbx call-flows settings
 
 ## neopbx call-flows settings-update
 
-Change which networks the HTTP requests of flows may reach.
+Change which networks the HTTP requests of flows may reach, and the caps on their messages.
 
 ```text quoted
 neopbx call-flows settings-update [flags]
@@ -298,11 +364,17 @@ neopbx call-flows settings-update [flags]
 |---|---|
 | `--allowed-networks A,B` | private addresses or networks requests may reach, comma-separated |
 | `--plain-http` | allow plain http besides https |
+| `--sms-per-flow-hour N` | texts a flow may send in an hour |
+| `--sms-per-recipient-day N` | texts one number may get from a department's flows in a day |
+| `--mails-per-flow-hour N` | mails a flow may send in an hour |
+| `--mails-per-recipient-day N` | mails one address may get from a department's flows in a day |
+| `--posts-per-flow-hour N` | team chat posts and webhook events a flow may send in an hour |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/call-flows/settings`.
 
 ```bash quoted
 neopbx call-flows settings-update --allowed-networks 10.20.0.0/16 --plain-http=false
+neopbx call-flows settings-update --sms-per-flow-hour 50 --sms-per-recipient-day 5
 ```
 
 ## neopbx call-flows show

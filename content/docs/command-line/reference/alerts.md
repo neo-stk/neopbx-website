@@ -1,7 +1,7 @@
 ---
 title: neopbx alerts
 description: 3 commands. System notifications: which events of the event log are mailed to the admins.
-order: 72
+order: 78
 quoted: true
 icon: notifications_active
 ---

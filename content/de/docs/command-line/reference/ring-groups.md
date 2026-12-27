@@ -1,7 +1,7 @@
 ---
 title: neopbx ring-groups
 description: 5 Befehle. Interne Nummern, die mehrere Nebenstellen nach einer Strategie klingeln lassen.
-order: 31
+order: 32
 quoted: true
 ---
 
@@ -25,6 +25,10 @@ neopbx ring-groups create --number NUMBER --name NAME [flags]
 | `--strategy ring_all\|hunt\|prioritised_hunt` | how the members ring |
 | `--ring-seconds N` | 5 to 600: the whole ring time for ring_all, per member for the hunts |
 | `--no-answer JSON` | where unanswered calls go, as JSON: {"kind":"extension","id":"5"}, or null |
+| `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
+| `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
 | `--members A,B` | the members' extension ids in the order they ring, comma-separated |
 
 Needs the permission ringgroup.edit; changes something, so the token needs read and write access. Calls `POST /api/ring-groups`.
@@ -115,6 +119,10 @@ neopbx ring-groups update <id> [flags]
 | `--strategy ring_all\|hunt\|prioritised_hunt` | how the members ring |
 | `--ring-seconds N` | 5 to 600: the whole ring time for ring_all, per member for the hunts |
 | `--no-answer JSON` | where unanswered calls go, as JSON: {"kind":"extension","id":"5"}, or null |
+| `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
+| `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
 | `--members A,B` | the members' extension ids in the order they ring, comma-separated |
 
 Needs the permission ringgroup.edit; changes something, so the token needs read and write access. Calls `PATCH /api/ring-groups/{id}`.

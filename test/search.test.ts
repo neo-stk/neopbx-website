@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/search-rank.js';
-import { buildIndex, checkIndex, KIND } from '../src/search.ts';
+import { buildIndex, checkCommandReference, KIND } from '../src/search.ts';
 import type { Page } from '../src/types.ts';
 
 interface Result { it: { label: string; href: string; kind: number }; marks: string[] }
@@ -70,6 +70,10 @@ test('a synonym finds the page', () => {
 	assert.equal(top('upgrade'), 'Updating');
 });
 
+test('a word every JavaScript object has is searched like any other', () => {
+	for (const word of ['constructor', '__proto__', 'valueOf']) assert.doesNotThrow(() => labels(word), word);
+});
+
 test('a word that is part of a German compound finds it from five letters', () => {
 	assert.ok(labels('gruppen').includes('Geräte'));
 });
@@ -126,7 +130,6 @@ test('a query of only short or filler words still searches', () => {
 
 test('quoted API pages are indexed without requiring a command reference', () => {
 	const api: Page = {
-		file: 'content/openapi.json',
 		rel: 'content/openapi.json',
 		locale: 'en',
 		slug: 'development/api-reference/system',
@@ -145,10 +148,9 @@ test('quoted API pages are indexed without requiring a command reference', () =>
 	};
 	const address = (page: Page) => page.slug + '/';
 	const apiIndex = buildIndex([api], ['Development'], () => 0, address);
-	assert.deepEqual(checkIndex(apiIndex, [api], address, 'search.json'), []);
+	assert.deepEqual(checkCommandReference([api], 'search.json'), []);
 	assert.deepEqual(apiIndex.e.map((e) => [e[1], e[2]]), [[KIND.heading, 'GET /api/health']]);
 
 	const cli: Page = { ...api, slug: 'command-line/reference', section: 'command-line', headings: [] };
-	const cliIndex = buildIndex([api, cli], ['Development', 'Command line'], (page) => page === api ? 0 : 1, address);
-	assert.deepEqual(checkIndex(cliIndex, [api, cli], address, 'search.json'), ['search.json: no command found in the command reference']);
+	assert.deepEqual(checkCommandReference([api, cli], 'search.json'), ['search.json: no command found in the command reference']);
 });

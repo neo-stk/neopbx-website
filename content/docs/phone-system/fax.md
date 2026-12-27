@@ -61,6 +61,8 @@ A call that became a fax looks like one on the live board, in the call list and 
 - [How fax detection works](/docs/phone-system/fax/detection): what listening costs, wrong detections, recordings.
 - [Fax problems](/docs/phone-system/fax/problems): each failure reason and what to do.
 - [Fax settings and limits](/docs/phone-system/fax/settings): the settings, the limits and who may do what.
+- [Print received faxes](/docs/phone-system/fax/printing): add a printer, choose it for a box, and what the messages mean.
+- [Print faxes through a computer](/docs/phone-system/fax/print-through-a-computer): for a server that does not reach your printer.
 - [Mail to fax](/docs/phone-system/fax/mail-to-fax): send a fax by writing a mail.
 - [Fax in the API and command line](/docs/phone-system/fax/api): scripts, events, webhooks, MCP.
 - [Fax after an update](/docs/phone-system/fax/after-an-update): what changes for an existing install.

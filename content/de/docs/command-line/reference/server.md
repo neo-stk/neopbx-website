@@ -1,6 +1,6 @@
 ---
 title: neopbx server
-description: 7 Befehle. Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken.
+description: 8 Befehle. Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken.
 order: 13
 quoted: true
 ---
@@ -36,6 +36,20 @@ neopbx server app-settings-set [flags]
 | `--return-urls A,B` | the registered app return URLs |
 
 Needs the permission server.config; changes something, so the token needs read and write access; changes who may do what. Calls `PATCH /api/settings/apps`.
+
+## neopbx server clock
+
+Show whether the server's clock is right, against a time server.
+
+```text quoted
+neopbx server clock [flags]
+```
+
+Needs the permission server.config; only reads. Calls `GET /api/system/clock`.
+
+```bash quoted
+neopbx server clock
+```
 
 ## neopbx server health
 

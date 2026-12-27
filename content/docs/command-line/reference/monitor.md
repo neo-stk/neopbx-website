@@ -1,7 +1,7 @@
 ---
 title: neopbx monitor
 description: 6 commands. Listen, whisper and barge: a supervisor joins a live call.
-order: 55
+order: 58
 quoted: true
 icon: support_agent
 ---

@@ -1,7 +1,7 @@
 ---
 title: neopbx forwarding
-description: 9 commands. Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule.
-order: 35
+description: 10 commands. Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule.
+order: 36
 quoted: true
 icon: alt_route
 ---
@@ -27,8 +27,9 @@ neopbx forwarding add-exception <id> --destination JSON [flags]
 | `--name NAME` | a name people see |
 | `--caller-pattern CALLER_PATTERN` | the callers it takes: a number, anonymous, *, or digits with * at the start or end |
 | `--did DID` | only calls to this number (E.164) |
-| `--hours JSON` | days and times as JSON: {"days":[1,2,3,4,5],"from":"09:00","to":"17:00"} |
+| `--hours JSON` | days and times as JSON: {"days":[1,2,3,4,5],"from":"09:00","to":"17:00"}, or the department's office hours: {"when":"out_of_office"} |
 | `--destination JSON` | where the calls go as JSON: {"kind":"extension","id":"7"} (required) |
+| `--rebound` | the extension rings when nobody answers at the destination |
 
 Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/extensions/{id}/forwarding/exceptions`.
 
@@ -81,6 +82,7 @@ neopbx forwarding change-exception <id> <exception_id> [flags]
 | `--did DID` | only calls to this number (E.164) |
 | `--hours JSON` | days and times as JSON |
 | `--destination JSON` | where the calls go as JSON |
+| `--rebound` | the extension rings when nobody answers at the destination |
 
 Needs a signed-in account; changes something, so the token needs read and write access. Calls `PATCH /api/extensions/{id}/forwarding/exceptions/{exception_id}`.
 
@@ -201,9 +203,36 @@ neopbx forwarding set <id> [flags]
 | `--custom-1-name CUSTOM_1_NAME` | this extension's name of the first custom status |
 | `--custom-2-name CUSTOM_2_NAME` | this extension's name of the second custom status |
 | `--profiles JSON` | status profiles as a JSON list, as forwarding get shows them |
+| `--office-hours JSON` | the statuses the department's office hours set, as JSON: {"enabled":true,"open":"available","closed":"dnd","break":"away"} |
 
 Needs a signed-in account; changes something, so the token needs read and write access. Calls `PATCH /api/extensions/{id}/forwarding`.
 
 ```bash quoted
 neopbx forwarding set 5 --mobile-number "030 23125090" --mobile-confirm true
+```
+
+## neopbx forwarding targets
+
+List the queues, ring groups, menus and other places an extension's rules may send calls to.
+
+```text quoted
+neopbx forwarding targets <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the extension's id, from neopbx extensions list or neopbx statuses mine |
+
+| Flag | What it is |
+|---|---|
+| `--kind KIND` | only this kind, such as queue |
+| `--q Q` | part of the number or the name |
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs a signed-in account; only reads. Calls `GET /api/extensions/{id}/forwarding/targets`.
+
+```bash quoted
+neopbx forwarding targets 5 --kind queue
 ```

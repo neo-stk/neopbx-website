@@ -1,7 +1,7 @@
 ---
 title: neopbx events
 description: 1 Befehl. Ereignisse für Webhooks und den Ereignis-Socket nachschlagen.
-order: 53
+order: 56
 quoted: true
 ---
 

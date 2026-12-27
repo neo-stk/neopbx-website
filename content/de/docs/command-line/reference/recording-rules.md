@@ -1,7 +1,7 @@
 ---
 title: neopbx recording-rules
 description: 5 Befehle. Aufzeichnungsregeln mit Hinweisen und Aufbewahrung festlegen.
-order: 48
+order: 51
 quoted: true
 ---
 
@@ -16,22 +16,22 @@ Add a recording rule.
 A rule of the whole server or a trunk needs recording.edit from a system role. External calls only: --direction external.
 
 ```text quoted
-neopbx recording-rules create --name NAME --applies-to server|department|trunk|queue|extension --mode always|on_demand|never [flags]
+neopbx recording-rules create --name NAME --applies-to server|department|trunk|queue|extension|conference_room --mode always|on_demand|never [flags]
 ```
 
 | Flag | What it is |
 |---|---|
 | `--name NAME` | the rule's name (required) |
-| `--applies-to server\|department\|trunk\|queue\|extension` | what the rule covers (required) |
+| `--applies-to server\|department\|trunk\|queue\|extension\|conference_room` | what the rule covers (required) |
 | `--department DEPARTMENT` | the department of a department or queue rule |
 | `--target TARGET` | the extension, trunk or queue id |
 | `--direction all\|external\|inbound\|outbound\|internal\|emergency` | which calls |
 | `--mode always\|on_demand\|never` | record always, on demand or never (required) |
-| `--announcement none\|notice\|notice_key` | what the parties hear before the recording starts |
-| `--objection-key OBJECTION_KEY` | the key that objects with notice_key; default 5 |
+| `--announcement none\|notice\|notice_key\|notice_optin` | what the parties hear before the recording starts |
+| `--objection-key OBJECTION_KEY` | the key that objects with notice_key (default 5), or the caller agrees with under notice_optin (default 1) |
 | `--allow-control` | the parties may pause, stop and start it |
 | `--protect` | extension rules: others may not record this extension's calls |
-| `--retention-days N` | days its recordings are kept; 0 for the server's setting |
+| `--retention-days N` | days its recordings are kept; 0 for the server's setting; less only in the browser |
 | `--position N` | order among rules of the same kind |
 | `--enabled` | whether the rule applies |
 
@@ -43,7 +43,7 @@ neopbx recording-rules create --name 'Support hotline' --applies-to department -
 
 ## neopbx recording-rules delete
 
-Delete a recording rule; its recordings stay.
+Delete a recording rule; its recordings stay. One that keeps longer than the setting only in the browser.
 
 ```text quoted
 neopbx recording-rules delete <id> [flags]
@@ -113,18 +113,18 @@ neopbx recording-rules update <id> [flags]
 | Flag | What it is |
 |---|---|
 | `--name NAME` | the rule's name |
-| `--applies-to server\|department\|trunk\|queue\|extension` | what the rule covers |
+| `--applies-to server\|department\|trunk\|queue\|extension\|conference_room` | what the rule covers |
 | `--department DEPARTMENT` | the department of a department or queue rule |
 | `--target TARGET` | the extension, trunk or queue id |
 | `--direction all\|external\|inbound\|outbound\|internal\|emergency` | which calls |
 | `--mode always\|on_demand\|never` | record always, on demand or never |
-| `--announcement none\|notice\|notice_key` | what the parties hear before the recording starts |
-| `--objection-key OBJECTION_KEY` | the key that objects with notice_key; default 5 |
+| `--announcement none\|notice\|notice_key\|notice_optin` | what the parties hear before the recording starts |
+| `--objection-key OBJECTION_KEY` | the key that objects with notice_key (default 5), or the caller agrees with under notice_optin (default 1) |
 | `--allow-control` | the parties may pause, stop and start it |
 | `--protect` | extension rules: others may not record this extension's calls |
-| `--retention-days N` | days its recordings are kept; 0 for the server's setting |
+| `--retention-days N` | days its recordings are kept; 0 for the server's setting; less only in the browser |
 | `--position N` | order among rules of the same kind |
-| `--enabled` | whether the rule applies |
+| `--enabled` | whether the rule applies; one that keeps longer than the setting goes off only in the browser |
 
 Needs the permission recording.edit; changes something, so the token needs read and write access. Calls `PATCH /api/recording-rules/{id}`.
 

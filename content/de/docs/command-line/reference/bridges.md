@@ -1,7 +1,7 @@
 ---
 title: neopbx bridges
 description: 9 Befehle. Telefonanlagen verbinden und Rufnummernbereiche freigeben.
-order: 59
+order: 62
 quoted: true
 ---
 
@@ -43,7 +43,7 @@ neopbx bridges create --name NAME [flags]
 | `--mode accept\|address` | accept or address |
 | `--prefix PREFIX` | what people here dial before a number of the other side (1 to 4 digits) |
 | `--send-prepend SEND_PREPEND` | digits put before the number that goes across |
-| `--exposed EXPOSED` | the internal numbers calls from the other side may reach (200-299,301); empty for all |
+| `--exposed EXPOSED` | the internal numbers calls from the other side may reach (200-299,301); empty for extensions, ring groups, queues, menus and call flows |
 | `--codecs A,B` | codecs in order: opus, g722, alaw, ulaw, gsm |
 | `--srtp off\|optional\|required` | off, optional or required (needs tls) |
 | `--call-limit N` | calls at once, both ways; 0 for no limit |
@@ -52,6 +52,8 @@ neopbx bridges create --name NAME [flags]
 | `--enabled` | false takes the bridge out of Asterisk |
 | `--inbound` | false refuses calls from the other side |
 | `--outbound` | false sends no calls to the other side |
+| `--outside-calls` | true lets the other side place outside calls over this server's lines |
+| `--share-presence` | true shows the other side whether the extensions it reaches are free, ringing or busy |
 | `--host HOST` | the other server's host name or address (address mode) |
 | `--port N` | the other server's SIP port; 0 for the default |
 | `--transport udp\|tcp\|tls` | udp, tcp or tls |
@@ -136,7 +138,7 @@ neopbx bridges pair (--code-stdin | --code-fd N | --code CODE) [flags]
 | `--name NAME` | the bridge's name |
 | `--prefix PREFIX` | what people here dial before a number of the other side (1 to 4 digits) |
 | `--send-prepend SEND_PREPEND` | digits put before the number that goes across |
-| `--exposed EXPOSED` | the internal numbers calls from the other side may reach (200-299,301); empty for all |
+| `--exposed EXPOSED` | the internal numbers calls from the other side may reach (200-299,301); empty for extensions, ring groups, queues, menus and call flows |
 | `--codecs A,B` | codecs in order: opus, g722, alaw, ulaw, gsm |
 | `--srtp off\|optional\|required` | off, optional or required (needs tls) |
 | `--call-limit N` | calls at once, both ways; 0 for no limit |
@@ -145,6 +147,8 @@ neopbx bridges pair (--code-stdin | --code-fd N | --code CODE) [flags]
 | `--enabled` | false takes the bridge out of Asterisk |
 | `--inbound` | false refuses calls from the other side |
 | `--outbound` | false sends no calls to the other side |
+| `--outside-calls` | true lets the other side place outside calls over this server's lines |
+| `--share-presence` | true shows the other side whether the extensions it reaches are free, ringing or busy |
 
 Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `POST /api/bridges/pair`.
 
@@ -205,7 +209,7 @@ neopbx bridges update <id> [flags]
 | `--name NAME` | the bridge's name |
 | `--prefix PREFIX` | what people here dial before a number of the other side (1 to 4 digits) |
 | `--send-prepend SEND_PREPEND` | digits put before the number that goes across |
-| `--exposed EXPOSED` | the internal numbers calls from the other side may reach (200-299,301); empty for all |
+| `--exposed EXPOSED` | the internal numbers calls from the other side may reach (200-299,301); empty for extensions, ring groups, queues, menus and call flows |
 | `--codecs A,B` | codecs in order: opus, g722, alaw, ulaw, gsm |
 | `--srtp off\|optional\|required` | off, optional or required (needs tls) |
 | `--call-limit N` | calls at once, both ways; 0 for no limit |
@@ -214,6 +218,8 @@ neopbx bridges update <id> [flags]
 | `--enabled` | false takes the bridge out of Asterisk |
 | `--inbound` | false refuses calls from the other side |
 | `--outbound` | false sends no calls to the other side |
+| `--outside-calls` | true lets the other side place outside calls over this server's lines |
+| `--share-presence` | true shows the other side whether the extensions it reaches are free, ringing or busy |
 | `--host HOST` | the other server's host name or address (address mode) |
 | `--port N` | the other server's SIP port; 0 for the default |
 | `--transport udp\|tcp\|tls` | udp, tcp or tls |

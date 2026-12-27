@@ -1,7 +1,7 @@
 ---
 title: neopbx prompts
-description: 8 Befehle. Ansagen und Soundpakete finden, abspielen und mit Aufnahmen ersetzen.
-order: 20
+description: 12 Befehle. Ansagen und Soundpakete finden, abspielen und mit Aufnahmen ersetzen.
+order: 21
 quoted: true
 ---
 
@@ -146,6 +146,66 @@ Needs the permission prompt.view; only reads. Calls `GET /api/prompts/packs`.
 
 ```bash quoted
 neopbx prompts packs
+```
+
+## neopbx prompts record
+
+Record by phone: your own extension rings, and you speak after the tone.
+
+Press # or hang up when you are done. The recording is yours alone and changes no prompt: save it with neopbx prompts recording-audio and upload it with neopbx prompts upload.
+
+```text quoted
+neopbx prompts record [flags]
+```
+
+Needs the permission prompt.edit; changes something, so the token needs read and write access. Calls `POST /api/prompts/phone-recording`.
+
+```bash quoted
+neopbx prompts record
+```
+
+## neopbx prompts record-cancel
+
+Cancel the recording you make by phone: the call ends and what it recorded is gone.
+
+```text quoted
+neopbx prompts record-cancel [flags]
+```
+
+Needs the permission prompt.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/prompts/phone-recording`.
+
+```bash quoted
+neopbx prompts record-cancel
+```
+
+## neopbx prompts recording
+
+Show how the recording you make by phone is going.
+
+```text quoted
+neopbx prompts recording [flags]
+```
+
+Needs the permission prompt.edit; only reads. Calls `GET /api/prompts/phone-recording`.
+
+```bash quoted
+neopbx prompts recording
+```
+
+## neopbx prompts recording-audio
+
+Save the recording you made by phone as a WAV file.
+
+The server keeps it for 15 minutes. Write it to a file with -o.
+
+```text quoted
+neopbx prompts recording-audio [flags]
+```
+
+Needs the permission prompt.edit; only reads. Calls `GET /api/prompts/phone-recording/audio`.
+
+```bash quoted
+neopbx prompts recording-audio -o welcome.wav
 ```
 
 ## neopbx prompts revert

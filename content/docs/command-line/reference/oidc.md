@@ -1,6 +1,6 @@
 ---
 title: neopbx oidc
-description: 10 commands. Sign-in through OpenID Connect identity providers: the providers and their settings.
+description: 11 commands. Sign-in through OpenID Connect identity providers: the providers and their settings.
 order: 9
 quoted: true
 icon: login
@@ -14,7 +14,7 @@ Sign-in through OpenID Connect identity providers: the providers and their setti
 
 Add an OpenID Connect provider.
 
-PKCE is on unless --use-pkce false is given. Rules that give a system role need the owner's token.
+PKCE is on unless --use-pkce false is given. Rules that give a system role need the owner's token. The server must allow it: Settings, Server, API tokens (off on a new server); each change is mailed to the owners.
 
 ```text quoted
 neopbx oidc add --name NAME --issuer-url ISSUER_URL --client-id CLIENT_ID [flags]
@@ -49,6 +49,7 @@ neopbx oidc add --name NAME --issuer-url ISSUER_URL --client-id CLIENT_ID [flags
 | `--group-map JSON` | rules as JSON: [{"group":"...","role":"...","department_id":"..."}] |
 | `--sign-out-at-provider` | send the browser to the provider's sign-out after the console's |
 | `--fresh-sign-in-days N` | make accounts sign in at the provider again within this many days, else their passkeys, sessions and tokens stop; 0 is off |
+| `--refresh-check-hours N` | ask the provider this often, in hours up to 168, whether each person may still sign in, and sign out whoever may not; 0 is off |
 
 Needs the permission integration.edit; changes something, so the token needs read and write access; changes who may do what. Calls `POST /api/settings/oidc/providers`.
 
@@ -59,6 +60,8 @@ printf '%s' "$SECRET" | neopbx oidc add --name 'Fernhill Login' --issuer-url htt
 ## neopbx oidc change
 
 Change an OpenID Connect provider; only the flags given change.
+
+The server must allow it: Settings, Server, API tokens (off on a new server); each change is mailed to the owners.
 
 ```text quoted
 neopbx oidc change <id> [flags]
@@ -97,6 +100,7 @@ neopbx oidc change <id> [flags]
 | `--group-map JSON` | rules as JSON: [{"group":"...","role":"...","department_id":"..."}] |
 | `--sign-out-at-provider` | send the browser to the provider's sign-out after the console's |
 | `--fresh-sign-in-days N` | make accounts sign in at the provider again within this many days, else their passkeys, sessions and tokens stop; 0 is off |
+| `--refresh-check-hours N` | ask the provider this often, in hours up to 168, whether each person may still sign in, and sign out whoever may not; 0 is off |
 
 Needs the permission integration.edit; changes something, so the token needs read and write access; changes who may do what. Calls `PATCH /api/settings/oidc/providers/{id}`.
 
@@ -140,6 +144,10 @@ neopbx oidc get <id> [flags]
 | Argument | What it is |
 |---|---|
 | `<id>` | the provider's id, from neopbx oidc list |
+
+| Flag | What it is |
+|---|---|
+| `--if-fresh-sign-in-days N` | also count the accounts that would stop at once with this value (accounts_stopping) |
 
 Needs the permission integration.view; only reads. Calls `GET /api/settings/oidc/providers/{id}`.
 
@@ -203,9 +211,26 @@ Needs no token; only reads. Calls `GET /api/auth/sign-in-options`.
 neopbx oidc options
 ```
 
+## neopbx oidc redirect-url
+
+Show the callback address to register at a provider, on the console address when one is set.
+
+```text quoted
+neopbx oidc redirect-url [flags]
+```
+
+Needs the permission integration.view; only reads. Calls `GET /api/settings/oidc/redirect-url`.
+
+```bash quoted
+neopbx oidc redirect-url
+neopbx oidc redirect-url --value redirect_url
+```
+
 ## neopbx oidc remove
 
 Remove an OpenID Connect provider no account signs in through.
+
+The server must allow it: Settings, Server, API tokens (off on a new server); each change is mailed to the owners.
 
 ```text quoted
 neopbx oidc remove <id> [flags]
@@ -225,6 +250,8 @@ neopbx oidc remove 2 --yes
 
 Remove a provider's sign-in button icon.
 
+The server must allow it: Settings, Server, API tokens (off on a new server); each change is mailed to the owners.
+
 ```text quoted
 neopbx oidc remove-icon <id> [flags]
 ```
@@ -242,6 +269,8 @@ neopbx oidc remove-icon 1 --yes
 ## neopbx oidc set-icon
 
 Upload a sign-in button icon as SVG, PNG or WebP, up to 131,072 bytes.
+
+The server must allow it: Settings, Server, API tokens (off on a new server); each change is mailed to the owners.
 
 ```text quoted
 neopbx oidc set-icon <id> --file PATH [flags]

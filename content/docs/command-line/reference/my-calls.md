@@ -1,7 +1,7 @@
 ---
 title: neopbx my-calls
-description: 6 commands. Your live calls on all your devices, and moving one to another device of yours.
-order: 46
+description: 8 commands. Your live calls on all your devices, and moving one to another device of yours.
+order: 48
 quoted: true
 icon: swap_vert
 ---
@@ -32,6 +32,24 @@ Needs a signed-in account; changes something, so the token needs read and write 
 
 ```bash quoted
 neopbx my-calls answer 8b77f6ec61610162 --device 14
+```
+
+## neopbx my-calls door-picture
+
+Download the picture of the camera of the door on one of your calls (use --output).
+
+```text quoted
+neopbx my-calls door-picture <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the call's id, from neopbx my-calls list |
+
+Needs a signed-in account; only reads. Calls `GET /api/calls/{id}/door/picture`.
+
+```bash quoted
+neopbx my-calls door-picture 8b77f6ec61610162 --output door.jpg
 ```
 
 ## neopbx my-calls list
@@ -78,6 +96,24 @@ Needs a signed-in account; changes something, so the token needs read and write 
 ```bash quoted
 neopbx my-calls move 8b77f6ec61610162 --device 14
 neopbx my-calls move 8b77f6ec61610162 --to mobile
+```
+
+## neopbx my-calls open-door
+
+Open the door of the door station on one of your calls.
+
+```text quoted
+neopbx my-calls open-door <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the call's id, from neopbx my-calls list |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/calls/{id}/door/open`.
+
+```bash quoted
+neopbx my-calls open-door 8b77f6ec61610162
 ```
 
 ## neopbx my-calls reply

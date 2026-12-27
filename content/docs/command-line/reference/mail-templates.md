@@ -1,7 +1,7 @@
 ---
 title: neopbx mail-templates
 description: 5 commands. The texts of the mails the server sends, per mail and language.
-order: 73
+order: 79
 quoted: true
 icon: mail
 ---
@@ -58,6 +58,8 @@ neopbx mail-templates preview welcome --lang de --texts '{}' --value subject
 
 Take back every changed text of a mail in one language.
 
+A sign-in mail's texts change by API token only while Settings, Server allows tokens to change sign-in settings.
+
 ```text quoted
 neopbx mail-templates reset <name> [flags]
 ```
@@ -73,7 +75,7 @@ neopbx mail-templates reset <name> [flags]
 Needs the permission server.config; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/mail-templates/{name}`.
 
 ```bash quoted
-neopbx mail-templates reset welcome --lang de --yes
+neopbx mail-templates reset voicemail --lang de --yes
 ```
 
 ## neopbx mail-templates show
@@ -102,6 +104,8 @@ neopbx mail-templates show welcome --lang de
 
 Change a mail's texts in one language; an empty text goes back to the default.
 
+The texts of sign-in mails (password reset, invitation, confirmation, security notices and the texts every mail shares) change by API token only while Settings, Server allows tokens to change sign-in settings; each such change is mailed to the owners. Those texts carry no links of their own: the server puts in the link to itself.
+
 ```text quoted
 neopbx mail-templates update <name> --texts JSON [flags]
 ```
@@ -118,5 +122,5 @@ neopbx mail-templates update <name> --texts JSON [flags]
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PUT /api/mail-templates/{name}`.
 
 ```bash quoted
-neopbx mail-templates update welcome --lang de --texts '{"server.mail.welcome.subject": "Willkommen bei Fernhill"}'
+neopbx mail-templates update voicemail --lang de --texts '{"server.mail.voicemail.subject": "Neue Sprachnachricht"}'
 ```

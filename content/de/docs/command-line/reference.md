@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Schlage 716 Befehle in 75 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+Schlage 799 Befehle in 81 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
 
 Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
 
@@ -17,54 +17,57 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [account](/docs/command-line/reference/account) | Das Konto, mit dem dein Token arbeitet. | 5 |
 | [api-tokens](/docs/command-line/reference/api-tokens) | API-Token für Skripte und die Kommandozeile. | 3 |
 | [audit](/docs/command-line/reference/audit) | Wer wann, wo und wie etwas geändert hat. | 1 |
-| [call-flows](/docs/command-line/reference/call-flows) | Anrufabläufe entwerfen, veröffentlichen und testen. | 21 |
-| [certificates](/docs/command-line/reference/certificates) | Zertifikate für HTTPS und SIP über TLS auswählen, hochladen und über Let's Encrypt bestellen. | 6 |
+| [call-flows](/docs/command-line/reference/call-flows) | Anrufabläufe entwerfen, veröffentlichen und testen. | 24 |
+| [certificates](/docs/command-line/reference/certificates) | Zertifikate für HTTPS und SIP über TLS auswählen, hochladen und über Let's Encrypt bestellen. | 7 |
 | [departments](/docs/command-line/reference/departments) | Abteilungen, ihre Mitglieder und deren Rollen. | 10 |
-| [ldap](/docs/command-line/reference/ldap) | Anmeldung über LDAP oder Active Directory und Test der Verbindung. | 3 |
+| [ldap](/docs/command-line/reference/ldap) | Anmeldung über LDAP oder Active Directory und Test der Verbindung. | 4 |
 | [notifications](/docs/command-line/reference/notifications) | Benachrichtigungen für das Konto deines Tokens. | 3 |
-| [oidc](/docs/command-line/reference/oidc) | Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen. | 10 |
+| [oidc](/docs/command-line/reference/oidc) | Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen. | 11 |
 | [panel-access](/docs/command-line/reference/panel-access) | Lesen und Ändern in einzelnen Bereichen der Konsole. | 4 |
 | [pbx](/docs/command-line/reference/pbx) | Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart. | 4 |
 | [roles](/docs/command-line/reference/roles) | Vorgegebene und eigene Rollen mit ihren Berechtigungen. | 7 |
-| [server](/docs/command-line/reference/server) | Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken. | 7 |
+| [server](/docs/command-line/reference/server) | Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken. | 8 |
 | [sessions](/docs/command-line/reference/sessions) | Die Browser, in denen ein Konto angemeldet ist. | 4 |
-| [settings](/docs/command-line/reference/settings) | Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail. | 17 |
-| [users](/docs/command-line/reference/users) | Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern. | 25 |
-| [backups](/docs/command-line/reference/backups) | Sicherungen erstellen, herunterladen und wiederherstellen sowie Zeitplan und Ziele verwalten. | 15 |
-| [phones](/docs/command-line/reference/phones) | Tischtelefone provisionieren, Konfiguration und Abrufe prüfen, Telefone neu starten und Modelle nachschlagen. | 25 |
+| [settings](/docs/command-line/reference/settings) | Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail. | 18 |
+| [users](/docs/command-line/reference/users) | Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern. | 31 |
+| [backups](/docs/command-line/reference/backups) | Sicherungen erstellen, herunterladen und wiederherstellen sowie Zeitplan und Ziele verwalten. | 16 |
+| [phones](/docs/command-line/reference/phones) | Tischtelefone provisionieren, Konfiguration und Abrufe prüfen, Telefone neu starten und Modelle nachschlagen. | 26 |
+| [announcements](/docs/command-line/reference/announcements) | Eigene Ansagen: benannte Aufnahmen für Warteschlangen, Menüs, Anrufabläufe und Feiertage. | 8 |
 | [prompt-sets](/docs/command-line/reference/prompt-sets) | Ansagensätze für eigene Aufnahmen anlegen und verwalten. | 5 |
-| [prompts](/docs/command-line/reference/prompts) | Ansagen und Soundpakete finden, abspielen und mit Aufnahmen ersetzen. | 8 |
-| [extensions](/docs/command-line/reference/extensions) | Nebenstellen mit ihren internen Nummern, Abteilungen und Konten. | 7 |
-| [devices](/docs/command-line/reference/devices) | Telefone, Web-Clients und Apps einer Nebenstelle, jeweils mit eigener SIP-Anmeldung. | 11 |
+| [prompts](/docs/command-line/reference/prompts) | Ansagen und Soundpakete finden, abspielen und mit Aufnahmen ersetzen. | 12 |
+| [extensions](/docs/command-line/reference/extensions) | Nebenstellen mit ihren internen Nummern, Abteilungen und Konten. | 9 |
+| [devices](/docs/command-line/reference/devices) | Telefone, Web-Clients und Apps einer Nebenstelle, jeweils mit eigener SIP-Anmeldung. | 12 |
 | [numbers](/docs/command-line/reference/numbers) | Freie und belegte interne Nummern. | 4 |
 | [trunks](/docs/command-line/reference/trunks) | SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen. | 14 |
-| [dids](/docs/command-line/reference/dids) | Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe. | 8 |
+| [dids](/docs/command-line/reference/dids) | Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe. | 9 |
 | [call-rules](/docs/command-line/reference/call-rules) | Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern. | 19 |
-| [emergency](/docs/command-line/reference/emergency) | Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste. | 8 |
-| [calls](/docs/command-line/reference/calls) | Die Anrufliste, laufende Anrufe und Befehle zum Starten und Beenden von Anrufen. | 19 |
+| [emergency](/docs/command-line/reference/emergency) | Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste. | 9 |
+| [calls](/docs/command-line/reference/calls) | Die Anrufliste, laufende Anrufe und Befehle zum Starten und Beenden von Anrufen. | 25 |
 | [queues](/docs/command-line/reference/queues) | Warteschlangen mit ihren Einstellungen, Agenten und aktuellen Anrufen. | 18 |
-| [security](/docs/command-line/reference/security) | Adressen sperren oder erlauben, automatische Sperren und Grenzen für externe Anrufe einstellen. | 22 |
+| [security](/docs/command-line/reference/security) | Adressen sperren oder erlauben, automatische Sperren und Grenzen für externe Anrufe einstellen. | 23 |
 | [ring-groups](/docs/command-line/reference/ring-groups) | Interne Nummern, die mehrere Nebenstellen nach einer Strategie klingeln lassen. | 5 |
 | [paging-groups](/docs/command-line/reference/paging-groups) | Nummern, die Durchsagen über die Telefone einer Gruppe abspielen. | 5 |
 | [intercom](/docs/command-line/reference/intercom) | Wahlcode und erlaubte Anrufer für Intercom. | 2 |
 | [statuses](/docs/command-line/reference/statuses) | Status von Nebenstellen mit Nachricht und optionaler Dauer. | 6 |
-| [forwarding](/docs/command-line/reference/forwarding) | Weiterleitungen je Status für unbeantwortete und besetzte Anrufe sowie nicht registrierte Geräte, Ausnahmen und Zeitpläne. | 9 |
+| [forwarding](/docs/command-line/reference/forwarding) | Weiterleitungen je Status für unbeantwortete und besetzte Anrufe sowie nicht registrierte Geräte, Ausnahmen und Zeitpläne. | 10 |
 | [dial-codes](/docs/command-line/reference/dial-codes) | Wahlcodes, mit denen Telefone Funktionen aufrufen. | 2 |
 | [presence](/docs/command-line/reference/presence) | Besetztlampen und Präsenz der Nebenstellen. | 2 |
 | [office-hours](/docs/command-line/reference/office-hours) | Bürozeiten, Pausen und Feiertage verwalten und den aktuellen Zustand von Hand ändern. | 10 |
 | [ivr-menus](/docs/command-line/reference/ivr-menus) | Sprachmenüs der digitalen Rezeption mit Begrüßungen, Tasten und Bürozeiten. | 8 |
-| [parking](/docs/command-line/reference/parking) | Parkplätze und Wahlcodes verwalten, Anrufe parken und zurückholen. | 9 |
-| [conferences](/docs/command-line/reference/conferences) | Telefonkonferenzen und ihre Teilnehmer verwalten. | 12 |
+| [parking](/docs/command-line/reference/parking) | Parkplätze und Wahlcodes verwalten, Anrufe parken und zurückholen. | 10 |
+| [conferences](/docs/command-line/reference/conferences) | Telefonkonferenzen und ihre Teilnehmer verwalten. | 16 |
+| [doors](/docs/command-line/reference/doors) | Türstationen: wer die Tür im Gespräch öffnen darf, der Code zum Öffnen und die Kamera. | 5 |
 | [hot-desking](/docs/command-line/reference/hot-desking) | Tischtelefone teilen und Nebenstellen dort an- und abmelden. | 10 |
-| [phonebook](/docs/command-line/reference/phonebook) | Einträge im persönlichen Telefonbuch und im Firmentelefonbuch, Import und Export. | 8 |
+| [phonebook](/docs/command-line/reference/phonebook) | Einträge im persönlichen Telefonbuch und im Firmentelefonbuch, Import und Export. | 11 |
 | [webcaller](/docs/command-line/reference/webcaller) | Das Web-Telefon, die für Push registrierten Browser und die Push-Einstellungen. | 7 |
 | [my-devices](/docs/command-line/reference/my-devices) | Deine eigenen Geräte: die Browser, Desktop-Apps und Telefon-Apps, mit denen du telefonierst, und die Tischtelefone deiner Nebenstelle. | 3 |
-| [my-calls](/docs/command-line/reference/my-calls) | Deine laufenden Anrufe auf all deinen Geräten und das Verschieben eines Anrufs auf ein anderes deiner Geräte. | 6 |
-| [recordings](/docs/command-line/reference/recordings) | Gesprächsaufzeichnungen abspielen, herunterladen und löschen. | 7 |
+| [my-calls](/docs/command-line/reference/my-calls) | Deine laufenden Anrufe auf all deinen Geräten und das Verschieben eines Anrufs auf ein anderes deiner Geräte. | 8 |
+| [queue-missed](/docs/command-line/reference/queue-missed) | Verpasste Anrufe von Warteschlangen nachverfolgen und als erledigt markieren. | 2 |
+| [recordings](/docs/command-line/reference/recordings) | Gesprächsaufzeichnungen abspielen, herunterladen und löschen. | 9 |
 | [recording-rules](/docs/command-line/reference/recording-rules) | Aufzeichnungsregeln mit Hinweisen und Aufbewahrung festlegen. | 5 |
 | [speech](/docs/command-line/reference/speech) | Transkripte, Zusammenfassungen und die Sprach-Engines: die lokale Engine und ein OpenAI-kompatibler Dienst. | 15 |
 | [voicemail](/docs/command-line/reference/voicemail) | Mailboxen, Nachrichten, Ansagen und Abhöreinstellungen verwalten. | 23 |
-| [meetings](/docs/command-line/reference/meetings) | Videokonferenzen, persönliche Räume und Aufnahmen verwalten. | 19 |
+| [meetings](/docs/command-line/reference/meetings) | Videokonferenzen, persönliche Räume und Aufnahmen verwalten. | 20 |
 | [webhooks](/docs/command-line/reference/webhooks) | Webhooks und ihre Zustellungen verwalten. | 10 |
 | [events](/docs/command-line/reference/events) | Ereignisse für Webhooks und den Ereignis-Socket nachschlagen. | 1 |
 | [route-points](/docs/command-line/reference/route-points) | Routingpunkte verwalten und wartende Anrufe weiterleiten. | 8 |
@@ -73,21 +76,24 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [wallboards](/docs/command-line/reference/wallboards) | Wallboards und ihre Kiosk-Links verwalten. | 8 |
 | [switchboard](/docs/command-line/reference/switchboard) | Nebenstellen und wartende Anrufe in der Vermittlung sehen. | 1 |
 | [bridges](/docs/command-line/reference/bridges) | Telefonanlagen verbinden und Rufnummernbereiche freigeben. | 9 |
-| [sites](/docs/command-line/reference/sites) | Standorte und ihre Gateway-Verbindungen verwalten. | 12 |
+| [sites](/docs/command-line/reference/sites) | Standorte und ihre Gateway-Verbindungen verwalten. | 13 |
 | [media](/docs/command-line/reference/media) | Codecs, Medienverschlüsselung, NAT und Ländertöne einstellen. | 8 |
 | [music](/docs/command-line/reference/music) | Wartemusik und ihre Zuordnung zu Abteilungen verwalten. | 11 |
-| [fax](/docs/command-line/reference/fax) | Faxpostfächer verwalten, Faxe senden und empfangen und die Faxerkennung einstellen. | 31 |
+| [fax](/docs/command-line/reference/fax) | Faxpostfächer verwalten, Faxe senden und empfangen und die Faxerkennung einstellen. | 41 |
 | [reports](/docs/command-line/reference/reports) | Berichte zu Anrufen, Warteschlangen, Gruppen und Agenten anzeigen und exportieren. | 4 |
 | [report-schedules](/docs/command-line/reference/report-schedules) | Berichte nach Zeitplan per Mail verschicken. | 7 |
-| [event-log](/docs/command-line/reference/event-log) | Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen. | 5 |
-| [chat](/docs/command-line/reference/chat) | Team-Chats, SMS, Schnellantworten und Chat-Einstellungen verwalten. | 40 |
-| [lookup](/docs/command-line/reference/lookup) | Anbieter für die Nummernsuche: die Systeme, die der Server fragt, wem eine Nummer gehört, NeoDesk zuerst. | 10 |
-| [live-chat](/docs/command-line/reference/live-chat) | Das Live-Chat-Widget auf Websites: Widgets, ihr Einbettungscode, Besucher und Besuchersperren je Abteilung. | 15 |
+| [event-log](/docs/command-line/reference/event-log) | Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen. | 4 |
+| [call-records](/docs/command-line/reference/call-records) | Datensätze beendeter Anrufe in eine Datei oder an eine TCP-Adresse ausgeben. | 4 |
+| [chat](/docs/command-line/reference/chat) | Team-Chats, SMS, Schnellantworten und Chat-Einstellungen verwalten. | 41 |
+| [lookup](/docs/command-line/reference/lookup) | Anbieter für die Nummernsuche: die Systeme, die der Server fragt, wem eine Nummer gehört, NeoDesk zuerst. | 13 |
+| [live-chat](/docs/command-line/reference/live-chat) | Das Live-Chat-Widget auf Websites: Widgets, ihr Einbettungscode, Besucher und Besuchersperren je Abteilung. | 17 |
 | [updates](/docs/command-line/reference/updates) | Updates des Servers: was verfügbar ist, eine signierte Version installieren, der Kanal. | 7 |
+| [ssh](/docs/command-line/reference/ssh) | SSH am VM-Image: ob es an ist, mit Schlüsseln ein- und wieder ausschalten. | 2 |
+| [os](/docs/command-line/reference/os) | Das System des VM-Images: ausstehende Updates von Debian, Neustart, Uhr und Update-Fenster. | 2 |
 | [storage](/docs/command-line/reference/storage) | Was der Server auf der Festplatte behält, wie lange und wie voll die Festplatten sind. | 4 |
 | [alerts](/docs/command-line/reference/alerts) | Systembenachrichtigungen: welche Ereignisse des Ereignisprotokolls an die Admins gemailt werden. | 3 |
 | [mail-templates](/docs/command-line/reference/mail-templates) | Die Texte der Mails, die der Server sendet, je Mail und Sprache. | 5 |
-| [standby](/docs/command-line/reference/standby) | Der Standby-Server: die Rolle, die Einstellungen, ein Abgleich und eine Übernahme. | 4 |
+| [standby](/docs/command-line/reference/standby) | Der Standby-Server: die Rolle, die Einstellungen, ein Abgleich und eine Übernahme. | 2 |
 | [discord](/docs/command-line/reference/discord) | Discord-Sprachkanäle, die Anrufer wählen können: die Bots, die Kanäle und wer sich einwählen darf. | 16 |
 
 ## Befehle der Kommandozeile {#commands-of-the-command-line-itself}

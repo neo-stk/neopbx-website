@@ -20,6 +20,8 @@ Vermittle das Gespräch ohne Rückfrage an den Parkplatz, etwa an `770`. Wähle 
 
 Mit dem voreingestellten Code `*00*` vermittelst du ohne Rückfrage an den ersten freien Parkplatz. Wähle `*10*`, um aus allen verfügbaren Parkplätzen den Anruf abzuholen, der am längsten wartet. Im Mehrfirmenbetrieb können nur Nebenstellen der jeweiligen Abteilung einen Parkplatz nutzen.
 
+Ist die Zeit um und keines der Telefone erreichbar, zu denen der Anruf zurückkommt, bleibt der Anrufer mit Musik auf dem Parkplatz. Der Anruf kommt jede Minute zurück, zehn Minuten lang, und endet dann.
+
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
 Mit `parking.view` siehst du die Parkplätze. Mit `parking.edit` verwaltest du sie. Für serverweite Einstellungen brauchst du `server.config`. Wenn du über die API für eine andere Nebenstelle handelst, brauchst du `call.control`.

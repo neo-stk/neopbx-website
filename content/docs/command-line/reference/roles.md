@@ -77,6 +77,12 @@ neopbx roles show &lt;key> shows one role with its permissions and the ceiling i
 neopbx roles list [flags]
 ```
 
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
 Needs the permission role.view; only reads. Calls `GET /api/roles`.
 
 ```bash quoted

@@ -25,12 +25,18 @@ A person sets their own picture on their profile page in a browser session; with
 
 - `PUT /api/me/avatar`
 
+A restore replaces every account and setting, so an API token cannot start one: restore in the console (Settings, Backup) or with neopbx-server restore on the server.
+
+- `POST /api/backup-targets/{id}/backups/{backup}/restore`
+- `POST /api/backups/{id}/restore`
+
 A route of the widget on a website, for a visitor's browser on a site the widget lists; nobody calls it from a shell.
 
 - `GET /widget/v1/w/{key}/config`
 - `POST /widget/v1/w/{key}/call`
 - `POST /widget/v1/w/{key}/challenge`
 - `POST /widget/v1/w/{key}/end`
+- `POST /widget/v1/w/{key}/files`
 - `POST /widget/v1/w/{key}/messages`
 - `POST /widget/v1/w/{key}/offline`
 - `POST /widget/v1/w/{key}/poll`
@@ -42,6 +48,14 @@ A script of the web console: open the console in a browser.
 
 - `GET /console-boot.js`
 
+A standby with automatic takeover restores the newest backup by itself, so an API token cannot change the standby's settings: change them in the console (Settings, Backup).
+
+- `PUT /api/system/standby`
+
+A takeover restores the newest backup, so an API token cannot start one: take over in the console (Settings, Backup).
+
+- `POST /api/system/standby/take-over`
+
 An app uses its install key and a new sign-in proof to confirm a sensitive action.
 
 - `POST /api/app/step-up`
@@ -49,10 +63,6 @@ An app uses its install key and a new sign-in proof to confirm a sensitive actio
 Approving a pairing needs a browser session; the command line signs in with a token, which may not approve one.
 
 - `POST /api/clicktocall/pairings/approve`
-
-Changing the mail settings needs a step-up in the browser, because they hold a password; API tokens cannot use it. neopbx settings mail shows them.
-
-- `PUT /api/settings/mail`
 
 Changing the sign-in settings needs a step-up in the browser; API tokens cannot use it. neopbx settings accounts shows them; on the server, neopbx local console-allow-from clear empties the allow list.
 
@@ -62,6 +72,10 @@ Clears the unseen missed-call badge across a person's caller devices; only the c
 
 - `POST /api/me/missed-calls/seen`
 
+Deleting every message needs a step-up in the browser, so an API token cannot do it: delete them in the console (Admin, Incoming calls, Shared voicemail, Settings).
+
+- `POST /api/voicemail/purge`
+
 Denying a pairing is part of the approval page of a browser session; a pairing nobody approves ends after ten minutes.
 
 - `POST /api/clicktocall/pairings/deny`
@@ -69,6 +83,24 @@ Denying a pairing is part of the approval page of a browser session; a pairing n
 First-run setup makes the owner once and signs that browser in with a cookie, which the command line does not keep. Make a token in the console afterwards and run neopbx login.
 
 - `POST /api/setup`
+
+For the desktop app of a computer: it reports the computer's printers and prints on them (docs/fax.md, Through a computer). Turn it on in the app; neopbx fax printer-list shows the printers and printer-remove takes one out.
+
+- `DELETE /api/fax/computers/{computer}`
+- `GET /api/fax/computers/{computer}/jobs/{job}/document`
+- `PUT /api/fax/computers/{computer}`
+
+It decides which of two servers may remove backups and copies, so an API token cannot do it: say it in the console (Settings, Backup).
+
+- `POST /api/backup-targets/{id}/take-over`
+
+It gives people messages, faxes and recordings back after a restore, so an API token cannot do it: take them back in the console (Settings, Backup).
+
+- `POST /api/backups/found-files/adopt`
+
+Letting a disabled directory account's entry go needs a step-up in the browser (the person's page, Let the directory entry go); API tokens cannot use it. On the server: neopbx-server forget-directory-entry USERNAME --release.
+
+- `POST /api/users/{id}/directory-entry/release`
 
 Lists configured break reasons for the signed-in agent's own department in the caller apps; admins manage break reasons with neopbx queues break-reasons.
 
@@ -86,6 +118,10 @@ New recovery codes need a step-up in the browser and are shown once there; API t
 
 - `POST /api/me/second-factor/recovery-codes`
 
+Only a signed-in person empties the event log, in the console.
+
+- `DELETE /api/event-log`
+
 Only a signed-in phone with its SIP credential can ask for a test call to itself.
 
 - `POST /api/me/devices/{id}/push/test`
@@ -98,9 +134,21 @@ Only a signed-in phone with its SIP credential can remove a push registration.
 
 - `DELETE /api/me/devices/{id}/push`
 
+Only the phone app removes its own account push registration.
+
+- `DELETE /api/me/push`
+
+Only the phone app, signed in without a calling device, registers its push token for the account.
+
+- `PUT /api/me/push`
+
 Pictures of a fax's pages for the web caller's reader; neopbx fax download saves the whole fax as PDF.
 
 - `GET /api/faxes/{id}/pages/{page}`
+
+Removing another account's passkey needs a step-up in the browser (the person's page, Passkeys); API tokens cannot use it.
+
+- `DELETE /api/users/{id}/passkeys/{passkey_id}`
 
 Saves the signed-in person's favourites from the caller apps; admins edit a device's keys with neopbx devices set-keys.
 
@@ -139,9 +187,17 @@ Signing in and out, second factors, passwords and step-up happen in the browser;
 
 - `POST /api/auth/logout-everywhere`
 
+Starts a sign-in at a lookup provider that the browser's session finishes: Sign in on Lookup providers in the console. A provider with client credentials needs none.
+
+- `POST /api/lookup/providers/{id}/sign-in`
+
 Starts a sign-in through a provider in the browser; neopbx oidc options lists the providers.
 
 - `GET /api/auth/oidc/{id}/start`
+
+Switching SSH on on the VM image gives root on the machine, so an API token cannot do it: switch it on in the console (Settings, Backup and updates, Updates, SSH). neopbx ssh off switches it off.
+
+- `PUT /api/system/ssh`
 
 Takes a backup file as the raw body. On the server, neopbx-server restore FILE takes it directly; a script sends it with curl --data-binary @FILE -H 'Content-Type: application/x-tar'.
 
@@ -230,9 +286,17 @@ The identity provider calls it during a browser sign-in; nobody calls it by hand
 
 - `GET /api/auth/oidc/callback`
 
+The identity provider's server calls it with a signed logout token; nobody calls it by hand.
+
+- `POST /api/auth/oidc/{id}/backchannel-logout`
+
 The language picker of the sign-in page; it sets a cookie for the browser. neopbx account show names your account's language, neopbx users update changes it.
 
 - `PUT /api/console/language`
+
+The lookup provider sends the browser there during a sign-in; nobody calls it by hand.
+
+- `GET /api/lookup/callback/{key}`
 
 The meeting page in the browser calls it with the participant's key from its own join; the command line runs meetings through /api/meetings.
 
@@ -299,6 +363,7 @@ The phone a wake rang declines with its own device credential.
 The phone authenticates with its own device credential.
 
 - `GET /api/me/devices/{id}/push/pending`
+- `GET /api/me/push/pending`
 
 The public image on the sign-in page. neopbx oidc icon downloads the image from settings.
 
@@ -375,6 +440,10 @@ What desk phones fetch, with their own URL, user agent and certificate; neopbx p
 
 - `GET /provisioning/{id}/{token}/{file}`
 
+What it deletes may be the last copy, so an API token cannot do it: delete the files in the console (Settings, Backup).
+
+- `POST /api/backups/found-files/remove`
+
 What the web console loads for its own pages and layout.
 
 - `GET /api/console/bootstrap`
@@ -406,6 +475,10 @@ Your own passkeys are sign-in data: API tokens cannot read or change them, and a
 - `PATCH /api/me/passkeys/{id}`
 - `POST /api/me/passkeys`
 - `POST /api/me/passkeys/options`
+
+Your own sign-ins and security changes: API tokens cannot read them. See them under Your account in the console. neopbx audit list shows the changes of the accounts you manage.
+
+- `GET /api/me/security-events`
 
 neopbx phones list lists every desk phone through GET /api/desk-phones; neopbx phones get shows a provisioned one in full.
 

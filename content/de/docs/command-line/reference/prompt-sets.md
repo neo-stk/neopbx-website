@@ -1,7 +1,7 @@
 ---
 title: neopbx prompt-sets
 description: 5 Befehle. Ansagensätze für eigene Aufnahmen anlegen und verwalten.
-order: 19
+order: 20
 quoted: true
 ---
 

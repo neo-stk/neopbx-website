@@ -26,10 +26,26 @@ Keycloak und authentik schicken diese Nachrichten. Microsoft Entra ID schickt ke
 
 Zwei Einstellungen gelten für Personen, die gehen, ohne sich abzumelden:
 
-- **Beim Anbieter nach jeder Person fragen alle (Stunden)**: So oft fragt NeoPBX den Anbieter, ob sich jede Person noch anmelden darf, und meldet ab, wer es nicht mehr darf. Das gilt für alle, die sich danach anmelden, und der Anbieter muss diesem Client Offline-Zugriff (`offline_access`) erlauben. Das Konto bleibt bestehen: Wessen Zugang beim Anbieter nur abgelaufen ist, meldet sich wieder an.
+- **Beim Anbieter nach jeder Person fragen alle (Stunden)**: So oft fragt NeoPBX den Anbieter, ob sich jede Person noch anmelden darf, und meldet ab, wer es nicht mehr darf. Das gilt für alle, die sich danach anmelden, und der Anbieter muss diesem Client Offline-Zugriff (`offline_access`) erlauben. Das Konto bleibt bestehen: Wessen Zugang beim Anbieter nur abgelaufen ist, meldet sich wieder an. Bis dahin stoppen auch Passkeys, Apps und API-Tokens der Person, und mit ihnen Skripte, die einen solchen Token nutzen. Der letzte Inhaber, der sich anmelden kann, wird nicht gestoppt.
 - **Wieder beim Anbieter anmelden nach (Tagen)**: Passkeys, Sitzungen, Apps und API-Tokens eines Kontos stoppen, bis sich die Person wieder beim Anbieter anmeldet. Dafür braucht es nichts vom Anbieter.
 
 Bei 0 sind beide aus. Eine Abmeldung beim Anbieter stoppt auch Passkeys und API-Tokens nur, wenn die zweite gesetzt ist.
+
+## Einen Inhaber wieder hereinlassen, der sich beim Anbieter nicht anmelden kann {#let-an-owner-back-in-who-cannot-sign-in-at-the-provider}
+
+Führe das auf dem Server aus. Das Konto meldet sich danach mit einem Passwort hier an, und der Befehl gibt ein neues aus:
+
+```bash
+sudo neopbx local reset-password USERNAME --sign-in-here
+```
+
+Mit Docker:
+
+```bash
+docker exec -it -u neopbx neopbx-server neopbx-server reset-password USERNAME --sign-in-here
+```
+
+Sitzungen, App-Anmeldungen, Passkeys und API-Tokens des Kontos enden. Rolle, Nebenstelle und Telefone bleiben. Beim VM-Image bietet **Neues Passwort für ein Konto** am Bildschirm der VM dasselbe an.
 
 ## Symbol für die Anmeldeschaltfläche hinzufügen {#add-an-icon-to-a-sign-in-button}
 

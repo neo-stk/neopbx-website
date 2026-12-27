@@ -1,7 +1,7 @@
 ---
 title: neopbx media
 description: 8 commands. Media settings: codecs, SRTP, TLS, DTMF and NAT per device kind, for trunks and per device or trunk; STUN, TURN and the tone zone.
-order: 61
+order: 64
 quoted: true
 icon: tune
 ---

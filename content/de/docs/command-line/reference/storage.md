@@ -1,7 +1,7 @@
 ---
 title: neopbx storage
 description: 4 Befehle. Was der Server auf der Festplatte behält, wie lange und wie voll die Festplatten sind.
-order: 71
+order: 77
 quoted: true
 ---
 

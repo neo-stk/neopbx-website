@@ -21,6 +21,8 @@ Blind-transfer the call to the slot, for example `770`. Dial that number from an
 
 With the default code, a blind transfer to `*00*` parks on the first free slot. Dial `*10*` to take the longest-waiting call across the slots you can use. In multi-company mode only extensions in the slot's department can use it.
 
+When the time is up and none of the phones it comes back to can be reached, the caller stays on the slot with the music. The call comes back every minute, for ten minutes, and then ends.
+
 ## Permissions and command line
 
 Use `parking.view` to see slots and `parking.edit` to manage them. The server-wide settings need `server.config`. Acting on behalf of another extension through the API needs `call.control`.

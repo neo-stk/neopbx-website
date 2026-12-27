@@ -1,7 +1,7 @@
 ---
 title: neopbx meetings
-description: 19 commands. Video meetings: your meetings and personal room, their participants, recordings and settings.
-order: 51
+description: 20 commands. Video meetings: your meetings and personal room, their participants, recordings and settings.
+order: 54
 quoted: true
 icon: video_settings
 ---
@@ -160,6 +160,24 @@ Needs a signed-in account; changes something, so the token needs read and write 
 
 ```bash quoted
 neopbx meetings invite 12
+```
+
+## neopbx meetings join-by-phone
+
+Join a meeting by your own phone: your extension rings, the lobby applies.
+
+```text quoted
+neopbx meetings join-by-phone <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the meeting's id |
+
+Needs a signed-in account; changes something, so the token needs read and write access; runs something on the server or a phone. Calls `POST /api/meetings/{id}/join-by-phone`.
+
+```bash quoted
+neopbx meetings join-by-phone 12
 ```
 
 ## neopbx meetings list
@@ -337,7 +355,7 @@ neopbx meetings settings-set [flags]
 | Flag | What it is |
 |---|---|
 | `--max-participants N` | the most people in one meeting, 2 to 1000 |
-| `--recording-retention-days N` | how long recordings are kept, 0 for ever |
+| `--recording-retention-days N` | how long recordings are kept, 0 for ever; less only in the browser |
 | `--dial-in-number DIAL_IN_NUMBER` | the number invitations name for dial-in |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PUT /api/meetings/settings`.

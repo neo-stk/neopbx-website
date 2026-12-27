@@ -1,7 +1,7 @@
 ---
 title: neopbx dial-codes
 description: 2 commands. The dial codes phones use to start features, such as *32 for do not disturb.
-order: 36
+order: 37
 quoted: true
 icon: pin
 ---

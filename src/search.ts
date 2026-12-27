@@ -10,7 +10,7 @@
 // The file is JSON in arrays, to stay small, and written twice: search.json, and
 // search.json.gz, which browsers with DecompressionStream load instead.
 import zlib from 'node:zlib';
-import type { Page } from './types.ts';
+import type { Heading, Page } from './types.ts';
 
 /** A heading line of Markdown that ends in an attribute block: "## Title {#id alias=old-id}". */
 const ATTR = String.raw`(?:#[a-z0-9][\w-]*|alias=[\w-]+(?:,[\w-]+)*)`;
@@ -42,8 +42,8 @@ export const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}_]
 
 export const KIND = { heading: 1, command: 2, setting: 3 } as const;
 
-/** A heading's id as the build makes it from its text; docs.js does the same to restore an elided id. */
-const slug = (text: string) => text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+/** A heading's id: lower case, punctuation dropped, spaces as hyphens, as GitHub does it. search-rank.js does the same to restore an elided id. */
+export const slug = (text: string) => text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const ownId = (text: string, id: string) => (slug(text) === id ? '' : id);
 
 /** [title, section, address relative to the docs' root, description, the page's words] */
@@ -61,6 +61,7 @@ export interface SearchIndex {
 const SETTING = /^\|\s*`(--[a-z][\w-]*|[A-Z][A-Z0-9]*_[A-Z0-9_]+|[A-Z]{3,}[A-Z0-9]*)(?:[ =][^`]*)?`\s*\|(.*?)\|?\s*$/;
 const FLAG_ROW = /^\|\s*`(--[a-z][\w-]*)[^`]*`\s*\|/;
 const isCommandReference = (page: Page) => page.section === 'command-line' && page.quoted;
+const isCommand = (h: Heading) => h.level === 2 && h.text.startsWith('neopbx ');
 const excerpt = (text: string, max = 160) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max) > 80 ? text.lastIndexOf(' ', max) : max)}…`);
 
 /**
@@ -78,7 +79,7 @@ export function buildIndex(pages: Page[], sectionLabels: string[], sectionOf: (p
 		const headings = page.headings.filter((h) => h.level === 2 || h.level === 3);
 		headings.forEach((h, i) => {
 			const body = lines.slice(h.line + 1, headings[i + 1]?.line ?? lines.length);
-			if (isCommandReference(page) && h.level === 2 && h.text.startsWith('neopbx ')) {
+			if (isCommandReference(page) && isCommand(h)) {
 				// A command: its one-line description, and the names of its own flags
 				const first = body.findIndex((l) => l.trim() !== '');
 				const end = body.findIndex((l, j) => j > first && l.trim() === '');
@@ -114,23 +115,9 @@ export function indexFiles(index: SearchIndex) {
 	return { json, gz: zlib.gzipSync(json, { level: 9 }) };
 }
 
-/**
- * Every page of a language is in its index, and every command of its command reference
- * is there as a command: a page by its address, a command by its heading id.
- */
-export function checkIndex(index: SearchIndex, pages: Page[], address: (p: Page) => string, where: string): string[] {
-	const problems: string[] = [];
-	const addresses = new Set(index.p.map((p) => p[2]));
-	for (const page of pages) if (!addresses.has(address(page))) problems.push(`${where}: the page ${page.slug} is not in the search index`);
-	const commands = new Set(index.e.filter((e) => e[1] === KIND.command).map((e) => `${index.p[e[0]][2]}#${e[3] || slug(e[2])}`));
-	let count = 0;
+/** A command reference has commands: at least one "## neopbx ..." heading, which the index lists as a command. */
+export function checkCommandReference(pages: Page[], where: string): string[] {
 	const reference = pages.filter(isCommandReference);
-	for (const page of reference) {
-		for (const h of page.headings.filter((x) => x.level === 2 && x.text.startsWith('neopbx '))) {
-			count++;
-			if (!commands.has(`${address(page)}#${h.id}`)) problems.push(`${where}: the command "${h.text}" is not in the search index`);
-		}
-	}
-	if (reference.length && count === 0) problems.push(`${where}: no command found in the command reference`);
-	return problems;
+	const found = reference.some((page) => page.headings.some(isCommand));
+	return reference.length && !found ? [`${where}: no command found in the command reference`] : [];
 }

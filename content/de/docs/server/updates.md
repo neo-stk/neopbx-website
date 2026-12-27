@@ -42,6 +42,12 @@ sudo bash /opt/neopbx/neopbx-docker.sh rollback
 
 Wähle auf der Updates-Seite **&lt;Version&gt; installieren**. Der Server übergibt das Update an einen Systemdienst, der die Version herunterlädt, prüft, den Server austauscht und zur Version davor zurückkehrt, wenn die neue nicht startet. Das VM-Image aktualisiert dabei auch seine Systempakete und sichert vorher die Daten.
 
+Ein Update aus der Konsole lässt das laufende Asterisk einer nativen Installation in Ruhe. 1.2.0 hat einen neuen Asterisk-Build. Spiele ihn in einem ruhigen Moment ein, denn Gespräche enden, wenn Asterisk ersetzt wird:
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh update --download
+```
+
 ### Zurück bei einer nativen Installation {#go-back-on-a-native-install}
 
 Mit SQLite behält ein Update die Datenbank von davor 14 Tage lang. So kehrst du mit dieser Datenbank zur Version davor zurück:

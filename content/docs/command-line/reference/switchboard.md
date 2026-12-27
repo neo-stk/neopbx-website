@@ -1,7 +1,7 @@
 ---
 title: neopbx switchboard
 description: 1 command. The receptionist's view: extensions, their calls and the calls that wait.
-order: 58
+order: 61
 quoted: true
 icon: swap_vert
 ---

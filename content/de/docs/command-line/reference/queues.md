@@ -1,7 +1,7 @@
 ---
 title: neopbx queues
 description: 18 Befehle. Warteschlangen mit ihren Einstellungen, Agenten und aktuellen Anrufen.
-order: 29
+order: 30
 quoted: true
 ---
 
@@ -95,6 +95,16 @@ neopbx queues create --number NUMBER --name NAME [flags]
 | `--callback-after-seconds N` | the wait before the callback is offered |
 | `--callback-key CALLBACK_KEY` | the key that books the callback |
 | `--callback-on-timeout` | book a callback instead of the timeout destination |
+| `--leave-prompts` | tell a caller why before the queue sends them on (on by default) |
+| `--followup-days N` | days abandoned calls stay on the follow-up list, 0 for none (7 by default) |
+| `--show-name SHOW_NAME` | where the queue's name goes with the caller's on ringing devices: off, before or after (off by default) |
+| `--ring-mobiles` | ring agents' mobile numbers too, while their status rings the mobile |
+| `--chat-limit N` | open chats an agent may hold before the queue offers them no other, 0 for no limit (3 by default) |
+| `--prompt-set PROMPT_SET` | id of the prompt set the queue speaks with; empty for its department's |
+| `--chat-during-calls` | offer chats to agents on a call or in wrap-up too |
+| `--recording-transcripts server\|on\|off` | transcripts of its recordings: as the server is set, on or off; on needs server.config |
+| `--schedule SCHEDULE` | id of the office hours the queue follows, "" for none |
+| `--supervisor-mails A,B` | events mailed to the supervisors: callback_booked, callback_failed, sla_breached, abandoned, agent_logged_out |
 | `--callback-prefix CALLBACK_PREFIX` | digits dialled before a callback number that is not in E.164 |
 | `--priority-callers A,B` | caller number patterns that wait ahead, like +4930* or *1234 |
 | `--timeout-destination JSON` | where callers go after the maximum wait, as {"kind":"extension","id":"5"} or null |
@@ -366,6 +376,16 @@ neopbx queues update <id> [flags]
 | `--callback-after-seconds N` | the wait before the callback is offered |
 | `--callback-key CALLBACK_KEY` | the key that books the callback |
 | `--callback-on-timeout` | book a callback instead of the timeout destination |
+| `--leave-prompts` | tell a caller why before the queue sends them on (on by default) |
+| `--followup-days N` | days abandoned calls stay on the follow-up list, 0 for none (7 by default) |
+| `--show-name SHOW_NAME` | where the queue's name goes with the caller's on ringing devices: off, before or after (off by default) |
+| `--ring-mobiles` | ring agents' mobile numbers too, while their status rings the mobile |
+| `--chat-limit N` | open chats an agent may hold before the queue offers them no other, 0 for no limit (3 by default) |
+| `--prompt-set PROMPT_SET` | id of the prompt set the queue speaks with; empty for its department's |
+| `--chat-during-calls` | offer chats to agents on a call or in wrap-up too |
+| `--recording-transcripts server\|on\|off` | transcripts of its recordings: as the server is set, on or off; on needs server.config |
+| `--schedule SCHEDULE` | id of the office hours the queue follows, "" for none |
+| `--supervisor-mails A,B` | events mailed to the supervisors: callback_booked, callback_failed, sla_breached, abandoned, agent_logged_out |
 | `--callback-prefix CALLBACK_PREFIX` | digits dialled before a callback number that is not in E.164 |
 | `--priority-callers A,B` | caller number patterns that wait ahead, like +4930* or *1234 |
 | `--timeout-destination JSON` | where callers go after the maximum wait, as {"kind":"extension","id":"5"} or null |

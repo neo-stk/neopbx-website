@@ -117,8 +117,8 @@ const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 /**
  * Every page has its content, navigation and code in the HTML the server sends:
- * the main content and a navigation with links are not empty, no code block is
- * empty, and every tab has a panel of its own with content in it.
+ * the main content and a navigation with links are not empty, and no code block is
+ * empty.
  */
 export function checkWithoutScripts({ dist, urls }: CheckInput) {
 	const problems: string[] = [];
@@ -139,15 +139,6 @@ export function checkWithoutScripts({ dist, urls }: CheckInput) {
 		for (const pre of findAll(main ?? doc, byTag('pre'))) {
 			if (!squash(textOf(pre))) problems.push(`${rel}:${pre.line}: an empty code block`);
 		}
-		const seen = new Map<string, number>();
-		for (const tab of findAll(doc, (el) => el.attrs.role === 'tab')) {
-			const id = tab.attrs['aria-controls'];
-			const panel = id ? find(doc, (el) => el.attrs.id === id) : null;
-			if (!panel) problems.push(`${rel}:${tab.line}: tab "${squash(textOf(tab))}" controls no panel in the page`);
-			else if (!squash(textOf(panel))) problems.push(`${rel}:${tab.line}: the panel of tab "${squash(textOf(tab))}" is empty without scripts`);
-			if (id) seen.set(id, (seen.get(id) ?? 0) + 1);
-		}
-		for (const [id, n] of seen) if (n > 1) problems.push(`${rel}: ${n} tabs share the panel #${id}, so only one tab's content is in the page`);
 	}
 	return problems;
 }

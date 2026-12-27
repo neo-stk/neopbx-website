@@ -2,41 +2,32 @@
 // language. They name the operator of neopbx.org, the same as for neode.sk; what the
 // operator has not written down is not on the pages.
 
-const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, link } from './brand-shared.ts';
 
 export const SITE_PAGES = ['imprint', 'privacy'] as const;
 export type SitePageSlug = (typeof SITE_PAGES)[number];
 
 export interface SitePage {
 	slug: SitePageSlug;
-	/** The h1, and the name in the footer */
+	/** The h1, the name in the footer and the title on the link preview image */
 	title: string;
 	/** <title>, at most 60 characters, unlike any other page's */
 	pageTitle: string;
 	/** The meta description, at most 155 characters */
 	description: string;
-	/** The title on the link preview image; no other page has the same */
-	previewTitle: string;
 	main: string;
 }
 
-/** What the pages link to and show, in the page's language */
+/** What the pages link to, in the page's language */
 export interface SitePageContext {
-	/** A docs page by its logical address (/docs/...), in the page's language */
-	docs: (p: string) => string;
 	/** One of these pages in the page's language */
 	page: (slug: SitePageSlug) => string;
-	/** The product's repository */
-	repo: string;
-	/** The page's language */
-	code: string;
 }
 
 /** Who runs the site: the imprint and the privacy page name them */
 const COMPANY = { name: 'Rath & Blume GbR', street: 'Weingärten 22', city: '31134 Hildesheim', email: 'support@neode.sk' };
 
 const mail = (address: string) => `<a href="mailto:${address}">${address}</a>`;
-const to = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
 const head = (title: string, lead: string) => `    <h1 class="display">${esc(title)}</h1>\n    <p class="lead">${lead}</p>`;
 const h2 = (id: string, text: string) => `    <h2 id="${id}">${esc(text)}</h2>`;
 const p = (html: string) => `    <p>${html}</p>`;
@@ -49,7 +40,6 @@ function en(c: SitePageContext): SitePage[] {
 			title: 'Imprint',
 			pageTitle: 'Imprint - NeoPBX',
 			description: 'Who runs neopbx.org and the NeoPBX project: Rath & Blume GbR in Hildesheim, Germany, with the address and how to reach us.',
-			previewTitle: 'Imprint',
 			main: [
 				head('Imprint', 'Who runs neopbx.org and the NeoPBX project.'),
 				h2('provider', 'Provider'),
@@ -57,7 +47,7 @@ function en(c: SitePageContext): SitePage[] {
 				h2('contact', 'Contact'),
 				p(`Email: ${mail(COMPANY.email)}`),
 				h2('more', 'See also'),
-				p(`${to(c.page('privacy'), 'Privacy of this website')} says what neopbx.org records about a visit.`)
+				p(`${link(c.page('privacy'), 'Privacy of this website')} says what neopbx.org records about a visit.`)
 			].join('\n')
 		},
 		{
@@ -65,7 +55,6 @@ function en(c: SitePageContext): SitePage[] {
 			title: 'Privacy of this website',
 			pageTitle: 'Privacy of this website - NeoPBX',
 			description: 'What neopbx.org records about a visit: the web server\'s log, and what happens when you follow a link or write to us.',
-			previewTitle: 'Privacy of this website',
 			main: [
 				head('Privacy of this website', 'What neopbx.org and docs.neopbx.org record about a visit.'),
 				h2('who', 'Who is responsible'),
@@ -93,7 +82,6 @@ function de(c: SitePageContext): SitePage[] {
 			title: 'Impressum',
 			pageTitle: 'Impressum - NeoPBX',
 			description: 'Wer neopbx.org und das Projekt NeoPBX betreibt: die Rath & Blume GbR in Hildesheim, mit Anschrift und Kontakt.',
-			previewTitle: 'Impressum',
 			main: [
 				head('Impressum', 'Wer neopbx.org und das Projekt NeoPBX betreibt.'),
 				h2('provider', 'Anbieter'),
@@ -101,7 +89,7 @@ function de(c: SitePageContext): SitePage[] {
 				h2('contact', 'Kontakt'),
 				p(`E-Mail: ${mail(COMPANY.email)}`),
 				h2('more', 'Siehe auch'),
-				p(`${to(c.page('privacy'), 'Datenschutz dieser Website')} nennt, was neopbx.org über einen Besuch aufzeichnet.`)
+				p(`${link(c.page('privacy'), 'Datenschutz dieser Website')} nennt, was neopbx.org über einen Besuch aufzeichnet.`)
 			].join('\n')
 		},
 		{
@@ -109,7 +97,6 @@ function de(c: SitePageContext): SitePage[] {
 			title: 'Datenschutz dieser Website',
 			pageTitle: 'Datenschutz dieser Website - NeoPBX',
 			description: 'Was neopbx.org über einen Besuch aufzeichnet: das Log des Webservers, und was bei Links und E-Mails passiert.',
-			previewTitle: 'Datenschutz dieser Website',
 			main: [
 				head('Datenschutz dieser Website', 'Was neopbx.org und docs.neopbx.org über einen Besuch aufzeichnen.'),
 				h2('who', 'Wer verantwortlich ist'),
@@ -140,6 +127,6 @@ export const sitePages = (code: string, c: SitePageContext): SitePage[] => (BY_L
 
 /** The pages' names in a language, for the footer, without building them */
 export function sitePageTitles(code: string): Record<SitePageSlug, string> {
-	const blank: SitePageContext = { docs: (x) => x, page: (x) => `/${x}/`, repo: '', code: 'en' };
+	const blank: SitePageContext = { page: (x) => `/${x}/` };
 	return Object.fromEntries(sitePages(code, blank).map((x) => [x.slug, x.title])) as Record<SitePageSlug, string>;
 }

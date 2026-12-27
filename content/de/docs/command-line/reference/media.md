@@ -1,7 +1,7 @@
 ---
 title: neopbx media
 description: 8 Befehle. Codecs, Medienverschlüsselung, NAT und Ländertöne einstellen.
-order: 61
+order: 64
 quoted: true
 ---
 

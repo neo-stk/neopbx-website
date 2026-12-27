@@ -20,7 +20,7 @@ The table describes defaults for the parts you can use today. The role editor al
 | System admin | Server | Manages the server, accounts, departments, roles and audit log. Its default permissions exclude recordings, reports and listening in. |
 | Manager | Department | Manages accounts, department members and their roles. Can create API tokens and read the audit log in scope. |
 | Group admin | Department | Manages accounts, department settings and members and their roles. Can create API tokens and read the audit log in scope. |
-| Receptionist | Department | Can see accounts and departments in scope. The role also carries permissions for tasks such as seeing other people's status. |
+| Receptionist | Department | Can see accounts and departments in scope. The role also carries permissions for tasks such as setting other people's status. Changing their forwarding takes **Change the forwarding of others**, which this role does not have by default. |
 | User | Department | Uses their own account. The role also carries permissions for areas such as the shared phonebook. |
 
 An administrator can give a department role below their own rank and manage accounts below them in every department the other account belongs to. A system-wide permission can reach accounts with a lower top rank. The owner can assign any role. You cannot change your own membership.
@@ -30,6 +30,10 @@ An administrator can give a department role below their own rank and manage acco
 Select **New role**, give it a name and choose **Based on**. The base determines the new role's rank, scope and maximum set of permissions. Select the permissions to grant in the role's details. Department roles can only grant department permissions. To delete a custom role, first move every account that holds it to another role.
 
 You can also change the permissions of built-in roles within their limits. The owner role is fixed.
+
+## People who open doors
+
+For a person whose extension opens a door, or who may set up doors, these actions also take **Set up doors and who may open them**: a password link, an app invitation, another email address, another sign-in source, turning off the second factor and **Sign in as**. Managers do not have it by default. An owner or system admin helps these people, or gives managers the permission.
 
 ## Panel access
 

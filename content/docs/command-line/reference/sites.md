@@ -1,7 +1,7 @@
 ---
 title: neopbx sites
-description: 12 commands. Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state.
-order: 60
+description: 13 commands. Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state.
+order: 63
 quoted: true
 icon: lan
 ---
@@ -30,6 +30,20 @@ Needs the permission trunk.edit; changes something, so the token needs read and 
 neopbx sites code 2 --value install_command
 ```
 
+## neopbx sites countries
+
+List the countries a site can take, with their emergency numbers.
+
+```text quoted
+neopbx sites countries [flags]
+```
+
+Needs the permission trunk.view; only reads. Calls `GET /api/sites/countries`.
+
+```bash quoted
+neopbx sites countries
+```
+
 ## neopbx sites create
 
 Add a remote site; pair its gateway with neopbx sites code.
@@ -42,6 +56,8 @@ neopbx sites create --name NAME [flags]
 |---|---|
 | `--name NAME` | the site's name (required) |
 | `--department DEPARTMENT` | the department whose devices the site may carry; empty for all |
+| `--country COUNTRY` | the country for emergency numbers and tones of every site of the site's department, such as AT; empty for the server's (neopbx sites countries) |
+| `--emergency-caller-id EMERGENCY_CALLER_ID` | the number (E.164) emergency calls from phones at the site show, before the department's; empty for none |
 | `--enabled` | false refuses the site's gateway |
 | `--settings JSON` | the gateway's settings as JSON: sip_port, media_ports, provisioning_port, provisioning_http_port, pnp, log_level |
 
@@ -255,6 +271,8 @@ neopbx sites update <id> [flags]
 |---|---|
 | `--name NAME` | the site's name |
 | `--department DEPARTMENT` | the department whose devices the site may carry; empty for all |
+| `--country COUNTRY` | the country for emergency numbers and tones of every site of the site's department, such as AT; empty for the server's (neopbx sites countries) |
+| `--emergency-caller-id EMERGENCY_CALLER_ID` | the number (E.164) emergency calls from phones at the site show, before the department's; empty for none |
 | `--enabled` | false refuses the site's gateway |
 | `--settings JSON` | the gateway's settings as JSON: sip_port, media_ports, provisioning_port, provisioning_http_port, pnp, log_level |
 
@@ -262,4 +280,5 @@ Needs the permission trunk.edit; changes something, so the token needs read and 
 
 ```bash quoted
 neopbx sites update 2 --settings '{"log_level":"debug"}'
+neopbx sites update 2 --country AT
 ```

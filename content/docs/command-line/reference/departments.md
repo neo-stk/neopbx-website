@@ -28,6 +28,9 @@ neopbx departments create --name NAME [flags]
 | `--published` | true shows it in the directory of other departments |
 | `--number-range-start NUMBER_RANGE_START` | the first extension number of its range |
 | `--number-range-end NUMBER_RANGE_END` | the last extension number of its range |
+| `--hide-number` | true hides the number on outside calls of its extensions that take its default |
+| `--prompt-set PROMPT_SET` | id of the prompt set its calls speak with; empty for the default set |
+| `--video-calls` | false turns off video calls between its people in the web caller (on by default) |
 
 Needs the permission department.create; changes something, so the token needs read and write access; changes who may do what. Calls `POST /api/departments`.
 
@@ -228,6 +231,9 @@ neopbx departments update <id> [flags]
 | `--published` | true shows it in the directory of other departments |
 | `--number-range-start NUMBER_RANGE_START` | the first extension number of its range |
 | `--number-range-end NUMBER_RANGE_END` | the last extension number of its range |
+| `--hide-number` | true hides the number on outside calls of its extensions that take its default |
+| `--prompt-set PROMPT_SET` | id of the prompt set its calls speak with; empty for the default set |
+| `--video-calls` | false turns off video calls between its people in the web caller (on by default) |
 
 Needs the permission department.edit; changes something, so the token needs read and write access; changes who may do what. Calls `PATCH /api/departments/{id}`.
 

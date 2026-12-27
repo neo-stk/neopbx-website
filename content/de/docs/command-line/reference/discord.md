@@ -1,7 +1,7 @@
 ---
 title: neopbx discord
 description: 16 Befehle. Discord-Sprachkanäle, die Anrufer wählen können: die Bots, die Kanäle und wer sich einwählen darf.
-order: 75
+order: 81
 quoted: true
 ---
 

@@ -27,10 +27,26 @@ Keycloak and authentik send these messages. Microsoft Entra ID does not.
 
 Two settings cover people who leave without signing out:
 
-- **Ask the provider about each person every (hours)**: NeoPBX asks the provider this often whether each person may still sign in, and signs out whoever may not. It works for everyone who signs in after you set it, and the provider has to allow offline access (`offline_access`) for this client. Their account stays, so someone whose access at the provider only ran out signs in again.
+- **Ask the provider about each person every (hours)**: NeoPBX asks the provider this often whether each person may still sign in, and signs out whoever may not. It works for everyone who signs in after you set it, and the provider has to allow offline access (`offline_access`) for this client. Their account stays, so someone whose access at the provider only ran out signs in again. Until then their passkeys, apps and API tokens stop too, and so does a script that runs with such a token. The last owner who can sign in is not stopped.
 - **Sign in at the provider again after (days)**: passkeys, sessions, apps and API tokens of an account stop until the person signs in at the provider again. This needs nothing from the provider.
 
 Both are off at 0. A sign-out at the provider also stops passkeys and API tokens only when the second one is set.
+
+## Let an owner back in who cannot sign in at the provider
+
+Run this on the server. The account then signs in with a password here, and the command prints a new one:
+
+```bash
+sudo neopbx local reset-password USERNAME --sign-in-here
+```
+
+With Docker:
+
+```bash
+docker exec -it -u neopbx neopbx-server neopbx-server reset-password USERNAME --sign-in-here
+```
+
+The account's sessions, app sign-ins, passkeys and API tokens end. Its role, extension and phones stay. On the VM image, **New password for an account** on the VM's screen offers the same.
 
 ## Add an icon to a sign-in button
 

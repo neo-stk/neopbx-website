@@ -1,7 +1,7 @@
 ---
 title: neopbx call-rules
 description: 19 commands. Inbound and outbound rules, blocked numbers and refused ranges, with the dry run of a number.
-order: 26
+order: 27
 quoted: true
 icon: alt_route
 ---
@@ -12,7 +12,7 @@ Inbound and outbound rules, blocked numbers and refused ranges, with the dry run
 
 ## neopbx call-rules allow-range
 
-Remove a refused range.
+Remove a refused range or an always allowed number.
 
 ```text quoted
 neopbx call-rules allow-range <id> [flags]
@@ -86,7 +86,7 @@ neopbx call-rules create-outbound --name NAME --trunks A,B [flags]
 | Flag | What it is |
 |---|---|
 | `--name NAME` | the rule's name (required) |
-| `--trunks A,B` | the trunks' ids, tried in order (required) |
+| `--trunks A,B` | the trunks' ids, tried in order; a bridge as b and its id (required) |
 | `--department DEPARTMENT` | only calls from this department; empty for the whole server |
 | `--position N` | the rule's place; lower is tried first |
 | `--prefix PREFIX` | only numbers dialled with this start |
@@ -95,6 +95,8 @@ neopbx call-rules create-outbound --name NAME --trunks A,B [flags]
 | `--extensions EXTENSIONS` | only calls from these extensions: 200-299,301 |
 | `--strip-digits N` | digits taken off the front |
 | `--prepend PREPEND` | digits put before the number |
+| `--shows SHOWS` | what the calls show: extension (its own number), main (the line's main number) or number (--caller-id) |
+| `--caller-id CALLER_ID` | with --shows number: a number of one of the rule's lines, like +493023125000 |
 
 Needs the permission route.edit; changes something, so the token needs read and write access. Calls `POST /api/outbound-rules`.
 
@@ -247,7 +249,7 @@ neopbx call-rules list-outbound
 
 ## neopbx call-rules list-refused
 
-List the refused number ranges.
+List the refused number ranges and the numbers always allowed in them.
 
 ```text quoted
 neopbx call-rules list-refused [flags]
@@ -287,7 +289,7 @@ neopbx call-rules order-outbound --ids 3,1,2
 
 ## neopbx call-rules refuse
 
-Refuse outbound calls to a range.
+Refuse outbound calls to a range, or always allow one number in it.
 
 ```text quoted
 neopbx call-rules refuse --prefix PREFIX [flags]
@@ -295,13 +297,15 @@ neopbx call-rules refuse --prefix PREFIX [flags]
 
 | Flag | What it is |
 |---|---|
-| `--prefix PREFIX` | the start of the numbers in E.164, +49900 (required) |
+| `--prefix PREFIX` | the start of the numbers in E.164, +49900, an x for any digit; with --allowed the whole number (required) |
+| `--allowed` | always allow this one number instead of refusing a range |
 | `--note NOTE` | why |
 
 Needs the permission route.edit; changes something, so the token needs read and write access. Calls `POST /api/refused-ranges`.
 
 ```bash quoted
 neopbx call-rules refuse --prefix +49137 --note Televoting
+neopbx call-rules refuse --prefix +493023125100 --allowed --note Reception
 ```
 
 ## neopbx call-rules show-inbound
@@ -402,7 +406,7 @@ neopbx call-rules update-outbound <id> [flags]
 | Flag | What it is |
 |---|---|
 | `--name NAME` | the rule's name |
-| `--trunks A,B` | the trunks' ids, tried in order |
+| `--trunks A,B` | the trunks' ids, tried in order; a bridge as b and its id |
 | `--department DEPARTMENT` | only calls from this department; empty for the whole server |
 | `--position N` | the rule's place; lower is tried first |
 | `--prefix PREFIX` | only numbers dialled with this start |
@@ -411,6 +415,8 @@ neopbx call-rules update-outbound <id> [flags]
 | `--extensions EXTENSIONS` | only calls from these extensions: 200-299,301 |
 | `--strip-digits N` | digits taken off the front |
 | `--prepend PREPEND` | digits put before the number |
+| `--shows SHOWS` | what the calls show: extension (its own number), main (the line's main number) or number (--caller-id) |
+| `--caller-id CALLER_ID` | with --shows number: a number of one of the rule's lines, like +493023125000 |
 
 Needs the permission route.edit; changes something, so the token needs read and write access. Calls `PATCH /api/outbound-rules/{id}`.
 

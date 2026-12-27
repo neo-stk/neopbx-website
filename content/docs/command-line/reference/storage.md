@@ -1,7 +1,7 @@
 ---
 title: neopbx storage
 description: 4 commands. What the server keeps on disk, how long, and how full the disks are.
-order: 71
+order: 77
 quoted: true
 icon: hard_drive
 ---

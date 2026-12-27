@@ -85,9 +85,6 @@ function wrapPieces(pieces: Piece[], face: Face, size: number, max: number): str
 	return lines;
 }
 
-/** Words into lines no wider than `max`, greedily. */
-const wrap = (words: string[], face: Face, size: number, max: number) => wrapPieces(words.map((text): Piece => ({ text, glue: ' ' })), face, size, max);
-
 /** A page's title as set on its image */
 export interface TitleSet {
 	size: number;
@@ -174,12 +171,6 @@ function artwork(file: string, x: number, y: number, height: number) {
 	return `<image x="${x}" y="${y}" width="${((height * w) / h).toFixed(1)}" height="${height}" href="${data}"/>`;
 }
 
-/** The mark, the owner's file for dark backgrounds, at a size and place. */
-const mark = (x: number, y: number, size: number) => artwork(MARK, x, y, size);
-
-/** The full logo, the owner's file as it is, placed at a height. */
-const logo = (x: number, y: number, height: number) => artwork(LOGO, x, y, height);
-
 const frame = (body: string) =>
 	`<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}"><rect width="${OG_WIDTH}" height="${OG_HEIGHT}" fill="${BG}"/>${body}</svg>`;
 
@@ -256,14 +247,14 @@ export function draw(d: OgData): Drawn {
 			const box = boxOf(660);
 			const title = fitTitle(d.title, DISPLAY, [120, 112, 104, 96, 88, 80, 72, 64], box.width, 3);
 			const y = firstBaseline(box, CAP * title.size + (title.lines.length - 1) * LINE * title.size, title.size);
-			return image(mark(790, 70, 500) + logo(LEFT, 64, 44), textBlock(title.lines, DISPLAY, title.size, lineStart(title.size), y, LINE, TEXT), title, box, 3);
+			return image(artwork(MARK, 790, 70, 500) + artwork(LOGO, LEFT, 64, 44), textBlock(title.lines, DISPLAY, title.size, lineStart(title.size), y, LINE, TEXT), title, box, 3);
 		}
 		case 'docs': {
 			// The title in up to three lines, with the mark in the corner
 			const box = boxOf(900);
 			const title = fitTitle(d.title, DISPLAY, [128, 120, 112, 104, 96, 88, 80, 72, 64], box.width, 3);
 			const y = firstBaseline(box, CAP * title.size + (title.lines.length - 1) * LINE * title.size, title.size);
-			return image(mark(1010, 430, 260) + logo(LEFT, 64, 40), textBlock(title.lines, DISPLAY, title.size, lineStart(title.size), y, LINE, TEXT), title, box, 3);
+			return image(artwork(MARK, 1010, 430, 260) + artwork(LOGO, LEFT, 64, 40), textBlock(title.lines, DISPLAY, title.size, lineStart(title.size), y, LINE, TEXT), title, box, 3);
 		}
 	}
 }

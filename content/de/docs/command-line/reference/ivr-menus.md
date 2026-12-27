@@ -1,7 +1,7 @@
 ---
 title: neopbx ivr-menus
 description: 8 Befehle. Sprachmenüs der digitalen Rezeption mit Begrüßungen, Tasten und Bürozeiten.
-order: 39
+order: 40
 quoted: true
 ---
 
@@ -36,6 +36,7 @@ neopbx ivr-menus create --number NUMBER --name NAME [flags]
 | `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
 | `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
 | `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--prompt-set PROMPT_SET` | the prompt set the menu speaks with (from neopbx prompt-sets list); empty for the sound packs |
 
 Needs the permission ivr.edit; changes something, so the token needs read and write access. Calls `POST /api/ivr-menus`.
 
@@ -168,6 +169,7 @@ neopbx ivr-menus update <id> [flags]
 | `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
 | `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
 | `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--prompt-set PROMPT_SET` | the prompt set the menu speaks with (from neopbx prompt-sets list); empty for the sound packs |
 
 Needs the permission ivr.edit; changes something, so the token needs read and write access. Calls `PATCH /api/ivr-menus/{id}`.
 
@@ -177,7 +179,7 @@ neopbx ivr-menus update 2 --schedule 3 --closed-destination '{"kind":"extension"
 
 ## neopbx ivr-menus upload-greeting
 
-Upload a WAV recording of a greeting; it plays instead of the prompts.
+Upload a WAV or MP3 recording of a greeting; it plays instead of the prompts.
 
 ```text quoted
 neopbx ivr-menus upload-greeting <id> <language> --file PATH [flags]

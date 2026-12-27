@@ -1,10 +1,13 @@
-// What the brand page and the design examples share: escaping, colour swatches,
-// contrast ratios, tables, and the frame that shows one example in the dark and the
+// What the pages made from code share: escaping and links. And what the brand page and
+// the design examples share: colour swatches, contrast ratios, tables, and the frame that shows one example in the dark and the
 // light theme side by side.
 
 import { formatNumber } from './format.ts';
 
-export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** A link, its address and its text escaped */
+export const link = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
 
 /** The theme names under the examples, per language. */
 const THEMES: Record<string, { dark: string; light: string }> = {

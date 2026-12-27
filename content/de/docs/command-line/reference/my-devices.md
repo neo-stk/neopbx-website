@@ -1,7 +1,7 @@
 ---
 title: neopbx my-devices
 description: 3 Befehle. Deine eigenen Geräte: die Browser, Desktop-Apps und Telefon-Apps, mit denen du telefonierst, und die Tischtelefone deiner Nebenstelle.
-order: 45
+order: 47
 quoted: true
 ---
 

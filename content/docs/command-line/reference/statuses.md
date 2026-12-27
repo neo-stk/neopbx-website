@@ -1,7 +1,7 @@
 ---
 title: neopbx statuses
 description: 6 commands. Statuses of extensions: available, away, do not disturb and two of your own, with a message and an end.
-order: 34
+order: 35
 quoted: true
 icon: support_agent
 ---
