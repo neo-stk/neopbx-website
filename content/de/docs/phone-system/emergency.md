@@ -35,7 +35,7 @@ Unter **Telefone mit eigenem Ort** gibst du einem Telefon Etage und Raum oder ei
 Ein Trunk kann Adresse, Etage und Raum an die Notrufstelle mitschicken. Frag deinen Anbieter, ob er einen Standort annimmt, schalte dann beim Trunk **Ort bei Notrufen mitschicken** ein und probiere es mit ihm zusammen aus.
 
 - Der Trunk braucht TCP oder TLS. Über UDP kommt so ein Anruf vielleicht nicht an.
-- Es braucht den Asterisk-Build von NeoPBX 1.3.0. Unter [Updates](/docs/server/updates) steht, wie eine native Installation ihn bekommt.
+- Es braucht den aktuellen Asterisk-Build. Eine native Installation bekommt ihn mit [einem Update über die Kommandozeile](/docs/server/updates#the-native-install-and-the-vm-image).
 - Lehnt der Anbieter den Anruf ab oder antwortet er nicht innerhalb von 4 Sekunden, geht der Anruf über denselben Trunk noch einmal ohne die Adresse hinaus.
 
 In den USA muss jemand vor Ort von einem Anruf bei der 911 erfahren, und der Anruf muss die Adresse mitbringen. Die Seite nennt jeden Ort dort, dem die Adresse fehlt oder für den niemand Bescheid bekommt.

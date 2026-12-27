@@ -36,7 +36,7 @@ Under **Phones with a place of their own**, give a phone its floor and room, or 
 A trunk can send the address, floor and room to the emergency service. Ask your provider whether it takes a location, then turn on **Send the place with emergency calls** on the trunk and try it together with them.
 
 - The trunk needs TCP or TLS. Over UDP such a call may not arrive.
-- It needs the Asterisk build of NeoPBX 1.3.0. [Updates](/docs/server/updates) says how a native install gets it.
+- It needs the current Asterisk build. A native install gets it with [an update from the command line](/docs/server/updates#the-native-install-and-the-vm-image).
 - If the provider refuses the call or does not answer it within 4 seconds, the call goes out again over the same trunk without the address.
 
 In the United States, somebody on site has to learn about a 911 call, and the call has to carry the address. The page names each place there that has no address or nobody to tell.
