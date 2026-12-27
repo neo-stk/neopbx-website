@@ -1,8 +1,8 @@
 // The download page, /download/ and /de/download/: how to install the newest release of the
-// server (Docker, the native install, the VM image) and the desktop app's packages for
-// Windows and Linux with their SHA-256. Everything comes from the releases the build read
-// (src/release.ts), so the page follows each new release without an edit. While there is
-// no release it says so and names no version.
+// server (Docker, the native install, the VM image), the desktop app's packages for Windows
+// and Linux and the Android app's APK, with their SHA-256. Everything comes from the
+// releases the build read (src/release.ts), so the page follows each new release without
+// an edit. While there is no release it says so and names no version.
 
 import { esc, link } from './brand-shared.ts';
 import { fill } from './i18n.ts';
@@ -69,6 +69,12 @@ interface Words {
 	desktopCandidateUpdates: string;
 	desktopUpdates: string;
 	noDesktop: string;
+	androidTitle: string;
+	androidLead: string;
+	androidPreview: string;
+	androidStops: string;
+	androidGuide: string;
+	apk: string;
 	packages: Record<'windows-x64.exe' | 'windows-x64.msi' | 'linux-amd64.deb' | 'linux-x86_64.rpm' | 'linux-x86_64.AppImage', string>;
 	checkTitle: string;
 	/** HTML; {updates} is the docs page on updates */
@@ -85,7 +91,7 @@ interface Words {
 const WORDS: Record<string, Words> = {
 	en: {
 		title: 'Download NeoPBX',
-		description: 'Install the NeoPBX server with Docker, natively or as a VM image, and get the desktop app for Windows and Linux, each with its SHA-256.',
+		description: 'Install the NeoPBX server with Docker, natively or as a VM image, and get the apps for Windows, Linux and Android, each with its SHA-256.',
 		release: 'NeoPBX {version}, released {date}. {notes}',
 		releaseCandidate: 'A release candidate: try it before the release.',
 		notes: 'Release notes',
@@ -106,6 +112,12 @@ const WORDS: Record<string, Words> = {
 		desktopCandidateUpdates: 'An installed candidate updates to {number} once it is out, and to the next candidate only on the update channel prerelease.',
 		desktopUpdates: 'Updates of the desktop app',
 		noDesktop: 'The desktop app has no release yet.',
+		androidTitle: 'Android app',
+		androidLead: 'NeoPBX for phones with Android 9 or later. It signs in to your server, rings with your calls and updates itself.',
+		androidPreview: 'The app is a preview. Don’t make it your only phone.',
+		androidStops: 'Android or the battery saver of the phone’s maker can stop it, and then calls don’t ring.',
+		androidGuide: 'Install the Android app',
+		apk: 'Android, 64-bit ARM (APK)',
 		packages: {
 			'windows-x64.exe': 'Windows, for one person',
 			'windows-x64.msi': 'Windows, for every person (MSI)',
@@ -114,7 +126,7 @@ const WORDS: Record<string, Words> = {
 			'linux-x86_64.AppImage': 'Any Linux (AppImage)'
 		},
 		checkTitle: 'Check a download',
-		check: 'Compare a file’s SHA-256 with <code>sha256sum &lt;file&gt;</code> on Linux or <code>Get-FileHash &lt;file&gt;</code> in PowerShell. The server release’s <code>SHA256SUMS</code> and the desktop release’s <code>manifest.json</code> are signed with the release key; {updates} says how to check them.',
+		check: 'Compare a file’s SHA-256 with <code>sha256sum &lt;file&gt;</code> on Linux or <code>Get-FileHash &lt;file&gt;</code> in PowerShell. The server release’s <code>SHA256SUMS</code> and <code>manifest.json</code> and <code>android-manifest.json</code> of the apps’ release are signed with the release key; {updates} says how to check them.',
 		file: 'File',
 		size: 'Size',
 		sha: 'SHA-256',
@@ -125,7 +137,7 @@ const WORDS: Record<string, Words> = {
 	},
 	de: {
 		title: 'NeoPBX herunterladen',
-		description: 'Installiere den NeoPBX-Server mit Docker, nativ oder als VM-Image, und hol dir die Desktop-App für Windows und Linux, jeweils mit SHA-256.',
+		description: 'Installiere den NeoPBX-Server mit Docker, nativ oder als VM-Image, und hol dir die Apps für Windows, Linux und Android, jeweils mit SHA-256.',
 		release: 'NeoPBX {version}, veröffentlicht am {date}. {notes}',
 		releaseCandidate: 'Ein Release-Kandidat: zum Ausprobieren vor der Veröffentlichung.',
 		notes: 'Versionshinweise',
@@ -146,6 +158,12 @@ const WORDS: Record<string, Words> = {
 		desktopCandidateUpdates: 'Ein installierter Kandidat aktualisiert sich auf {number}, sobald diese Version erscheint, und auf den nächsten Kandidaten nur im Update-Kanal prerelease.',
 		desktopUpdates: 'Updates der Desktop-App',
 		noDesktop: 'Die Desktop-App ist noch nicht veröffentlicht.',
+		androidTitle: 'Android-App',
+		androidLead: 'NeoPBX für Telefone mit Android 9 oder neuer. Sie meldet sich an deinem Server an, klingelt bei deinen Anrufen und aktualisiert sich selbst.',
+		androidPreview: 'Die App ist eine Vorschau. Nutz sie nicht als dein einziges Telefon.',
+		androidStops: 'Android oder der Akkusparer des Herstellers kann sie beenden, und dann klingeln Anrufe nicht.',
+		androidGuide: 'Die Android-App installieren',
+		apk: 'Android, 64-Bit-ARM (APK)',
 		packages: {
 			'windows-x64.exe': 'Windows, für eine Person',
 			'windows-x64.msi': 'Windows, für alle Personen (MSI)',
@@ -154,7 +172,7 @@ const WORDS: Record<string, Words> = {
 			'linux-x86_64.AppImage': 'Jedes Linux (AppImage)'
 		},
 		checkTitle: 'Einen Download prüfen',
-		check: 'Vergleiche die SHA-256 einer Datei mit <code>sha256sum &lt;Datei&gt;</code> unter Linux oder <code>Get-FileHash &lt;Datei&gt;</code> in PowerShell. <code>SHA256SUMS</code> der Server-Version und <code>manifest.json</code> der Desktop-Version sind mit dem Release-Schlüssel signiert; {updates} beschreibt, wie du sie prüfst.',
+		check: 'Vergleiche die SHA-256 einer Datei mit <code>sha256sum &lt;Datei&gt;</code> unter Linux oder <code>Get-FileHash &lt;Datei&gt;</code> in PowerShell. <code>SHA256SUMS</code> der Server-Version sowie <code>manifest.json</code> und <code>android-manifest.json</code> der App-Version sind mit dem Release-Schlüssel signiert; {updates} beschreibt, wie du sie prüfst.',
 		file: 'Datei',
 		size: 'Größe',
 		sha: 'SHA-256',
@@ -239,6 +257,18 @@ function desktopPart(c: DownloadContext, w: Words, r: Release | null): string {
 	].join('\n');
 }
 
+/** The Android app comes with the desktop release, unless its build failed: then the page has no part for it */
+function androidPart(c: DownloadContext, w: Words, r: Release | null): string[] {
+	const file = r?.files.find((f) => f.name === `neopbx-android-${r.version}-arm64.apk`);
+	if (!file) return [];
+	return [
+		`<h2 id="android">${esc(w.androidTitle)}</h2>`,
+		`<p>${esc(w.androidLead)} ${link(c.docs('/docs/web-caller/android-app'), w.androidGuide)}</p>`,
+		`<p><strong>${esc(w.androidPreview)}</strong> ${esc(w.androidStops)}</p>`,
+		fileTable(c, w, [{ what: w.apk, file }])
+	];
+}
+
 export function downloadPage(c: DownloadContext): DownloadPage {
 	const w = WORDS[c.code] ?? WORDS.en;
 	const server = c.releases?.server ?? null;
@@ -256,6 +286,7 @@ export function downloadPage(c: DownloadContext): DownloadPage {
 		...head,
 		serverPart(c, w, server, version),
 		desktopPart(c, w, c.releases?.desktop ?? null),
+		...androidPart(c, w, c.releases?.desktop ?? null),
 		`<h2 id="check">${esc(w.checkTitle)}</h2>`,
 		`<p>${fill(w.check, { updates: link(c.docs('/docs/server/updates'), w.more) })}</p>`
 	].join('\n');

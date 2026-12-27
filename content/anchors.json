@@ -1353,7 +1353,9 @@
 		"decide-what-rings",
 		"set-forwarding-and-exceptions",
 		"after-an-emergency-call",
-		"follow-the-office-hours"
+		"follow-the-office-hours",
+		"forward-your-calls-by-dial-code",
+		"choose-the-number-a-forwarded-call-shows"
 	],
 	"phone-system/supervision": [
 		"assign-a-queue-supervisor",
@@ -1502,6 +1504,11 @@
 	],
 	"server/updates": [],
 	"server/vm-image": [],
+	"web-caller/android-app": [
+		"install-the-app",
+		"calls-when-the-app-is-closed",
+		"updates"
+	],
 	"web-caller/calls": [
 		"make-or-answer-a-call",
 		"transfer-a-call"

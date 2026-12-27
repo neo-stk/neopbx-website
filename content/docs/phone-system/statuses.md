@@ -33,6 +33,31 @@ Exceptions run before the rules for the current status. Use them for a particula
 
 Turn on **Ring here again when nobody answers there** on an exception to get the call back when its destination does not take it.
 
+## Forward your calls by dial code
+
+For a day out of the office, forward your calls from your phone. These forwards hold in every status until you switch them off:
+
+| Dial | Forwards | Switch it off |
+|---|---|---|
+| `*21*` and the number | every call | `#21` |
+| `*61*` and the number | the calls nobody answers | `#61` |
+| `*68*` and the number | the calls while you're busy | `#68` |
+
+The code without a number takes the one you used last. On a phone whose `#` key dials, use the code with your own number to switch the forward off, for example `*21*201` at extension 201.
+
+You find the same under **Call forwarding** on **Status and forwarding**. The web caller and the apps show a forward that is on, and one tap switches it off. A number your extension may not call, an emergency number and a help line can't be the target. Your devices still ring for a possible call back from the emergency service, and when the person your calls go to calls you.
+
+An administrator can change the codes under **Dial codes**. If one of your own codes was already in the way of a new one, yours stays and the new one is switched off there.
+
+## Choose the number a forwarded call shows
+
+A call that goes on to a mobile or another outside number shows your number. It can show who is calling instead:
+
+1. Set **What a forwarded call shows** to **The caller's number**, for the whole server in the call settings or for one extension on its forwarding page.
+2. Turn on **The provider allows other numbers than ours** on the line. Providers often call this CLIP no screening. At easybell, choose it in the customer portal first.
+
+If the provider refuses the caller's number, the call goes out once more with yours. Callers who hide their number stay hidden, and your number shows. Emergency calls always show their own caller ID.
+
 ## Follow the office hours
 
 If your department has [office hours](/docs/phone-system/office-hours) of its own, an exception can apply during them, outside them, during breaks or on holidays. An exception with its own days and times can leave out holidays.

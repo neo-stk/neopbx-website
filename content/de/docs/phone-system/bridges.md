@@ -21,6 +21,8 @@ Eine [ausgehende Regel](/docs/phone-system/outbound) kann neben deinen Trunks au
 
 Der andere Server muss das erlauben. Wer ihn verwaltet, bearbeitet dort die Brücke und schaltet **Die andere Seite darf über die Trunks dieses Servers nach außen telefonieren** ein. Ab Werk ist das aus, weil diese Anrufe dort abgerechnet werden. Für sie gelten die ausgehenden Regeln, gesperrten Nummern und Anrufgrenzen jenes Servers, und die ganze Brücke zählt für die Grenzen als ein Anrufer.
 
+Zum Einschalten brauchst du dein Passwort und eine Zahl für **Minuten dieser Anrufe pro Tag**. **Diese Anrufe gleichzeitig** begrenzt, wie viele zur selben Zeit laufen, am Anfang 3. Eine Brücke, die solche Anrufe schon vor 1.3.0 erlaubt hat, funktioniert weiter, und die Startseite der Verwaltung fragt nach der Grenze pro Tag. Ein Anruf, der über eine Brücke hereinkam, geht nie über eine andere wieder raus. Verbinde solche Server direkt miteinander.
+
 Notrufe und Anrufe bei Hilfetelefonen gehen nie über eine Brücke. Sie brauchen einen Trunk auf dem Server, an dem angerufen wird.
 
 ## Sehen, wer auf dem anderen Server frei ist {#show-who-is-free-on-the-other-server}

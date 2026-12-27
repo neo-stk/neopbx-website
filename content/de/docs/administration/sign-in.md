@@ -57,4 +57,6 @@ sudo docker exec -u neopbx neopbx-server neopbx-server console-allow-from clear
 
 Öffne unter **Benutzer** das Aktionsmenü für ein Konto, das du verwalten darfst. Wähle **Anmelden als…**. Dafür brauchst du die Systemberechtigung zur Anmeldung als anderes Konto. Gib einen Grund an und bestätige mit deinem eigenen Passwort und deinem zweiten Faktor, falls du einen nutzt.
 
+Du hast nur die Rechte, die ihr beide habt. Wer als Systemadmin keine Aufnahmen hören darf, hört sie auch in der Ansicht einer Managerin nicht. Der Hinweis oben nennt, was fehlt.
+
 Die Konsole zeigt die Ansicht der anderen Person und blendet Bedienelemente zum Ändern aus. Der Hinweis oben zeigt dir, wessen Ansicht du siehst. Die Ansicht endet nach 30 Minuten. Du kannst sie einmal um 15 Minuten verlängern. Wähle im Hinweis **Beenden**, um zu deiner Ansicht zurückzukehren. Das Audit-Log vermerkt, wer gewechselt hat und warum.

@@ -59,4 +59,6 @@ sudo docker exec -u neopbx neopbx-server neopbx-server console-allow-from clear
 
 In **Users**, open the action menu for an account you can manage and select **Sign in as…**. This action needs the system permission to impersonate an account. Enter a reason and confirm with your own password and second factor if you use one.
 
+You have only the rights that both of you have. A system admin who may not listen to recordings doesn't hear them as a manager either. The banner names what is left out.
+
 The console shows the other person's view with its editing controls hidden. The banner shows whose view you are in. The view lasts 30 minutes and you can extend it once by 15 minutes. Select **Stop** in the banner to go back to your own view. The audit log records who made the switch and why.

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { releaseBlocks, blockHeadings, pickReleases, addSums, isFullRelease } from '../src/release.ts';
+import { downloadPage, type DownloadContext } from '../src/download.ts';
 
 const page = ['Intro', '::: release', '## Install {{VERSION}} {#install}', 'curl ...', ':::', '::: no-release', 'No release yet.', ':::', '```text', '::: release', '```', 'End'].join('\n');
 
@@ -55,4 +56,23 @@ test('only a full release ends "in development": a release candidate does not', 
 	assert.equal(isFullRelease('1.0.0'), true);
 	assert.equal(isFullRelease('1.0.0-rc.1'), false);
 	assert.equal(isFullRelease(null), false);
+});
+
+test('the download page has the Android app when the release has its APK, in both languages', () => {
+	const page = (code: string, files: string[]) => {
+		const releases = pickReleases([
+			{ tag_name: 'v1.3.0', draft: false, prerelease: false, published_at: '2026-12-30T10:00:00Z', html_url: 'u', assets: [] },
+			{ tag_name: 'desktop-v1.3.0', draft: false, prerelease: false, published_at: '2026-12-30T10:00:00Z', html_url: 'u', assets: files.map((f) => asset(f, `sha256:${sha('f')}`)) }
+		]);
+		const words = { copy: '', copied: '', copyFailed: '', copyCode: '', codeBlock: '' };
+		const c: DownloadContext = { code, docs: (x) => x, repo: 'https://example.com', releases, version: '1.3.0', copy: words, size: String, date: String };
+		return downloadPage(c).main;
+	};
+	for (const [code, warning] of [['en', 'Don’t make it your only phone'], ['de', 'nicht als dein einziges Telefon']]) {
+		const main = page(code, ['neopbx-desktop-1.3.0-linux-amd64.deb', 'neopbx-android-1.3.0-arm64.apk']);
+		assert.match(main, /id="android"/);
+		assert.ok(main.includes('https://example.com/neopbx-android-1.3.0-arm64.apk') && main.includes(sha('f')) && main.includes(warning));
+		// A release whose APK was not built has no part for it
+		assert.doesNotMatch(page(code, ['neopbx-desktop-1.3.0-linux-amd64.deb']), /id="android"/);
+	}
 });
