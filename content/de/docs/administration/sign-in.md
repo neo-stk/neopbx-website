@@ -27,6 +27,16 @@ Schalte unter **Einstellungen** und **Anmeldung** die Option **Zweiten Faktor ve
 
 Unter **Sperre** legst du die Zahl falscher Passwörter und die Dauer der Sperre fest. Standardmäßig sperren zehn Fehlversuche für dasselbe Konto von derselben Adresse diese Kombination für 15 Minuten. Dreißig Fehlversuche von einer Adresse im selben Zeitraum sperren von dort die Anmeldung für alle Konten. Bei IPv6 zählen die ersten 64 Bit der Adresse. Der Server begrenzt zusätzlich die Rate der Anmeldeversuche.
 
+### Zu viele falsche Codes {#too-many-wrong-codes}
+
+Nach 20 falschen Codes innerhalb einer Stunde, jeweils nach dem richtigen Passwort, werden Codes aus der Authenticator-App eine Stunde lang von jeder Adresse abgelehnt. Passkeys und Wiederherstellungscodes funktionieren weiter, und wer angemeldet ist, bleibt es. Die Person, die Besitzer und die Systemadministratoren bekommen eine E-Mail.
+
+Dann kennt jemand das Passwort, also ändere es. Hat die Person weder einen Passkey noch einen Wiederherstellungscode und kann nicht warten, setz das Passwort auf dem Server zurück. Bei der normalen Docker-Installation führst du dazu auf dem Host diesen Befehl aus.
+
+```bash
+sudo docker exec -it -u neopbx neopbx-server neopbx-server reset-password BENUTZERNAME
+```
+
 ## Sitzungen {#sessions}
 
 Unter **Sitzungen** in **Dein Konto** siehst du die Browser, in denen du angemeldet bist. Beende eine einzelne Sitzung oder wähle **Überall abmelden…**. Dann endet auch deine aktuelle Sitzung.

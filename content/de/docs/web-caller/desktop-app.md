@@ -8,7 +8,7 @@ Die Desktop-App ist dein Telefon auf einem Computer mit Windows oder Linux: Anru
 
 ## App verbinden {#connect-the-app}
 
-1. Installiere die App für dein System von der [Download-Seite](/de/download/): einen Installer oder ein MSI für Windows, ein deb, rpm oder AppImage für Linux.
+1. Installiere die App für dein System von der [Download-Seite](/de/download/): einen Installer oder ein MSI für Windows, ein deb, rpm oder AppImage für Linux. Sie läuft ab Debian 12, Ubuntu 22.04 und openSUSE Leap 15.6.
 2. Gib beim ersten Start die Adresse deiner Telefonanlage ein, etwa https://pbx.example.com, und melde dich mit deinem Konto an. Hast du eine Einrichtungsdatei bekommen, wähl stattdessen **Einrichtungsdatei importieren**. Meldet sich deine Organisation über einen Identitätsanbieter an, öffnet sich dessen Seite in deinem Browser und führt zurück zur App.
 3. Ruf jemanden an. Unter Windows sagt dir die App, wenn das Mikrofon in den Datenschutzeinstellungen für Apps ausgeschaltet ist.
 

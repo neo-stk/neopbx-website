@@ -9,7 +9,7 @@ The desktop app is your phone on a Windows or Linux computer: calls, team, conta
 
 ## Connect the app
 
-1. Install the app for your system from the [download page](/download/): an installer or MSI for Windows, a deb, rpm or AppImage for Linux.
+1. Install the app for your system from the [download page](/download/): an installer or MSI for Windows, a deb, rpm or AppImage for Linux. It runs on Debian 12, Ubuntu 22.04, openSUSE Leap 15.6 and newer.
 2. On first start, enter the address of your phone system, for example https://pbx.example.com, and sign in with your account. If you were given a setup file, choose **Import setup file** instead. When your organisation signs in through an identity provider, its page opens in your browser and leads back to the app.
 3. Make a call. On Windows the app tells you if the microphone is switched off for apps in the privacy settings.
 

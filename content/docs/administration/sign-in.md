@@ -29,6 +29,16 @@ Under **Settings**, then **Sign-in**, turn on **Require a second factor** to req
 
 Under **Lockout**, set the number of wrong passwords and the length of the lockout. By default, ten failures for the same account from the same address lock that pair for 15 minutes. Thirty failures from one address in the window block sign-in for all accounts from that address. IPv6 addresses count by their first 64 bits. The server also limits the rate of sign-in requests.
 
+### Too many wrong codes {#too-many-wrong-codes}
+
+After 20 wrong codes within an hour, each after the right password, codes from the authenticator app are refused for an hour from every address. Passkeys and recovery codes still work, and whoever is signed in stays signed in. The person, the owners and the system administrators get a mail.
+
+Somebody then knows the password, so change it. If the person has neither a passkey nor a recovery code and cannot wait, reset the password on the server. For the default Docker installation, run the following command on the host.
+
+```bash
+sudo docker exec -it -u neopbx neopbx-server neopbx-server reset-password USERNAME
+```
+
 ## Sessions
 
 Under **Sessions** in **Your account**, see the browsers where you are signed in, end an individual session or choose **Sign out everywhere…**. That ends the current session too.
