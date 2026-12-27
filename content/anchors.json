@@ -83,7 +83,8 @@
 		"lockout",
 		"sessions",
 		"network-allow-list",
-		"sign-in-as-another-account"
+		"sign-in-as-another-account",
+		"too-many-wrong-codes"
 	],
 	"administration/users": [
 		"add-an-account",
@@ -1479,7 +1480,8 @@
 		"add-a-site-and-its-gateway",
 		"connect-the-phones",
 		"the-connection-to-the-server",
-		"command-line"
+		"command-line",
+		"update-the-gateway"
 	],
 	"server/security": [
 		"set-addresses-and-automatic-blocks",

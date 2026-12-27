@@ -26,6 +26,22 @@ Das Gateway verbindet sich über TLS, auf dem UDP-Port 443 oder, wo UDP gesperrt
 
 Nach einem Abbruch verbindet sich das Gateway von selbst neu. Gespräche laufen weiter, wenn es innerhalb von zwei Minuten zurück ist. Solange die Verbindung fehlt, können die Telefone am Standort nicht anrufen, auch keine Notrufe. Sorge dort für einen anderen Weg zum Notruf, zum Beispiel ein Mobiltelefon.
 
+Startet der Server neu, ist ein Standort etwa eine Sekunde nach dem Server wieder da, und seine Telefone klingeln sofort. Fällt der Server ohne sauberes Beenden aus, etwa bei einem Stromausfall, kann es am Standort bis zu rund 30 Sekunden dauern, bis ein Telefon meldet, dass ein Anruf nicht durchgeht. Leg auf und wähl neu, bis es klappt.
+
+## Gateway aktualisieren {#update-the-gateway}
+
+Aktualisiere zuerst den Server. Führe dann auf dem Rechner des Gateways aus:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/neo-stk/neopbx/v{{VERSION}}/install/sbc/install.sh | sudo sh -s -- --version {{VERSION}}
+```
+
+Das Gateway bleibt gekoppelt. Mach beides, wenn am Standort niemand telefoniert, denn Gespräche dort verlieren den Ton, wenn der Server oder das Gateway neu startet.
+
+Ein älteres Gateway funktioniert weiter. Kommen viele Anrufe auf einmal, bekommen Notrufe ihren Ton aber nur dann zuerst, wenn Server und Gateway mindestens 1.2.1 haben.
+
+Beim Update von 1.2.0 ist ein Standort bis zu 40 Sekunden weg, auch für Notrufe, und seine Telefone klingeln wieder, sobald sie sich neu angemeldet haben. Starte ein Telefon neu, damit es das sofort tut.
+
 ## Kommandozeile {#command-line}
 
 Standorte verwaltest du mit den [Sites-Befehlen](/docs/command-line/reference/sites).
