@@ -1506,7 +1506,8 @@
 		"connect-the-phones",
 		"the-connection-to-the-server",
 		"command-line",
-		"update-the-gateway"
+		"update-the-gateway",
+		"emergency-calls-without-the-server"
 	],
 	"server/security": [
 		"set-addresses-and-automatic-blocks",

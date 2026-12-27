@@ -24,9 +24,41 @@ Bricht die Verbindung eines Telefons mit TCP während eines Gesprächs ab, läuf
 
 Das Gateway verbindet sich über TLS, auf dem UDP-Port 443 oder, wo UDP gesperrt ist, auf dem Port der Webkonsole. Es prüft das Zertifikat des Servers gegen die Zertifizierungsstellen seines Systems und den Namen des Servers oder gegen das Zertifikat, mit dem es gekoppelt wurde. Diese Prüfung lässt sich nicht abschalten. Lehnt das Gateway ein Zertifikat ab, zeigt `neopbx-sbc status` den Grund.
 
-Nach einem Abbruch verbindet sich das Gateway von selbst neu. Gespräche laufen weiter, wenn es innerhalb von zwei Minuten zurück ist. Solange die Verbindung fehlt, können die Telefone am Standort nicht anrufen, auch keine Notrufe. Sorge dort für einen anderen Weg zum Notruf, zum Beispiel ein Mobiltelefon.
+Nach einem Abbruch verbindet sich das Gateway von selbst neu. Gespräche laufen weiter, wenn es innerhalb von zwei Minuten zurück ist. Solange die Verbindung fehlt, können die Telefone am Standort niemanden anrufen, auch nicht den Notruf. Gib dem Standort [eine eigene Leitung dafür](#emergency-calls-without-the-server) oder halte dort ein Mobiltelefon bereit.
 
-Startet der Server neu, ist ein Standort etwa eine Sekunde nach dem Server wieder da, und seine Telefone klingeln sofort. Fällt der Server ohne sauberes Beenden aus, etwa bei einem Stromausfall, kann es am Standort bis zu rund 30 Sekunden dauern, bis ein Telefon meldet, dass ein Anruf nicht durchgeht. Leg auf und wähl neu, bis es klappt.
+Startet der Server neu, ist ein Standort etwa eine Sekunde nach dem Server wieder da, und seine Telefone klingeln sofort. Fällt der Server ohne sauberes Beenden aus, etwa bei einem Stromausfall, kann es an einem Standort ohne eigene Leitung bis zu rund 30 Sekunden dauern, bis ein Telefon meldet, dass ein Anruf nicht durchgeht. Leg auf und wähl neu, bis es klappt.
+
+## Notrufe ohne den Server {#emergency-calls-without-the-server}
+
+Ein Standort kann eine eigene Leitung für Notrufe haben. Solange das Gateway den Server nicht erreicht, ruft es die Notrufnummern über diese Leitung an. Andere Nummern gehen erst wieder, wenn der Server zurück ist.
+
+Die Leitung hängt an einem Gerät im Netz des Standorts, das Anrufe über SIP mit UDP annimmt, zum Beispiel an einem Analogadapter, einem Mobilfunk-Gateway oder dem Router des Büros. Ein SIP-Anbieter im Internet geht hier nicht, weil am Standort auch das Internet ausgefallen sein kann.
+
+1. Gib dem Gerät eine feste IP-Adresse und lass es Anrufe vom Gateway annehmen. Verlangt es ein Passwort, lege dort ein Konto an, das nur dafür da ist. Das Passwort wird auch auf dem Rechner des Gateways gespeichert. Geht dieser Rechner verloren oder wird er gestohlen, ändere das Passwort am Gerät.
+2. Öffne die Seite des Standorts, wähle **Leitung hinzufügen** unter **Eigene Leitung für Notrufe** und gib die Adresse des Geräts ein. Braucht es ein Passwort, wähle **Das Gerät verlangt ein Passwort** und gib Benutzername und Passwort ein. Den SIP-Port und die Zahl der gleichzeitigen Anrufe findest du unter **Weitere Einstellungen**.
+3. Wähle **Testanruf** und gib die Nummer eines Telefons neben dir ein. Wenn du abnimmst, hörst du einen Ton. Notrufnummern werden nie zum Test angerufen. Ein Standort macht höchstens 10 Testanrufe in 24 Stunden.
+4. Sag den Leuten am Standort, dass nur Notrufe gehen, solange der Server weg ist.
+
+Die Seite des Standorts zeigt, ob das Gerät antwortet, und die Admin-Startseite warnt dich, wenn nicht. Einen Notruf versucht das Gateway auch dann über die Leitung.
+
+Wie schnell ein Notruf über die Leitung geht, hängt davon ab, warum der Server fehlt:
+
+| Der Server | Der Notruf geht über die Leitung |
+|---|---|
+| wurde beendet oder startet neu | sofort |
+| hat die Verbindung zum Gateway verloren | nach 2 Sekunden |
+| antwortet nicht mehr | nach 8 Sekunden |
+
+- Im letzten Fall bekommt der Notruf vielleicht einen zweiten Anruf, in dem niemand spricht, weil auch der Server den Anruf aufgebaut haben kann.
+- Ist die Leitung besetzt oder nimmt sie den Anruf nicht an, wartet er auf den Server wie ohne eigene Leitung. Kommt der Server nicht rechtzeitig zurück, meldet das Telefon, dass der Anruf nicht durchgeht.
+- Ein Anruf, der über die Leitung klingelt, bleibt dort, auch wenn der Server zurückkommt.
+- Jedes Telefon im eigenen Netz des Gateways kann den Notruf über die Leitung anrufen, weil das Gateway das Passwort eines Telefons ohne den Server nicht prüfen kann.
+- An einem Standort in einem anderen Land gehen nur die Notrufnummern dieses Landes über die Leitung.
+- Ob beim Notruf die Notruf-Rufnummer des Standorts oder die Nummer der Leitung erscheint, hängt vom Gerät und von der Leitung ab. Ein Rückruf über die Leitung kommt nicht bei NeoPBX an. Lass deshalb ein Telefon an der Leitung angeschlossen.
+
+Ist die Verbindung zurück, stehen die Anrufe in der Anrufliste und im Ereignisprotokoll, und NeoPBX benachrichtigt die Personen, die am Standort von Notrufen erfahren sollen.
+
+Steht auf der Seite des Standorts, dass das Gateway erst ein Update braucht, [aktualisiere es](#update-the-gateway). Ein älteres Gateway bekommt die Leitung nicht.
 
 ## Gateway aktualisieren {#update-the-gateway}
 
