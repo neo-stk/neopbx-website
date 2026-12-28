@@ -62,6 +62,10 @@ Fügst du nach einer Aufnahme einen Schritt hinzu, der eine Mail sendet, hängt 
 - Du brauchst in der Abteilung des Flows die Berechtigung, Aufzeichnungen zu sehen (`recording.view`), zusätzlich zum Ändern von Anrufabläufen.
 - Eine Datei über dem Limit für Mailbox-Mails bleibt auf dem Server, und die Mail sagt das.
 
+## Anrufe nach Discord schicken {#send-calls-to-discord}
+
+Der Schritt **Mit Discord verbinden** verbindet den Anrufer mit den Leuten in einem Discord-Sprachkanal. Der Anruf kommt sofort hinein oder klingelt in Discord, bis dort jemand annimmt. Der Ablauf geht weiter, je nachdem wie es endete: niemand da, nicht erreichbar, abgelehnt, weitergeschickt und mehr. Alle Wege stehen unter [Discord-Sprachkanäle](/docs/phone-system/discord#send-a-call-from-a-call-flow).
+
 ## Vor dem Start ausprobieren {#try-it-before-it-is-live}
 
 Wähle **Ausprobieren**. Der Editor speichert den Entwurf und startet einen Anruf gegen eine simulierte Telefonanlage. Nichts erreicht ein Telefon, einen Anbieter oder einen Mailserver. Du bist der Anrufer:

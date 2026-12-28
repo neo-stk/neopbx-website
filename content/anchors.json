@@ -1166,7 +1166,8 @@
 		"turn-a-voice-menu-into-a-flow",
 		"secrets-import-and-export",
 		"take-messages",
-		"flow-settings-secrets-import-and-export"
+		"flow-settings-secrets-import-and-export",
+		"send-calls-to-discord"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
@@ -1191,7 +1192,13 @@
 		"set-up-the-bot",
 		"add-a-channel",
 		"what-callers-hear-and-press",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"when-nobody-takes-the-call",
+		"the-message-about-a-call",
+		"the-buttons",
+		"send-a-call-from-a-call-flow",
+		"ring-first",
+		"sounds-in-discord"
 	],
 	"phone-system/door-stations": [
 		"set-up-a-door",
