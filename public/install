@@ -1,0 +1,52 @@
+#!/bin/sh
+# Installs the newest stable release of NeoPBX, or updates to it:
+#
+#   curl -fsSL https://neopbx.org/install | sudo bash
+#   curl -fsSL https://neopbx.org/install | sudo bash -s -- --native
+#
+# It downloads that release's install.sh from GitHub and runs it with the
+# release's version. Everything after "--" goes to install.sh; --help lists
+# what it takes. install.sh checks the release's signature and every file it
+# uses before it changes anything.
+
+set -eu
+
+fail() {
+	printf 'ERROR: %s\n' "$1" >&2
+	exit 1
+}
+
+# In a function, so that a download that breaks off runs nothing
+main() {
+	[ "$(id -u)" = 0 ] || fail 'Run this as root: curl -fsSL https://neopbx.org/install | sudo bash'
+	command -v bash >/dev/null 2>&1 || fail 'bash is missing; the installer needs it.'
+	command -v curl >/dev/null 2>&1 || fail 'curl is missing. Install it first: apt install curl'
+
+	dir=$(mktemp -d)
+	trap 'rm -rf "$dir"' EXIT
+	trap 'exit 130' INT TERM
+
+	curl -fsSL --proto '=https' --tlsv1.2 -o "$dir/install.sh" \
+		https://github.com/neo-stk/neopbx/releases/latest/download/install.sh ||
+		fail 'The installer could not be downloaded from github.com/neo-stk/neopbx/releases. Check the connection of this machine and try again.'
+	version=$(sed -n 's/^VERSION="\([0-9][0-9A-Za-z.-]*\)"$/\1/p' "$dir/install.sh" | head -n 1)
+	[ -n "$version" ] || fail 'The downloaded installer names no version. Please report it at github.com/neo-stk/neopbx/issues'
+
+	# A version or another source for the build that the person names wins
+	named=false
+	for arg in "$@"; do
+		case "$arg" in
+		--release | --images-from | --pull | --from | --download) named=true ;;
+		esac
+	done
+	[ "$named" = true ] || set -- --release "$version" "$@"
+
+	# Standard input is this script when it comes through a pipe
+	if (: </dev/tty) 2>/dev/null; then
+		bash "$dir/install.sh" "$@" </dev/tty
+	else
+		bash "$dir/install.sh" "$@" </dev/null
+	fi
+}
+
+main "$@"

@@ -10,11 +10,10 @@ Use the native installer on a Debian or Ubuntu amd64 or arm64 host with systemd.
 ::: release
 ## Install a release {#install-a-release}
 
-Download the installer of the release and run it with `--native`. It checks the release's signature, then downloads the server binary, the Asterisk build and the sound packs that release pins and checks each one.
+Run the installer with `--native`. It installs the newest stable release: it checks the release's signature, then downloads the server binary, the Asterisk build and the sound packs that release pins and checks each one.
 
 ```bash
-curl -fsSLO https://github.com/neo-stk/neopbx/releases/download/v{{VERSION}}/install.sh
-sudo bash install.sh --native --release {{VERSION}}
+curl -fsSL https://neopbx.org/install | sudo bash -s -- --native
 ```
 :::
 
