@@ -60,4 +60,4 @@ The **Emergency calls cannot go out** warning appears when the console sees no e
 
 When the NeoPBX process is down and Asterisk is still running, Asterisk can use the emergency dialplan NeoPBX last applied. A configured SIP device that can still reach Asterisk can use that route. Asterisk tries its configured trunks in order and can move on after a failure. The dialplan can hold up to 16 trunks per route.
 
-The failsafe needs running Asterisk, a working path from the phone to it and a reachable provider that accepts the call. The browser phone connects through the NeoPBX process, so this path does not keep the browser phone working if that process stops. If Asterisk has no emergency route or no trunk takes the call, the call fails.
+The failsafe needs running Asterisk, a working path from the phone to it and a reachable provider that accepts the call. The browser phone connects through the NeoPBX process, so this path does not keep the browser phone working if that process stops. If Asterisk has no emergency route or no trunk takes the call, the call fails. While the NeoPBX process is down, nobody on site is told, and the call goes out without the address.
