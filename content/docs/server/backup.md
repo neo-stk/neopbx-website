@@ -7,7 +7,7 @@ icon: backup
 
 Open **Admin** → **Settings** → **Backup and updates**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
 
-![Backup operations in the console](shot:server-backups)
+![The backup schedule in the console](shot:server-backups)
 
 ## Make and schedule backups
 

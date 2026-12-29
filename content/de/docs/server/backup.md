@@ -6,7 +6,7 @@ order: 8
 
 Öffne **Admin** → **Einstellungen** → **Sicherung und Updates**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk, hochgeladene Ansagen, hochgeladene Begrüßungen von Menüs und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
 
-![Sicherungsfunktionen in der Konsole](shot:server-backups)
+![Der Zeitplan für Sicherungen in der Konsole](shot:server-backups)
 
 ## Sicherungen erstellen und planen {#make-and-schedule-backups}
 

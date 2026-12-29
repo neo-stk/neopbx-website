@@ -9,7 +9,7 @@ related: /docs/administration/console, /docs/administration/audit-log
 
 Sign in with your NeoPBX username and password, a [passkey](/docs/administration/passkeys) or your [identity provider or directory](/docs/administration/identity). The options depend on the server settings. To set rules for the server, open **Settings**, then **Sign-in**. For a change there, the console can ask you to prove your password and second factor again.
 
-![The session, lockout, second-factor and network settings for sign-in](shot:sign-in-settings)
+![The session, lockout and network settings for sign-in](shot:sign-in-settings)
 
 ## Passwords
 

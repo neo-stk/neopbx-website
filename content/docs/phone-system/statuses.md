@@ -7,7 +7,7 @@ icon: support_agent
 
 Open **My status** to tell colleagues whether you're available, away or in do not disturb. You can rename the two additional statuses, which start as Lunch and Business trip. Add a message or an end time if you want the status to change back automatically. Being on a call is a separate line state.
 
-![Extensions with their current status](shot:calling-status)
+![Your own status with its message and end](shot:calling-status)
 
 ## Decide what rings
 

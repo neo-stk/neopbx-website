@@ -7,7 +7,7 @@ order: 5
 
 Melde dich mit Benutzernamen und Passwort, einem [Passkey](/docs/administration/passkeys) oder deinem [Identitätsanbieter oder Verzeichnisdienst](/docs/administration/identity) an. Die Optionen hängen von den Servereinstellungen ab. Die Regeln für den Server findest du unter **Einstellungen** im Reiter **Anmeldung**. Bei einer Änderung kann die Konsole erneut nach deinem Passwort und zweiten Faktor fragen.
 
-![Die Einstellungen für Sitzungen, Sperre, zweiten Faktor und Netzzugriff bei der Anmeldung](shot:sign-in-settings)
+![Die Einstellungen für Sitzungen, Sperre und Netzzugriff bei der Anmeldung](shot:sign-in-settings)
 
 ## Passwörter {#passwords}
 

@@ -8,7 +8,7 @@ related: /docs/administration/console, /docs/server/settings
 
 Open **Settings**, then **Appearance**, to change how the console looks for everyone. You need permission to change server settings. People can choose their own light or dark mode from the account menu.
 
-![The appearance settings for the console name, images and theme](shot:appearance)
+![The settings for the console's theme and colours](shot:appearance)
 
 ## Name and images
 

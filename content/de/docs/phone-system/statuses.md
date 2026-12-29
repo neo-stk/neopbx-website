@@ -6,7 +6,7 @@ order: 6
 
 Unter **Mein Status** zeigst du anderen, ob du erreichbar, abwesend oder auf „Bitte nicht stören“ bist. Die beiden zusätzlichen Status heißen zunächst Mittagspause und Dienstreise. Du kannst sie umbenennen. Füge eine Nachricht oder ein Ende hinzu, wenn der Status automatisch zurückwechseln soll. Ein laufendes Gespräch ist ein eigener Leitungszustand.
 
-![Nebenstellen mit ihrem aktuellen Status](shot:calling-status)
+![Der eigene Status mit Nachricht und Ende](shot:calling-status)
 
 ## Festlegen, was klingelt {#decide-what-rings}
 

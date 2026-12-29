@@ -6,7 +6,7 @@ order: 2
 
 Öffne **Einstellungen** und dann **Darstellung**, um das Aussehen der Konsole für alle zu ändern. Du brauchst die Berechtigung, Servereinstellungen zu ändern. Im Kontomenü kann jede Person selbst Hell oder Dunkel wählen.
 
-![Die Darstellungseinstellungen für den Namen, die Bilder und das Design der Konsole](shot:appearance)
+![Die Einstellungen für Design und Farben der Konsole](shot:appearance)
 
 ## Name und Bilder {#name-and-images}
 
