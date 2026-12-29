@@ -23,7 +23,7 @@ The container never mounts `/var/run/docker.sock`. Instead, the server writes th
 
 The host service validates the request strictly and runs the manager script:
 
-- **Install &lt;version&gt;:** runs `neopbx-docker.sh update --release <version> --yes`. It checks `SHA256SUMS.sig` against the host's release key and verifies the image digests, backs up the data before replacing the server container, reports live progress across the restart and rolls back automatically if the new server fails its health check. Asterisk is recreated only when no call is up, so active calls stay up.
+- **Install &lt;version&gt;:** runs `neopbx-docker.sh update --release <version> --yes`. It checks `SHA256SUMS.sig` against the host's release key and verifies the image digests, backs up the data before replacing the server container, reports live progress across the restart and rolls back automatically if the new server fails its health check. Asterisk is recreated only when no call is up, so ordinary connected calls continue (see [Calls during an update](#calls-during-an-update) for calls that can end).
 - **Go back to &lt;version&gt;:** runs `neopbx-docker.sh rollback --yes`. It restores the previous server image and the database backup from before the last update. Everything changed since that update is lost, and calls in progress end.
 
 ### From the host and custom Compose
@@ -34,7 +34,7 @@ Without systemd on the host, the installer skips the host update units cleanly. 
 sudo bash /opt/neopbx/neopbx-docker.sh update --release {{VERSION}}
 ```
 
-The manager checks the release's files with the release key it holds, backs up the data and takes the new images. On a systemd host, updating once with this command also installs and enables `neopbx-docker-update.path` and `neopbx-docker-update.service` for future browser updates. It replaces Asterisk only when no call is up. To go back to the version before from the host:
+The manager requires `sudo`. It checks the release's files with the release key it holds, backs up the data and takes the new images. If the version has a typo, the signature fails or the disk is full during the pre-update backup, it stops without changing the installation. On a systemd host, updating once with this command also installs and enables `neopbx-docker-update.path` and `neopbx-docker-update.service` for future browser updates. It replaces Asterisk only when no call is up. To go back to the version before from the host:
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh rollback
@@ -44,7 +44,7 @@ sudo bash /opt/neopbx/neopbx-docker.sh rollback
 
 Choose **Install &lt;version&gt;** on the Updates page. The server hands the update to a system service, which downloads the release, checks it, swaps the server and goes back to the version before if the new one does not start. The VM image also updates its system packages and backs up the data first.
 
-An update from the console leaves the running Asterisk of a native install alone. 1.3.0 has a new Asterisk build. Put it in at a quiet moment, because calls end when Asterisk is replaced:
+An update from the console leaves the running Asterisk of a native install alone. 1.3.0 has a new Asterisk build. Put it in at a quiet moment: without `--force`, `neopbx.sh update` keeps the running Asterisk while calls are up, and replacing it with `--force` ends active calls:
 
 ```bash
 sudo bash /opt/neopbx/neopbx.sh update --download
@@ -74,7 +74,7 @@ If Admin Home then says **This Asterisk is not the build this server expects**, 
 sudo bash /opt/neopbx/neopbx.sh update --download
 ```
 
-An update keeps no copy of a PostgreSQL database. [Take a backup](/docs/server/backup) before you update.
+An update keeps no copy of a PostgreSQL database. [Take a native backup](/docs/server/backup#back-up-and-restore-a-native-installation) before you update.
 
 ## Kubernetes
 
@@ -82,7 +82,11 @@ A [Kubernetes installation](/docs/server/kubernetes) does not update from the co
 
 ## Calls during an update {#calls-during-an-update}
 
-An update restarts the server, not Asterisk, so calls in progress go on: calls on desk phones stay up, and calls in the web caller and the apps go on through the SIP keeper. Asterisk is replaced only while no call is up. With calls up, the VM image keeps its Asterisk build until the next update, and the Docker manager recreates Asterisk only when it can confirm there is no call. The confirmation on the Updates page says the same.
+An update restarts the server, not Asterisk. Ordinary connected calls continue: calls on desk phones stay up, and calls in the web caller and the apps go on through the SIP keeper. Callers in a menu, or in a call flow at a play, menu, input or disconnect step, hear the prompt again from its start and can press their keys then.
+
+A call can still end during an update if it is in a call flow at a one-time step (a request, a lookup, a mail or message, a recording or speech recognition), in a nested flow run by another flow, in a flow continuing after a call it put through, in a draft test call, or in a flow whose variables hold more than 64 KB. Wait for those calls to finish before updating. At [remote sites](/docs/server/remote-sites#update-the-gateway), calls lose their audio when the server or the gateway restarts.
+
+Asterisk itself is replaced only while no call is up (unless you pass `--force`, which ends active calls). With calls up, the VM image keeps its Asterisk build until the next update, and the Docker and native managers replace Asterisk only when they can confirm there is no call. The confirmation on the Updates page says the same.
 
 ## Check a release {#check-a-release}
 
