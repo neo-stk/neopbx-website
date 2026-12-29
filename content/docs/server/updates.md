@@ -11,7 +11,7 @@ NeoPBX has no release yet. A development build updates from a newer checkout: se
 :::
 
 ::: release
-The newest release is {{VERSION}}. The server looks for new releases itself and shows them under Settings > Backup and updates, on the System page in the Updates tab.
+The newest release is {{VERSION}}. The server looks for new releases itself and shows them under **Admin** → **Settings** → **Backup and updates**, in the **Updates** section on that page.
 
 ## Docker
 

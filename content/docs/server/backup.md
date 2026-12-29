@@ -5,7 +5,7 @@ order: 8
 icon: backup
 ---
 
-Open **Settings** → **Backups**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
+Open **Admin** → **Settings** → **Backup and updates**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
 
 ![Backup operations in the console](shot:server-backups)
 
@@ -41,7 +41,7 @@ To use a new server for the archive and leave the old copies where they are, add
 A copy of a whole server, such as a cloned machine for tests, has the same id as the first one, and so does a server on which you restored its backup. If both use the same target, each takes the other's backups and copies for its own. NeoPBX notices that and removes nothing there, on neither of the two. Both still write their backups and copies. Admin home says **Another server uses** the target, and so does the target in the list.
 
 1. Decide which of the two goes on with the target.
-2. On that server, open **Settings** → **Backups**, go to **Targets** and choose **This server goes on here…** in the target's menu. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
+2. On that server, open **Admin** → **Settings** → **Backup and updates**, go to **Targets** and choose **This server goes on here…** in the target's menu. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
 3. Give the other server a target of its own, or turn its target off.
 
 The server you chose removes old backups again, also those the other one made. The other one removes nothing there until you say the same on it.
@@ -71,7 +71,7 @@ A backup without keys from another server is not in the list. Download it, uploa
 
 A restored database doesn't know the voicemail, faxes, recordings of calls and meetings, prompts, music on hold and chat files that came after the backup. NeoPBX keeps them, on the server and on the backup targets, and Admin home tells people with `backup.view` how many there are. This also works when you put the database back by hand.
 
-Open **Settings** → **Backups** and go to **Files without an entry**. The list appears within a few minutes of the start; a file shows up once it is an hour old.
+Open **Admin** → **Settings** → **Backup and updates** and go to **Files without an entry**. The list appears within a few minutes of the start; a file shows up once it is an hour old.
 
 - **Take back** gives a file its entry again: a message goes to its mailbox as new, a fax to its box, a recording into the list of recordings, a meeting recording to its meeting. The caller or the other side's number isn't known any more. **Take all back** does this for every file whose owner NeoPBX can tell.
 - **Delete** removes a file for good, on the server and on the target.

@@ -9,7 +9,7 @@ NeoPBX ist noch nicht veröffentlicht. Ein Entwicklungsstand wird aus einem neue
 :::
 
 ::: release
-Die neueste Version ist {{VERSION}}. Der Server sucht selbst nach neuen Versionen und zeigt sie unter Einstellungen > Sicherung und Updates, auf der Seite System im Reiter Updates.
+Die neueste Version ist {{VERSION}}. Der Server sucht selbst nach neuen Versionen und zeigt sie unter **Admin** → **Einstellungen** → **Sicherung und Updates** im Abschnitt **Updates** auf derselben Seite.
 
 ## Docker {#docker}
 

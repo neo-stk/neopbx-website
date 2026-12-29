@@ -4,7 +4,7 @@ description: Erstelle, plane und kopiere Sicherungen und stelle sie auf einer pa
 order: 8
 ---
 
-Öffne **Einstellungen** → **Sicherungen**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk, hochgeladene Ansagen, hochgeladene Begrüßungen von Menüs und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
+Öffne **Admin** → **Einstellungen** → **Sicherung und Updates**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk, hochgeladene Ansagen, hochgeladene Begrüßungen von Menüs und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
 
 ![Sicherungsfunktionen in der Konsole](shot:server-backups)
 
@@ -40,7 +40,7 @@ Willst du für das Archiv einen neuen Server nutzen und die alten Kopien liegen 
 Die Kopie eines ganzen Servers, etwa ein geklonter Rechner zum Testen, hat dieselbe ID wie der erste. Das gilt auch für einen Server, auf dem du dessen Sicherung wiederhergestellt hast. Nutzen beide dasselbe Ziel, hält jeder die Sicherungen und Kopien des anderen für seine eigenen. NeoPBX merkt das und entfernt dort nichts mehr, auf keinem der beiden. Ihre Sicherungen und Kopien schreiben beide weiter. Die Admin-Startseite meldet **Ein anderer Server nutzt** das Ziel, und auch in der Liste der Ziele steht es.
 
 1. Entscheide, welcher der beiden mit dem Ziel weitermacht.
-2. Öffne auf diesem Server **Einstellungen** → **Sicherungen**, geh zu **Ziele** und wähle im Menü des Ziels **Dieser Server macht hier weiter…**. Du brauchst `backup.restore`, und NeoPBX fragt nach deinem Passwort. Mit einem API-Token geht das nicht.
+2. Öffne auf diesem Server **Admin** → **Einstellungen** → **Sicherung und Updates**, geh zu **Ziele** und wähle im Menü des Ziels **Dieser Server macht hier weiter…**. Du brauchst `backup.restore`, und NeoPBX fragt nach deinem Passwort. Mit einem API-Token geht das nicht.
 3. Gib dem anderen Server ein eigenes Ziel oder schalte sein Ziel aus.
 
 Der gewählte Server entfernt wieder alte Sicherungen, auch die des anderen. Der andere entfernt dort nichts, bis du auf ihm dasselbe sagst.
@@ -70,7 +70,7 @@ Eine Sicherung ohne Schlüssel von einem anderen Server steht nicht in der Liste
 
 Eine wiederhergestellte Datenbank kennt Voicemail, Faxe, Aufzeichnungen von Gesprächen und Meetings, Ansagen, Wartemusik und Chatdateien nicht, die nach der Sicherung dazukamen. NeoPBX behält sie, auf dem Server und auf den Sicherungszielen, und die Admin-Startseite sagt allen mit `backup.view`, wie viele es sind. Das gilt auch, wenn du die Datenbank von Hand zurückspielst.
 
-Öffne **Einstellungen** → **Sicherungen** und geh zu **Dateien ohne Eintrag**. Die Liste erscheint wenige Minuten nach dem Start. Eine Datei steht darin, sobald sie eine Stunde alt ist.
+Öffne **Admin** → **Einstellungen** → **Sicherung und Updates** und geh zu **Dateien ohne Eintrag**. Die Liste erscheint wenige Minuten nach dem Start. Eine Datei steht darin, sobald sie eine Stunde alt ist.
 
 - **Übernehmen** gibt einer Datei wieder einen Eintrag: Eine Nachricht kommt als neu in ihre Mailbox, ein Fax in sein Postfach, eine Aufzeichnung in die Liste der Aufzeichnungen, eine Meeting-Aufzeichnung zu ihrem Meeting. Wer angerufen oder gefaxt hat, ist dann nicht mehr bekannt. **Alle übernehmen** macht das für jede Datei, bei der NeoPBX weiß, wem sie gehört.
 - **Löschen** entfernt eine Datei endgültig, auf dem Server und auf dem Ziel.
