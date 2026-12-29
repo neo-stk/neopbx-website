@@ -58,7 +58,7 @@ Die Desktop-App bringt den Drucker **NeoPBX Fax** mit. Damit kann jedes Programm
 
 **Weitere Optionen** öffnet **Neues Fax** im Hauptfenster mit den Seiten, dem Empfänger und der Leitung. Dort kannst du auch ein Deckblatt hinzufügen. **Verwerfen** löscht den Ausdruck.
 
-Eine Benachrichtigung sagt, wann das Fax raus ist, oder warum es scheiterte und was du tun kannst. Wähl sie, um das Fax im Reiter **Fax** zu öffnen. **Neues Fax** funktioniert wie unter [Ein Fax senden](/docs/web-caller/fax#send-a-fax).
+Eine Benachrichtigung sagt, wann das Fax raus ist, oder warum es scheiterte und was du tun kannst. Wähl sie, um das Fax unter **Fax** zu öffnen. **Neues Fax** funktioniert wie unter [Ein Fax senden](/docs/web-caller/fax#send-a-fax).
 
 ### Wenn sich das Faxfenster nicht geöffnet hat {#when-the-sender-did-not-open}
 
@@ -68,7 +68,7 @@ NeoPBX sendet deinen Ausdruck erst, wenn du **Fax senden** wählst. Bis dahin wa
 - Ein zweiter Ausdruck wartet, solange das Fenster offen ist. Das Fenster sagt „Ein weiterer Ausdruck ist da“ und bietet **Seiten hinzufügen** für ein Dokument, das in Teilen gedruckt wurde. **Neues Fax** sagt „1 weiterer Ausdruck wartet“ und bietet **Seiten zu diesem Fax hinzufügen**.
 - Auch wenn du **Neues Fax** schließt, ohne zu senden, bleibt der Ausdruck unter **Fax**. Nur **Verwerfen** oder ein gesendetes Fax entfernt ihn.
 - Hast du gedruckt, während die App geschlossen oder du abgemeldet warst? Öffne NeoPBX und melde dich an. Die App bietet dir die Ausdrucke an, statt sie von selbst zu öffnen. Auch im Menü im Infobereich siehst du, wie viele Ausdrucke warten.
-- Der Reiter **Fax** zeigt eine Zeile wie „2 Ausdrucke warten seit 08:15“ mit **Öffnen** und **Verwerfen**. **Verwerfen** fragt vorher.
+- **Fax** zeigt eine Zeile wie „2 Ausdrucke warten seit 08:15“ mit **Öffnen** und **Verwerfen**. **Verwerfen** fragt vorher.
 - Beendest du NeoPBX, während Ausdrucke warten, fragt die App vorher: **Zurück** behält sie, **Beenden und verwerfen** löscht sie.
 - Ausdrucke, die beim Abmelden noch warteten, bietet die App bei der nächsten Anmeldung in diesem Computerkonto an, auch wenn sich dort jemand anderes bei NeoPBX anmeldet.
 

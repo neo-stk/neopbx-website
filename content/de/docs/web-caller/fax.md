@@ -4,13 +4,13 @@ description: Lies die Faxe, die dich erreichen, sende ein PDF oder Bilder als Fa
 order: 5
 ---
 
-Sobald du eine Nebenstelle hast, hast du ein eigenes Faxpostfach. Es gehört nur dir. Außerdem liest du das Faxpostfach deiner Abteilung. Alles steht im Reiter **Fax** des Web-Telefons.
+Sobald du eine Nebenstelle hast, hast du ein eigenes Faxpostfach. Es gehört nur dir. Außerdem liest du das Faxpostfach deiner Abteilung. Alles steht im Menü des Web-Telefons unter **Fax**, auf dem Handy unter **Mehr**.
 
-![Der Reiter Fax mit einem geöffneten empfangenen Fax](shot:docs-fax-tab-de)
+![Die Faxe im Web-Telefon mit einem geöffneten empfangenen Fax](shot:docs-fax-tab-de)
 
 ## Ein Fax lesen {#read-a-fax}
 
-Die Liste zeigt empfangene und gesendete Faxe, das neueste oben. Ungelesene Faxe sind fett, und der Reiter zählt sie. Liest du mehr als ein Faxpostfach, wähl über der Liste eins aus, um nur ihre Faxe zu sehen.
+Die Liste zeigt empfangene und gesendete Faxe, das neueste oben. Ungelesene Faxe sind fett, und das Menü zählt sie. Liest du mehr als ein Faxpostfach, wähl über der Liste eins aus, um nur ihre Faxe zu sehen.
 
 Wähl ein Fax, um es zu öffnen. Es zeigt eine Seite groß und die anderen daneben; mit den Pfeiltasten blätterst du. Von dort aus:
 
@@ -23,7 +23,7 @@ Mit **Auswählen** über der Liste markierst du mehrere Faxe und löschst sie au
 
 ## Ein Fax senden {#send-a-fax}
 
-1. Wähl **Fax senden**. Du kannst ein Fax auch bei einem Kontakt mit Faxnummer beginnen.
+1. Wähl **Fax senden**. Du kannst auch auf der Seite einer Person mit Faxnummer mit **Fax** beginnen.
 2. Gib unter **An** eine Faxnummer oder den Namen eines Kontakts ein.
 3. Zieh ein PDF oder Bilder ins Fenster oder wähl sie aus. Mehrere Dateien werden ein Fax, in der gezeigten Reihenfolge.
 4. Schalte **Deckblatt** ein, wenn du eins willst, und gib einen Betreff und eine Notiz für den Empfänger ein.
@@ -62,11 +62,13 @@ Hat deine Administration [Fax per Mail](/docs/phone-system/fax/mail-to-fax) eing
 
 ## Einen Anruf als Fax annehmen {#take-a-call-as-a-fax}
 
-Nimmst du einen Anruf an und hörst ein Faxgerät, wähl auf dem Anrufbildschirm **Als Fax annehmen**. Das Fax geht in dein eigenes Faxpostfach, und deine Seite des Anrufs endet. Tu das innerhalb von etwa 30 Sekunden; die meisten Faxgeräte geben nach 35 auf.
+Nimmst du einen Anruf an und hörst ein Faxgerät, öffne die große Ansicht des Anrufs und wähl **Als Fax annehmen**. Das Fax geht in dein eigenes Faxpostfach, und deine Seite des Anrufs endet. Tu das innerhalb von etwa 30 Sekunden; die meisten Faxgeräte geben nach 35 auf.
 
-Ein Anruf, der nur wie ein Faxgerät klang, steht unter **Zuletzt** als „Verpasster Anruf, klang wie ein Faxgerät“. Ruf zurück: Jemand wollte dich erreichen.
+![Ein Anruf auf dem Handy mit Als Fax annehmen unter seinen Tasten](shot:web-caller-take-fax-de "390x844")
 
-Während eines Faxanrufs zeigt der Anrufbildschirm „Eingehendes Fax“ oder „Ausgehendes Fax“ mit dem Faxpostfach und der Seite. Du kannst nur auflegen.
+Ein Anruf, der nur wie ein Faxgerät klang, steht unter **Anrufe** als „Verpasster Anruf, klang wie ein Faxgerät“. Ruf zurück: Jemand wollte dich erreichen.
+
+Während eines Faxanrufs zeigt der Anruf „Eingehendes Fax“ oder „Ausgehendes Fax“ mit dem Faxpostfach und der Seite. Du kannst nur auflegen.
 
 ## In der Telefon- und Desktop-App {#in-the-phone-and-desktop-app}
 

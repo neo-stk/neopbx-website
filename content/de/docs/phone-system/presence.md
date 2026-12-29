@@ -8,12 +8,14 @@ Die Präsenz zeigt den gesetzten Status und was die Nebenstelle gerade tut. Die 
 
 ## BLF einrichten {#set-up-blf}
 
-Eine Taste für das Besetztlampenfeld (BLF) beobachtet die Nebenstelle einer anderen Person. Öffne das Gerät unter **Nebenstellen** und rufe die programmierbaren Tasten auf. Weise einer **BLF**-Taste eine sichtbare Nebenstelle zu. Ein registriertes Telefon, das BLF unterstützt, kann den Leitungszustand dieser Nebenstelle abonnieren. Die Anzeige hängt vom Modell ab. Im Web-Telefon zeigen Favoriten den Leitungszustand an und bieten das Heranholen an, solange ein Anruf klingelt.
+Eine Taste für das Besetztlampenfeld (BLF) beobachtet die Nebenstelle einer anderen Person. Öffne das Gerät unter **Nebenstellen** und rufe die programmierbaren Tasten auf. Weise einer **BLF**-Taste eine sichtbare Nebenstelle zu. Ein registriertes Telefon, das BLF unterstützt, kann den Leitungszustand dieser Nebenstelle abonnieren. Die Anzeige hängt vom Modell ab. Im Web-Telefon zeigt die Teamliste den Leitungszustand aller Kollegen, die du sehen darfst.
+
+![Das Team im Web-Telefon, während es bei Mira Novak klingelt](shot:web-caller-team-de)
 
 Ein Telefon zeigt nur Nebenstellen, die seine Person sehen darf. Ändert sich das, etwa weil die Nebenstelle in eine andere Abteilung umzieht, erlöschen die Tasten für alle anderen innerhalb weniger Sekunden.
 
 ## Einen Anruf heranholen {#pick-up-a-call}
 
-Wähle mit dem Standardcode `*20*` gefolgt von der Nummer der Nebenstelle, um den dort am längsten klingelnden Anruf heranzuholen. Wähle nur `*20*`, um den am längsten klingelnden Anruf heranzuholen, den du annehmen darfst. Sobald du ihn annimmst, hören die anderen Geräte auf zu klingeln.
+Wähle mit dem Standardcode `*20*` gefolgt von der Nummer der Nebenstelle, um den dort am längsten klingelnden Anruf heranzuholen. Wähle nur `*20*`, um den am längsten klingelnden Anruf heranzuholen, den du annehmen darfst. Sobald du ihn annimmst, hören die anderen Geräte auf zu klingeln. Im Web-Telefon wählst du **Heranholen** in der Teamliste oder auf der Seite des Kollegen.
 
 Eine Abteilung kann das Heranholen für ihre Mitglieder erlauben oder auf Personen mit Anrufsteuerung beschränken. Ein Administrator kann den Wahlcode ändern oder ausschalten. Ist eine BLF-Taste für das Heranholen eingerichtet, kann das Telefon den Code für dich wählen.

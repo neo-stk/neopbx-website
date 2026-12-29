@@ -4,11 +4,11 @@ description: Lass dich bei Anrufen in einem Hintergrund-Tab oder bei geschlossen
 order: 3
 ---
 
-Öffne die **Einstellungen** des Web-Telefons und erlaube **Benachrichtigungen**. Der Browser fragt nach deiner Zustimmung. Ein offener Telefon-Tab kann im Hintergrund klingeln und eine Benachrichtigung anzeigen, wenn du die Einstellung für Hintergrund-Tabs einschaltest.
+Öffne im Web-Telefon die **Einstellungen**, wähle **Benachrichtigungen** und dann **Benachrichtigungen erlauben**. Der Browser fragt nach deiner Zustimmung. Schaltest du auch **Für eingehende Anrufe eine Benachrichtigung zeigen, während dieser Tab im Hintergrund ist** ein, sagt dir ein Telefon-Tab, den du gerade nicht siehst, wer anruft.
 
 ## Anrufe ohne offenen Tab bekommen {#get-calls-with-no-tab-open}
 
-Schalte unter **Anrufe ohne offenen Tab** die Option **Anrufe in diesem Browser bekommen, wenn kein Tab offen ist** ein. Mit **Testbenachrichtigung senden** prüfst du die Zustellung. Wenn du eine Anrufbenachrichtigung öffnest, startet das Web-Telefon und holt den Anruf heran, falls er noch klingelt. Ist der Anruf beendet oder hat jemand abgehoben, zeigt das Telefon das an.
+Schalte auf derselben Seite **Anrufe in diesem Browser bekommen, wenn kein Tab offen ist** ein. Mit **Testbenachrichtigung senden** prüfst du die Zustellung. Wenn du eine Anrufbenachrichtigung öffnest, startet das Web-Telefon und holt den Anruf heran, falls er noch klingelt. Ist der Anruf beendet oder hat jemand abgehoben, zeigt das Telefon das an.
 
 Unter **Browser, die deine Anrufe bekommen** kannst du Browser entfernen, die du nicht mehr nutzt. Wenn du den Server verwaltest, legst du unter **Push auf diesem Server** fest, ob er Push sendet und ob Name und Nummer des Anrufers enthalten sind. Standardmäßig fehlen diese Angaben in der Benachrichtigung. Der Server braucht Internetzugang zum Push-Dienst des Browsers.
 

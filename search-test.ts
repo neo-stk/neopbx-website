@@ -40,7 +40,7 @@ const CASES: Record<string, [string, string][]> = {
 		['API-Referenz', '/de/docs/development/api-reference/'],
 		['Ports', '/de/docs/development/ports/'],
 		['Bürozeiten und Feiertage', '/de/docs/phone-system/office-hours/'],
-		['Web-Telefon installieren und Audio einstellen', '/de/docs/web-caller/settings/'],
+		['Web-Telefon und Audio einstellen', '/de/docs/web-caller/settings/'],
 		['Barrierefreiheit', '/de/docs/development/design/accessibility/'],
 		['Glossar', '/de/docs/development/design/writing/#glossary'],
 		['neue Versionen erfahren', '/de/docs/project/follow-the-work/#hear-about-the-first-release'],
