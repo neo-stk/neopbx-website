@@ -40,7 +40,7 @@ Ein Tischtelefon, das Web-Telefon oder eine App mit gültiger Anmeldung erreicht
 - Verlass dich darauf nicht bei einem Tischtelefon, das funktionieren muss. Viele Tischtelefone wählen nicht, solange sie nicht registriert sind, und von einer gesperrten Adresse können sie sich nicht registrieren. Entferne den Eintrag oder erlaube die Adresse.
 - An einer Adresse, die du oder ein Feed gesperrt hat, kann sich niemand neu anmelden. Das Web-Telefon und die Apps müssen dort schon angemeldet sein.
 - Notrufe von einer gesperrten Adresse haben eine eigene Grenze, die sich die Geräte dort teilen. Telefone über TLS oder TCP behalten einen Teil für sich.
-- Mit `--sip-firewall` weist Asterisk gesperrte Adressen ab und die Firewall verwirft sie nicht mehr, damit Notrufe durchkommen.
+- Mit `--sip-firewall` weist Asterisk gesperrte Adressen ab, nicht die Firewall, damit Notrufe durchkommen.
 - Jeder solche Anruf steht mit seiner Adresse unter **Ereignisse** und in der Anrufliste.
 
 Dafür brauchst du den Asterisk-Build von 1.3.0 oder neuer. Bei einer nativen Installation [spielst du ihn mit der Kommandozeile ein](/docs/server/updates#the-native-install-and-the-vm-image). Der Text über der Adressliste sagt, ob Notrufe durchkommen.

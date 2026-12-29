@@ -41,7 +41,7 @@ A desk phone, the web caller or an app with a valid sign-in reaches emergency nu
 - Don't count on this for a desk phone that has to work. Many desk phones don't dial while they aren't registered, and they can't register from a blocked address. Remove the entry, or allow the address.
 - At an address you or a feed blocked, nobody can sign in anew. The web caller and the apps have to be signed in there already.
 - Emergency calls from a blocked address have a limit of their own, which the devices there share. Phones on TLS or TCP keep a part for themselves.
-- With `--sip-firewall`, Asterisk refuses blocked addresses and the firewall no longer drops them, so that emergency calls get through.
+- With `--sip-firewall`, it is Asterisk that refuses blocked addresses, not the firewall, so that emergency calls get through.
 - Each such call is under **Events** with its address, and in the call log.
 
 This needs the Asterisk build of 1.3.0 or newer. On a native install, [put it in from the command line](/docs/server/updates#the-native-install-and-the-vm-image). The text above the address list says whether emergency calls get through.
