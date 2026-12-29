@@ -1166,7 +1166,9 @@
 		"turn-a-voice-menu-into-a-flow",
 		"secrets-import-and-export",
 		"take-messages",
-		"flow-settings-secrets-import-and-export"
+		"flow-settings-secrets-import-and-export",
+		"place-steps-by-hand",
+		"words-conditions-and-copies"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",

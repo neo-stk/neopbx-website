@@ -7,7 +7,7 @@ order: 24
 
 Nutze einen Call Flow, wenn der Weg eines Anrufers von mehreren Entscheidungen abhängt, etwa von den Öffnungszeiten, einem Tastendruck und der Antwort eines anderen Systems. Ein Flow hat eine interne Nummer. Nebenstellen können sie wählen, und eingehende Nummern, Regeln für eingehende Anrufe, Sprachmenüs und andere Flows können Anrufe an ihn schicken.
 
-Der Editor zeigt einen Flow als Karte, die sich von oben nach unten liest. Jeder Schritt sagt in Worten, was er tut, etwa dass er nach 4 bis 10 Ziffern fragt oder den Anruf zu 200 durchstellt. Das Beispiel auf dieser Seite ist die Bestellhotline der Beispielfirma Fernhill IT: Anrufer geben ihre Bestellnummer ein, der Flow fragt das System des Shops und sagt, wo die Bestellung ist.
+Der Editor zeigt einen Flow als Karte, die sich von oben nach unten liest, und daneben alle Schritte, die du hinzufügen kannst. Jeder Schritt sagt in Worten, was er tut, etwa dass er nach 4 bis 10 Ziffern fragt oder den Anruf zu 200 durchstellt. Das Beispiel auf dieser Seite ist die Bestellhotline der Beispielfirma Fernhill IT: Anrufer geben ihre Bestellnummer ein, der Flow fragt das System des Shops und sagt, wo die Bestellung ist.
 
 ![Die Bestellhotline von Fernhill IT auf der Karte](shot:docs-flows)
 
@@ -17,17 +17,23 @@ Der Editor zeigt einen Flow als Karte, die sich von oben nach unten liest. Jeder
 - Ein Weg zurück zu einem früheren Schritt endet in einer Marke, die ihn nennt, etwa „Zurück zu: Nach einer Taste fragen“. Wähle die Marke, um dorthin zu springen.
 - Ein Weg, der nirgendwohin führt, endet in **Schritt hinzufügen**. Der Anruf würde dort enden. Veröffentlichen kannst du den Flow erst, wenn dort etwas folgt. Schritte, die kein Anruf erreicht, stehen neben dem Flow unter einer eigenen Überschrift.
 - Ein Problem erscheint als Marke am Schritt und in Worten an der Einstellung, wenn du den Schritt öffnest. Die Anzahl in der Leiste führt dich von einem Problem zum nächsten.
-- Dreh das Mausrad oder zieh am Hintergrund, um die Karte zu bewegen. Mit Strg und dem Mausrad änderst du die Größe. Die Knöpfe in der Ecke vergrößern, verkleinern und zeigen den ganzen Flow.
+- Mit dem Mausrad änderst du die Größe, am Hintergrund ziehst du die Karte. Die Knöpfe in der Ecke vergrößern, verkleinern und zeigen den ganzen Flow.
 - **Mehr** → **In diesem Ablauf suchen** findet Schritte nach ihren Worten, Namen und Einstellungen.
 
-Der Knopf neben **Mehr** zeigt denselben Flow als Liste. Auf dem Handy öffnet sich zuerst die Liste. In beiden funktioniert alles gleich.
+Der Knopf neben **Mehr** zeigt denselben Flow als Liste. Die Schritte sind nummeriert, und eine Linie an der Seite zeigt, welche Wege zu welchem Schritt gehören. Ein Weg, der bei einem Schritt weiter unten weitergeht, nennt ihn mit seiner Nummer, etwa „Sonst → 8 Den Anruf zu 200 durchstellen“. Wähle ihn, um dorthin zu springen. Ein Weg mit eigenen Schritten lässt sich einklappen.
 
-![Derselbe Flow als Liste auf dem Handy](shot:docs-flows-list)
+![Derselbe Flow als Liste](shot:docs-flows-outline)
+
+Auf dem Handy öffnet sich zuerst die Liste. Bauen, ändern und ausprobieren kannst du einen Flow in beiden. Nur um Schritte von Hand zu platzieren, brauchst du die Karte.
+
+![Die Liste auf dem Handy](shot:docs-flows-list)
 
 ## Einen Flow bauen {#build-a-flow}
 
 1. Öffne **Eingehende Anrufe** → **Anrufabläufe** und wähle **Call Flow hinzufügen**. Vergib eine Abteilung, einen Namen und eine freie interne Nummer. Unter **Beginnen mit** wählst du einen vorbereiteten Flow, eine Datei oder **Ein leerer Ablauf**. Zu den vorbereiteten Flows gehören Geschäftszeiten, Menü, Warteschlange mit Rückruf, Bekannte Anrufer zuerst, Feiertage und geschlossene Tage, Umfrage nach dem Gespräch, Vor der Aufnahme fragen, Bestellstatus und Nachrichten außerhalb der Zeiten. Was nur du wissen kannst, etwa ein Ziel oder eine Mailadresse, bleibt leer, und die Prüfung nennt es beim Schritt.
-2. Wähle ein **+** an einer Linie oder **Schritt hinzufügen**, wo ein Weg endet. Die Liste **Was soll passieren?** öffnet sich genau dort, die häufigen Schritte zuerst. Tippe, um einen zu finden. Der neue Schritt ist sofort verbunden, und was danach kam, folgt auf ihn.
+2. Zieh einen Schritt von der Seite des Fensters auf ein **+** oder auf eine Zeile der Liste. Der neue Schritt ist sofort verbunden, und was danach kam, folgt auf ihn. Tippe bei **Schritt suchen**, um die Auswahl einzugrenzen. Der Knopf vor dem Namen des Flows blendet die Schritte aus und wieder ein. In Fenstern unter 1024 px Breite fehlen sie.
+
+   Du kannst auch ein **+** an einer Linie wählen oder **Schritt hinzufügen**, wo ein Weg endet. Die Liste **Was soll passieren?** öffnet sich genau dort, mit denselben Schritten.
 
    ![Die Liste der Schritte, geöffnet an einer Linie](shot:docs-flows-add)
 
@@ -35,8 +41,20 @@ Der Knopf neben **Mehr** zeigt denselben Flow als Liste. Auf dem Handy öffnet s
 
    ![Die Einstellungen des Schritts, der nach Ziffern fragt](shot:docs-flows-step)
 
-4. Um einen Schritt zu verschieben, zieh ihn auf ein anderes **+**. Um einen Weg zu einem vorhandenen Schritt zu führen, zieh seine Linie auf den Schritt, oder wähle das **+** und dann **Bei einem anderen Schritt weitermachen**.
+4. Um einen Schritt auf eine andere Linie zu verschieben, zieh ihn dort auf ein **+**. Um einen Weg zu einem vorhandenen Schritt zu führen, zieh seine Linie auf den Schritt, oder wähle das **+** und dann **Bei einem anderen Schritt weitermachen**.
 5. Mit einem Rechtsklick auf einen Schritt oder über sein Menü kopierst, schneidest, fügst, duplizierst, verschiebst oder entfernst du ihn. Entfernst du einen Schritt in der Mitte, wird verbunden, was übrig bleibt. Der Editor fragt vorher, wenn andere Schritte mitgehen würden.
+
+### Schritte von Hand platzieren {#place-steps-by-hand}
+
+Die Karte ordnet die Schritte selbst an. Soll einer woanders stehen, zieh ihn auf eine freie Stelle. Er bleibt dort, und was auf ihn folgt, kommt mit. Beim Ziehen richtet er sich an Schritten in der Nähe aus.
+
+![Zwei von Hand platzierte Schritte](shot:docs-flows-placed)
+
+Ein Schritt behält den Abstand zu seinem eigenen Platz. Der Rest des Flows ordnet sich also weiter selbst, wenn du etwas hinzufügst oder entfernst. **Zurück an seinen Platz** im Menü eines Schritts stellt einen zurück, **Aufräumen** alle. Wo ein Schritt steht, ändert für Anrufer nichts und muss nicht veröffentlicht werden.
+
+Ein Schritt, den du von der Seite auf eine freie Stelle ziehst, steht dort ohne Verbindung unter **Schritte, die kein Anruf erreicht**. Zieh eine Linie auf ihn, wenn du so weit bist.
+
+### Worte, Bedingungen und Kopien {#words-conditions-and-copies}
 
 Bei dem, was ein Schritt sagt, schreibst du die Worte, die der Anrufer hören soll. Beim Tippen bietet der Editor die Ansagen an, von denen der Server Aufnahmen hat. Andere Worte spricht die [Sprachausgabe](/docs/server/prompts).
 
@@ -44,7 +62,7 @@ Eine Bedingung baust du aus einem Wert, einem Vergleich und dem, womit vergliche
 
 Eine Kopie liegt auch in der Zwischenablage, sodass du sie in einen anderen Flow und auf einen anderen Server einfügen kannst. Eingefügte Schritte bekommen freie IDs und bringen die Variablen mit, die sie nutzen.
 
-Der Editor lässt sich mit der Tastatur bedienen: Die Pfeile gehen von Schritt zu Schritt und zu jedem **+**, Enter öffnet, + fügt einen Schritt hinzu, M verschiebt einen, Entf entfernt einen, Strg+C, Strg+X, Strg+V und Strg+D kopieren, schneiden aus, fügen ein und duplizieren, Strg+Z und Strg+Y machen rückgängig und wiederholen, Strg+S speichert und Strg+F sucht. **Mehr** → **Tastatur** listet sie auf.
+Der Editor lässt sich mit der Tastatur bedienen: Die Pfeile gehen von Schritt zu Schritt und zu jedem **+**, Enter öffnet, + fügt einen Schritt hinzu, M verschiebt einen, Umschalt mit einem Pfeil platziert einen von Hand, Entf entfernt einen, Strg+C, Strg+X, Strg+V und Strg+D kopieren, schneiden aus, fügen ein und duplizieren, Strg+Z und Strg+Y machen rückgängig und wiederholen, Strg+S speichert und Strg+F sucht. **Mehr** → **Tastatur** listet sie auf.
 
 Die Taste, die ein Anrufer in einem Menü drückt, steht im Anrufprotokoll. Bedeuten die Tasten mehr als eine Auswahl, etwa einen kurzen Code, öffne im Menü **Weitere Einstellungen** und hake **Taste nicht speichern** an. Das Protokoll, der Webhook und die Exporte lassen sie dann weg. Die folgenden Schritte stehen weiter darin. Leite die Tasten deshalb zum selben Schritt, wenn niemand sie unterscheiden soll.
 
@@ -97,7 +115,7 @@ Bei einem veröffentlichten Flow kann **Mehr** zeigen, wie viele echte Anrufe de
 
 Wohin ein Anruf geht, wenn etwas schiefläuft, stellst du bei **Wenn jemand anruft** ein. Variablen, Sprache, Zeitzone und Grenzen des Flows findest du unter **Mehr** → **Einstellungen des Ablaufs**.
 
-Hinterlege Zugangsdaten bei den Geheimnissen des Flows: Öffne **Mehr** und wähle **Geheimnisse**. **Datei exportieren** speichert den Flow als Datei, und **Datei importieren…** legt eine Datei von diesem oder einem anderen Server in den Entwurf.
+Hinterlege Zugangsdaten bei den Geheimnissen des Flows: Öffne **Mehr** und wähle **Geheimnisse**. **Datei exportieren** speichert den Flow als Datei, und **Datei importieren…** legt eine Datei von diesem oder einem anderen Server in den Entwurf. Ein Server vor 1.4.0 nimmt keine Datei mit von Hand platzierten Schritten: Wähle **Aufräumen**, bevor du für einen solchen exportierst.
 
 Löschst du ein Ziel, das ein veröffentlichter Flow benutzt, geht eine spätere Weiterleitung schief, und der Flow nimmt seine Ausweichroute. Gleichzeitige Zweige und automatisches Vorwählen im Predictive-Dialer-Verfahren sind im Editor nicht verfügbar.
 
