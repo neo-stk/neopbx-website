@@ -364,7 +364,9 @@
 		"neopbx-discord-disconnect",
 		"neopbx-discord-end",
 		"neopbx-discord-mine",
+		"neopbx-discord-roles",
 		"neopbx-discord-servers",
+		"neopbx-discord-sound",
 		"neopbx-discord-test",
 		"neopbx-discord-voice-channels"
 	],
@@ -1166,7 +1168,10 @@
 		"turn-a-voice-menu-into-a-flow",
 		"secrets-import-and-export",
 		"take-messages",
-		"flow-settings-secrets-import-and-export"
+		"flow-settings-secrets-import-and-export",
+		"place-steps-by-hand",
+		"words-conditions-and-copies",
+		"send-calls-to-discord"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
@@ -1191,7 +1196,13 @@
 		"set-up-the-bot",
 		"add-a-channel",
 		"what-callers-hear-and-press",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"when-nobody-takes-the-call",
+		"the-message-about-a-call",
+		"the-buttons",
+		"send-a-call-from-a-call-flow",
+		"ring-first",
+		"sounds-in-discord"
 	],
 	"phone-system/door-stations": [
 		"set-up-a-door",
@@ -1349,7 +1360,8 @@
 		"in-the-apps",
 		"when-a-recording-cant-be-deleted",
 		"when-the-drive-with-the-recordings-is-away",
-		"after-an-update-from-an-earlier-version"
+		"after-an-update-from-an-earlier-version",
+		"when-the-archives-target-is-switched-off"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",
@@ -1427,7 +1439,8 @@
 		"what-a-restore-needs",
 		"when-a-target-doesnt-hold-its-copies",
 		"files-without-an-entry",
-		"when-another-server-uses-the-same-target"
+		"when-another-server-uses-the-same-target",
+		"keep-a-standby-server"
 	],
 	"server/certificates": [
 		"choose-a-source",
@@ -1497,7 +1510,8 @@
 		"limit-outside-calls",
 		"permissions-and-command-line",
 		"limit-sip-requests",
-		"what-an-automatic-block-shuts-off"
+		"what-an-automatic-block-shuts-off",
+		"emergency-calls-from-a-blocked-address"
 	],
 	"server/settings": [
 		"where-settings-come-from",
@@ -1513,7 +1527,8 @@
 	"web-caller/android-app": [
 		"install-the-app",
 		"calls-when-the-app-is-closed",
-		"updates"
+		"updates",
+		"when-the-phone-changes-its-network"
 	],
 	"web-caller/calls": [
 		"make-or-answer-a-call",
@@ -1545,7 +1560,8 @@
 		"updates",
 		"calls-while-you-work-in-other-programs",
 		"phone-links",
-		"keyboard-shortcuts"
+		"keyboard-shortcuts",
+		"when-the-computer-changes-its-network"
 	],
 	"web-caller/fax": [
 		"read-a-fax",

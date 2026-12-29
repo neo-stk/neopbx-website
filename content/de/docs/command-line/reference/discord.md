@@ -1,6 +1,6 @@
 ---
 title: neopbx discord
-description: 16 Befehle. Discord-Sprachkanäle, die Anrufer wählen können: die Bots, die Kanäle und wer sich einwählen darf.
+description: 18 Befehle. Discord-Sprachkanäle, die Anrufer wählen können: die Bots, die Kanäle und wer sich einwählen darf.
 order: 81
 quoted: true
 ---
@@ -35,8 +35,21 @@ neopbx discord add --bot BOT --server SERVER --voice-channel VOICE_CHANNEL --num
 | `--pin-stdin` | read the pin from standard input (its first line), so it stays out of the command line |
 | `--pin-fd N` | read the pin from the open file descriptor N, 3 or higher (its first line) |
 | `--pin PIN` | the PIN callers from outside dial, 4 to 12 digits; empty removes it |
-| `--show-caller-name` | the bot's nickname names a caller the phone system knows |
+| `--show-caller-name` | the bot's nickname and the message name a caller the phone system knows |
 | `--max-minutes N` | a call ends after this long, 0 for no limit |
+| `--alone-seconds N` | how long a caller stays with nobody from Discord in the channel, 0 without end |
+| `--fallback JSON` | where a call goes that came without a call flow when the channel cannot be reached or nobody is there, like {"kind":"queue","id":"1"}; null for none |
+| `--welcome WELCOME` | what a caller hears first: standard, none or an announcement's key like announcement.3 |
+| `--waiting WAITING` | what a caller hears until they enter: music, ringing or none |
+| `--music-class MUSIC_CLASS` | the music on hold class while waiting; empty for the server's default |
+| `--mute-hint` | callers hear how to mute themselves |
+| `--message` | write about each call into the voice channel's own chat |
+| `--ping-role PING_ROLE` | the role the message notifies, from neopbx discord roles; empty for none |
+| `--control-role CONTROL_ROLE` | the role that may answer, mute, hang up and send on by the message's buttons; the server's id for everyone, empty for nobody |
+| `--show-number` | the message shows the caller's number |
+| `--sound-join SOUND_JOIN` | what people in the channel hear when a caller joins: standard, none or an announcement's key |
+| `--sound-leave SOUND_LEAVE` | what people in the channel hear when a caller leaves: standard, none or an announcement's key |
+| `--sound-ring SOUND_RING` | what people in the channel hear when a call rings first: standard, none or an announcement's key |
 
 Needs the permission discord.edit; changes something, so the token needs read and write access. Calls `POST /api/discord/channels`.
 
@@ -125,14 +138,28 @@ neopbx discord change <id> [flags]
 | `--pin-stdin` | read the pin from standard input (its first line), so it stays out of the command line |
 | `--pin-fd N` | read the pin from the open file descriptor N, 3 or higher (its first line) |
 | `--pin PIN` | the PIN callers from outside dial, 4 to 12 digits; empty removes it |
-| `--show-caller-name` | the bot's nickname names a caller the phone system knows |
+| `--show-caller-name` | the bot's nickname and the message name a caller the phone system knows |
 | `--max-minutes N` | a call ends after this long, 0 for no limit |
+| `--alone-seconds N` | how long a caller stays with nobody from Discord in the channel, 0 without end |
+| `--fallback JSON` | where a call goes that came without a call flow when the channel cannot be reached or nobody is there, like {"kind":"queue","id":"1"}; null for none |
+| `--welcome WELCOME` | what a caller hears first: standard, none or an announcement's key like announcement.3 |
+| `--waiting WAITING` | what a caller hears until they enter: music, ringing or none |
+| `--music-class MUSIC_CLASS` | the music on hold class while waiting; empty for the server's default |
+| `--mute-hint` | callers hear how to mute themselves |
+| `--message` | write about each call into the voice channel's own chat |
+| `--ping-role PING_ROLE` | the role the message notifies, from neopbx discord roles; empty for none |
+| `--control-role CONTROL_ROLE` | the role that may answer, mute, hang up and send on by the message's buttons; the server's id for everyone, empty for nobody |
+| `--show-number` | the message shows the caller's number |
+| `--sound-join SOUND_JOIN` | what people in the channel hear when a caller joins: standard, none or an announcement's key |
+| `--sound-leave SOUND_LEAVE` | what people in the channel hear when a caller leaves: standard, none or an announcement's key |
+| `--sound-ring SOUND_RING` | what people in the channel hear when a call rings first: standard, none or an announcement's key |
 
 Needs the permission discord.edit; changes something, so the token needs read and write access. Calls `PATCH /api/discord/channels/{id}`.
 
 ```bash quoted
 neopbx discord change 1 --callers '+49 30 23125 123'
 neopbx discord change 1 --pin ""
+neopbx discord change 1 --alone-seconds 60 --fallback '{"kind":"extension","id":"6"}'
 ```
 
 ## neopbx discord change-bot
@@ -295,6 +322,25 @@ Needs a signed-in account; only reads. Calls `GET /api/me/discord-channels`.
 neopbx discord mine
 ```
 
+## neopbx discord roles
+
+List a Discord server's roles, for the message about a call and its buttons.
+
+```text quoted
+neopbx discord roles <bot_id> <guild_id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<bot_id>` | the bot's id, from neopbx discord servers |
+| `<guild_id>` | the Discord server's id, from neopbx discord servers |
+
+Needs the permission discord.edit; only reads. Calls `GET /api/discord/servers/{bot_id}/{guild_id}/roles`.
+
+```bash quoted
+neopbx discord roles 1 1200000000000000001
+```
+
 ## neopbx discord servers
 
 List the Discord servers the bots are in.
@@ -307,6 +353,24 @@ Needs the permission discord.edit; only reads. Calls `GET /api/discord/servers`.
 
 ```bash quoted
 neopbx discord servers
+```
+
+## neopbx discord sound
+
+Save a standard sound of the Discord channels as a WAV file to listen to.
+
+```text quoted
+neopbx discord sound <sound> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<sound>` | join, leave or ring |
+
+Needs a signed-in account; only reads. Calls `GET /api/discord/sounds/{sound}`.
+
+```bash quoted
+neopbx discord sound join -o join.wav
 ```
 
 ## neopbx discord test

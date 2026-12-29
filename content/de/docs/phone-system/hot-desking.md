@@ -14,6 +14,8 @@ Beim Hot Desking nutzen mehrere Personen dasselbe Telefon. Solange jemand angeme
 2. Wähle **Wer sich anmelden darf…**. Aktiviere **Darf sich an geteilten Telefonen anmelden** für die gewünschten Nebenstellen. Bitte die Personen, unter **Mein Status** eine **PIN für geteilte Telefone** festzulegen.
 3. Wähle am Telefon den Wählcode mit der eigenen Nebenstelle, etwa `*77*201`. Gib die PIN ein und drücke die Rautetaste. Zum Abmelden wählst du am angemeldeten Telefon nur `*77*`.
 
+Du kannst andere auch in der Konsole anmelden, ohne ihre PIN: Wähle auf der Seite **Hot Desking** im Menü des Telefons **Jemanden anmelden…**. Dafür brauchst du `device.edit` in der Abteilung des Telefons und in der Abteilung der Person.
+
 Eine Anmeldung am zweiten Telefon meldet das erste ab. Bei Notrufen gilt weiterhin die Notrufkennung des Telefons. Web-Telefone und App-Geräte lassen sich nicht teilen.
 
 ## Solange niemand angemeldet ist {#while-nobody-is-signed-in}

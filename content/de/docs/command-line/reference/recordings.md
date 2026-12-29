@@ -33,7 +33,7 @@ neopbx recordings delete 3f2a9c1e0b7d4a55 --yes
 
 Delete several recordings, by their ids or by filters.
 
-Give --ids, or filters with --to, the time up to which recordings go. The answer says what became of each. Start with --dry-run: it counts and deletes nothing. While remaining is more than 0, run it again; stop when nothing was deleted and only the same ones fail.
+Give --ids, or filters with --to, the time up to which recordings go. The answer says what became of each. Start with --dry-run: it names what matches and deletes nothing. Then give those ids with --ids, up to 200 at a time: that deletes these and no others. The same filters without --dry-run also take a recording that was still being saved at the dry run. While remaining is more than 0, run it again; stop when nothing was deleted and only the same ones fail.
 
 ```text quoted
 neopbx recordings delete-many [flags]

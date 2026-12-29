@@ -27,7 +27,7 @@ The update makes a fax box for every person with an extension and every departme
 
 ## One place for fax in the console
 
-Faxes and boxes are under **Supervisor**, **Calls**, in the tabs **Faxes** and **Fax boxes**. The old page for fax numbers under **Incoming calls** is gone: its address leads to **Fax boxes**, and a number, a line and a person each have a fax switch on their own page; see [Let a number take faxes](/docs/phone-system/fax#let-a-number-take-faxes). The fax settings stay under **Settings**, **Mail and fax**. People read and send their faxes in the web caller's Fax tab.
+Faxes and boxes are under **Supervisor**, **Calls**, on the pages **Faxes** and **Fax boxes**. The old page for fax numbers under **Incoming calls** is gone: its address leads to **Fax boxes**, and a number, a line and a person each have a fax switch on their own page; see [Let a number take faxes](/docs/phone-system/fax#let-a-number-take-faxes). The fax settings stay under **Settings**, **Mail and fax**. People read and send their faxes in the web caller's Fax tab.
 
 ## Fax calls count as faxes
 

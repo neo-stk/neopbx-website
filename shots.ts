@@ -109,6 +109,16 @@ async function runStep(page: PwPage, step: Step) {
 		// A file from the website folder, such as a CSV to import
 		case 'upload': return at(arg[0]).setInputFiles(path.join(root, arg[1]));
 		case 'hover': return at(arg).hover();
+		// [target, right, down]: drags the target that many pixels, such as a step of a call flow
+		case 'drag': {
+			const box = (await at(arg[0]).boundingBox()) as Box;
+			const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+			await page.mouse.move(x, y);
+			await page.mouse.down();
+			await page.mouse.move(x + arg[1] / 2, y + arg[2] / 2, { steps: 5 });
+			await page.mouse.move(x + arg[1], y + arg[2], { steps: 5 });
+			return page.mouse.up();
+		}
 		case 'scroll': return at(arg).evaluate((el: Element) => el.scrollIntoView({ block: 'start' }));
 		case 'waitFor': return at(arg).waitFor({ state: 'visible', timeout: 15000 });
 		case 'wait': return page.waitForTimeout(arg);

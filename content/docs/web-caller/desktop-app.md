@@ -25,6 +25,10 @@ If the app does not connect because of the server's certificate, it says why: th
 - **Dock to the screen edge** keeps a narrow strip with your favourites at the edge of the screen, on Windows and on Linux with X11.
 - **Page for incoming calls** opens a web address with the caller's number in your browser, such as a search in your customer system, when it rings or when you answer.
 
+## When the computer changes its network
+
+A call goes on when the computer changes its network, for example when you unplug the cable and go on over Wi-Fi. Sometimes its sound doesn't come back. Then hang up and call again.
+
 ## Phone links
 
 Turn on **Open phone links with NeoPBX** in **Settings**. A click on a number on a web page (`tel:`, `callto:` or `sip:`) then opens a sheet with the number, **Call** and **Put in dial pad**. A link never calls by itself.

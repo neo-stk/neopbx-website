@@ -10,7 +10,7 @@ related: /docs/phone-system/inbound, /docs/phone-system/office-hours, /docs/comm
 
 Use a call flow when a caller's path depends on several decisions, such as opening hours, a key press and an answer from another system. A flow has an internal number. Extensions can dial it, and incoming numbers, inbound rules, voice menus and other flows can send calls to it.
 
-The editor shows a flow as a map that reads from top to bottom. Each step says what it does in words, such as "Ask for 4 to 10 digits and keep them in order" or "Put the call through to 200". The example on this page is the order line of the sample company Fernhill IT: callers enter their order number, the flow asks the shop's system and tells them where the order is.
+The editor shows a flow as a map that reads from top to bottom, with every step you can add beside it. Each step says what it does in words, such as "Ask for 4 to 10 digits and keep them in order" or "Put the call through to 200". The example on this page is the order line of the sample company Fernhill IT: callers enter their order number, the flow asks the shop's system and tells them where the order is.
 
 ![The Fernhill IT order line on the map](shot:docs-flows)
 
@@ -20,17 +20,23 @@ The editor shows a flow as a map that reads from top to bottom. Each step says w
 - A way back to an earlier step ends in a mark that names it, such as "Back to: Ask for a key". Select the mark to go there.
 - A way that leads nowhere ends in **Add step**. The call would end there, so the flow can't be published until something follows. Steps no call reaches stand beside the flow under their own heading.
 - A problem shows as a mark on the step, and in words at the setting when you open the step. The count in the bar takes you from one problem to the next.
-- Turn the wheel or drag the background to move the map. Hold Ctrl and turn the wheel to zoom. The buttons in the corner zoom and show the whole flow.
+- Turn the wheel to zoom and drag the background to move the map. The buttons in the corner zoom and show the whole flow.
 - **More** → **Search in this flow** finds steps by their words, names and settings.
 
-The button next to **More** shows the same flow as a list. A phone opens with the list. Everything works the same way in both.
+The button next to **More** shows the same flow as a list. The steps are numbered, and a line down the side shows which ways belong to which step. A way that goes on at a step further down names it by its number, such as "Otherwise → 8 Put the call through to 200". Select it to go there. A way with steps of its own folds.
 
-![The same flow as a list on a phone](shot:docs-flows-list)
+![The same flow as a list](shot:docs-flows-outline)
+
+A phone opens with the list. You build, change and try a flow the same way in both. Only placing steps by hand needs the map.
+
+![The list on a phone](shot:docs-flows-list)
 
 ## Build a flow {#build-a-flow}
 
 1. Open **Incoming calls** → **Call flows** and choose **Add call flow**. Give the flow a department, a name and a free internal number. Under **Start from**, choose a ready-made flow, a file or **An empty flow**. The ready-made flows include closed hours, a menu, a queue with callback, known callers first, holidays, a survey after the call, asking before recording, an order status and messages after hours. What only you can know, such as a destination or a mail address, is left empty, and the check names it at the step.
-2. Select a **+** on a line, or **Add step** where a way ends. The list **What should happen?** opens right there, with the common steps first. Type to find one. The new step is connected at once, and what came after it follows on.
+2. Drag a step from the side of the window onto a **+**, or onto a row of the list. The new step is connected at once, and what came after it follows on. Type under **Find a step** to narrow the steps down. The button in front of the flow's name hides them and brings them back. Windows narrower than 1024 px leave them out.
+
+   You can also select a **+** on a line, or **Add step** where a way ends. The list **What should happen?** opens right there, with the same steps.
 
    ![The list of steps, open at a line](shot:docs-flows-add)
 
@@ -38,8 +44,20 @@ The button next to **More** shows the same flow as a list. A phone opens with th
 
    ![The settings of the step that asks for digits](shot:docs-flows-step)
 
-4. To move a step, drag it onto another **+**. To send a way to a step that is already there, drag its line onto the step, or select the **+** and choose **Go on at another step**.
+4. To move a step to another line, drag it onto a **+** there. To send a way to a step that is already there, drag its line onto the step, or select the **+** and choose **Go on at another step**.
 5. Right-click a step, or open its menu, to copy, cut, paste, duplicate, move or remove it. When you remove a step in the middle, what is left is joined. The editor asks first when other steps would go with it.
+
+### Place steps by hand {#place-steps-by-hand}
+
+The map arranges the steps by itself. To put one somewhere else, drag it onto free room. It stays there, and what follows it comes along. While you drag, the step lines up with others nearby.
+
+![Two steps placed by hand](shot:docs-flows-placed)
+
+A step keeps its distance from its own place, so the rest of the flow goes on arranging itself when you add or remove something. **Back to its place** in a step's menu puts one step back, **Tidy up** puts back all of them. Where a step stands changes nothing for callers and doesn't have to be published.
+
+A step you drag from the side onto free room stands there unconnected, under **Steps no call reaches**. Drag a line onto it when you are ready.
+
+### Words, conditions and copies
 
 **What it says** takes the words the caller should hear. While you type, the editor offers the prompts the server has recordings of. Other words are spoken by [text to speech](/docs/server/prompts).
 
@@ -47,7 +65,7 @@ A condition is built from a value, a comparison and what to compare with, for ex
 
 A copy is also written to the clipboard, so it pastes into another flow and into another server. Pasted steps get free ids and bring the variables they use.
 
-The editor works with the keyboard: the arrows go from step to step and to each **+**, Enter opens, + adds a step, M moves one, Delete removes one, Ctrl+C, Ctrl+X, Ctrl+V and Ctrl+D copy, cut, paste and duplicate, Ctrl+Z and Ctrl+Y undo and redo, Ctrl+S saves and Ctrl+F searches. **More** → **Keyboard** lists them.
+The editor works with the keyboard: the arrows go from step to step and to each **+**, Enter opens, + adds a step, M moves one, Shift with an arrow places one by hand, Delete removes one, Ctrl+C, Ctrl+X, Ctrl+V and Ctrl+D copy, cut, paste and duplicate, Ctrl+Z and Ctrl+Y undo and redo, Ctrl+S saves and Ctrl+F searches. **More** → **Keyboard** lists them.
 
 A menu's key goes into the call's record. When the keys mean more than a choice, such as a short code, open the menu's **More settings** and tick **Do not keep the key**. The record, the webhook and the exports then leave it out. They still name the steps that follow, so send the keys to the same step if nobody should tell them apart.
 
@@ -64,6 +82,10 @@ A mail step you add after a recording has the message attached. To change that, 
 - The audio leaves your server with the mail. The recipient is one address you type out, never a variable.
 - You need the permission to see recordings (`recording.view`) in the flow's department, besides changing call flows.
 - A file larger than the limit for voicemail mails stays on the server, and the mail says so.
+
+## Send calls to Discord
+
+The step **Connect to Discord** connects the caller with the people in a Discord voice channel. The call can join at once, or ring in Discord until somebody answers there. The flow goes on by how it ended: nobody there, not reachable, declined, sent on and more. [Discord voice channels](/docs/phone-system/discord#send-a-call-from-a-call-flow) describes every way.
 
 ## Try it before it is live {#try-it-before-it-is-live}
 
@@ -100,7 +122,7 @@ Open a voice menu under **Menus** and choose **Turn into a call flow**. NeoPBX m
 
 To set where a call goes when anything goes wrong, select **When someone calls**. The flow's variables, language, time zone and limits are under **More** → **Flow settings**.
 
-Keep credentials in the flow's secrets: open **More** and choose **Secrets**. **Export file** saves the flow as a file, and **Import file…** puts a file from this or another server into the draft.
+Keep credentials in the flow's secrets: open **More** and choose **Secrets**. **Export file** saves the flow as a file, and **Import file…** puts a file from this or another server into the draft. A server older than 1.4.0 doesn't take a file with steps placed by hand: choose **Tidy up** before you export for one.
 
 If a published flow refers to a destination you delete, a later transfer fails and the flow takes its fallback. Parallel branches and predictive dialing are not available in the editor.
 
