@@ -15,7 +15,7 @@ Die Tabelle beschreibt die Standardrechte für die Bereiche, die du heute nutzen
 | Rolle | Gilt für | Was sie standardmäßig darf |
 |---|---|---|
 | Inhaber | Server | Nutzt alle Berechtigungen, vergibt Systemrollen und kann andere Inhaber verwalten. |
-| Systemadmin | Server | Verwaltet Server, Konten, Abteilungen, Rollen und Audit-Log. Aufzeichnungen, Berichte und Mithören sind von den Standardrechten ausgenommen. |
+| Systemadmin | Server | Verwaltet Server, Konten, Abteilungen, Rollen und Audit-Log. Aufzeichnungen, Berichte, Mithören, `backup.restore` und `server.ssh` sind von den Standardrechten ausgenommen. |
 | Manager | Abteilung | Verwaltet Konten, Abteilungsmitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
 | Gruppenadmin | Abteilung | Verwaltet Konten, Abteilungseinstellungen, Mitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
 | Rezeption | Abteilung | Kann Konten und Abteilungen im eigenen Bereich sehen. Die Rolle hat auch Rechte für Aufgaben wie das Setzen des Status anderer Personen. Deren Weiterleitung ändert nur, wer **Weiterleitung anderer ändern** hat. Diese Rolle hat das Recht nicht von sich aus. |

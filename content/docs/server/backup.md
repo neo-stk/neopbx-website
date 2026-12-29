@@ -11,6 +11,10 @@ Open **Settings** → **Backups**. A backup includes the database, custom Asteri
 
 ## Make and schedule backups
 
+To recover after losing the host, keep an encrypted backup with keys off the server. If the backup has no keys, you also need the original server secret. Keep it separately.
+
+You need `backup.restore` to set a passphrase, download a backup with keys, manage targets, upload a backup or restore one. The owner has this permission by default.
+
 Select **Back up now**. Give the backup a name and, to include keys, a passphrase of at least 12 characters. Store the passphrase separately. Under **Schedule**, choose when to run and how many scheduled backups to keep or when they expire. NeoPBX skips runs while the server is down. Retention for scheduled backups leaves manual and safety backups in place. If a change makes the scheduled backups reach less far back, such as going from daily to hourly while you keep the same number, NeoPBX asks for your password. An API token can't make that change.
 
 Under **Targets**, add a writable server folder, an SFTP destination or S3-compatible storage. For SFTP, check the presented host key before you trust it. Keep a copy off the machine if you need to recover from losing the server. For S3 storage, the access key needs the right to list the bucket (`s3:ListBucket`) as well as to read, write and delete objects.

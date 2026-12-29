@@ -10,6 +10,10 @@ order: 8
 
 ## Sicherungen erstellen und planen {#make-and-schedule-backups}
 
+Bewahre für den Ausfall des Servers eine verschlüsselte Sicherung mit Schlüsseln auf einem anderen Gerät auf. Fehlen die Schlüssel in der Sicherung, brauchst du auch das ursprüngliche Servergeheimnis. Bewahre es getrennt auf.
+
+Mit `backup.restore` kannst du eine Passphrase festlegen, Sicherungen mit Schlüsseln herunterladen, Ziele verwalten und Sicherungen hochladen oder wiederherstellen. Standardmäßig hat nur der Inhaber dieses Recht.
+
 Wähle **Jetzt sichern**. Vergib einen Namen und für eine Sicherung mit Schlüsseln eine Passphrase mit mindestens 12 Zeichen. Bewahre die Passphrase getrennt auf. Lege unter **Zeitplan** fest, wann NeoPBX sichert und wie viele geplante Sicherungen es behält oder wann sie ablaufen. Ist der Server aus, entfällt der geplante Lauf. Die Aufbewahrungsregeln geplanter Sicherungen lassen manuelle Sicherungen und Sicherheitskopien bestehen. Reichen die geplanten Sicherungen durch eine Änderung weniger weit zurück, etwa bei stündlich statt täglich und gleicher Anzahl, fragt NeoPBX nach deinem Passwort. Ein API-Token kann das nicht ändern.
 
 Unter **Ziele** fügst du einen beschreibbaren Serverordner, ein SFTP-Ziel oder S3-kompatiblen Speicher hinzu. Prüfe bei SFTP den angezeigten Hostschlüssel, bevor du ihm vertraust. Bewahre eine Kopie außerhalb des Servers auf, wenn du nach einem Verlust des Servers wiederherstellen willst. Bei S3-Speicher braucht der Zugriffsschlüssel neben Lesen, Schreiben und Löschen auch das Recht, den Bucket aufzulisten (`s3:ListBucket`).
