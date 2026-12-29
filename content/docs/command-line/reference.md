@@ -7,7 +7,7 @@ quoted: true
 icon: menu_book
 ---
 
-Look up 803 commands in 81 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
+Look up 805 commands in 81 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
 
 ## Groups
 
@@ -93,7 +93,7 @@ Look up 803 commands in 81 groups. Each group lists the arguments, flags, requir
 | [alerts](/docs/command-line/reference/alerts) | System notifications: which events of the event log are mailed to the admins. | 3 |
 | [mail-templates](/docs/command-line/reference/mail-templates) | The texts of the mails the server sends, per mail and language. | 5 |
 | [standby](/docs/command-line/reference/standby) | The standby server: its role, settings and state, and a sync. | 2 |
-| [discord](/docs/command-line/reference/discord) | Discord voice channels callers can dial: the bots, the channels and who may call in. | 16 |
+| [discord](/docs/command-line/reference/discord) | Discord voice channels callers can dial: the bots, the channels and who may call in. | 18 |
 
 ## Commands of the command line itself
 

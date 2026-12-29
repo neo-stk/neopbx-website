@@ -6822,7 +6822,7 @@
           "hotdesk"
         ],
         "summary": "Log an extension in at a shared phone",
-        "description": "The extension must be allowed to log in at shared phones (and in multi-company mode belong to the phone's company). A login at another phone ends there. For an extension of a door's list this also needs door.edit in the door's department (403 extension_opens_door), unless it is your own.",
+        "description": "The extension must be allowed to log in at shared phones (and in multi-company mode belong to the phone's company). A login at another phone ends there. Somebody else's extension needs device.edit in its department too. For an extension of a door's list this also needs door.edit in the door's department (403 extension_opens_door), unless it is your own.",
         "x-permission": "device.edit",
         "security": [
           {
@@ -17507,6 +17507,17 @@
           { "session": [] },
           { "apiToken": [] }
         ],
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `revision` of the copy the change was made on. When the schedule changed since, the change is refused with 412 `changed_meanwhile`; without the header it goes through."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -17557,6 +17568,9 @@
           "401": { "$ref": "#/components/responses/SignInRequired" },
           "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "$ref": "#/components/responses/Error" },
+          "412": {
+            "$ref": "#/components/responses/Error"
+          },
           "413": { "$ref": "#/components/responses/PayloadTooLarge" },
           "415": { "$ref": "#/components/responses/UnsupportedMediaType" },
           "422": { "$ref": "#/components/responses/Error" },
@@ -19360,7 +19374,7 @@
         "operationId": "updatePhone",
         "tags": ["phones"],
         "summary": "Change a desk phone",
-        "description": "Members left out keep their value. Moving the phone to another device gives it a new URL, gives the old device a new SIP password (the phone still holds the old one) and needs a step-up from a browser session (403 `step_up_required`, #579); the new device's login counts against the account's hourly SIP login limit (429 `password_reveal_limited`, decision P98). The errors of POST /api/phones, and 404 `phone_not_found`. 409 `handset_encryption` when a handset of a DECT base with one setting for all its handsets would encrypt audio differently from the base. For an extension of a door's list this also needs door.edit in the door's department (403 extension_opens_door), unless it is your own.",
+        "description": "Members left out keep their value. Moving the phone to another device gives it a new URL, gives the old device a new SIP password (the phone still holds the old one) and needs a step-up from a browser session (403 `step_up_required`, #579); the new device's login counts against the account's hourly SIP login limit (429 `password_reveal_limited`, decision P98). Another MAC address of a phone at a redirect service needs the step-up and counts like POST /api/phones/{id}/redirect. The errors of POST /api/phones, and 404 `phone_not_found`. 409 `handset_encryption` when a handset of a DECT base with one setting for all its handsets would encrypt audio differently from the base. For an extension of a door's list this also needs door.edit in the door's department (403 extension_opens_door), unless it is your own.",
         "x-permission": "device.edit",
         "security": [
           { "session": [] },
@@ -19943,7 +19957,7 @@
         "operationId": "redirectPhone",
         "tags": ["phones"],
         "summary": "Point the phone here through its vendor's redirect service",
-        "description": "Hands the phone's own URL to the vendor's service (Yealink RPS) and opens the phone's window, which counts like POST /api/phones/{id}/provisioning/window (429 `password_reveal_limited`, decision P98). 409 `redirect_not_set_up` without an account, `redirect_not_available` for a service NeoPBX has no client for yet (Snom SRAPS); 502 `redirect_failed` when the service refused. For an extension of a door's list this also needs door.edit in the door's department (403 extension_opens_door), unless it is your own.",
+        "description": "Hands the phone's own URL to the vendor's service (Yealink RPS) and opens the phone's window, which counts like POST /api/phones/{id}/provisioning/window (429 `password_reveal_limited`, decision P98) and needs a step-up from a browser session as it does (403 `step_up_required`). 409 `redirect_not_set_up` without an account, `redirect_not_available` for a service NeoPBX has no client for yet (Snom SRAPS); 502 `redirect_failed` when the service refused. For an extension of a door's list this also needs door.edit in the door's department (403 extension_opens_door), unless it is your own.",
         "x-permission": "device.edit",
         "security": [
           { "session": [] },
@@ -37515,6 +37529,15 @@
               "type": "string"
             },
             "description": "The box's id."
+          },
+          {
+            "name": "messages_revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Answers `messages_revision` too, for the question before the box is deleted."
           }
         ],
         "responses": {
@@ -37749,6 +37772,15 @@
               "type": "string"
             },
             "description": "The box's id."
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `messages_revision` of the box the person was asked about. When a message came in or went since, nothing is deleted (412 `changed_meanwhile`); without the header the box goes with every message it has."
           }
         ],
         "responses": {
@@ -37781,6 +37813,9 @@
             "$ref": "#/components/responses/Error"
           },
           "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "412": {
             "$ref": "#/components/responses/Error"
           },
           "429": {
@@ -42337,7 +42372,7 @@
           "phonebook"
         ],
         "summary": "List phonebook entries",
-        "description": "In the order of the phonebook settings: the signed-in account's own entries and the company entries it sees. A company entry is seen with phonebook.view in its department, and outside multi-company mode by everyone with phonebook.view when its department is published. Needs no permission for the own book.",
+        "description": "In the order of the phonebook settings: the signed-in account's own entries and the company entries it sees. A company entry is seen with phonebook.view in its department, and outside multi-company mode by everyone with phonebook.view when its department is published. Needs no permission for the own book; a scoped API token reaches it when it names `phonebook.view` or `phonebook.edit`.",
         "security": [
           {
             "session": []
@@ -42438,7 +42473,7 @@
           "phonebook"
         ],
         "summary": "Add a phonebook entry",
-        "description": "Numbers may be written as people dial them; the server stores them in E.164 with its country and area code. A personal entry needs no permission. A company entry needs phonebook.edit in its department; without department_id it goes into the one department the permission reaches, or the default department for a system role. Writes `phonebook.entry_created`. 400 `phonebook_scope_invalid`, `phonebook_department_missing`, `phonebook_name_missing`, `phonebook_numbers_missing`, `phonebook_number_invalid`, `phonebook_number_kind_invalid`, `phonebook_email_invalid`, `phonebook_text_too_long`; 409 `phonebook_duplicate` when the book has an entry with one of the numbers.",
+        "description": "Numbers may be written as people dial them; the server stores them in E.164 with its country and area code. A personal entry needs no permission, for a scoped API token `phonebook.view` or `phonebook.edit`. A company entry needs phonebook.edit in its department; without department_id it goes into the one department the permission reaches, or the default department for a system role. Writes `phonebook.entry_created`. 400 `phonebook_scope_invalid`, `phonebook_department_missing`, `phonebook_name_missing`, `phonebook_numbers_missing`, `phonebook_number_invalid`, `phonebook_number_kind_invalid`, `phonebook_email_invalid`, `phonebook_text_too_long`; 409 `phonebook_duplicate` when the book has an entry with one of the numbers.",
         "security": [
           {
             "session": []
@@ -47576,7 +47611,7 @@
                   },
                   "archive_target_id": {
                     "type": "string",
-                    "description": "A backup target recordings are archived to; empty for none."
+                    "description": "A backup target recordings are archived to; empty for none. One that is switched off gets no copies and cannot be chosen."
                   },
                   "archive_after_days": {
                     "type": "integer",
@@ -47654,7 +47689,7 @@
           "recordings"
         ],
         "summary": "Delete several recordings",
-        "description": "Deletes the recordings `ids` names, or those the filters match that `recording.delete` reaches, on the server and in the archive. Each is held against the rights in its department and writes its own audit entry; the answer says what became of each. One whose copy in the archive cannot be removed stays and is `failed`; the server tries it again every hour. Filters need `to`, so a recording made after somebody looked stays. One request deletes at most 200 and works for about 20 seconds: while `remaining` is more than 0, send it again. Those that failed come behind the ones no request tried yet, so stop when nothing was deleted and only the same ones fail.",
+        "description": "Deletes the recordings `ids` names, or those the filters match that `recording.delete` reaches, on the server and in the archive. Each is held against the rights in its department and writes its own audit entry; the answer says what became of each. One whose copy in the archive cannot be removed stays and is `failed`; the server tries it again every hour. Filters need `to`: a recording that started after it, or whose call ended after it, stays. Only a delete by the ids of a `dry_run` is exact: the same filters also take a recording that was still being saved at the dry run and is finished by now. One request deletes at most 200 and works for about 20 seconds: while `remaining` is more than 0, send it again. Those that failed come behind the ones no request tried yet, so stop when nothing was deleted and only the same ones fail.",
         "x-permission": "recording.delete",
         "security": [
           {
@@ -47718,7 +47753,7 @@
                   },
                   "dry_run": {
                     "type": "boolean",
-                    "description": "Count what matches and delete nothing."
+                    "description": "Delete nothing. With filters, `items` names every match as `pending`. Send these as `ids`, up to 200 at a time, to delete them and no others."
                   }
                 }
               }
@@ -54486,7 +54521,7 @@
           "fax"
         ],
         "summary": "List fax boxes",
-        "description": "Department boxes first, then shared boxes, then people's own, each by name without case and accents (Ä with A, é with e, ß as ss; names in other scripts after the Latin ones) and then by id, the same on both databases: the boxes one reads (one's own, those of one's departments, the shared ones one is a member of), the department and shared boxes of the departments fax.view reaches, and every box of the departments fax.edit reaches. A person's own box is read by that person and fax.edit only. With sendable=true, the boxes one may send from instead: the ones one reads (for an API token only when it holds fax.send; one's own box only while one has an extension) and the department and shared boxes of the departments where fax.send reaches together with fax.view or fax.edit.",
+        "description": "Department boxes first, then shared boxes, then people's own, each by name without case and accents (Ä with A, é with e, ß as ss; names in other scripts after the Latin ones) and then by id, the same on both databases: the boxes one reads (one's own, those of one's departments, the shared ones one is a member of), the department and shared boxes of the departments fax.view reaches, and every box of the departments fax.edit reaches. A person's own box is read by that person and fax.edit only. With sendable=true, the boxes one may send from instead: the ones one reads (for an API token only when it holds fax.send; one's own box only while one has an extension) and the department and shared boxes of the departments where fax.send reaches together with fax.view or fax.edit. A scoped API token reads the boxes of its person only when it names `fax.view`, `fax.send` or `fax.edit`.",
         "security": [
           {
             "session": []
@@ -57283,7 +57318,7 @@
           "fax"
         ],
         "summary": "Read how I send faxes by mail",
-        "description": "The address the signed-in person writes to, with their secret, made on first use. 409 `fax_mail_off` on a server without a secret.",
+        "description": "The address the signed-in person writes to, with their secret, made on first use. A read-only API token and a limited one without fax.send get the address without the secret, an admin signed in as the person gets no address. 409 `fax_mail_off` on a server without a secret.",
         "security": [
           {
             "session": []
@@ -57335,7 +57370,7 @@
           "fax"
         ],
         "summary": "Make a new secret for faxes by mail",
-        "description": "The old secret stops working at once. 409 `fax_mail_off` while mail to fax or secrets are off; 403 for a person who cannot send by mail.",
+        "description": "The old secret stops working at once. 409 `fax_mail_off` while mail to fax or secrets are off; 403 for a person who cannot send by mail, for a read-only API token, a limited one without fax.send and an admin signed in as the person.",
         "security": [
           {
             "session": []
@@ -71213,6 +71248,16 @@
           "403": {
             "$ref": "#/components/responses/Forbidden"
           },
+          "409": {
+            "description": "The server takes over right now (`standby_busy`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "413": {
             "$ref": "#/components/responses/PayloadTooLarge"
           },
@@ -72101,6 +72146,8 @@
         }
       }
     },
+    "/api/discord/servers/{bot_id}/{guild_id}/roles": {"get": {"operationId": "listDiscordRoles", "tags": ["discord"], "summary": "List a Discord server's roles", "x-permission": "discord.edit", "security": [{"session": []}, {"apiToken": []}], "parameters": [{"name": "bot_id", "in": "path", "required": true, "schema": {"type": "string"}, "description": "The bot's id."}, {"name": "guild_id", "in": "path", "required": true, "schema": {"type": "string"}, "description": "The Discord server's id."}], "responses": {"200": {"description": "Done.", "content": {"application/json": {"schema": {"type": "object", "required": ["success", "data"], "additionalProperties": false, "properties": {"success": {"const": true}, "data": {"$ref": "#/components/schemas/DiscordRolePage"}}}}}}, "400": {"$ref": "#/components/responses/Error"}, "401": {"$ref": "#/components/responses/SignInRequired"}, "403": {"$ref": "#/components/responses/Forbidden"}, "409": {"$ref": "#/components/responses/Error"}, "429": {"$ref": "#/components/responses/RateLimited"}}}},
+    "/api/discord/sounds/{sound}": {"get": {"operationId": "getDiscordSound", "tags": ["discord"], "summary": "Listen to a standard sound", "description": "What people in a Discord channel hear with the standard sound. 404 `not_found` for another name.", "security": [{"session": []}, {"apiToken": []}], "parameters": [{"name": "sound", "in": "path", "required": true, "schema": {"type": "string", "enum": ["join", "leave", "ring"]}, "description": "A caller joins, a caller leaves, a call rings."}], "responses": {"200": {"description": "The sound as 16 kHz mono WAV.", "content": {"audio/wav": {"schema": {"type": "string", "format": "binary"}}}}, "401": {"$ref": "#/components/responses/SignInRequired"}, "404": {"$ref": "#/components/responses/Error"}, "429": {"$ref": "#/components/responses/RateLimited"}}}},
     "/api/discord/channels": {
       "get": {
         "operationId": "listDiscordChannels",
@@ -72257,7 +72304,20 @@
                   },
                   "max_minutes": {
                     "type": "integer"
-                  }
+                  },
+                  "alone_seconds": {"type": "integer", "minimum": 0, "maximum": 3600, "description": "How many seconds a caller stays with nobody from Discord in the channel; 0 is without end."},
+                  "fallback": {"oneOf": [{"$ref": "#/components/schemas/Destination"}, {"type": "null"}], "description": "null for none; missing keeps it."},
+                  "welcome": {"type": "string", "description": "What a caller hears first: standard, none or the key of an announcement (announcement.<id>), which plays to its end before the caller enters."},
+                  "waiting": {"type": "string", "enum": ["music", "ringing", "none"], "description": "What a caller hears until they enter."},
+                  "music_class": {"type": "string", "description": "The music on hold class that plays while waiting; \"\" for the server's default."},
+                  "mute_hint": {"type": "boolean", "description": "Callers hear how to mute themselves."},
+                  "message": {"type": "boolean", "description": "Each call is written about in the voice channel's own chat: one message, edited as the call goes on."},
+                  "ping_role": {"type": "string", "description": "The role of the Discord server the message notifies, \"\" for none."},
+                  "control_role": {"type": "string", "description": "The role whose people may press the buttons under the message: answer, decline, mute, hang up and send on. The server's own id is everyone in the server, \"\" is nobody and leaves the buttons out."},
+                  "show_number": {"type": "boolean", "description": "The message shows the caller's number, unless it is withheld."},
+                  "sound_join": {"type": "string", "description": "What people in the channel hear when a caller joins: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."},
+                  "sound_leave": {"type": "string", "description": "What people in the channel hear when a caller leaves: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."},
+                  "sound_ring": {"type": "string", "description": "What people in the channel hear when a call rings that a call flow's step lets ring first; the bot is in the channel for it: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."}
                 }
               }
             }
@@ -72462,7 +72522,20 @@
                   },
                   "max_minutes": {
                     "type": "integer"
-                  }
+                  },
+                  "alone_seconds": {"type": "integer", "minimum": 0, "maximum": 3600, "description": "How many seconds a caller stays with nobody from Discord in the channel; 0 is without end."},
+                  "fallback": {"oneOf": [{"$ref": "#/components/schemas/Destination"}, {"type": "null"}], "description": "null for none; missing keeps it."},
+                  "welcome": {"type": "string", "description": "What a caller hears first: standard, none or the key of an announcement (announcement.<id>), which plays to its end before the caller enters."},
+                  "waiting": {"type": "string", "enum": ["music", "ringing", "none"], "description": "What a caller hears until they enter."},
+                  "music_class": {"type": "string", "description": "The music on hold class that plays while waiting; \"\" for the server's default."},
+                  "mute_hint": {"type": "boolean", "description": "Callers hear how to mute themselves."},
+                  "message": {"type": "boolean", "description": "Each call is written about in the voice channel's own chat: one message, edited as the call goes on."},
+                  "ping_role": {"type": "string", "description": "The role of the Discord server the message notifies, \"\" for none."},
+                  "control_role": {"type": "string", "description": "The role whose people may press the buttons under the message: answer, decline, mute, hang up and send on. The server's own id is everyone in the server, \"\" is nobody and leaves the buttons out."},
+                  "show_number": {"type": "boolean", "description": "The message shows the caller's number, unless it is withheld."},
+                  "sound_join": {"type": "string", "description": "What people in the channel hear when a caller joins: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."},
+                  "sound_leave": {"type": "string", "description": "What people in the channel hear when a caller leaves: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."},
+                  "sound_ring": {"type": "string", "description": "What people in the channel hear when a call rings that a call flow's step lets ring first; the bot is in the channel for it: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."}
                 }
               }
             }
@@ -79198,6 +79271,7 @@
       "BackupSchedule": {
         "type": "object",
         "required": [
+          "revision",
           "enabled",
           "frequency",
           "time",
@@ -79212,6 +79286,10 @@
         ],
         "additionalProperties": false,
         "properties": {
+          "revision": {
+            "type": "string",
+            "description": "Names what is saved, for `If-Match` of a change."
+          },
           "enabled": { "type": "boolean" },
           "frequency": { "enum": ["hourly", "daily", "weekly"] },
           "time": { "type": "string" },
@@ -80506,7 +80584,7 @@
         "additionalProperties": false,
         "description": "A record that plays the announcement. One of a department the account does not see has no id and no name.",
         "properties": {
-          "kind": { "type": "string", "enum": ["queue", "ivr_menu", "call_flow", "schedule"] },
+          "kind": { "type": "string", "enum": ["queue", "ivr_menu", "call_flow", "schedule", "discord_channel"] },
           "id": { "type": "string" },
           "name": { "type": "string" },
           "department_id": { "type": "string" }
@@ -84823,10 +84901,10 @@
           "at": { "type": "string", "format": "date-time", "description": "RFC 3339 in UTC with milliseconds." },
           "kind": {
             "type": "string",
-            "enum": ["number", "incoming_line", "caller_block", "inbound_rule", "hours", "destination", "dialled", "outbound_rule", "line", "call_limit", "forward", "cut"],
-            "description": "What was decided on: the called number of an incoming call, the line it came in on, a block of the caller, an inbound rule, office hours, where the call was sent, what a dialled number is, an outbound rule, an outside line, a limit of outside calls, a forward. cut says that more steps followed than a trace holds."
+            "enum": ["number", "incoming_line", "caller_block", "inbound_rule", "hours", "destination", "dialled", "outbound_rule", "line", "call_limit", "blocked_address", "forward", "cut"],
+            "description": "What was decided on: the called number of an incoming call, the line it came in on, a block of the caller, an inbound rule, office hours, where the call was sent, what a dialled number is, an outbound rule, an outside line, a limit of outside calls, that the call came from a blocked address, a forward. cut says that more steps followed than a trace holds."
           },
-          "target_kind": { "type": "string", "description": "What the step names: trunk, inbound_rule, outbound_rule, schedule, or the kind of a destination; empty for none." },
+          "target_kind": { "type": "string", "description": "What the step names: trunk, inbound_rule, outbound_rule, schedule, address (an IP address, in target_id and target_name), or the kind of a destination; empty for none." },
           "target_id": { "type": "string", "description": "Its id; empty when it is hidden or has none, such as an outside number." },
           "target_name": { "type": "string" },
           "hidden": { "type": "boolean", "description": "True for a target the caller may not see, or one that is gone." },
@@ -88457,6 +88535,7 @@
               "asterisk_outdated",
               "opus_missing",
               "sip_requests_limited",
+              "address_blocked",
               "emergency_line_caller_id",
               "plain_http_open",
               "devices_without_tls",
@@ -88853,17 +88932,17 @@
           "acl_deny": {
             "type": "integer",
             "minimum": 0,
-            "description": "Networks Asterisk's SIP ACL denies, as last written."
+            "description": "Networks Asterisk refuses, as last written: its SIP ACL, or NeoPBX's module in it (sip_block.mode)."
           },
           "acl_permit": {
             "type": "integer",
             "minimum": 0,
-            "description": "Networks the ACL permits: allow entries and the trunks' addresses."
+            "description": "Networks that list permits: allow entries, the trunks', the phones' and the server's own addresses."
           },
           "acl_left_out": {
             "type": "integer",
             "minimum": 0,
-            "description": "Feed networks left out because the ACL holds at most 20000."
+            "description": "Feed networks left out because the list was full: the ACL holds at most 20000, the module 100000."
           },
           "sip_events": {
             "type": "string",
@@ -88872,18 +88951,18 @@
           },
           "sip_block": {
             "type": "object",
-            "description": "How blocked addresses' SIP packets are kept out at this moment: dropped by the firewall helper's table (firewall), or rejected by Asterisk's ACL with their log lines counted (acl).",
+            "description": "How blocked addresses' SIP packets are kept out at this moment: dropped by the firewall helper's table (firewall), or rejected by Asterisk's ACL with their log lines counted (acl), or rejected by NeoPBX's module in Asterisk, which lets calls to emergency numbers through (module).",
             "required": ["mode", "reason", "entries", "protected", "applied_at", "left", "reload_held"],
             "additionalProperties": false,
             "properties": {
               "mode": {
                 "type": "string",
-                "enum": ["firewall", "acl"]
+                "enum": ["firewall", "acl", "module"]
               },
               "reason": {
                 "type": "string",
                 "enum": ["", "off", "no_helper", "helper_gone", "no_nft", "no_permission", "failed"],
-                "description": "Why Asterisk's ACL is in effect and not the firewall; empty in firewall mode. helper_gone: the helper answered since the server started and went; its table keeps dropping what was blocked until it is back."
+                "description": "Why Asterisk's ACL is in effect and not the firewall; empty in firewall and module mode. helper_gone: the helper answered since the server started and went; its table keeps dropping what was blocked until it is back."
               },
               "entries": {
                 "type": "integer",
@@ -89047,7 +89126,7 @@
           },
           "kind": {
             "type": "string",
-            "enum": ["blocked", "spared", "unproven", "limited", "expired", "feed_fetched", "feed_failed"]
+            "enum": ["blocked", "spared", "unproven", "limited", "emergency_call", "expired", "feed_fetched", "feed_failed"]
           },
           "service": {
             "type": "string",
@@ -91222,6 +91301,7 @@
         "required": [],
         "type": "object"
       },
+      "CallFlowConfigDiscord": {"additionalProperties": false, "description": "The settings of a discord component.", "properties": {"alone_seconds": {"maximum": 3600, "minimum": 0, "type": "integer"}, "channel_id": {"type": "string"}, "chat_message": {"enum": ["", "on", "off"]}, "enter": {"enum": ["join", "ring"]}, "max_minutes": {"maximum": 1440, "minimum": 0, "type": "integer"}, "music_class": {"type": "string"}, "mute_hint": {"enum": ["", "on", "off"]}, "ring_seconds": {"maximum": 300, "minimum": 0, "type": "integer"}, "sound_join": {"type": "string"}, "sound_leave": {"type": "string"}, "sound_ring": {"type": "string"}, "waiting": {"enum": ["", "music", "ringing", "none"]}, "welcome": {"type": "string"}}, "required": [], "type": "object"},
       "CallFlowConfigDisconnect": {
         "additionalProperties": false,
         "description": "The settings of a disconnect component.",
@@ -92045,7 +92125,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "What the setting is: prompts, boolean, integer, text, expression, template, secret_template, variable, choice, keys, key, destination, branches, assignments, headers, extracts, times, dates, numbers, schedule or extension."
+            "description": "What the setting is: prompts, boolean, integer, text, expression, template, secret_template, variable, choice, keys, key, destination, branches, assignments, headers, extracts, times, dates, numbers, schedule, extension, language, queue, variables, flow, discord_channel, welcome, sound or music_class."
           },
           "required": {
             "type": "boolean"
@@ -92226,6 +92306,7 @@
               {
                 "$ref": "#/components/schemas/CallFlowConfigTransfer"
               },
+              {"$ref": "#/components/schemas/CallFlowConfigDiscord"},
               {
                 "$ref": "#/components/schemas/CallFlowConfigDisconnect"
               },
@@ -92309,6 +92390,9 @@
             "description": "What the designer shows; empty shows the component's name.",
             "type": "string"
           },
+          "offset": {
+            "$ref": "#/components/schemas/CallFlowOffset"
+          },
           "type": {
             "enum": [
               "start",
@@ -92317,6 +92401,7 @@
               "input",
               "record",
               "transfer",
+              "discord",
               "disconnect",
               "set_language",
               "speech_input",
@@ -92344,11 +92429,11 @@
             ]
           },
           "x": {
-            "description": "The place on the canvas, across.",
+            "description": "The place on a former canvas, across. The editor works out where a component stands and keeps this as it is.",
             "type": "integer"
           },
           "y": {
-            "description": "The place on the canvas, down.",
+            "description": "The place on a former canvas, down.",
             "type": "integer"
           }
         },
@@ -92359,6 +92444,29 @@
           "x",
           "y",
           "config"
+        ],
+        "type": "object"
+      },
+      "CallFlowOffset": {
+        "additionalProperties": false,
+        "description": "How far from its own place on the map a person put a component; missing when it stands there. What follows the component stands as much further.",
+        "properties": {
+          "x": {
+            "description": "To the side: above 0 in the reading direction.",
+            "maximum": 100000,
+            "minimum": -100000,
+            "type": "integer"
+          },
+          "y": {
+            "description": "Down.",
+            "maximum": 100000,
+            "minimum": -100000,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
         ],
         "type": "object"
       },
@@ -92661,6 +92769,7 @@
               "$ref": "#/components/schemas/CallFlowScriptQueue"
             }
           },
+          "discord": {"type": "array", "maxItems": 50, "items": {"$ref": "#/components/schemas/CallFlowScriptDiscord"}, "description": "How the caller's time in a Discord channel ends, by node, in order; the last entry holds for every further visit. A node not listed ended with people in the channel."},
           "max_seconds": {
             "type": "integer",
             "minimum": 0,
@@ -92683,6 +92792,7 @@
           }
         }
       },
+      "CallFlowScriptDiscord": {"type": "object", "additionalProperties": false, "description": "How a caller's time in a Discord channel ends in a test run.", "required": ["node_id", "end"], "properties": {"node_id": {"type": "string"}, "end": {"enum": ["no_answer", "unavailable", "not_allowed", "ended", "time_up"]}}},
       "CallFlowScriptLookup": {
         "type": "object",
         "additionalProperties": false,
@@ -94707,7 +94817,7 @@
           },
           "archive_target_id": {
             "type": "string",
-            "description": "A backup target recordings are archived to; empty for none."
+            "description": "A backup target recordings are archived to; empty for none. One that is switched off gets no copies and cannot be chosen."
           },
           "archive_after_days": {
             "type": "integer",
@@ -94931,6 +95041,10 @@
           "new_messages": {
             "type": "integer",
             "minimum": 0
+          },
+          "messages_revision": {
+            "type": "string",
+            "description": "Names the messages `total_messages` counts. Only when `messages_revision` was asked for."
           },
           "total_messages": {
             "type": "integer",
@@ -99054,9 +99168,10 @@
               "fax_mail_login_failed",
               "fax_mail_folder_missing",
               "fax_mail_off",
-              "fax_mail_skipped"
+              "fax_mail_skipped",
+              "fax_busy"
             ],
-            "description": "Why the last reading failed; empty when it worked."
+            "description": "Why the last reading failed; empty when it worked. `fax_busy`: mails wait until the server has turned other files into faxes."
           }
         }
       },
@@ -107160,7 +107275,7 @@
           },
           "invite_url": {
             "type": "string",
-            "description": "The link that adds the bot to a Discord server with exactly the permissions it needs: see the channel, connect, speak, change its own nickname."
+            "description": "The link that adds the bot to a Discord server with exactly the permissions it needs: see the channel, connect, speak, change its own nickname, send messages. Opening it again gives a bot added earlier what it lacks."
           },
           "servers": {
             "type": "array",
@@ -107285,6 +107400,8 @@
         },
         "unevaluatedProperties": false
       },
+      "DiscordRole": {"type": "object", "required": ["id", "name", "mentionable"], "additionalProperties": false, "description": "A role of a Discord server people can have.", "properties": {"id": {"type": "string", "description": "The role's id."}, "name": {"type": "string"}, "mentionable": {"type": "boolean", "description": "A message of the bot notifies the role; Discord asks for \"Allow anyone to @mention this role\"."}}},
+      "DiscordRolePage": {"allOf": [{"$ref": "#/components/schemas/Page"}], "type": "object", "properties": {"items": {"items": {"$ref": "#/components/schemas/DiscordRole"}}}, "unevaluatedProperties": false},
       "DiscordChannel": {
         "type": "object",
         "required": [
@@ -107305,6 +107422,19 @@
           "has_pin",
           "show_caller_name",
           "max_minutes",
+          "alone_seconds",
+          "fallback",
+          "welcome",
+          "waiting",
+          "music_class",
+          "mute_hint",
+          "message",
+          "ping_role",
+          "control_role",
+          "show_number",
+          "sound_join",
+          "sound_leave",
+          "sound_ring",
           "created_at",
           "updated_at",
           "calls",
@@ -107380,7 +107510,7 @@
           },
           "show_caller_name": {
             "type": "boolean",
-            "description": "The bot's nickname names a caller the phone system knows. A number never goes to Discord."
+            "description": "The bot's nickname and the message about a call name a caller the phone system knows."
           },
           "max_minutes": {
             "type": "integer",
@@ -107388,6 +107518,19 @@
             "maximum": 1440,
             "description": "A call ends after this long; 0 for no limit."
           },
+          "alone_seconds": {"type": "integer", "minimum": 0, "maximum": 3600, "description": "How many seconds a caller stays with nobody from Discord in the channel; 0 is without end."},
+          "fallback": {"oneOf": [{"$ref": "#/components/schemas/Destination"}, {"type": "null"}], "description": "Where a call goes that came without a call flow when the channel cannot be reached or nobody is there; null tells the caller why and ends the call."},
+          "welcome": {"type": "string", "description": "What a caller hears first: standard, none or the key of an announcement (announcement.<id>), which plays to its end before the caller enters."},
+          "waiting": {"type": "string", "enum": ["music", "ringing", "none"], "description": "What a caller hears until they enter."},
+          "music_class": {"type": "string", "description": "The music on hold class that plays while waiting; \"\" for the server's default."},
+          "mute_hint": {"type": "boolean", "description": "Callers hear how to mute themselves."},
+          "message": {"type": "boolean", "description": "Each call is written about in the voice channel's own chat: one message, edited as the call goes on."},
+          "ping_role": {"type": "string", "description": "The role of the Discord server the message notifies, \"\" for none."},
+          "control_role": {"type": "string", "description": "The role whose people may press the buttons under the message: answer, decline, mute, hang up and send on. The server's own id is everyone in the server, \"\" is nobody and leaves the buttons out."},
+          "show_number": {"type": "boolean", "description": "The message shows the caller's number, unless it is withheld."},
+          "sound_join": {"type": "string", "description": "What people in the channel hear when a caller joins: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."},
+          "sound_leave": {"type": "string", "description": "What people in the channel hear when a caller leaves: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."},
+          "sound_ring": {"type": "string", "description": "What people in the channel hear when a call rings that a call flow's step lets ring first; the bot is in the channel for it: standard, none or the key of an announcement (announcement.<id>), of which the first 5 seconds play. Callers do not hear it."},
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -107401,7 +107544,7 @@
           "calls": {
             "type": "integer",
             "minimum": 0,
-            "description": "How many callers are in the channel now."
+            "description": "How many callers are in the channel, wait to enter it or ring there now."
           },
           "connected": {
             "type": "boolean",
@@ -107524,10 +107667,11 @@
                 "view_channel",
                 "connect",
                 "speak",
-                "change_nickname"
+                "change_nickname",
+                "send_messages"
               ]
             },
-            "description": "The permissions the bot lacks in the channel."
+            "description": "The permissions the bot lacks in the channel. After a test that worked: what it lacks to write messages; calls work without them."
           }
         }
       },
