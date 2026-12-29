@@ -5,7 +5,7 @@ order: 26
 icon: location_on
 ---
 
-Choose the server's country under **Settings** → **Calling**. It decides how dialled numbers are read, which numbers are emergency numbers and help lines, which premium ranges are refused, and the tones people hear. A [site in another country](/docs/phone-system/emergency) can have that country's emergency numbers.
+Choose the server's country under **Settings** → **Server** (under **Calling**). It decides how dialled numbers are read, which numbers are emergency numbers and help lines, which premium ranges are refused, and the tones people hear. A [site in another country](/docs/phone-system/emergency) can have that country's emergency numbers.
 
 If your country is not in the list, the server does not know its emergency numbers. Do not pick a neighbouring country instead.
 
@@ -42,6 +42,6 @@ Every number works as people dial it: alone, after an outside-line 0, and with t
 - **Poland**: 984 to 987 and 991 to 999 are emergency numbers.
 - **Netherlands**: use `#31#` to hide your number, not `*31*`. The refused range 0900 also holds the police's number for no emergency, 0900-8844.
 - **Liechtenstein**: dial 0 and the Swiss number for Switzerland. Swiss 0900, 0901 and 0906 numbers are refused.
-- **United States**: dial ten digits with or without the 1, and 011 for other countries. 911 also works after a 9. Calls to 900 numbers, 411 and Caribbean area codes are refused until you remove the range under **Outgoing rules** → **Refused ranges**. NeoPBX does not yet send the notice on site or the dispatchable location that US rules for multi-line phone systems (47 CFR 9.16) ask for with a 911 call.
+- **United States**: dial ten digits with or without the 1, and 011 for other countries. 911 also works after a 9. Calls to 900 numbers, 411 and Caribbean area codes are refused until you remove the range under **Lines** → **Outgoing rules** → **Refused ranges**. Configure each site's address and recipients under **Lines** → **Emergency calls** (**Where the phones are and who is told**): when a phone there dials 911 (not 988), NeoPBX calls and messages the configured people and mails the configured addresses without delaying the emergency call; see [Tell people on site](/docs/phone-system/emergency#tell-people-on-site). To include the configured address in the SIP call, enable **Send the place with emergency calls** on a TCP or TLS trunk and test it with your provider; see [Send the address with the call](/docs/phone-system/emergency#send-the-address-with-the-call). These settings do not by themselves guarantee compliance with 47 CFR 9.16.
 
 Before you rely on it, ask your provider how to test emergency calls on your line. **Try an emergency call** on the Emergency calls page shows the route without calling.

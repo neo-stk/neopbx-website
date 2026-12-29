@@ -5,11 +5,11 @@ order: 5
 icon: warning
 ---
 
-With Germany selected under **Settings** → **Calling**, NeoPBX recognises 110 and 112, including the forms with an outside-line zero. It sends the emergency number itself. [Countries](/docs/phone-system/countries) lists the emergency numbers of every other country a server can be in. Emergency calls bypass ordinary outbound rules, block lists, refused ranges, call limits, registration checks and extension call restrictions.
+With Germany selected under **Settings** → **Server** (under **Calling**), NeoPBX recognises 110 and 112, including the forms with an outside-line zero. It sends the emergency number itself. [Countries](/docs/phone-system/countries) lists the emergency numbers of every other country a server can be in. Emergency calls bypass ordinary outbound rules, block lists, refused ranges, call limits, registration checks and extension call restrictions.
 
 ## Set the emergency route
 
-Open **Call rules** → **Emergency calls**. Under **The server's emergency route**, select an **Emergency trunk** and enter an **Emergency caller ID** in international form. Use a trunk whose provider supports emergency calling for the location served and a number the provider can present and emergency services can call back. Under **Departments**, you can set a different trunk or caller ID for a department.
+Open **Lines** → **Emergency calls**. Under **The server's emergency route**, select an **Emergency trunk** and enter an **Emergency caller ID** in international form. Use a trunk whose provider supports emergency calling for the location served and a number the provider can present and emergency services can call back. Under **Departments**, you can set a different trunk or caller ID for a department.
 
 NeoPBX tries the department's selected trunk first, then the server's selected trunk, then other enabled trunks. Among the remaining trunks, it tries those that can carry the configured caller ID first. A failed attempt can move the call to the next trunk, even if the previous one returned busy or refused the call.
 
@@ -25,9 +25,9 @@ If you have another extension by then, the call back also rings every device you
 
 ## Tell people on site
 
-Open **Call rules** → **Emergency calls** and go to **Where the phones are and who is told**. The main office and each site have an address there with floor and room, and people and mail addresses under **Who is told**.
+Open **Lines** → **Emergency calls** and go to **Where the phones are and who is told**. The main office and each site have an address there with floor and room, and people and mail addresses under **Who is told**.
 
-When a phone there dials an emergency number, the people are called and get a message in the app, and the addresses get a mail. Each says who called, from which phone, where it is and the number to call back. The emergency call never waits for any of it. Somebody who is on an emergency call themselves gets only the message. Help lines such as 988 tell nobody.
+When a phone there dials an emergency number, the people are called and get a message in the app, and the addresses get a mail. Each says who called, from which phone, where it is and the number to call back. The emergency call never waits for any of it. The caller is not notified about their own call. Somebody who is on an emergency call themselves gets only the message, and someone already rung about the same caller is not rung again for two minutes. Help lines such as 988 tell nobody.
 
 Under **Phones with a place of their own**, give a phone its floor and room, or an address if it is not at its site. An app or the web caller goes where its person goes. Without an address of its own here, it has no known place.
 
@@ -35,9 +35,10 @@ Under **Phones with a place of their own**, give a phone its floor and room, or 
 
 A trunk can send the address, floor and room to the emergency service. Ask your provider whether it takes a location, then turn on **Send the place with emergency calls** on the trunk and try it together with them.
 
-- The trunk needs TCP or TLS. Over UDP such a call may not arrive.
+- The trunk needs TCP or TLS. Over UDP the setting does not apply.
 - It needs the current Asterisk build. A native install gets it with [an update from the command line](/docs/server/updates#the-native-install-and-the-vm-image).
-- If the provider refuses the call or does not answer it within 4 seconds, the call goes out again over the same trunk without the address.
+- If the provider refuses the call (other than busy or ringing with no answer) or sends no response within 4 seconds, the call goes out again over the same trunk without the address.
+- Help lines such as 988 never carry the address.
 
 In the United States, somebody on site has to learn about a 911 call, and the call has to carry the address. The page names each place there that has no address or nobody to tell.
 

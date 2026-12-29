@@ -4,11 +4,11 @@ description: Richte Notruf-Trunk und Notruf-Rufnummer ein und prüfe den Notrufw
 order: 5
 ---
 
-Wenn unter **Einstellungen** → **Telefonie** Deutschland ausgewählt ist, erkennt NeoPBX 110 und 112 auch mit vorangestellter Amtsnull. Es sendet die Notrufnummer selbst. Unter [Länder](/docs/phone-system/countries) stehen die Notrufnummern aller anderen Länder, in denen ein Server stehen kann. Notrufe umgehen die üblichen ausgehenden Regeln, Sperrlisten, abgelehnten Bereiche, Anrufgrenzen, Registrierungsprüfungen und Anrufbeschränkungen der Nebenstelle.
+Wenn unter **Einstellungen** → **Server** (unter **Telefonie**) Deutschland ausgewählt ist, erkennt NeoPBX 110 und 112 auch mit vorangestellter Amtsnull. Es sendet die Notrufnummer selbst. Unter [Länder](/docs/phone-system/countries) stehen die Notrufnummern aller anderen Länder, in denen ein Server stehen kann. Notrufe umgehen die üblichen ausgehenden Regeln, Sperrlisten, abgelehnten Bereiche, Anrufgrenzen, Registrierungsprüfungen und Anrufbeschränkungen der Nebenstelle.
 
 ## Den Notrufweg einrichten {#set-the-emergency-route}
 
-Öffne **Anrufregeln** → **Notrufe**. Wähle unter **Notrufweg des Servers** einen **Notruf-Trunk** und gib die **Rufnummer für Notrufe** im internationalen Format ein. Der Anbieter muss Notrufe für den Standort unterstützen und die Rufnummer übermitteln können. Die Leitstelle muss die Nummer zurückrufen können. Unter **Abteilungen** kannst du einen eigenen Trunk oder eine eigene Rufnummer für eine Abteilung hinterlegen.
+Öffne **Leitungen** → **Notrufe**. Wähle unter **Notrufweg des Servers** einen **Notruf-Trunk** und gib die **Rufnummer für Notrufe** im internationalen Format ein. Der Anbieter muss Notrufe für den Standort unterstützen und die Rufnummer übermitteln können. Die Leitstelle muss die Nummer zurückrufen können. Unter **Abteilungen** kannst du einen eigenen Trunk oder eine eigene Rufnummer für eine Abteilung hinterlegen.
 
 NeoPBX versucht zuerst den gewählten Trunk der Abteilung, dann den gewählten Trunk des Servers und dann weitere eingeschaltete Trunks. Unter diesen weiteren Trunks kommen zuerst die, die die eingestellte Rufnummer übermitteln können. Schlägt ein Versuch fehl, kann NeoPBX den nächsten Trunk versuchen, auch nach einem Besetztzeichen oder einer Ablehnung.
 
@@ -24,9 +24,9 @@ Hast du inzwischen eine andere Nebenstelle, klingelt der Rückruf auch auf allen
 
 ## Leuten vor Ort Bescheid geben {#tell-people-on-site}
 
-Öffne **Anrufregeln** → **Notrufe** und geh zu **Wo die Telefone stehen und wer Bescheid bekommt**. Das Hauptbüro und jeder Standort haben dort eine Adresse mit Etage und Raum und unter **Wer Bescheid bekommt** Personen und Mailadressen.
+Öffne **Leitungen** → **Notrufe** und geh zu **Wo die Telefone stehen und wer Bescheid bekommt**. Das Hauptbüro und jeder Standort haben dort eine Adresse mit Etage und Raum und unter **Wer Bescheid bekommt** Personen und Mailadressen.
 
-Wählt ein Telefon dort eine Notrufnummer, werden die Personen angerufen und bekommen eine Nachricht in der App, die Adressen bekommen eine Mail. Darin steht, wer angerufen hat, von welchem Telefon, wo es steht und welche Nummer ihr zurückrufen könnt. Der Notruf wartet auf nichts davon. Wer selbst gerade einen Notruf führt, bekommt nur die Nachricht. Bei Hilfetelefonen wie der 988 bekommt niemand Bescheid.
+Wählt ein Telefon dort eine Notrufnummer, werden die Personen angerufen und bekommen eine Nachricht in der App, die Adressen bekommen eine Mail. Darin steht, wer angerufen hat, von welchem Telefon, wo es steht und welche Nummer ihr zurückrufen könnt. Der Notruf wartet auf nichts davon. Die anrufende Person wird über ihren eigenen Anruf nicht benachrichtigt. Wer selbst gerade einen Notruf führt, bekommt nur die Nachricht, und wer wegen derselben Person gerade erst angerufen wurde, wird zwei Minuten lang nicht noch einmal angerufen. Bei Hilfetelefonen wie der 988 bekommt niemand Bescheid.
 
 Unter **Telefone mit eigenem Ort** gibst du einem Telefon Etage und Raum oder eine Adresse, wenn es nicht an seinem Standort steht. Eine App oder das Web-Telefon ist da, wo die Person ist. Ohne eigene Adresse an dieser Stelle ist der Ort nicht bekannt.
 
@@ -34,9 +34,10 @@ Unter **Telefone mit eigenem Ort** gibst du einem Telefon Etage und Raum oder ei
 
 Ein Trunk kann Adresse, Etage und Raum an die Notrufstelle mitschicken. Frag deinen Anbieter, ob er einen Standort annimmt, schalte dann beim Trunk **Ort bei Notrufen mitschicken** ein und probiere es mit ihm zusammen aus.
 
-- Der Trunk braucht TCP oder TLS. Über UDP kommt so ein Anruf vielleicht nicht an.
+- Der Trunk braucht TCP oder TLS. Über UDP greift diese Einstellung nicht.
 - Es braucht den aktuellen Asterisk-Build. Eine native Installation bekommt ihn mit [einem Update über die Kommandozeile](/docs/server/updates#the-native-install-and-the-vm-image).
-- Lehnt der Anbieter den Anruf ab oder antwortet er nicht innerhalb von 4 Sekunden, geht der Anruf über denselben Trunk noch einmal ohne die Adresse hinaus.
+- Lehnt der Anbieter den Anruf ab (außer bei Besetzt oder Klingeln ohne Antwort) oder schickt innerhalb von 4 Sekunden keine Antwort, geht der Anruf über denselben Trunk noch einmal ohne die Adresse hinaus.
+- Hilfetelefone wie die 988 erhalten nie die Adresse.
 
 In den USA muss jemand vor Ort von einem Anruf bei der 911 erfahren, und der Anruf muss die Adresse mitbringen. Die Seite nennt jeden Ort dort, dem die Adresse fehlt oder für den niemand Bescheid bekommt.
 
