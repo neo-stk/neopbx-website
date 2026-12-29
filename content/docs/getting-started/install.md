@@ -24,7 +24,7 @@ curl -fsSLO https://github.com/neo-stk/neopbx/releases/download/v{{VERSION}}/ins
 sudo bash install.sh --release {{VERSION}}
 ```
 
-It puts NeoPBX into `/opt/neopbx`, starts the server and Asterisk as two containers and prints the console address and the location of the first owner's password file. Continue with [First sign-in](/docs/getting-started/first-sign-in).
+It puts NeoPBX into `/opt/neopbx`, starts the server, Asterisk and two SIP keepers as four containers (from two images) and prints the console address and the location of the first owner's password file. Continue with [First sign-in](/docs/getting-started/first-sign-in).
 
 To run NeoPBX without Docker, see the [native installation](/docs/server/native-install). For Proxmox VE, VMware, Hyper-V or VirtualBox there is the [VM image](/docs/server/vm-image). The [download page](/download/) lists every way with the newest release's files.
 
@@ -42,21 +42,23 @@ This page uses Docker Compose. You can also [install natively on Linux](/docs/se
 
 ## Prepare a Linux host
 
-Use Debian 12 or 13 or Ubuntu 22.04 or 24.04 on amd64 or arm64. Both containers use the host network. Free up the [ports used by NeoPBX](/docs/development/ports) before installing.
+Use Debian 12 or 13 or Ubuntu 22.04 or 24.04 on amd64 or arm64. All four containers use the host network. Free up the [ports used by NeoPBX](/docs/development/ports) before installing.
 
 Build the images on a machine with Docker. The install host needs Docker Engine 25 or newer, the Compose plugin 2.24 or newer and curl. The installer offers to install missing tools. You can build the images on another Linux machine of the same architecture and copy the image tarballs and the checkout's install folder to the host.
 
 ## Build and save the images
 
-Clone the product repository and enter the checkout.
+Clone the product repository with its submodules and enter the checkout.
 
 ```bash
-git clone https://github.com/neo-stk/neopbx.git
+git clone --recurse-submodules https://github.com/neo-stk/neopbx.git
 ```
 
 ```bash
 cd neopbx
 ```
+
+If you already cloned without submodules, run `git submodule update --init --recursive` before building so `web-ui/kit` is present.
 
 Build the server image with the tag from the checkout.
 
@@ -86,24 +88,24 @@ docker save -o images/asterisk.tar "$asterisk"
 
 ## Start NeoPBX
 
-Run the installer from the checkout, or from the folder containing the copied install and images folders.
+Run the installer from the checkout, or from the folder containing the copied install and images folders. Pass `--load-unchecked-images` for tarballs you built yourself, because `docker save` produces no signed checksums. For downloaded release tarballs, keep `SHA256SUMS` and `SHA256SUMS.sig` next to them and leave that flag out.
 
 ```bash
-sudo install/install.sh --images-from images
+sudo install/install.sh --images-from images --load-unchecked-images
 ```
 
-The installer checks the host, loads the images and starts both containers. It puts the Compose file, settings and manager script in `/opt/neopbx` by default. It prints the console address and the location of the first owner's password file. Continue with [First sign-in](/docs/getting-started/first-sign-in).
+The installer checks the host, loads the images and starts the four containers (the server, Asterisk and two SIP keepers). It puts the Compose file, settings and manager script in `/opt/neopbx` by default. It prints the console address and the location of the first owner's password file. Continue with [First sign-in](/docs/getting-started/first-sign-in).
 
 ## Set up HTTPS {#put-https-in-front-of-the-console}
 
 The Docker installer enables HTTPS with a self-signed certificate. Set the public host and choose a trusted certificate source under [Certificates](/docs/server/certificates).
 
-If a reverse proxy on the same host terminates HTTPS, set these values in `/opt/neopbx/.env`.
+If a reverse proxy on the same host terminates HTTPS, set these values in `/opt/neopbx/.env`. Keep `NEOPBX_HOST` on the reachable interface so desk phones can still reach port 3377, and bind only the plain HTTP listener to loopback with `NEOPBX_PLAIN_HOST`.
 
 ```ini
 NEOPBX_HTTPS=off
-NEOPBX_HOST=127.0.0.1
+NEOPBX_PLAIN_HOST=127.0.0.1
 NEOPBX_TRUST_PROXY=loopback
 ```
 
-Point the proxy to http://127.0.0.1:3376 and pass WebSocket upgrades. Apply the environment changes through the [manager script](/docs/server/docker-maintenance#apply-settings-and-updates).
+Set `NEOPBX_HOST=127.0.0.1` instead only when you want every server listener, including desk phone provisioning on port 3377, bound to loopback. Point the proxy to http://127.0.0.1:3376 and pass WebSocket upgrades. Apply the environment changes through the [manager script](/docs/server/docker-maintenance#apply-settings-and-updates).
