@@ -511,8 +511,11 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 
 	// ![alt](shot:name) is a console screenshot in the reader's theme;
 	// ![alt](https://img.rath.li/...) is another picture, hosted there;
-	// ![alt](shot:name "side by side") shows the light and the dark one next to each other
+	// ![alt](shot:name "side by side") shows the light and the dark one next to each other;
+	// ![alt](shot:name "390x844") shows it at that size, for a picture of a phone's screen
 	const defaultImage = md.renderer.rules.image!;
+	// A phone's screen stays about as wide as a phone instead of filling the column
+	const shotClass = (width: number | string) => (Number(width) && Number(width) <= 430 ? 'shot shot-phone' : 'shot');
 	md.renderer.rules.image = (tokens, i, opts, env, self) => {
 		const token = tokens[i];
 		const src = token.attrGet('src') ?? '';
@@ -529,7 +532,7 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 			const [w, h] = size ? [size[1], size[2]] : ['', ''];
 			const webp = src.replace(/\.png$/, '.webp');
 			return (
-				`<a class="shot" href="${esc(src)}"><picture><source type="image/webp" srcset="${esc(webp)}">` +
+				`<a class="${shotClass(w)}" href="${esc(src)}"><picture><source type="image/webp" srcset="${esc(webp)}">` +
 				`<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture><span class="vh">${esc(t.fullSize)}</span></a>`
 			);
 		}
@@ -539,14 +542,16 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 		}
 		const name = src.slice(5);
 		const title = token.attrGet('title');
-		if (title !== null && title !== 'side by side') problems.push(`${page.rel}: screenshot "${name}" has the title "${title}"; only "side by side" is known`);
+		const size = /^(\d+)x(\d+)$/.exec(title ?? '');
+		if (title !== null && title !== 'side by side' && !size) problems.push(`${page.rel}: screenshot "${name}" has the title "${title}"; only "side by side" and a size as "390x844" are known`);
 		if (!alt.trim()) problems.push(`${page.rel}: screenshot "${name}" has no alt text`);
 		if (!fs.existsSync(path.join(SHOTS, `${name}-dark.png`)) || !fs.existsSync(path.join(SHOTS, `${name}-light.png`))) {
 			problems.push(`${page.rel}: no screenshot named "${name}"`);
 			return '';
 		}
 			usedShots.add(name);
-		const { width, height } = pngSize(path.join(SHOTS, `${name}-light.png`));
+		const full = pngSize(path.join(SHOTS, `${name}-light.png`));
+		const [width, height] = size ? [Number(size[1]), Number(size[2])] : [full.width, full.height];
 		const shot = (file: string) => url(`/docs/shots/${file}`);
 		if (title === 'side by side') {
 			const one = (theme: 'light' | 'dark', label: string) =>
@@ -557,7 +562,7 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 			return `<span class="shot-pair">${one('light', t.lightTheme)}${one('dark', t.darkTheme)}</span>`;
 		}
 		return (
-			`<a class="shot" href="${shot(`${name}-light.png`)}" data-dark="${shot(`${name}-dark.png`)}"><picture>` +
+			`<a class="${shotClass(width)}" href="${shot(`${name}-light.png`)}" data-dark="${shot(`${name}-dark.png`)}"><picture>` +
 			`<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="${shot(`${name}-dark.webp`)}">` +
 			`<source media="(prefers-color-scheme: dark)" srcset="${shot(`${name}-dark.png`)}">` +
 			`<source type="image/webp" srcset="${shot(`${name}-light.webp`)}">` +

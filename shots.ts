@@ -35,6 +35,10 @@ interface Shot {
 	viewport?: { width: number; height: number };
 	/** A device scale for this shot instead of the one of shots.json */
 	scale?: number;
+	/** A finger instead of a mouse, for the web caller at phone width */
+	touch?: boolean;
+	/** The field keeps the focus, for a picture of what opens while one types */
+	keepFocus?: boolean;
 	/** API requests made as the signed-in account before the page opens: [method, path, body?] */
 	api?: [string, string, unknown?][];
 	/** API requests after the picture, so the other theme starts from the same state */
@@ -184,8 +188,11 @@ async function runCalls(page: PwPage, calls: [string, string, unknown?][]): Prom
 	}, calls);
 }
 
-async function take(contexts: Record<number, Context>, shot: Shot, theme: string) {
-	const context = contexts[shot.scale ?? config.scale];
+/** Shots with the same scale and pointer share a context */
+const kind = (shot: Shot) => `${shot.scale ?? config.scale}${shot.touch ? ' touch' : ''}`;
+
+async function take(contexts: Record<string, Context>, shot: Shot, theme: string) {
+	const context = contexts[kind(shot)];
 	if (shot.api?.length) await callApi(context, shot.api);
 	const page = await context.newPage();
 	if (shot.viewport) await page.setViewportSize(shot.viewport);
@@ -202,18 +209,18 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 	}
 	// No text cursor or hover state in the picture
 	await page.mouse.move(0, (shot.viewport ?? config.viewport).height - 1);
-	await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+	if (!shot.keepFocus) await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
 	const file = path.join(OUT, `${shot.name}-${theme}.png`);
 	if (shot.clip && typeof shot.clip === 'object') {
-		await page.screenshot({ animations: 'disabled', path: file, clip: shot.clip });
+		await page.screenshot({ animations: 'disabled', caret: 'hide', path: file, clip: shot.clip });
 	} else if (shot.clip) {
 		const box = await page.locator(shot.clip).first().boundingBox();
 		if (!box) throw new Error(`${shot.name}: clip target not visible: ${shot.clip}`);
 		const pad = shot.pad ?? 0;
 		const x = Math.max(0, box.x - pad), y = Math.max(0, box.y - pad);
-		await page.screenshot({ animations: 'disabled', path: file, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
+		await page.screenshot({ animations: 'disabled', caret: 'hide', path: file, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
 	} else {
-		await page.screenshot({ animations: 'disabled', path: file });
+		await page.screenshot({ animations: 'disabled', caret: 'hide', path: file });
 	}
 	await page.close();
 	if (shot.after?.length) await callApi(context, shot.after);
@@ -223,17 +230,25 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 const rules = Object.entries(config.resolve ?? {}).map(([from, to]) => `MAP ${from} ${to}`).join(', ');
 // Date and time fields draw in the browser process's language, which LANG sets, not the
 // page's locale: en_GB gives 22:00 and 03/12/2026, as the docs' formats ask
-const browser = await chromium.launch({ ...(rules ? { args: [`--host-resolver-rules=${rules}`] } : {}), env: { ...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB' } });
+// The web caller gets a microphone that is not there, so a shot can make a call
+const args = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(rules ? [`--host-resolver-rules=${rules}`] : [])];
+const browser = await chromium.launch({ args, env: { ...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB' } });
 let failed = 0;
 try {
 	for (const theme of ['light', 'dark']) {
-		// One signed-in and one anonymous context per device scale the shots use
-		const signedIn: Record<number, Context> = {}, anonymous: Record<number, Context> = {};
-		for (const scale of new Set([config.scale, ...shots.map((s) => s.scale ?? config.scale)])) {
-			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-GB', reducedMotion: 'reduce', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
-			signedIn[scale] = await browser.newContext(options);
-			await signIn(signedIn[scale]);
-			anonymous[scale] = await browser.newContext(options);
+		// One signed-in and one anonymous context per device scale and pointer the shots use
+		const signedIn: Record<string, Context> = {}, anonymous: Record<string, Context> = {};
+		for (const shot of new Map(shots.map((s) => [kind(s), s])).values()) {
+			const options = { viewport: config.viewport, deviceScaleFactor: shot.scale ?? config.scale, hasTouch: !!shot.touch, isMobile: !!shot.touch, permissions: ['microphone'], colorScheme: theme, locale: 'en-GB', reducedMotion: 'reduce', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
+			const own = (signedIn[kind(shot)] = await browser.newContext(options));
+			// In the web caller the first run's audio test is done, and every run is the same device
+			// of the account, which may have only so many
+			await own.addInitScript((client: string) => {
+				localStorage.setItem('neopbx_caller_first_run', 'done');
+				localStorage.setItem('neopbx_client_id', client);
+			}, `docs-shots-device-${kind(shot).replace(/\W/g, '-')}`);
+			await signIn(own);
+			anonymous[kind(shot)] = await browser.newContext(options);
 		}
 		for (const shot of shots) {
 			try {
