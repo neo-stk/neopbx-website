@@ -63,7 +63,11 @@ git clone --recurse-submodules https://github.com/neo-stk/neopbx.git
 cd neopbx
 ```
 
-If you already cloned without submodules, run `git submodule update --init --recursive` before building so `web-ui/kit` is present.
+If you already cloned without submodules, get them before building, so that `web-ui/kit` is there:
+
+```bash
+git submodule update --init --recursive
+```
 
 Build the server image with the tag from the checkout.
 

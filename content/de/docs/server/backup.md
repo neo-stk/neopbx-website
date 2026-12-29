@@ -175,9 +175,15 @@ Das Docker-Verwaltungsskript kann die Umgebungsdatei des Hosts einbeziehen, wenn
 sudo bash /opt/neopbx/neopbx-docker.sh backup --passphrase-file <passphrase-file>
 ```
 
-Es speichert das Archiv unter `/opt/neopbx/data/neopbx/backups` (oder `<DATA_ROOT>/neopbx/backups`) und überschreibt nie ein vorhandenes Archiv. Du kannst `manifest.json` genauso mit `sudo tar -xOf <backup-file> manifest.json` prüfen, um sicherzugehen, dass die Datenbank darin ist, und das Archiv danach auf ein anderes Gerät kopieren.
+Es speichert das Archiv unter `/opt/neopbx/data/neopbx/backups` (bei einem anderen Datenordner darin unter `neopbx/backups`) und überschreibt nie ein vorhandenes Archiv. Prüfe, ob die Datenbank darin ist. Setze für `<backup-file>` den Pfad ein, den der Befehl ausgegeben hat:
 
-Zum Wiederherstellen auf dem Docker-Host rufst du das Verwaltungsskript mit `sudo` auf. Es stoppt den Server, lässt Asterisk weiterlaufen, erstellt eine Sicherheitskopie, prüft das Archiv vor dem Ersetzen der Daten und startet den Server wieder.
+```bash
+sudo tar -xOf <backup-file> manifest.json
+```
+
+Kopiere das Archiv danach auf ein anderes Gerät.
+
+Zum Wiederherstellen auf dem Docker-Host rufst du das Verwaltungsskript mit `sudo` auf. Es stoppt den Server, lässt Asterisk weiterlaufen, erstellt eine Sicherheitskopie, prüft das Archiv vor dem Ersetzen der Daten und startet den Server wieder. Ersetze `<backup-file>` durch das Archiv und `<passphrase-file>` durch die Datei mit der Passphrase.
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh restore <backup-file> --passphrase-file <passphrase-file>

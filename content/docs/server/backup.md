@@ -176,9 +176,15 @@ The Docker manager can include the host's environment file when you set a passph
 sudo bash /opt/neopbx/neopbx-docker.sh backup --passphrase-file <passphrase-file>
 ```
 
-It saves the archive in `/opt/neopbx/data/neopbx/backups` (or `<DATA_ROOT>/neopbx/backups`) and never overwrites an existing archive. You can inspect `manifest.json` with `sudo tar -xOf <backup-file> manifest.json` in the same way to verify that the database is in it, then copy the archive off the host.
+It saves the archive in `/opt/neopbx/data/neopbx/backups` (with another data folder, in `neopbx/backups` inside it) and never overwrites an existing archive. Check that the database is in it, with the path the command printed in place of `<backup-file>`:
 
-To restore on the Docker host, run the manager script with `sudo`. It stops the server while leaving Asterisk running, makes a safety backup, verifies the archive before replacing data and starts the server again.
+```bash
+sudo tar -xOf <backup-file> manifest.json
+```
+
+Then copy the archive off the host.
+
+To restore on the Docker host, run the manager script with `sudo`. It stops the server while leaving Asterisk running, makes a safety backup, verifies the archive before replacing data and starts the server again. Replace `<backup-file>` with the archive and `<passphrase-file>` with the file containing its passphrase.
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh restore <backup-file> --passphrase-file <passphrase-file>
