@@ -44,7 +44,7 @@ body {
 }
 h1, h2, h3, p, figure { margin: 0; }
 /* Lines break at spaces and written hyphens only: at this size a broken word reads as a mistake */
-h1, h2 { font-family: var(--display); font-weight: 300; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+h1, h2 { overflow-wrap: break-word; font-family: var(--display); font-weight: 300; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -170,6 +170,14 @@ main > * { position: relative; }
   .apps img { height: 400px; }
   .apps .phone img { height: 390px; }
   .act { flex-direction: column; align-items: flex-start; }
+}
+
+/* The smallest phones: long German words need the room */
+@media (max-width: 389px) {
+  :root { --dot: 48px; }
+  .hero h1 { font-size: 38px; }
+  .step.step { column-gap: 14px; }
+  .step h2, .wide h2, .end h2, .faq h2 { font-size: 30px; }
 }
 </style>
 </head>
