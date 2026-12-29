@@ -52,14 +52,12 @@
       "steps": [
         {
           "waitFor": "text=Clara Fernhill"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "departments",
@@ -67,14 +65,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Fernhill IT"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "roles",
@@ -82,14 +78,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Owner"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "sign-in-settings",
@@ -300,29 +294,25 @@
       "steps": [
         {
           "waitFor": "main >> text=Clara Fernhill"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-trunks",
       "path": "/trunks",
       "steps": [
         {
-          "waitFor": "main >> text=Plusnet main line"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "waitFor": "main >> text=Main line"
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-numbers",
@@ -330,14 +320,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add numbers\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-outbound-rule",
@@ -382,7 +370,11 @@
         {
           "wait": 400
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-outbound",
@@ -390,14 +382,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Mobile numbers"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-emergency",
@@ -405,14 +395,12 @@
       "steps": [
         {
           "waitFor": "role=heading[name=\"The server's emergency route\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-status",
@@ -435,14 +423,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add ring group\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-paging",
@@ -450,14 +436,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add paging group\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-queues",
@@ -465,14 +449,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Support line"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-office-hours",
@@ -480,14 +462,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Fernhill IT office hours"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-reception",
@@ -495,14 +475,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add menu\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-log",
@@ -512,12 +490,16 @@
           "waitFor": "role=button[name=\"Export CSV\"]"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "waitFor": "main >> text=Hausverwaltung Kranich"
+        },
+        {
+          "wait": 300
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "web-caller-phone",
@@ -545,7 +527,11 @@
         {
           "waitFor": "text=Fernhill Supplies"
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "web-caller-contacts",
@@ -861,8 +847,8 @@
       "name": "voicemail-archive",
       "path": "/admin/incoming-calls/voicemail?tab=settings",
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -899,7 +885,11 @@
         {
           "wait": 500
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-recording-rules",
@@ -962,19 +952,23 @@
       "path": "/phones",
       "steps": [
         {
-          "waitFor": "main h1"
+          "waitFor": "main >> text=T54W"
         },
         {
           "wait": 600
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "announcements",
       "path": "/admin/incoming-calls/announcements",
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -1057,7 +1051,11 @@
         {
           "wait": 600
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-reports",
@@ -1542,7 +1540,11 @@
         {
           "waitFor": "text=Mira Novak"
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-fax-tab",
@@ -2731,7 +2733,7 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
+        "width": 1440,
         "height": 1160
       },
       "scale": 2,
@@ -2775,8 +2777,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -2810,8 +2812,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -2845,7 +2847,7 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
+        "width": 1440,
         "height": 1160
       },
       "scale": 2,
@@ -2889,8 +2891,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -2924,8 +2926,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
