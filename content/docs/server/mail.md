@@ -6,7 +6,7 @@ icon: mail
 related: /docs/administration/users, /docs/administration/sign-in
 ---
 
-NeoPBX can email password links and account security notices. Open **Settings**, then **Mail**, to connect an SMTP server. Set **Console address** under **General** to the address people should open from an email. Use the HTTPS URL with its hostname and without a path.
+NeoPBX can email password links and account security notices. Open **Settings** → **Mail and fax** to connect an SMTP server. Set **Console address** under **Settings** → **Server** to the address people should open from an email. Use the HTTPS URL with its hostname and without a path.
 
 ## Set up the SMTP server
 

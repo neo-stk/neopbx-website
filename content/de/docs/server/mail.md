@@ -4,7 +4,7 @@ description: Verbinde einen SMTP-Server, sende eine Testmail und prüfe den Post
 order: 5
 ---
 
-NeoPBX kann Passwortlinks und Sicherheitshinweise per Mail verschicken. Öffne **Einstellungen** und dann **Mail**, um einen SMTP-Server zu verbinden. Setze unter **Allgemein** die **Konsolenadresse**, die Benutzer aus einer Mail öffnen sollen. Verwende die HTTPS-Adresse mit Hostname und ohne Pfad.
+NeoPBX kann Passwortlinks und Sicherheitshinweise per Mail verschicken. Öffne **Einstellungen** → **Mail und Fax**, um einen SMTP-Server zu verbinden. Setze unter **Einstellungen** → **Server** die **Konsolenadresse**, die Benutzer aus einer Mail öffnen sollen. Verwende die HTTPS-Adresse mit Hostname und ohne Pfad.
 
 ## SMTP-Server einrichten {#set-up-the-smtp-server}
 

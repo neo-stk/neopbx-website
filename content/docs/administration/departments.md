@@ -17,6 +17,6 @@ Open a department and select **Add member**. Choose an existing account and its 
 
 ## Multi-company mode
 
-In **Settings**, open **General** and find **Multi-company mode**. When it is on, each department represents a company. An account can belong to at most one department, and department number ranges cannot overlap. Resolve existing multiple memberships and overlapping ranges before turning it on.
+Open **Settings** → **Server** and find **Multi-company mode**. When it is on, each department represents a company. An account can belong to at most one department, and department number ranges cannot overlap. Resolve existing multiple memberships and overlapping ranges before turning it on.
 
 The server stores number ranges and checks them for overlap. Account search still follows your permissions. Company phonebooks and limits on extension and trunk configuration come with the calling features.

@@ -9,7 +9,7 @@ A bridge connects the internal number plans of two phone systems. People dial a 
 
 ## Connect two systems
 
-1. Set a public hostname or external address in **Settings**, under **Network**. On the first server open **Bridges** and select **Add bridge**.
+1. Set a public hostname or external address under **Settings** → **Network and certificates**. On the first server open **Lines** → **Sites and links** and select **Add bridge**.
 2. Under **How the servers find each other**, select **The other server registers here** if the other server initiates the connection. For fixed addresses on both ends, select **By address** and enter the peer's address.
 3. Choose the dialing prefix and the numbers the remote system may reach. Save and copy the pairing code. Keep it private because it can contain a password.
 4. On the second server open **Bridges** and choose **Pair with a code…**. Paste the code, set that server's prefix and choose which of its numbers to expose. Save and check the link state before dialing over it.
