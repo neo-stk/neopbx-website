@@ -48,7 +48,7 @@ For that the provider needs a revocation endpoint (RFC 7009). Enter it under **A
 
 ## Search the provider in the web caller
 
-People with the permissions `lookup.search` and `phonebook.view` find the provider's contacts when they search in **Contacts** or in the search at the top. They need the same two permissions to add a contact there. See [contacts and phonebooks](/docs/web-caller/contacts).
+People with the permissions `lookup.search` and `phonebook.view` find the provider's contacts when they type a name into the field at the top of the web caller. They need the same two permissions to add a contact there. See [contacts and phonebooks](/docs/web-caller/contacts).
 
 The provider sees one account, the one the server signs in with. Everybody who may search it therefore finds every contact that account can read, also contacts the provider would hide from them there. Give the server an account that sees only what all of them may see. You can also limit a provider to departments. In multi-company mode a provider serves only the departments you choose.
 

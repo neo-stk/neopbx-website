@@ -34,8 +34,8 @@ A fax machine that sends no calling tone reaches the voice destination. The pers
 
 ## Where faxes go {alias=send-a-fax}
 
-- A person reads their own box in the web caller's **Fax** tab. Nobody else reads it.
-- Department and team boxes show in the **Fax** tab of their members, and under **Supervisor**, **Calls**, **Faxes** for whoever has `fax.view` or `fax.edit` in the department. The list there works like the web caller's, with the reader, the sender and live progress. **Select**, next to the search, picks several faxes; **Delete…** deletes them and **Done** ends the selection.
+- A person reads their own box under **Fax** in the web caller. Nobody else reads it.
+- Department and team boxes show there for their members, and under **Supervisor**, **Calls**, **Faxes** for whoever has `fax.view` or `fax.edit` in the department. The list there works like the web caller's, with the reader, the sender and live progress. **Select**, next to the search, picks several faxes; **Delete…** deletes them and **Done** ends the selection.
 - If [mail](/docs/server/mail) is set up, a box also mails received faxes as PDF to its mail addresses.
 
 ## Boxes {#boxes}

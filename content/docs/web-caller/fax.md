@@ -6,13 +6,13 @@ icon: receipt_long
 related: /docs/phone-system/fax, /docs/phone-system/fax/problems
 ---
 
-You have a fax box of your own as soon as you have an extension. It is yours alone. You also read the fax box of your department. Everything is in the **Fax** tab of the web caller.
+You have a fax box of your own as soon as you have an extension. It is yours alone. You also read the fax box of your department. Everything is under **Fax** in the web caller's menu, on a phone under **More**.
 
-![The Fax tab with a received fax open](shot:docs-fax-tab)
+![The faxes in the web caller with a received fax open](shot:docs-fax-tab)
 
 ## Read a fax
 
-The list holds received and sent faxes, newest first. Unread faxes are bold, and the tab counts them. If you read more than one box, choose a box above the list to see only its faxes.
+The list holds received and sent faxes, newest first. Unread faxes are bold, and the menu counts them. If you read more than one box, choose a box above the list to see only its faxes.
 
 Select a fax to open it. It shows one page large and the other pages beside it; the arrow keys turn the pages. From there:
 
@@ -25,7 +25,7 @@ Select a fax to open it. It shows one page large and the other pages beside it; 
 
 ## Send a fax
 
-1. Select **Send fax**. You can also start a fax from a contact that has a fax number.
+1. Select **Send fax**. You can also start one with **Fax** on the page of a person who has a fax number.
 2. Under **To**, type a fax number or a contact's name.
 3. Drop a PDF or pictures on the window, or choose them. Several files become one fax, in the order shown.
 4. Turn on **Cover page** if you want one, and add a subject and a note for the recipient.
@@ -64,13 +64,13 @@ If your administrator turned on [mail to fax](/docs/phone-system/fax/mail-to-fax
 
 ## Take a call as a fax
 
-When you answer a call and hear a fax machine, select **Take as fax** on the call screen. The fax goes into your own fax box and your side of the call ends. Do it within about 30 seconds; most fax machines give up after 35.
+When you answer a call and hear a fax machine, open the large view of the call and select **Take as fax**. The fax goes into your own fax box and your side of the call ends. Do it within about 30 seconds; most fax machines give up after 35.
 
-![The call screen with Take as fax](https://img.rath.li/neodeskapp/neopbx-website/fax/call-take-fax-1eab000e.png "390x761")
+![A call on a phone with Take as fax among its keys](shot:web-caller-take-fax "390x844")
 
-A call that only sounded like a fax machine shows in **Recent** as "Missed call, sounded like a fax machine". Call back: someone wanted to reach you.
+A call that only sounded like a fax machine shows in **Calls** as "Missed call, sounded like a fax machine". Call back: someone wanted to reach you.
 
-During a fax call, the call screen shows "Incoming fax" or "Outgoing fax" with the box and the page. You can only hang up.
+During a fax call, the call shows "Incoming fax" or "Outgoing fax" with the box and the page. You can only hang up.
 
 ## In the phone and desktop app
 

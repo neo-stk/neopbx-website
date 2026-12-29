@@ -5,11 +5,11 @@ order: 3
 icon: notifications_active
 ---
 
-Open the web caller's **Settings** and allow **Notifications**. The browser asks for permission. An open phone tab can ring in the background and show a notification if you enable the background-tab setting.
+Open **Settings** in the web caller, choose **Notifications** and select **Allow notifications**. The browser asks for permission. If you also turn on **Show a notification for incoming calls while this tab is in the background**, a phone tab you aren't looking at tells you who is calling.
 
 ## Get calls with no tab open
 
-Under **Calls when no tab is open**, turn on **Get calls on this browser when no tab is open**. Use **Send a test notification** to check delivery. After a call notification, opening it starts the web caller and picks up the call if it is still ringing. If the call has ended or someone took it, the phone tells you.
+On the same page, turn on **Get calls on this browser when no tab is open**. Use **Send a test notification** to check delivery. After a call notification, opening it starts the web caller and picks up the call if it is still ringing. If the call has ended or someone took it, the phone tells you.
 
 Under **Browsers that get your calls**, you can remove a browser you no longer use. If you administer the server, **Push on this server** controls whether it sends push at all and whether it includes the caller's name and number. The default notification omits that information. The server needs internet access to reach the browser's push service.
 

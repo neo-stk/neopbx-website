@@ -1535,7 +1535,12 @@
 	],
 	"web-caller/calls": [
 		"make-or-answer-a-call",
-		"transfer-a-call"
+		"transfer-a-call",
+		"look-through-your-calls",
+		"during-a-call",
+		"move-a-call-to-another-device",
+		"on-a-phone",
+		"listen-to-voicemail"
 	],
 	"web-caller/chat": [
 		"message-colleagues",
@@ -1591,6 +1596,7 @@
 	],
 	"web-caller/settings": [
 		"choose-and-test-audio-devices",
-		"install-the-web-app"
+		"install-the-web-app",
+		"the-other-settings"
 	]
 }
