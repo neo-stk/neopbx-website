@@ -19,7 +19,7 @@ Open **Incoming calls**, **Announcements and music** and select **Add announceme
 
 ![Announcements with their languages and what plays them](shot:announcements)
 
-Pick the announcement by its name in a [queue](/docs/phone-system/queues), a [digital receptionist](/docs/phone-system/receptionists), a [call flow](/docs/phone-system/call-flows) or for a [holiday](/docs/phone-system/office-hours). You cannot delete an announcement while one of them plays it. An announcement belongs to a department. In multi-company mode only that company can use it.
+Pick the announcement by its name in a [queue](/docs/phone-system/queues), a [digital receptionist](/docs/phone-system/receptionists), a [call flow](/docs/phone-system/call-flows), a [Discord channel](/docs/phone-system/discord) or for a [holiday](/docs/phone-system/office-hours). You cannot delete an announcement while one of them plays it. An announcement belongs to a department. In multi-company mode only that company can use it.
 
 On the command line, `neopbx announcements list` shows them.
 

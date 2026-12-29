@@ -28,19 +28,27 @@ sudo rm /opt/neopbx/data/neopbx/first-owner-password
 
 ## Den ersten Inhaber im Browser anlegen {#set-up-the-first-owner-in-the-browser}
 
-Wenn du mit `--no-setup` installiert hast, fragt das Einrichtungsformular nach dem Einrichtungscode aus der Installation. Beschränke bis zum Ende dieses Schritts den Zugriff auf den Host.
+Hast du mit `--no-setup` installiert oder nutzt du das VM-Image, legst du den Inhaber im Browser an. Die Seite fragt nach einem Einrichtungscode, damit das nur jemand mit Zugang zum Server kann.
 
-Lies den Einrichtungscode zuerst auf dem Host aus (beim VM-Image steht er auf dem Konsolenbildschirm der VM):
+- **VM-Image:** Der Code steht auf dem Bildschirm der virtuellen Maschine.
+- **Kubernetes:** Es ist das Passwort im Owner-Secret.
+- **Docker und native Installation:** Er steht in einer Datei auf dem Server.
+
+Bei Docker zeigst du ihn auf dem Host an:
 
 ```bash
-# Standard-Docker-Installation
 sudo cat /opt/neopbx/data/neopbx/setup-code
+```
 
-# Native Installation
+Bei einer nativen Installation:
+
+```bash
 sudo cat /etc/neopbx/setup-code
 ```
 
-Öffne die Konsole. Dort siehst du **Richte deine Telefonanlage ein**. Gib den Einrichtungscode, Firmennamen, Benutzernamen und das Passwort ein. Vorname, Nachname und E-Mail sind freiwillig. Wähle **Eigentümer anlegen und anmelden**. Der Firmenname wird zum Namen der Standardabteilung, und der Server löscht die Datei mit dem Einrichtungscode, sobald das Inhaberkonto angelegt ist.
+Fehlt die Datei und gibt es noch keinen Inhaber, macht der Befehl `status` des Installers einen neuen Code.
+
+Öffne die Konsole. Dort siehst du **Richte deine Telefonanlage ein**. Gib Einrichtungscode, Firmenname, Benutzername und Passwort ein. Vorname, Nachname und E-Mail sind freiwillig. Wähle **Eigentümer anlegen und anmelden**. Der Firmenname wird zum Namen der Standardabteilung.
 
 ## Standardwerte festlegen {#set-the-defaults}
 

@@ -15,7 +15,7 @@ Provisioning gives a phone its SIP account and supported settings over HTTPS. Ma
 
 ![The four supported vendors on the sample company's phones list](shot:docs-phones)
 
-The console needs `device.view` to show phones and `device.edit` to add or change them. Server defaults need `server.config`. Supported phones can discover the URL using DHCP option 66, SIP Plug and Play or Yealink RPS. A scanner that types a MAC address can fill the field. The console has no camera scanner.
+The console needs `device.view` to show phones and `device.edit` to add or change them. Server defaults need `server.config`. Sending a phone through the redirect service asks for your password, and so does changing the MAC address of a phone that is at the service. Supported phones can discover the URL using DHCP option 66, SIP Plug and Play or Yealink RPS. A scanner that types a MAC address can fill the field. The console has no camera scanner.
 
 Use the [phones commands](/docs/command-line/reference/phones) to list supported models and find the exact model and hardware revision.
 
@@ -44,7 +44,7 @@ To move a phone to another phone system, reset it to factory settings. Yealink, 
 
 ## Add a phone found on the network
 
-With **Answer SIP PnP** on in the **Provisioning settings**, **Found on the network** lists the phones that asked for their address in the last 24 hours. **Add phone** fills in the model and MAC address. A phone gets nothing before you add it, since anyone on the network can announce one. The tab needs a role for every department.
+With **Answer SIP PnP** on in the **Provisioning settings**, **Found on the network** lists the phones that asked for their address in the last 24 hours. **Add phone** fills in the model and MAC address. A phone gets nothing before you add it, since anyone on the network can announce one. You see the list only with a role for every department.
 
 ![Phones found on the network, one of them added already](shot:docs-phones-found)
 

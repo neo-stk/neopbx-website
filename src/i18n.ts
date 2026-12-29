@@ -77,10 +77,8 @@ export interface Strings {
 	notFoundDescription: string;
 	notFoundTitle: string;
 	goToDocs: string;
-	/** What NeoPBX is, while there is no full release (a release candidate is not one) */
+	/** What NeoPBX is */
 	footer: string;
-	/** The same once there is a full release */
-	footerReleased: string;
 	madeInEu: string;
 	/** The footer's groups of links: the docs, the project's places, the legal pages */
 	footDocs: string;
@@ -173,8 +171,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		redirectNote: 'This page has moved: {page}.',
 		notFoundDescription: 'There is no page at this address.',
 		goToDocs: 'Go to the documentation',
-		footer: 'NeoPBX is a phone system you run yourself, on Asterisk. Open source under AGPL-3.0, in development.',
-		footerReleased: 'NeoPBX is a phone system you run yourself, on Asterisk. Open source under AGPL-3.0.',
+		footer: 'NeoPBX is a phone system you run yourself, on Asterisk. Open source under AGPL-3.0.',
 		madeInEu: 'Made in the EU',
 		footDocs: 'Docs',
 		footProject: 'Project',
@@ -247,8 +244,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		redirectNote: 'Diese Seite ist umgezogen: {page}.',
 		notFoundDescription: 'Unter dieser Adresse gibt es keine Seite.',
 		goToDocs: 'Zur Dokumentation',
-		footer: 'NeoPBX ist eine Telefonanlage, die du selbst betreibst, auf Basis von Asterisk. Open Source unter der AGPL-3.0, in Entwicklung.',
-		footerReleased: 'NeoPBX ist eine Telefonanlage, die du selbst betreibst, auf Basis von Asterisk. Open Source unter der AGPL-3.0.',
+		footer: 'NeoPBX ist eine Telefonanlage, die du selbst betreibst, auf Basis von Asterisk. Open Source unter der AGPL-3.0.',
 		madeInEu: 'Made in the EU',
 		footDocs: 'Doku',
 		footProject: 'Projekt',

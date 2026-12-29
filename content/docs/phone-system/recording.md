@@ -23,7 +23,7 @@ A pause leaves silence in the recording, and what is said then is not recorded. 
 
 ## Play and keep recordings
 
-Open **Recordings** and select a call to play or download its audio. To act on several, tick them: **Download** puts them into one ZIP file (up to about 2 GB) and **Delete…** deletes them after asking. With every row of a page ticked, **Delete all matching…** deletes everything your search and filters match. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days, and messages callers leave in a [call flow](/docs/phone-system/call-flows#take-messages) for 30 days. Deleting a recording deletes its copy in the archive too; if the copy can't be removed, the recording stays and NeoPBX says so. If storage is full or below its free-space reserve, new recordings stop.
+Open **Recordings** and select a call to play or download its audio. To act on several, tick them: **Download** puts them into one ZIP file (up to about 2 GB) and **Delete…** deletes them after asking. With every row of a page ticked, **Delete all matching…** counts what your search and filters match, asks, and deletes exactly the recordings it counted. Open **Settings** → **Recording and speech** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days, and messages callers leave in a [call flow](/docs/phone-system/call-flows#take-messages) for 30 days. Deleting a recording deletes its copy in the archive too; if the copy can't be removed, the recording stays and NeoPBX says so. If storage is full or below its free-space reserve, new recordings stop.
 
 If the server stops before it saved who talked in a recording, it finds the audio again at the next start and adds it to its call. When it can't tell the call, **Admin** → **Home** says so: listen to these recordings and delete what you don't need.
 
@@ -42,6 +42,12 @@ A recording goes together with its copy in the archive. If the archive target do
 If the copy can never be removed, someone who may delete recordings on the whole server, by default the owner, deletes the recording again and chooses **Delete and leave the copy**. The question names the backup target and the place where the copy is, also when the target points somewhere else by now. The audit log keeps both, so you can show later what stayed where.
 
 If the archive's target doesn't hold the copies, for example because its drive is away or the target now points to another server, NeoPBX deletes no copy and writes no new one. See [When a target doesn't hold its copies](/docs/server/backup#when-a-target-doesnt-hold-its-copies). If only single recordings can't be archived, Admin home says how many, how old the oldest is and why.
+
+### When the archive's target is switched off {#when-the-archives-target-is-switched-off}
+
+If you switch the archive's backup target off under **Settings** → **Backup and updates**, the archive stops, and Admin home says **Recordings are not being archived**. Recordings that would move to the target stay on the server for that time. The ones already on the target still play and can be deleted.
+
+Switch the target on again, or choose another one in **Archive to** under **Settings** → **Recording and speech**. You can only choose a target that is on. If scheduled backups are copied to the target too, they also start again when you switch it on.
 
 ### When the drive with the recordings is away {#when-the-drive-with-the-recordings-is-away}
 

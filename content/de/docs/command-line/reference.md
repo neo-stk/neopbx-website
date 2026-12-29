@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Schlage 803 Befehle in 81 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+Schlage 805 Befehle in 81 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
 
 Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
 
@@ -94,7 +94,7 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [alerts](/docs/command-line/reference/alerts) | Systembenachrichtigungen: welche Ereignisse des Ereignisprotokolls an die Admins gemailt werden. | 3 |
 | [mail-templates](/docs/command-line/reference/mail-templates) | Die Texte der Mails, die der Server sendet, je Mail und Sprache. | 5 |
 | [standby](/docs/command-line/reference/standby) | Der Standby-Server: die Rolle, die Einstellungen, ein Abgleich und eine Übernahme. | 2 |
-| [discord](/docs/command-line/reference/discord) | Discord-Sprachkanäle, die Anrufer wählen können: die Bots, die Kanäle und wer sich einwählen darf. | 16 |
+| [discord](/docs/command-line/reference/discord) | Discord-Sprachkanäle, die Anrufer wählen können: die Bots, die Kanäle und wer sich einwählen darf. | 18 |
 
 ## Befehle der Kommandozeile {#commands-of-the-command-line-itself}
 

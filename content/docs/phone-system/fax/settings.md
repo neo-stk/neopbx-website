@@ -83,6 +83,8 @@ neopbx fax settings-set --archive-target-id 3 --archive-after-days 7 --archive-k
 - PDFs need Poppler (`pdfinfo` and `pdftoppm`) on the server. The Docker image and the native installer bring it. Without it the console offers only pictures.
 - One recipient per fax.
 - The server turns two uploads into pages at a time. A third waits up to 30 seconds and is then refused; try again a moment later.
+- Turning a file into pages may take two minutes, plus 15 seconds for each page **Most pages of a file** allows: 14.5 minutes for 50 pages. One picture or one page of a PDF may take a minute. After that the file is refused.
+- nginx in front of NeoPBX gives up after 60 seconds by default, and then the fax isn't sent. Raise `proxy_read_timeout` there if you send very large files.
 - Received faxes: at most 200 pages and about 67 MB. A received fax is mailed with the PDF attached up to about 10 MB; a larger one says to open it in the console.
 - A fax may run one hour.
 
@@ -100,4 +102,4 @@ Every person with an extension has a fax box of their own, and every department 
 - A person's box belongs to the person, not the extension. When an extension changes hands, the next person starts with an empty box and the previous person keeps theirs while their account exists. They can read it without an extension, but not send from it.
 - Sending needs an extension of your own, whose outbound rules decide which numbers you may fax.
 - Letting a number take faxes needs `number.edit` in the number's department. For a line, it needs `number.edit` in every department that may use the line.
-- An API token also needs `fax.send` to send, forward or delete faxes, even from a box its account reads.
+- An API token with chosen permissions needs `fax.view`, `fax.send` or `fax.edit` to read the boxes its account reads. An API token also needs `fax.send` to send, forward or delete faxes, even from a box its account reads.

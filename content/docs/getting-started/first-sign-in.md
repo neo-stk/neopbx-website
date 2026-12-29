@@ -30,19 +30,27 @@ sudo rm /opt/neopbx/data/neopbx/first-owner-password
 
 ## Set up the first owner in the browser
 
-If you installed with `--no-setup`, the setup form asks for the setup code the installer wrote. Restrict access to the host until you finish this step.
+If you installed with `--no-setup`, or use the VM image, you make the owner in the browser. The page asks for a setup code, so that only someone with access to the server can do it.
 
-Read the setup code on the host first (on the VM image, it appears on the VM console screen):
+- **VM image:** the code is on the screen of the virtual machine.
+- **Kubernetes:** it is the password in the owner Secret.
+- **Docker and native install:** it is in a file on the server.
+
+With Docker, print it on the host:
 
 ```bash
-# Default Docker install
 sudo cat /opt/neopbx/data/neopbx/setup-code
+```
 
-# Native install
+On a native install:
+
+```bash
 sudo cat /etc/neopbx/setup-code
 ```
 
-Open the console to reach **Set up your phone system**. Enter the setup code, company name, username and password. First name, last name and email are optional. Select **Create the owner and sign in**. The company name becomes the name of the default department, and the server removes the setup code file once the owner exists.
+If the file is gone and there is no owner yet, the installer's `status` command makes a new code.
+
+Open the console to reach **Set up your phone system**. Enter the setup code, company name, username and password. First name, last name and email are optional. Select **Create the owner and sign in**. The company name becomes the name of the default department.
 
 ## Set the defaults
 

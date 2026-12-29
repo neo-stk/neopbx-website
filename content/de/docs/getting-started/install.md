@@ -15,11 +15,16 @@ NeoPBX {{VERSION}} läuft unter Debian 12 oder 13 oder Ubuntu 22.04 oder 24.04, 
 
 ## Eine Version installieren {#install-a-release}
 
-Lade den Installer der Version herunter und starte ihn.
+So installierst du die neueste stabile Version.
 
 ```bash
-curl -fsSLO https://github.com/neo-stk/neopbx/releases/download/v{{VERSION}}/install.sh
-sudo bash install.sh --release {{VERSION}}
+curl -fsSL https://neopbx.org/install | sudo bash
+```
+
+Optionen für den Installer stehen hinter `-s --`. So installierst du eine bestimmte Version:
+
+```bash
+curl -fsSL https://neopbx.org/install | sudo bash -s -- --release {{VERSION}}
 ```
 
 Er legt NeoPBX in `/opt/neopbx` ab, startet den Server, Asterisk und zwei SIP-Keeper als vier Container (aus zwei Images) und nennt die Adresse der Konsole und wo die Passwortdatei des ersten Inhabers liegt. Weiter geht es mit der [ersten Anmeldung](/docs/getting-started/first-sign-in).

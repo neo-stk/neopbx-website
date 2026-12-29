@@ -152,6 +152,22 @@ If the server does not start after a restore, check how the last restore ended f
 sudo neopbx local restore --status
 ```
 
+## Keep a standby server
+
+A standby server is a second NeoPBX install that takes over when the first one is gone. It takes no calls until then. It fetches the active server's scheduled backups from a target both can reach, checks each one and keeps the newest.
+
+1. On the active server, let the schedule copy its backups to a target, with a passphrase.
+2. On the second server, add the same target. Then open **Settings** → **Backup and updates**, go to **Standby server** and set **Role** to **Standby server**. Enter the address of the active server, the target and the passphrase.
+3. Restart the second server. **Newest checked backup** shows what it would take over with.
+
+To take over, stop the old active server first and choose **Take over now…** on the standby. It restores the newest checked backup and restarts as the active server, so what changed since that backup is missing. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
+
+**Take over by itself** is off by default. When only the network between the two is broken, the standby can't tell that from a server that is gone, and both would be active. Leave it off unless your hook script stops the old server.
+
+When you change the address of the active server or the target, or point the target at another place, the standby drops the backup it has. It looks for a new one at once and doesn't take over until it has checked a backup from the new source. Look at **Newest checked backup** after such a change. You can't delete the target while the standby uses it.
+
+When the standby can't get the backup, its Admin home says so with the date of the newest checked one.
+
 ## Back up a Docker installation with its settings
 
 The Docker manager can include the host's environment file when you set a passphrase. Run it with `sudo` while the server is running. Replace `<passphrase-file>` with the file containing your backup passphrase.

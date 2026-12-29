@@ -6,7 +6,7 @@
 
 import { esc, link } from './brand-shared.ts';
 import { fill } from './i18n.ts';
-import type { Release, ReleaseFile, Releases } from './release.ts';
+import { isFullRelease, type Release, type ReleaseFile, type Releases } from './release.ts';
 
 /** The words of the copy buttons, the same as on the docs pages */
 export interface CopyWords {
@@ -207,7 +207,11 @@ function fileTable(c: DownloadContext, w: Words, rows: { what: string; file: Rel
 }
 
 function serverPart(c: DownloadContext, w: Words, r: Release | null, version: string): string {
-	const base = `${c.repo}/releases/download/v${version}`;
+	// public/install takes the newest stable release; a candidate has to be named
+	const install = (...options: string[]) => {
+		if (!isFullRelease(version)) options.push(`--release ${version}`);
+		return `curl -fsSL https://neopbx.org/install | sudo bash${options.length ? ` -s -- ${options.join(' ')}` : ''}`;
+	};
 	const vmRows = r
 		? (Object.keys(w.formats) as (keyof Words['formats'])[])
 				.map((kind) => ({ what: w.formats[kind], file: r.files.find((f) => f.name === `neopbx-${r.version}-amd64.${kind}`) }))
@@ -218,10 +222,10 @@ function serverPart(c: DownloadContext, w: Words, r: Release | null, version: st
 		`<p>${esc(w.serverLead)}</p>`,
 		`<h3 id="docker">${esc(w.docker)}</h3>`,
 		`<p>${esc(w.dockerText)} ${link(c.docs('/docs/getting-started/install'), w.installGuide)}</p>`,
-		codeBlock(c, [`curl -fsSLO ${base}/install.sh`, `sudo bash install.sh --release ${version}`]),
+		codeBlock(c, [install()]),
 		`<h3 id="native">${esc(w.native)}</h3>`,
 		`<p>${esc(w.nativeText)} ${link(c.docs('/docs/server/native-install'), w.nativeGuide)}</p>`,
-		codeBlock(c, [`curl -fsSLO ${base}/install.sh`, `sudo bash install.sh --native --release ${version}`]),
+		codeBlock(c, [install('--native')]),
 		...(vmRows.length ? [`<h3 id="vm-image">${esc(w.vm)}</h3>`, `<p>${esc(w.vmText)} ${link(c.docs('/docs/server/vm-image'), w.vmGuide)}</p>`, fileTable(c, w, vmRows)] : [])
 	].join('\n');
 }

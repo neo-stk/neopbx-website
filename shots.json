@@ -1,5 +1,5 @@
 {
-  "about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A shot is {name, path, steps}. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. A shot may set its own viewport. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then.",
+  "about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A shot is {name, path, steps}. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, drag [target, pixels right, pixels down], waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. A shot may set its own viewport. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then.",
   "base": "http://localhost:3376",
   "viewport": {
     "width": 1280,
@@ -52,14 +52,12 @@
       "steps": [
         {
           "waitFor": "text=Clara Fernhill"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "departments",
@@ -67,14 +65,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Fernhill IT"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "roles",
@@ -82,14 +78,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Owner"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "sign-in-settings",
@@ -300,29 +294,25 @@
       "steps": [
         {
           "waitFor": "main >> text=Clara Fernhill"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-trunks",
       "path": "/trunks",
       "steps": [
         {
-          "waitFor": "main >> text=Plusnet main line"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "waitFor": "main >> text=Main line"
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-numbers",
@@ -330,14 +320,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add numbers\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-outbound-rule",
@@ -382,7 +370,11 @@
         {
           "wait": 400
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-outbound",
@@ -390,14 +382,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Mobile numbers"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-emergency",
@@ -405,14 +395,12 @@
       "steps": [
         {
           "waitFor": "role=heading[name=\"The server's emergency route\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-status",
@@ -435,14 +423,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add ring group\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-paging",
@@ -450,14 +436,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add paging group\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-queues",
@@ -465,14 +449,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Support line"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-office-hours",
@@ -480,14 +462,12 @@
       "steps": [
         {
           "waitFor": "main >> text=Fernhill IT office hours"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-reception",
@@ -495,14 +475,12 @@
       "steps": [
         {
           "waitFor": "role=button[name=\"Add menu\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "calling-log",
@@ -512,12 +490,16 @@
           "waitFor": "role=button[name=\"Export CSV\"]"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "waitFor": "main >> text=Hausverwaltung Kranich"
+        },
+        {
+          "wait": 300
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "web-caller-phone",
@@ -545,7 +527,11 @@
         {
           "waitFor": "text=Fernhill Supplies"
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "web-caller-contacts",
@@ -861,8 +847,8 @@
       "name": "voicemail-archive",
       "path": "/admin/incoming-calls/voicemail?tab=settings",
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -899,7 +885,11 @@
         {
           "wait": 500
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-recording-rules",
@@ -962,19 +952,23 @@
       "path": "/phones",
       "steps": [
         {
-          "waitFor": "main h1"
+          "waitFor": "main >> text=T54W"
         },
         {
           "wait": 600
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "announcements",
       "path": "/admin/incoming-calls/announcements",
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -1057,7 +1051,11 @@
         {
           "wait": 600
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-reports",
@@ -1130,7 +1128,100 @@
           "clickIf": ".toast-close"
         },
         {
+          "clickIf": "role=button[name=\"Show as a map\"]"
+        },
+        {
           "wait": 600
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-flows-outline",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "[data-key=\"step:start\"]"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "role=button[name=\"Show as a list\"]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-flows-placed",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        },
+        {
+          "waitFor": "[data-key=\"step:start\"]"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Show as a map\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "drag": [
+            "[data-key=\"step:goodbye\"]",
+            60,
+            150
+          ]
+        },
+        {
+          "drag": [
+            "[data-key=\"step:shop\"]",
+            -90,
+            40
+          ]
+        },
+        {
+          "wait": 300
         }
       ],
       "viewport": {
@@ -1160,6 +1251,9 @@
         },
         {
           "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Show as a map\"]"
         },
         {
           "wait": 600
@@ -1201,6 +1295,9 @@
         },
         {
           "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Show as a map\"]"
         },
         {
           "wait": 600
@@ -1250,6 +1347,9 @@
           "clickIf": ".toast-close"
         },
         {
+          "clickIf": "role=button[name=\"Show as a map\"]"
+        },
+        {
           "wait": 600
         },
         {
@@ -1289,6 +1389,9 @@
         },
         {
           "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Show as a map\"]"
         },
         {
           "wait": 600
@@ -1437,7 +1540,11 @@
         {
           "waitFor": "text=Mira Novak"
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-fax-tab",
@@ -2626,7 +2733,7 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
+        "width": 1440,
         "height": 1160
       },
       "scale": 2,
@@ -2670,8 +2777,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -2705,8 +2812,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -2740,7 +2847,7 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
+        "width": 1440,
         "height": 1160
       },
       "scale": 2,
@@ -2784,8 +2891,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -2819,8 +2926,8 @@
         ]
       ],
       "viewport": {
-        "width": 1280,
-        "height": 800
+        "width": 1440,
+        "height": 900
       },
       "scale": 2,
       "steps": [
@@ -3088,6 +3195,248 @@
           "wait": 400
         }
       ]
+    },
+    {
+      "name": "docs-discord-step",
+      "path": "/call-flows",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "[data-key=\"step:start\"]"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Show as a map\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[data-key^=\"add:\"] >> nth=2"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "click": "role=dialog >> text=\"Connect to Discord\""
+        },
+        {
+          "waitFor": "section.panel >> text=\"When a call comes\""
+        },
+        {
+          "select": [
+            "role=combobox[name=/^Discord channel/]",
+            "Support voice chat (853)"
+          ]
+        },
+        {
+          "select": [
+            "role=combobox[name=\"When a call comes\"]",
+            "Ring first"
+          ]
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "clip": "section.panel",
+      "viewport": {
+        "width": 1440,
+        "height": 620
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-discord-step-de",
+      "path": "/call-flows",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "[data-key=\"step:start\"]"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Als Karte zeigen\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[data-key^=\"add:\"] >> nth=2"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "click": "role=dialog >> text=\"Mit Discord verbinden\""
+        },
+        {
+          "waitFor": "section.panel >> text=\"Wenn ein Anruf kommt\""
+        },
+        {
+          "select": [
+            "role=combobox[name=/^Discord-Kanal/]",
+            "Support voice chat (853)"
+          ]
+        },
+        {
+          "select": [
+            "role=combobox[name=\"Wenn ein Anruf kommt\"]",
+            "Erst klingeln"
+          ]
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "clip": "section.panel",
+      "viewport": {
+        "width": 1440,
+        "height": 620
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-discord-channel",
+      "path": "/admin/messaging/discord",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "text=Support voice chat"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "click": "role=button[name=\"Actions for Support voice chat\"]"
+        },
+        {
+          "click": "role=menuitem[name=\"Change\"]"
+        },
+        {
+          "waitFor": "summary:has-text(\"What happens in Discord\")"
+        },
+        {
+          "click": "summary:has-text(\"What happens in Discord\")"
+        },
+        {
+          "waitFor": "text=\"Sound when a call rings\""
+        },
+        {
+          "wait": 300
+        },
+        {
+          "wait": 700
+        }
+      ],
+      "clip": "details.disclosure:has-text(\"What happens in Discord\")",
+      "pad": 12,
+      "viewport": {
+        "width": 1440,
+        "height": 2900
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-discord-channel-de",
+      "path": "/admin/messaging/discord",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "text=Support voice chat"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "click": "role=button[name=\"Aktionen für Support voice chat\"]"
+        },
+        {
+          "click": "role=menuitem[name=\"Ändern\"]"
+        },
+        {
+          "waitFor": "summary:has-text(\"Was in Discord passiert\")"
+        },
+        {
+          "click": "summary:has-text(\"Was in Discord passiert\")"
+        },
+        {
+          "waitFor": "text=\"Ton, wenn ein Anruf klingelt\""
+        },
+        {
+          "wait": 300
+        },
+        {
+          "wait": 700
+        }
+      ],
+      "clip": "details.disclosure:has-text(\"Was in Discord passiert\")",
+      "pad": 12,
+      "viewport": {
+        "width": 1440,
+        "height": 2900
+      },
+      "scale": 2
     }
   ]
 }

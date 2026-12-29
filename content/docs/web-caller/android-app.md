@@ -11,7 +11,7 @@ The Android app is your phone on the go: calls, team, contacts, voicemail, faxes
 
 ## Install the app
 
-You need Android 9 or later and a 64-bit ARM processor.
+You need Android 9 or later and a 64-bit ARM processor. The app also runs on x86 devices that can run ARM apps, such as many Chromebooks.
 
 1. Open the [download page](/download/) on the phone and download the APK. Android asks whether your browser may install apps.
 2. Choose **Scan QR code** or **Import setup file** if you were given one. Otherwise enter the address of your phone system, for example https://pbx.example.com, and sign in with your account.
@@ -27,6 +27,12 @@ The app has no push service yet. It stays connected to your phone system instead
 - Open **Settings**, **Calls when the app is closed** and choose **Allow** there, so that battery saving is less likely to stop the app.
 - If you stop the app in the phone's settings, it stays stopped until you open it. It then says since when calls have not rung.
 - Turn off **Stay connected for calls** if the app should ring only while it is open.
+
+## When the phone changes its network
+
+A call goes on when the phone changes from Wi-Fi to mobile data or back. You may hear nothing for a moment.
+
+If you're muted while the network changes, the other side may not hear you after you turn **Mute** off. Put the call on hold and resume it, then they hear you again.
 
 ## Updates
 

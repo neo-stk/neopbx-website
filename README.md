@@ -31,6 +31,8 @@ content/anchors.json the heading ids every build has seen
 content/screenshots/<name>-dark.png, <name>-light.png
 src/home.html        the landing page: layout, styles and script
 src/home.ts          the landing page's words in each language
+src/home-shots.ts    the landing page's pictures: parts of the docs' screenshots, and the apps' in content/home
+public/install       the script behind https://neopbx.org/install
 src/answers.ts       the short answers under "Questions" and in llms.txt
 src/agents.ts        the tools for AI agents that llms.txt lists, once they exist
 src/og.ts            the link preview images
@@ -78,8 +80,9 @@ a11y-test.ts         checks accessibility in a headless browser: axe-core, keybo
 
 ## The version
 
-The build reads the newest published release of neo-stk/neopbx from the
-GitHub API, pre-releases included (`GITHUB_TOKEN` raises the rate limit).
+The build reads the newest full release of neo-stk/neopbx from the GitHub
+API, and a pre-release only while there is no full one (`GITHUB_TOKEN`
+raises the rate limit).
 While there is none, the site is built for "no release": the docs index says
 no version, the home page's structured data has no version, download or
 offer, and any page that names a NeoPBX version fails the build.

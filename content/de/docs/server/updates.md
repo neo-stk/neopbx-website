@@ -42,7 +42,7 @@ sudo bash /opt/neopbx/neopbx-docker.sh rollback
 
 Wähle auf der Updates-Seite **&lt;Version&gt; installieren**. Der Server übergibt das Update an einen Systemdienst, der die Version herunterlädt, prüft, den Server austauscht und zur Version davor zurückkehrt, wenn die neue nicht startet. Das VM-Image aktualisiert dabei auch seine Systempakete und sichert vorher die Daten.
 
-Ein Update aus der Konsole lässt das laufende Asterisk einer nativen Installation in Ruhe. 1.3.0 hat einen neuen Asterisk-Build. Spiele ihn in einem ruhigen Moment ein: Ohne `--force` lässt `neopbx.sh update` das laufende Asterisk in Ruhe, solange Gespräche laufen, und ein Austausch mit `--force` beendet laufende Gespräche:
+Ein Update aus der Konsole lässt das laufende Asterisk einer nativen Installation in Ruhe. Der neueste Asterisk-Build kam mit 1.3.0, und 1.4.0 nutzt ihn auch. Ist deiner älter, meldet die Admin-Startseite **Dieses Asterisk ist nicht der Build, den dieser Server erwartet**. Spiele den neuen in einem ruhigen Moment ein, denn Gespräche enden, wenn Asterisk ersetzt wird:
 
 ```bash
 sudo bash /opt/neopbx/neopbx.sh update --download

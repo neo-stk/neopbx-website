@@ -1,5 +1,6 @@
-// The releases of NeoPBX the site builds for: the newest server release (vX.Y.Z, release
-// candidates included) and the newest desktop release (desktop-vX.Y.Z), with their files.
+// The releases of NeoPBX the site builds for: the newest server release (vX.Y.Z) and the
+// newest desktop release (desktop-vX.Y.Z), with their files. A release candidate counts only
+// while there is no full release.
 // They come from GitHub's API at build time, so the download page and the docs follow a
 // new release without an edit. NP_RELEASES_FILE reads them from a file in the API's shape
 // instead, to look at the pages for a release that is not out yet.
@@ -48,11 +49,11 @@ interface ApiRelease {
 const SERVER_TAG = /^v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/;
 const DESKTOP_TAG = /^desktop-v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/;
 
-/** The newest published release whose tag matches, or null */
+/** The newest published release whose tag matches, a full one before any candidate, or null */
 function newest(list: ApiRelease[], tag: RegExp): Release | null {
 	const r = list
 		.filter((x) => !x.draft && x.published_at && tag.test(x.tag_name))
-		.sort((a, b) => (a.published_at! < b.published_at! ? 1 : -1))[0];
+		.sort((a, b) => Number(a.prerelease) - Number(b.prerelease) || (a.published_at! < b.published_at! ? 1 : -1))[0];
 	if (!r) return null;
 	return {
 		version: r.tag_name.match(tag)![1],

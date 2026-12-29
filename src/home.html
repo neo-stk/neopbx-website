@@ -16,16 +16,19 @@
 <style>
 {{CHROME_CSS}}
 :root {
-  --sq: #58a6ff;
-  --ci: #a3e635;
-  --ov: #3fd0c4;
+  --ink: #141616;
+  --field: #a3e635;
+  --sky: #58a6ff;
+  --sea: #3fd0c4;
+  --dot: clamp(64px, 8vw, 120px);
+  --dot-bg: #e4e7e7;
+  --dot-ink: #141616;
+  --end: #232929;
+  --frame: #56605f;
+  --step: clamp(72px, 8.5vw, 130px);
 }
 @media (prefers-color-scheme: light) {
-  :root {
-    --sq: #1f6feb;
-    --ci: #4d8f06;
-    --ov: #0f9e96;
-  }
+  :root { --dot-bg: #141616; --dot-ink: #ffffff; --end: #141616; --frame: #141616; }
 }
 
 * { box-sizing: border-box; }
@@ -37,114 +40,145 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
-h1, h2, h3, p, figure, ul { margin: 0; }
-h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
-img { max-width: 100%; height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+/* Lines break at spaces and written hyphens only: at this size a broken word reads as a mistake */
+h1, h2 { overflow-wrap: break-word; font-family: var(--display); font-weight: 300; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-code, .mono { font-family: var(--mono); font-size: 0.92em; }
-.blue { color: var(--blue); }
-.lime { color: var(--lime); }
-.teal { color: var(--teal); }
-
-/* The three shapes the logos of the family share, as large graphics */
-.sq { fill: var(--sq); }
-.ci { fill: var(--ci); }
-.ov { fill: var(--ov); }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 .page { position: relative; overflow-x: clip; }
 
-/* A scene: text on the left edge, a figure with the shapes on the right */
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 56px clamp(40px, 6vw, 96px);
-  align-items: center;
-  padding: clamp(120px, 17vw, 250px) var(--edge) 0;
-}
-.copy { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; min-width: 0; }
-.display {
-  font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.94;
-  font-size: clamp(42px, 5.8vw, 90px);
-  text-wrap: balance;
-  /* Large headings break at spaces only: "de-velopment" reads as a mistake */
-  hyphens: manual;
-}
-.lead { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; max-width: 34ch; }
-.body { color: var(--muted); font-size: 18px; max-width: 44ch; }
-
-.fig { position: relative; min-width: 0; }
-.deco { display: block; width: var(--w, 100%); margin-left: var(--x, 0%); aspect-ratio: 1; overflow: visible; }
-
-/* Hero */
-.hero {
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  padding-top: clamp(28px, 4vw, 56px);
-  min-height: calc(100vh - var(--top));
-  min-height: calc(100svh - var(--top));
-}
-.hero h1 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(50px, 6vw, 100px);
-  line-height: 0.9;
-  letter-spacing: -0.048em;
-  /* At this size a word broken by the browser reads as a mistake. Lines break at spaces and written hyphens only. */
-  hyphens: manual;
-}
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
+/* The lime field: the header and the first window, in the same colours in both themes */
+.top, .hero { --bg: var(--field); --text: var(--ink); --muted: var(--ink); --rule: transparent; --control: var(--ink); --blue: var(--ink); --lime: var(--ink); }
+.top { border-bottom: 0; color: var(--text); }
+.top-menu-panel { --rule: rgba(20, 22, 22, 0.25); }
+.hero { background: var(--bg); color: var(--text); text-align: center; padding: clamp(20px, 2.6vw, 40px) var(--edge) clamp(40px, 4.5vw, 72px); }
+.hero h1 { font-size: clamp(44px, 6.9vw, 112px); max-width: 11em; margin: 0 auto; }
 .btn {
   display: inline-flex;
   align-items: center;
-  height: 52px;
-  padding: 0 26px;
-  border-radius: 4px;
-  background: var(--blue);
-  color: var(--on-blue);
-  font-weight: 600;
+  min-height: 56px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #ffffff;
+  font: 600 18px/1.2 var(--sans);
   text-decoration: none;
+  cursor: pointer;
 }
 .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.hero .btn { margin-top: clamp(22px, 2.2vw, 32px); }
 @media (forced-colors: active) {
   .btn, .skip { border: 2px solid ButtonText; }
 }
-.link-strong { font-weight: 600; text-decoration-color: var(--ci); text-decoration-thickness: 2px; }
-/* The mark is the owner's file, in the version for the theme (.only-dark, .only-light) */
-.hero-mark img { width: min(100%, 92vh); height: auto; }
+.stage { position: relative; margin: clamp(32px, 3.6vw, 54px) auto 0; max-width: 1180px; }
+.window { overflow: hidden; border-radius: 16px; }
+.window img { width: 100%; }
+.phone { overflow: hidden; border: clamp(5px, 0.6vw, 9px) solid var(--frame); border-radius: clamp(24px, 2.8vw, 42px); background: var(--frame); }
+.phone img { width: 100%; border-radius: clamp(18px, 2.2vw, 33px); }
+.stage .phone { position: absolute; bottom: -3%; left: 37%; width: 26.5%; }
 
-.facts { list-style: none; padding: 0; width: 100%; max-width: 48ch; color: var(--muted); }
-.facts li { padding: 11px 0; border-top: 1px solid var(--rule); }
-.facts li:last-child { border-bottom: 1px solid var(--rule); }
-.facts b { color: var(--text); font-weight: 600; }
+/* The line that follows the call; the script below draws it behind the steps */
+.line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+main > * { position: relative; }
+.calls { padding: clamp(80px, 8vw, 120px) 0 clamp(40px, 9vw, 140px); }
+
+/* A step: its dot on the line, the words, and a picture that runs off the page */
+.step {
+  display: grid;
+  grid-template-columns: var(--dot) minmax(0, 4fr) minmax(0, 6fr);
+  gap: 40px clamp(20px, 4vw, 64px);
+  align-items: center;
+  padding: var(--step) 0 var(--step) var(--edge);
+}
+.step.right { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) var(--dot); padding: var(--step) var(--edge) var(--step) 0; }
+.right .dot { order: 3; }
+.right .words { order: 2; }
+.dot { display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--dot-bg); color: var(--dot-ink); }
+.dot svg { width: 44%; height: 44%; }
+.step h2 { font-size: clamp(38px, 4.5vw, 74px); }
+.step p { max-width: 26em; margin-top: 18px; font-size: clamp(18px, 1.5vw, 22px); }
+.shot { overflow: hidden; border: 1px solid var(--control); border-right: 0; border-radius: 16px 0 0 16px; background: var(--bg); }
+.right .shot { border: 1px solid var(--control); border-left: 0; border-radius: 0 16px 16px 0; }
+.shot img { width: 100%; }
+/* The live call is cut close to its buttons */
+.shot.close { padding: clamp(16px, 2vw, 32px); }
+
+.wide .dot { grid-row: 1 / 3; }
+.wide .words, .wide .shot { grid-column: 2 / -1; }
+.wide.right .dot { grid-column: 3; }
+.wide.right .words { grid-column: 1 / 3; grid-row: 1; padding-left: var(--edge); }
+.wide.right .shot { grid-column: 1 / 3; grid-row: 2; }
+.wide h2 { font-size: clamp(38px, 6vw, 96px); }
+.wide p { max-width: 36em; }
+
+.shot.apps { display: flex; justify-content: center; gap: clamp(20px, 4vw, 64px); padding: clamp(28px, 4.5vw, 72px); border: 0; background: var(--sky); }
+.right .shot.apps { border: 0; background: var(--sea); }
+.apps img { width: auto; height: clamp(420px, 46vw, 680px); max-width: none; }
+.apps > * { flex: none; }
+.desk { overflow: hidden; border-radius: 12px; }
+.apps .phone { box-sizing: content-box; }
+.apps .phone img { height: calc(clamp(420px, 46vw, 680px) - 2 * clamp(5px, 0.6vw, 9px)); }
+
+/* Wide screens: the pictures end with the column */
+@media (min-width: 1513px) {
+  .step, .step.right { padding-right: var(--edge); padding-left: var(--edge); }
+  .shot, .right .shot { border: 1px solid var(--control); border-radius: 16px; }
+  .wide.right .words { padding-left: 0; }
+}
+
+/* The end of the line: the install command */
+.end { padding: clamp(80px, 9vw, 150px) var(--edge) clamp(72px, 8vw, 130px); background: var(--end); color: #ffffff; --blue: #ffffff; }
+.end h2 { font-size: clamp(40px, 6vw, 96px); }
+.end pre { margin: clamp(28px, 3.6vw, 52px) 0 0; font: clamp(17px, 2.1vw, 32px)/1.6 var(--mono); white-space: pre-wrap; }
+.end code { font: inherit; }
+.act { display: flex; align-items: center; gap: 20px 32px; margin-top: clamp(24px, 2.6vw, 40px); }
+.act p { max-width: 36em; color: #c9d0cf; }
+.end .btn { flex: none; background: var(--field); color: var(--ink); }
 
 /* Questions: one column of short answers, rules between them */
-.wide { display: block; }
-.faq { padding-bottom: clamp(96px, 12vw, 180px); }
-.faq-list { margin-top: clamp(32px, 4vw, 56px); max-width: 76ch; border-bottom: 1px solid var(--rule); }
+.faq { padding: clamp(80px, 9vw, 150px) var(--edge); }
+.faq h2 { font-size: clamp(38px, 4.5vw, 74px); }
+.faq-list { margin-top: clamp(28px, 3.6vw, 52px); max-width: 76ch; border-bottom: 1px solid var(--rule); }
 .faq-item { padding: 22px 0; border-top: 1px solid var(--rule); }
-.faq-item h3 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
-.faq-item p { color: var(--muted); max-width: 70ch; }
-.faq-item code { color: var(--text); overflow-wrap: anywhere; }
+.faq-item h3 { margin-bottom: 8px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.faq-item p { max-width: 70ch; color: var(--muted); }
+.faq-item code { font-family: var(--mono); font-size: 0.92em; color: var(--text); overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
-@media (max-width: 899px) {
-  .row, .hero { grid-template-columns: minmax(0, 1fr); }
-  .row { padding-top: clamp(96px, 22vw, 160px); }
-  .hero { min-height: 0; padding-top: 28px; }
-  .hero-mark { width: min(100%, 420px); }
-  .fig-plan, .fig-family { width: min(70%, 360px); }
+@media (max-width: 800px) {
+  .window { height: 440px; }
+  .window img { float: right; width: auto; max-width: none; height: 440px; }
+  .stage .phone { bottom: -24px; left: 12px; width: 150px; }
+  .step.step { grid-template-columns: var(--dot) minmax(0, 1fr); gap: 22px 18px; padding: 56px 0 56px var(--edge); }
+  .step.step .dot { order: 0; grid-column: 1; grid-row: 1 / 3; align-self: start; }
+  .step.step .words { order: 1; grid-column: 2; grid-row: 1; padding: 0 var(--edge) 0 0; }
+  .step.step .shot { order: 2; grid-column: 2; grid-row: 2; border: 1px solid var(--control); border-right: 0; border-radius: 12px 0 0 12px; }
+  .shot img { width: auto; max-width: none; height: 300px; }
+  .shot.close img { height: 130px; }
+  .step.step .shot.whole img { width: 100%; height: auto; }
+  .step.step .shot.apps { justify-content: flex-start; gap: 20px; padding: 24px; overflow-x: auto; border: 0; }
+  .apps img { height: 400px; }
+  .apps .phone img { height: 390px; }
+  .act { flex-direction: column; align-items: flex-start; }
+}
+
+/* The smallest phones: long German words need the room */
+@media (max-width: 389px) {
+  :root { --dot: 48px; }
+  .hero h1 { font-size: 38px; }
+  .stage .phone { width: 112px; }
+  .step.step { column-gap: 14px; }
+  .step h2, .wide h2, .end h2, .faq h2 { font-size: 30px; }
 }
 </style>
 </head>
@@ -153,74 +187,104 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 <div class="page" id="top">
 <a class="skip" href="#content">{{t:skip}}</a>
 
+<svg class="line" aria-hidden="true" focusable="false"></svg>
+
 {{HEADER}}
 
   <main id="content">
 
-    <section class="row hero" aria-labelledby="hero-title">
-      <div class="copy">
-        <h1 id="hero-title">{{t:heroTitle}}</h1>
-        <p class="lead">{{t:heroLead}}</p>
-        <div class="actions">
-          <a class="btn" href="{{PREFIX}}/download/">{{t:download}}</a>
-          <a class="link-strong" href="{{PREFIX}}/docs/">{{t:readDocs}}</a>
-          <a class="link-strong" href="#plan">{{t:whatItIs}}</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">{{t:heroTitle}}</h1>
+      <a class="btn" href="{{PREFIX}}/download/">{{t:download}}</a>
+      <div class="stage">
+        <div class="window">{{shot:caller}}</div>
+        <div class="phone">{{shot:appCall}}</div>
+      </div>
+    </section>
+
+    <div class="calls">
+      <section class="step right" aria-labelledby="call-title">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1z"></path></svg></div>
+        <div class="words">
+          <h2 id="call-title">{{t:callTitle}}</h2>
+          <p>{{t:callText}}</p>
         </div>
-      </div>
-      <div class="fig hero-mark">
-        <img class="only-dark" src="/brand/files/svg/mark-on-dark.svg" width="520" height="520" alt="{{t:markLabel}}">
-        <img class="only-light" src="/brand/files/svg/mark-on-light.svg" width="520" height="520" alt="{{t:markLabel}}">
+        <figure class="shot">{{shot:numbers}}</figure>
+      </section>
+
+      <section class="step" aria-labelledby="hours-title">
+        <div class="dot"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"/></svg></div>
+        <div class="words">
+          <h2 id="hours-title">{{t:hoursTitle}}</h2>
+          <p>{{t:hoursText}}</p>
+        </div>
+        <figure class="shot whole">{{shot:hours}}</figure>
+      </section>
+
+      <section class="step wide right" aria-labelledby="flow-title">
+        <div class="dot"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="M614-160v-83H450v-207H345v83H80v-226h265v83h105v-207h164v-83h266v226H614v-83H510v354h104v-82h266v225H614Zm60-60h146v-105H674v105ZM140-427h145v-106H140v106Zm534-207h146v-106H674v106Zm0 414v-105 105ZM285-427v-106 106Zm389-207v-106 106Z"/></svg></div>
+        <div class="words">
+          <h2 id="flow-title">{{t:flowTitle}}</h2>
+          <p>{{t:flowText}}</p>
+        </div>
+        <figure class="shot">{{shot:flow}}</figure>
+      </section>
+
+      <section class="step wide" aria-labelledby="ring-title">
+        <div class="dot"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="M501-540ZM80-160v-60h421v60H80Zm100-120q-24 0-42-18t-18-42v-400q0-24 18-42t42-18h600q24 0 42 18t18 42H180v400h321v60H180Zm640 60v-400H621v400h199Zm-214 60q-18 0-31.5-13.5T561-205v-430q0-18 13.5-31.5T606-680h229q18 0 31.5 13.5T880-635v430q0 18-13.5 31.5T835-160H606Zm115-360q12 0 21-9t9-21q0-12-9-21t-21.48-9Q709-580 700-571t-9 21.48q0 11.52 9 20.52t21 9Zm0 100Z"/></svg></div>
+        <div class="words">
+          <h2 id="ring-title">{{t:ringTitle}}</h2>
+          <p>{{t:ringText}}</p>
+        </div>
+        <figure class="shot apps" tabindex="0" role="group" aria-labelledby="ring-title">
+          <div class="desk">{{shot:desktopRinging}}</div>
+          <div class="phone">{{shot:appRinging}}</div>
+        </figure>
+      </section>
+
+      <section class="step wide right" aria-labelledby="wait-title">
+        <div class="dot"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="M38-160v-94q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v94H38Zm700 0v-94q0-63-32-103.5T622-423q69 8 130 23.5t99 35.5q33 19 52 47t19 63v94H738ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108q0 66-42 108ZM98-220h520v-34q0-16-9.5-31T585-306q-72-32-121-43t-106-11q-57 0-106.5 11T130-306q-14 6-23 21t-9 31v34Zm324.5-346.5Q448-592 448-631t-25.5-64.5Q397-721 358-721t-64.5 25.5Q268-670 268-631t25.5 64.5Q319-541 358-541t64.5-25.5ZM358-220Zm0-411Z"/></svg></div>
+        <div class="words">
+          <h2 id="wait-title">{{t:waitTitle}}</h2>
+          <p>{{t:waitText}}</p>
+        </div>
+        <figure class="shot apps" tabindex="0" role="group" aria-labelledby="wait-title">
+          <div class="phone">{{shot:appTeam}}</div>
+          <div class="phone">{{shot:appVoicemail}}</div>
+        </figure>
+      </section>
+
+      <section class="step wide" aria-labelledby="answer-title">
+        <div class="dot"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="M440-120v-60h340v-304q0-123.69-87.32-209.84Q605.36-780 480-780q-125.36 0-212.68 86.16Q180-607.69 180-484v244h-20q-33 0-56.5-23.5T80-320v-80q0-21 10.5-39.5T120-469l3-53q8-68 39.5-126t79-101q47.5-43 109-67T480-840q68 0 129 24t109 66.5Q766-707 797-649t40 126l3 52q19 9 29.5 27t10.5 38v92q0 20-10.5 38T840-249v69q0 24.75-17.62 42.37Q804.75-120 780-120H440ZM338.5-418.68q-8.5-8.67-8.5-21.5 0-12.82 8.68-21.32 8.67-8.5 21.5-8.5 12.82 0 21.32 8.68 8.5 8.67 8.5 21.5 0 12.82-8.68 21.32-8.67 8.5-21.5 8.5-12.82 0-21.32-8.68Zm240 0q-8.5-8.67-8.5-21.5 0-12.82 8.68-21.32 8.67-8.5 21.5-8.5 12.82 0 21.32 8.68 8.5 8.67 8.5 21.5 0 12.82-8.68 21.32-8.67 8.5-21.5 8.5-12.82 0-21.32-8.68ZM241-462q-7-106 64-182t177-76q87 0 151 57.5T711-519q-89-1-162.5-50T434.72-698Q419-618 367.5-555.5T241-462Z"/></svg></div>
+        <div class="words">
+          <h2 id="answer-title">{{t:answerTitle}}</h2>
+          <p>{{t:answerText}}</p>
+        </div>
+        <figure class="shot close">{{shot:live}}</figure>
+      </section>
+
+      <section class="step right" aria-labelledby="read-title">
+        <div class="dot"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></svg></div>
+        <div class="words">
+          <h2 id="read-title">{{t:readTitle}}</h2>
+          <p>{{t:readText}}</p>
+        </div>
+        <figure class="shot">{{shot:transcript}}</figure>
+      </section>
+
+    </div>
+
+    <section class="end" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">{{t:installTitle}}</h2>
+      <pre><code>curl -fsSL https://neopbx.org/install | sudo bash</code></pre>
+      <div class="act">
+        <button type="button" class="btn copy" data-copied="{{COPIED}}" data-failed="{{COPY_FAILED}}" hidden>{{COPY}}</button>
+        <p>{{t:installText}}</p>
       </div>
     </section>
 
-    <section class="row" id="plan" aria-labelledby="plan-title">
-      <div class="copy">
-        <h2 class="display" id="plan-title">{{t:planTitle}}</h2>
-        <p class="lead">{{t:planLead}}</p>
-        <ul class="facts">
-          <li>{{t:factAsterisk}}</li>
-          <li>{{t:factInterfaces}}</li>
-          <li>{{t:factLanguages}}</li>
-          <li>{{t:factLicence}}</li>
-        </ul>
-      </div>
-      <div class="fig fig-plan">
-        <svg class="deco" style="--w: 92%; --x: 8%;" viewBox="0 0 100 100" aria-hidden="true">
-          <defs><clipPath id="clip-plan"><circle cx="64" cy="36" r="34"></circle></clipPath></defs>
-          <rect class="sq" x="4" y="40" width="56" height="56" rx="17.5"></rect>
-          <circle class="ci" cx="64" cy="36" r="34"></circle>
-          <rect class="ov" x="4" y="40" width="56" height="56" rx="17.5" clip-path="url(#clip-plan)"></rect>
-        </svg>
-      </div>
-    </section>
-
-    <section class="row" id="status" aria-labelledby="status-title">
-      <div class="copy">
-        <h2 class="display" id="status-title">{{t:statusTitle}}</h2>
-        <p class="lead">{{t:statusLead}}</p>
-        <p class="body">{{t:statusBody}}</p>
-        <a class="link-strong" href="{{PREFIX}}/download/">{{t:toDownload}}</a>
-      </div>
-    </section>
-
-    <section class="row" id="neodesk" aria-labelledby="family-title">
-      <div class="copy">
-        <h2 class="display" id="family-title">{{t:familyTitle}}</h2>
-        <p class="lead">{{t:familyLead}}</p>
-        <p class="body">{{t:familyBody}}</p>
-      </div>
-      <div class="fig fig-family">
-        <svg class="deco" style="--w: 80%; --x: 14%;" viewBox="0 0 100 100" aria-hidden="true">
-          <defs><clipPath id="clip-family"><circle cx="30" cy="70" r="30"></circle></clipPath></defs>
-          <rect class="sq" x="32" y="0" width="68" height="68" rx="21.25"></rect>
-          <circle class="ci" cx="30" cy="70" r="30"></circle>
-          <rect class="ov" x="32" y="0" width="68" height="68" rx="21.25" clip-path="url(#clip-family)"></rect>
-        </svg>
-      </div>
-    </section>
-
-    <section class="row wide faq" id="questions" aria-labelledby="questions-title">
-      <h2 class="display" id="questions-title">{{t:questionsTitle}}</h2>
+    <section class="faq" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">{{t:questionsTitle}}</h2>
       <div class="faq-list">
 {{QUESTIONS}}
       </div>
@@ -238,6 +302,62 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && siteMenu && siteMenu.open) { siteMenu.open = false; siteMenu.querySelector('summary').focus(); }
   });
+
+  /* The copy button works only with this script, so it is hidden without it */
+  var copy = document.querySelector('.copy');
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      var label = copy.textContent;
+      var say = function (text) {
+        copy.textContent = text;
+        copy.setAttribute('aria-live', 'polite');
+        setTimeout(function () { copy.textContent = label; }, 2000);
+      };
+      if (label === copy.dataset.copied || label === copy.dataset.failed) return;
+      navigator.clipboard.writeText(document.querySelector('.end code').textContent).then(function () { say(copy.dataset.copied); }, function () { say(copy.dataset.failed); });
+    });
+  }
+
+  /* The line: it leaves the lime field, passes every dot and ends at the install command */
+  var page = document.querySelector('.page');
+  var line = document.querySelector('.line');
+  var dots = [].slice.call(document.querySelectorAll('.dot'));
+  var colours = ['field', 'field', 'field', 'sky', 'sky', 'sea', 'sea', 'sea'];
+  function draw() {
+    var origin = page.getBoundingClientRect();
+    var W = page.clientWidth;
+    var bottom = document.querySelector('.hero').getBoundingClientRect().bottom - origin.top;
+    var end = document.querySelector('.end').getBoundingClientRect().top - origin.top;
+    var at = dots.map(function (dot) {
+      var d = dot.getBoundingClientRect();
+      return { x: d.left - origin.left + d.width / 2, y: d.top - origin.top + d.height / 2, top: dot.parentNode.getBoundingClientRect().top - origin.top };
+    });
+    var w = dots[0].offsetWidth * 0.28;
+    var r = Math.min(90, W * 0.09);
+    var straight = Math.abs(at[1].x - at[0].x) < 4;
+    /* Down to y, across from x to x2 with round corners, and on down */
+    function turn(x, x2, y) {
+      var side = x2 > x ? r : -r;
+      return 'V' + (y - r) + 'Q' + x + ' ' + y + ' ' + (x + side) + ' ' + y + 'H' + (x2 - side) + 'Q' + x2 + ' ' + y + ' ' + x2 + ' ' + (y + r);
+    }
+    var x = at[0].x;
+    var left = Math.min(r, x - w / 2);
+    var right = Math.min(r, W - x - w / 2);
+    var out = '<path style="fill:var(--field);stroke:none" d="M' + (x - w / 2 - left) + ' ' + (bottom - 1) + 'Q' + (x - w / 2) + ' ' + bottom + ' ' + (x - w / 2) + ' ' + (bottom + r) + 'H' + (x + w / 2) + 'Q' + (x + w / 2) + ' ' + bottom + ' ' + (x + w / 2 + right) + ' ' + (bottom - 1) + 'Z"/>';
+    var d = 'M' + x + ' ' + (bottom + r - 1);
+    at.forEach(function (dot, i) {
+      out += '<path style="stroke:var(--' + colours[i] + ')" d="' + d + 'V' + dot.y + '"/>';
+      var next = at[i + 1];
+      d = 'M' + dot.x + ' ' + dot.y;
+      if (straight) return;
+      d += next ? turn(dot.x, next.x, next.top) : turn(dot.x, at[1].x, end - r - 8);
+    });
+    out += '<path style="stroke:var(--sea)" d="' + d + 'V' + (end + 1) + '"/>';
+    line.setAttribute('viewBox', '0 0 ' + W + ' ' + page.offsetHeight);
+    line.innerHTML = '<g fill="none" stroke-width="' + w + '">' + out + '</g>';
+  }
+  new ResizeObserver(draw).observe(page);
 })();
 </script>
 </body>

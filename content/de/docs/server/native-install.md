@@ -9,11 +9,10 @@ Verwende das native Installationsskript auf Debian oder Ubuntu mit amd64 oder ar
 ::: release
 ## Eine Version installieren {#install-a-release}
 
-Lade den Installer der Version herunter und starte ihn mit `--native`. Er prüft die Signatur der Version, lädt dann die Server-Binärdatei, den Asterisk-Build und die Soundpakete, die diese Version festlegt, und prüft jede Datei.
+Starte den Installer mit `--native`. Er installiert die neueste stabile Version: Er prüft die Signatur der Version, lädt dann die Server-Binärdatei, den Asterisk-Build und die Soundpakete, die diese Version festlegt, und prüft jede Datei.
 
 ```bash
-curl -fsSLO https://github.com/neo-stk/neopbx/releases/download/v{{VERSION}}/install.sh
-sudo bash install.sh --native --release {{VERSION}}
+curl -fsSL https://neopbx.org/install | sudo bash -s -- --native
 ```
 :::
 

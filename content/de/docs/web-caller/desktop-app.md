@@ -24,6 +24,10 @@ Verbindet sich die App wegen des Zertifikats nicht, nennt sie den Grund: Es ist 
 - **Am Bildschirmrand andocken** hält eine schmale Leiste mit deinen Favoriten am Bildschirmrand, unter Windows und unter Linux mit X11.
 - **Seite für eingehende Anrufe** öffnet eine Webadresse mit der Nummer des Anrufers in deinem Browser, zum Beispiel eine Suche in deinem Kundensystem, wenn es klingelt oder wenn du annimmst.
 
+## Wenn der Computer das Netz wechselt {#when-the-computer-changes-its-network}
+
+Ein Gespräch geht weiter, wenn der Computer das Netz wechselt, etwa wenn du das Kabel ziehst und über WLAN weitertelefonierst. Manchmal kommt der Ton nicht zurück. Leg dann auf und ruf noch einmal an.
+
 ## Telefonlinks {#phone-links}
 
 Schalte in den **Einstellungen** **Telefonlinks mit NeoPBX öffnen** ein. Ein Klick auf eine Nummer auf einer Webseite (`tel:`, `callto:` oder `sip:`) öffnet dann ein Blatt mit der Nummer, **Anrufen** und **Ins Tastenfeld übernehmen**. Ein Link ruft nie von selbst an.

@@ -10,7 +10,7 @@ Die Android-App ist dein Telefon für unterwegs: Anrufe, Team, Kontakte, Voicema
 
 ## Die App installieren {#install-the-app}
 
-Du brauchst Android 9 oder neuer und einen 64-Bit-ARM-Prozessor.
+Du brauchst Android 9 oder neuer und einen 64-Bit-ARM-Prozessor. Die App läuft auch auf x86-Geräten, die ARM-Apps ausführen können, etwa auf vielen Chromebooks.
 
 1. Öffne die [Download-Seite](/de/download/) auf dem Telefon und lade die APK herunter. Android fragt, ob dein Browser Apps installieren darf.
 2. Wähl **QR-Code scannen** oder **Einrichtungsdatei importieren**, wenn du so etwas bekommen hast. Gib sonst die Adresse deiner Telefonanlage ein, etwa https://pbx.example.com, und melde dich mit deinem Konto an.
@@ -26,6 +26,12 @@ Die App hat noch keinen Push-Dienst. Sie bleibt stattdessen mit deiner Telefonan
 - Öffne **Einstellungen**, **Anrufe bei geschlossener App** und wähl dort **Erlauben**. Dann beendet das Akkusparen die App seltener.
 - Beendest du die App in den Einstellungen des Telefons, bleibt sie aus, bis du sie öffnest. Dann sagt sie, seit wann Anrufe nicht geklingelt haben.
 - Schalte **Für Anrufe verbunden bleiben** aus, wenn die App nur klingeln soll, solange sie offen ist.
+
+## Wenn das Telefon das Netz wechselt {#when-the-phone-changes-its-network}
+
+Ein Gespräch geht weiter, wenn das Telefon von WLAN zu mobilen Daten wechselt oder zurück. Kurz kann es still sein.
+
+Bist du beim Netzwechsel stumm, hört dich die andere Seite danach vielleicht nicht, wenn du **Stumm** ausschaltest. Halte das Gespräch und setze es fort, dann hört sie dich wieder.
 
 ## Updates {#updates}
 
