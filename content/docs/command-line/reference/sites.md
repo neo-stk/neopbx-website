@@ -1,6 +1,6 @@
 ---
 title: neopbx sites
-description: 13 commands. Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state.
+description: 16 commands. Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state.
 order: 63
 quoted: true
 icon: lan
@@ -177,6 +177,24 @@ Needs the permission trunk.view; only reads. Calls `GET /api/sites/{id}/phones`.
 neopbx sites phones 2
 ```
 
+## neopbx sites remove-emergency-line
+
+Remove the site's own line for emergency calls.
+
+```text quoted
+neopbx sites remove-emergency-line <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the site's id, from neopbx sites list |
+
+Needs the permission trunk.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/sites/{id}/emergency-line`.
+
+```bash quoted
+neopbx sites remove-emergency-line 2 --yes
+```
+
 ## neopbx sites set-devices
 
 Set every device of the site at once.
@@ -197,6 +215,36 @@ Needs the permission trunk.edit; changes something, so the token needs read and 
 
 ```bash quoted
 neopbx sites set-devices 2 --devices 14,15,16
+```
+
+## neopbx sites set-emergency-line
+
+Set the site's own line for emergency calls while its gateway can't reach the server.
+
+The line is a device in the site's own network that takes calls over SIP, such as an analogue adapter or the site's router. Without --password the saved one stays as long as the address, the port and the user name do.
+
+```text quoted
+neopbx sites set-emergency-line <id> --address ADDRESS [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the site's id, from neopbx sites list |
+
+| Flag | What it is |
+|---|---|
+| `--address ADDRESS` | the device's IP address in the site's network (required) |
+| `--port N` | its SIP port over UDP, 5060 when left out |
+| `--user USER` | the user name the device asks for |
+| `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
+| `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
+| `--password PASSWORD` | the password the device asks for; prefer --password-stdin |
+| `--calls N` | how many calls the line takes at once, 1 when left out |
+
+Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `PUT /api/sites/{id}/emergency-line`.
+
+```bash quoted
+neopbx sites set-emergency-line 2 --address 192.168.1.30 --user gateway --password-stdin
 ```
 
 ## neopbx sites show
@@ -233,6 +281,30 @@ Needs the permission trunk.view; only reads. Calls `GET /api/sites/{id}/status`.
 
 ```bash quoted
 neopbx sites status 2
+```
+
+## neopbx sites test-emergency-line
+
+Call a number over the site's own emergency line to test it.
+
+The gateway calls the number, plays a tone for a few seconds and hangs up. How it went is in neopbx sites status. At most 10 test calls within 24 hours for a site.
+
+```text quoted
+neopbx sites test-emergency-line <id> --number NUMBER [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the site's id, from neopbx sites list |
+
+| Flag | What it is |
+|---|---|
+| `--number NUMBER` | the number to call, not an emergency number (required) |
+
+Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `POST /api/sites/{id}/emergency-line/test`.
+
+```bash quoted
+neopbx sites test-emergency-line 2 --number +493023125000
 ```
 
 ## neopbx sites unpair

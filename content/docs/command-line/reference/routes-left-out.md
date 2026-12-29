@@ -443,6 +443,10 @@ What it deletes may be the last copy, so an API token cannot do it: delete the f
 
 - `POST /api/backups/found-files/remove`
 
+What the caller apps show on somebody's page; neopbx calls list, voicemail, fax and chat show each part on the command line.
+
+- `GET /api/me/history`
+
 What the web console loads for its own pages and layout.
 
 - `GET /api/console/bootstrap`

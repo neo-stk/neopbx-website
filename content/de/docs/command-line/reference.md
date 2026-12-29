@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Schlage 805 Befehle in 81 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+Schlage 808 Befehle in 81 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
 
 Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
 
@@ -76,7 +76,7 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [wallboards](/docs/command-line/reference/wallboards) | Wallboards und ihre Kiosk-Links verwalten. | 8 |
 | [switchboard](/docs/command-line/reference/switchboard) | Nebenstellen und wartende Anrufe in der Vermittlung sehen. | 1 |
 | [bridges](/docs/command-line/reference/bridges) | Telefonanlagen verbinden und Rufnummernbereiche freigeben. | 9 |
-| [sites](/docs/command-line/reference/sites) | Standorte und ihre Gateway-Verbindungen verwalten. | 13 |
+| [sites](/docs/command-line/reference/sites) | Standorte und ihre Gateway-Verbindungen verwalten. | 16 |
 | [media](/docs/command-line/reference/media) | Codecs, Medienverschlüsselung, NAT und Ländertöne einstellen. | 8 |
 | [music](/docs/command-line/reference/music) | Wartemusik und ihre Zuordnung zu Abteilungen verwalten. | 11 |
 | [fax](/docs/command-line/reference/fax) | Faxpostfächer verwalten, Faxe senden und empfangen und die Faxerkennung einstellen. | 41 |
@@ -136,7 +136,7 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | `--insecure` | do not check the server's certificate |
 | `--ca-cert FILE` | trust this CA certificate for the server (or NEOPBX_CA_CERT) |
 | `--allow-http` | allow plain HTTP to another machine (or NEOPBX_ALLOW_HTTP=1); the token is not encrypted then |
-| `--timeout 60s` | how long to wait for an answer |
+| `--timeout 60s` | how long to wait for an answer; for a download, how long the server may send nothing |
 | `-v, --verbose` | print each request's method, address and status to standard error |
 | `-h, --help` | help for the command |
 

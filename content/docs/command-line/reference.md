@@ -7,7 +7,7 @@ quoted: true
 icon: menu_book
 ---
 
-Look up 805 commands in 81 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
+Look up 808 commands in 81 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
 
 ## Groups
 
@@ -75,7 +75,7 @@ Look up 805 commands in 81 groups. Each group lists the arguments, flags, requir
 | [wallboards](/docs/command-line/reference/wallboards) | Wallboards of queues and their kiosk links. | 8 |
 | [switchboard](/docs/command-line/reference/switchboard) | The receptionist's view: extensions, their calls and the calls that wait. | 1 |
 | [bridges](/docs/command-line/reference/bridges) | Bridges to other phone systems: pairing codes, the prefix to dial, what calls from there reach, their state. | 9 |
-| [sites](/docs/command-line/reference/sites) | Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state. | 13 |
+| [sites](/docs/command-line/reference/sites) | Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state. | 16 |
 | [media](/docs/command-line/reference/media) | Media settings: codecs, SRTP, TLS, DTMF and NAT per device kind, for trunks and per device or trunk; STUN, TURN and the tone zone. | 8 |
 | [music](/docs/command-line/reference/music) | Music on hold: classes, their files, how they play, and the class of each department. | 11 |
 | [fax](/docs/command-line/reference/fax) | Fax: boxes, faxes received and sent, fax detection and the settings. | 41 |
@@ -135,7 +135,7 @@ Look up 805 commands in 81 groups. Each group lists the arguments, flags, requir
 | `--insecure` | do not check the server's certificate |
 | `--ca-cert FILE` | trust this CA certificate for the server (or NEOPBX_CA_CERT) |
 | `--allow-http` | allow plain HTTP to another machine (or NEOPBX_ALLOW_HTTP=1); the token is not encrypted then |
-| `--timeout 60s` | how long to wait for an answer |
+| `--timeout 60s` | how long to wait for an answer; for a download, how long the server may send nothing |
 | `-v, --verbose` | print each request's method, address and status to standard error |
 | `-h, --help` | help for the command |
 
