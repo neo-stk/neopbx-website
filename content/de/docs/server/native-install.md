@@ -35,7 +35,7 @@ Das Skript startet Server und Asterisk als getrennte Dienste. Verwende die Passw
 
 ## Dienste verwalten und aktualisieren {#manage-and-update-the-services}
 
-Die Servereinstellungen stehen in `/etc/neopbx/neopbx.env`, die Daten liegen unter `/var/lib/neopbx`. Starte den Server nach einer Änderung der Umgebungsdatei neu.
+Die Servereinstellungen stehen in `/etc/neopbx/neopbx.env`. Die Serverdaten liegen unter `/var/lib/neopbx`, Ansagen und Musik unter `/var/lib/neopbx-media`. Asterisk nutzt außerdem `/etc/asterisk`, `/var/lib/asterisk` und `/var/spool/asterisk`. Verwende für den Umzug auf einen anderen Server eine [NeoPBX-Sicherung](/docs/server/backup). Starte den Server nach einer Änderung der Umgebungsdatei neu.
 
 ```bash
 sudo systemctl restart neopbx-server

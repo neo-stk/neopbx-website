@@ -36,7 +36,7 @@ The installer starts the server and Asterisk as separate services. Use the passw
 
 ## Manage and update the services
 
-Server settings live in `/etc/neopbx/neopbx.env`. Data lives under `/var/lib/neopbx`. After changing the environment file, restart the server.
+Server settings live in `/etc/neopbx/neopbx.env`. Server data lives under `/var/lib/neopbx`. Prompts and music live under `/var/lib/neopbx-media`. Asterisk also uses `/etc/asterisk`, `/var/lib/asterisk` and `/var/spool/asterisk`. Use a [NeoPBX backup](/docs/server/backup) to move to another server. After changing the environment file, restart the server.
 
 ```bash
 sudo systemctl restart neopbx-server
