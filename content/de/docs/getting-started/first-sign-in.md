@@ -20,7 +20,7 @@ Bei einer [nativen Installation](/docs/server/native-install) steht das Passwort
 
 Gib Benutzername und Passwort ein und wähle **Anmelden**. Öffne dein Kontomenü und wähle **Dein Konto**. Gib unter **Passwort** das aktuelle Passwort und zweimal das neue ein. Wähle **Passwort ändern**.
 
-Lösche danach die Datei, die das Installationsskript angelegt hat. Verwende bei Docker mit Standard-Installationsordner den Pfad unten. Bei einer nativen Installation löschst du die oben genannte Datei.
+Nach der Passwortänderung löscht NeoPBX die Passwortdatei des Installationsskripts bei Docker- und nativen Installationen automatisch. Lösche sie nur von Hand, falls das automatische Löschen fehlgeschlagen ist (zum Beispiel wegen Dateirechten): bei Docker unter `/opt/neopbx/data/neopbx/first-owner-password`, bei einer nativen Installation unter `/var/lib/neopbx/first-owner-password`.
 
 ```bash
 sudo rm /opt/neopbx/data/neopbx/first-owner-password
@@ -28,10 +28,20 @@ sudo rm /opt/neopbx/data/neopbx/first-owner-password
 
 ## Den ersten Inhaber im Browser anlegen {#set-up-the-first-owner-in-the-browser}
 
-Wenn du mit `--no-setup` installiert hast, beschränke bis zum Ende dieses Schritts den Zugriff auf den Host. Wer das Formular zuerst abschickt, wird Inhaber.
+Wenn du mit `--no-setup` installiert hast, fragt das Einrichtungsformular nach dem Einrichtungscode aus der Installation. Beschränke bis zum Ende dieses Schritts den Zugriff auf den Host.
 
-Öffne die Konsole. Dort siehst du **Richte deine Telefonanlage ein**. Gib Firmenname, Benutzername und Passwort ein. Vorname, Nachname und E-Mail sind freiwillig. Wähle **Eigentümer anlegen und anmelden**. Der Firmenname wird zum Namen der Standardabteilung.
+Lies den Einrichtungscode zuerst auf dem Host aus (beim VM-Image steht er auf dem Konsolenbildschirm der VM):
+
+```bash
+# Standard-Docker-Installation
+sudo cat /opt/neopbx/data/neopbx/setup-code
+
+# Native Installation
+sudo cat /etc/neopbx/setup-code
+```
+
+Öffne die Konsole. Dort siehst du **Richte deine Telefonanlage ein**. Gib den Einrichtungscode, Firmennamen, Benutzernamen und das Passwort ein. Vorname, Nachname und E-Mail sind freiwillig. Wähle **Eigentümer anlegen und anmelden**. Der Firmenname wird zum Namen der Standardabteilung, und der Server löscht die Datei mit dem Einrichtungscode, sobald das Inhaberkonto angelegt ist.
 
 ## Standardwerte festlegen {#set-the-defaults}
 
-Öffne **Einstellungen** und dann **Allgemein**. Dort stellst du den Servernamen, die Standardsprache, die Zeitzone und die Formate ein. Unter **Benutzer** kannst du [das nächste Konto anlegen](/docs/administration/users#add-an-account). Richte deinen [zweiten Faktor](/docs/administration/sign-in#second-factor) ein, bevor du ihn für alle verlangst.
+Öffne **Einstellungen** → **Server**. Dort stellst du den Servernamen, die Standardsprache, die Zeitzone und die Formate ein. Unter **Personen** → **Benutzer** kannst du [das nächste Konto anlegen](/docs/administration/users#add-an-account). Richte deinen [zweiten Faktor](/docs/administration/sign-in#second-factor) ein, bevor du ihn für alle verlangst.
