@@ -30,12 +30,9 @@ sudo rm /opt/neopbx/data/neopbx/first-owner-password
 
 Hast du mit `--no-setup` installiert oder nutzt du das VM-Image, legst du den Inhaber im Browser an. Die Seite fragt nach einem Einrichtungscode, damit das nur jemand mit Zugang zum Server kann.
 
-| Installation | Wo der Einrichtungscode steht |
-|---|---|
-| VM-Image | Auf dem Bildschirm der virtuellen Maschine |
-| Docker | `/opt/neopbx/data/neopbx/setup-code` |
-| Native Installation | `/etc/neopbx/setup-code` |
-| Kubernetes | Das Passwort im Owner-Secret |
+- **VM-Image:** Der Code steht auf dem Bildschirm der virtuellen Maschine.
+- **Kubernetes:** Es ist das Passwort im Owner-Secret.
+- **Docker und native Installation:** Er steht in einer Datei auf dem Server.
 
 Bei Docker zeigst du ihn auf dem Host an:
 
