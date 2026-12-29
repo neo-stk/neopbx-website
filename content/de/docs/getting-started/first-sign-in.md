@@ -20,7 +20,7 @@ Bei einer [nativen Installation](/docs/server/native-install) steht das Passwort
 
 Gib Benutzername und Passwort ein und wähle **Anmelden**. Öffne dein Kontomenü und wähle **Dein Konto**. Gib unter **Passwort** das aktuelle Passwort und zweimal das neue ein. Wähle **Passwort ändern**.
 
-Lösche danach die Datei, die das Installationsskript angelegt hat. Verwende bei Docker mit Standard-Installationsordner den Pfad unten. Bei einer nativen Installation löschst du die oben genannte Datei.
+Nach der Passwortänderung löscht NeoPBX die Passwortdatei des Installationsskripts bei Docker- und nativen Installationen automatisch. Lösche sie nur von Hand, falls das automatische Löschen fehlgeschlagen ist (zum Beispiel wegen Dateirechten): bei Docker unter `/opt/neopbx/data/neopbx/first-owner-password`, bei einer nativen Installation unter `/var/lib/neopbx/first-owner-password`.
 
 ```bash
 sudo rm /opt/neopbx/data/neopbx/first-owner-password
@@ -52,4 +52,4 @@ Fehlt die Datei und gibt es noch keinen Inhaber, macht der Befehl `status` des I
 
 ## Standardwerte festlegen {#set-the-defaults}
 
-Öffne **Einstellungen** und dann **Allgemein**. Dort stellst du den Servernamen, die Standardsprache, die Zeitzone und die Formate ein. Unter **Benutzer** kannst du [das nächste Konto anlegen](/docs/administration/users#add-an-account). Richte deinen [zweiten Faktor](/docs/administration/sign-in#second-factor) ein, bevor du ihn für alle verlangst.
+Öffne **Einstellungen** → **Server**. Dort stellst du den Servernamen, die Standardsprache, die Zeitzone und die Formate ein. Unter **Personen** → **Benutzer** kannst du [das nächste Konto anlegen](/docs/administration/users#add-an-account). Richte deinen [zweiten Faktor](/docs/administration/sign-in#second-factor) ein, bevor du ihn für alle verlangst.

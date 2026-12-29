@@ -30,11 +30,11 @@ Wenn du die passenden Dateien schon hast, lege Serverprogramm, Asterisk-Archiv u
 sudo install/install.sh --native --from <artifact-directory>
 ```
 
-Das Skript startet Server und Asterisk als getrennte Dienste. Verwende die Passwortdatei unter `/var/lib/neopbx/first-owner-password` für die [erste Anmeldung](/docs/getting-started/first-sign-in). Eine native Installation startet mit HTTP. [Schalte HTTPS ein oder richte einen Reverse Proxy ein](/docs/server/certificates), bevor du die Konsole über das Netz verwendest.
+Das Skript startet Server und Asterisk als getrennte Dienste. Verwende die Passwortdatei unter `/var/lib/neopbx/first-owner-password` für die [erste Anmeldung](/docs/getting-started/first-sign-in). Eine neue native Installation stellt HTTPS auf Port 443 mit einem selbst signierten Zertifikat bereit, leitet Port 80 auf HTTPS weiter und bindet einfaches HTTP (Port 3376) an Loopback (`127.0.0.1`). Ältere Installationen behalten ihre bisherigen Einstellungen. Ein vertrauenswürdiges Zertifikat oder einen Reverse Proxy richtest du unter [Zertifikate und HTTPS](/docs/server/certificates) ein.
 
 ## Dienste verwalten und aktualisieren {#manage-and-update-the-services}
 
-Die Servereinstellungen stehen in `/etc/neopbx/neopbx.env`, die Daten liegen unter `/var/lib/neopbx`. Starte den Server nach einer Änderung der Umgebungsdatei neu.
+Die Servereinstellungen stehen in `/etc/neopbx/neopbx.env`. Die Serverdaten liegen unter `/var/lib/neopbx`, Ansagen und Musik unter `/var/lib/neopbx-media`. Asterisk nutzt außerdem `/etc/asterisk`, `/var/lib/asterisk` und `/var/spool/asterisk`. Verwende für den Umzug auf einen anderen Server eine [NeoPBX-Sicherung](/docs/server/backup). Starte den Server nach einer Änderung der Umgebungsdatei neu.
 
 ```bash
 sudo systemctl restart neopbx-server
@@ -46,4 +46,4 @@ Das native Verwaltungsskript zeigt beide Dienste, ihren Zustand und laufende Anr
 sudo bash /opt/neopbx/neopbx.sh status
 ```
 
-Das Skript kann die Dienste auch starten, stoppen, aktualisieren, ein Rollback durchführen und Protokolle anzeigen. Es tauscht Asterisk normalerweise nur aus, wenn keine Gespräche laufen. Bei SQLite behält es vor dem Update eine Kopie der Datenbank. [Sichere PostgreSQL](/docs/server/backup) vor einer Aktualisierung. Wie du zur Version davor zurückkehrst, steht unter [Zurück bei einer nativen Installation](/docs/server/updates#go-back-on-a-native-install).
+Das Skript kann die Dienste auch starten, stoppen, aktualisieren, ein Rollback durchführen und Protokolle anzeigen. Es tauscht Asterisk normalerweise nur aus, wenn keine Gespräche laufen. Bei SQLite behält es vor dem Update eine Kopie der Datenbank. [Sichere PostgreSQL nativ](/docs/server/backup#back-up-and-restore-a-native-installation) vor einer Aktualisierung. Wie du zur Version davor zurückkehrst, steht unter [Zurück bei einer nativen Installation](/docs/server/updates#go-back-on-a-native-install).

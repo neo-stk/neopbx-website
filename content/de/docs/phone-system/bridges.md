@@ -8,7 +8,7 @@ Eine Brücke verbindet die internen Rufnummernpläne zweier Telefonanlagen. Wer 
 
 ## Zwei Anlagen verbinden {#connect-two-systems}
 
-1. Hinterlege unter **Einstellungen** und **Netzwerk** einen öffentlichen Hostnamen oder eine externe Adresse. Öffne auf dem ersten Server **Brücken** und wähle **Brücke hinzufügen**.
+1. Hinterlege unter **Einstellungen** → **Netzwerk und Zertifikate** einen öffentlichen Hostnamen oder eine externe Adresse. Öffne auf dem ersten Server **Leitungen** → **Standorte und Verbindungen** und wähle **Brücke hinzufügen**.
 2. Soll die Gegenseite die Verbindung aufbauen, wähle unter **Wie sich die Server finden** die Option **Der andere Server registriert sich hier**. Bei festen Adressen auf beiden Seiten wählst du **Über die Adresse** und trägst die Adresse der Gegenseite ein.
 3. Lege die Vorwahl fest und gib die Rufnummern frei, die der andere Server erreichen darf. Speichere und kopiere den Kopplungscode. Gib ihn nur an die zuständige Person weiter, denn er kann ein Passwort enthalten.
 4. Öffne auf dem zweiten Server **Brücken** und wähle **Mit Code koppeln…**. Füge den Code ein, lege die Vorwahl dieses Servers fest und gib die gewünschten Rufnummern frei. Speichere und prüfe den Zustand der Verbindung, bevor du über die Brücke anrufst.

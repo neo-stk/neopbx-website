@@ -9,7 +9,7 @@ NeoPBX ist noch nicht veröffentlicht. Ein Entwicklungsstand wird aus einem neue
 :::
 
 ::: release
-Die neueste Version ist {{VERSION}}. Der Server sucht selbst nach neuen Versionen und zeigt sie unter Einstellungen > Sicherung und Updates, auf der Seite System im Reiter Updates.
+Die neueste Version ist {{VERSION}}. Der Server sucht selbst nach neuen Versionen und zeigt sie unter **Admin** → **Einstellungen** → **Sicherung und Updates** im Abschnitt **Updates** auf derselben Seite.
 
 ## Docker {#docker}
 
@@ -21,7 +21,7 @@ Der Container bindet niemals `/var/run/docker.sock` ein. Stattdessen schreibt de
 
 Der Host-Dienst prüft die Anforderung streng und ruft das Verwaltungsskript auf:
 
-- **&lt;Version&gt; installieren:** führt `neopbx-docker.sh update --release <version> --yes` aus. Das Skript prüft `SHA256SUMS.sig` mit dem Release-Schlüssel des Hosts sowie die Image-Digests, sichert die Daten vor dem Austausch des Server-Containers, meldet den Fortschritt live über den Neustart hinweg und kehrt automatisch zurück, wenn der neue Server seine Zustandsprüfung nicht besteht. Asterisk wird nur neu erstellt, wenn kein Gespräch läuft, damit laufende Gespräche bestehen bleiben.
+- **&lt;Version&gt; installieren:** führt `neopbx-docker.sh update --release <version> --yes` aus. Das Skript prüft `SHA256SUMS.sig` mit dem Release-Schlüssel des Hosts sowie die Image-Digests, sichert die Daten vor dem Austausch des Server-Containers, meldet den Fortschritt live über den Neustart hinweg und kehrt automatisch zurück, wenn der neue Server seine Zustandsprüfung nicht besteht. Asterisk wird nur neu erstellt, wenn kein Gespräch läuft, damit normale verbundene Gespräche weiterlaufen (wann Gespräche enden können, steht unter [Gespräche während eines Updates](#calls-during-an-update)).
 - **Zurück zu &lt;Version&gt;:** führt `neopbx-docker.sh rollback --yes` aus. Das Skript stellt das vorige Server-Image und die Datenbanksicherung von vor dem letzten Update wieder her. Alles, was seit diesem Update geändert wurde, geht verloren, und laufende Gespräche enden.
 
 ### Auf dem Host und bei eigenem Compose {#from-the-host-and-custom-compose}
@@ -32,7 +32,7 @@ Ohne systemd auf dem Host überspringt der Installer die Host-Units sauber. Auf 
 sudo bash /opt/neopbx/neopbx-docker.sh update --release {{VERSION}}
 ```
 
-Das Verwaltungsskript prüft die Dateien der Version mit dem Release-Schlüssel, den es hat, sichert die Daten und holt die neuen Images. Auf einem Host mit systemd richtet ein einmaliges Update mit diesem Befehl auch `neopbx-docker-update.path` und `neopbx-docker-update.service` für künftige Updates im Browser ein. Asterisk ersetzt es nur, wenn kein Anruf läuft. Zurück zur Version davor auf dem Host:
+Das Verwaltungsskript braucht `sudo`. Es prüft die Dateien der Version mit dem Release-Schlüssel, den es hat, sichert die Daten und holt die neuen Images. Enthält die Version einen Tippfehler, schlägt die Signatur fehl oder ist die Platte für die Sicherung vor dem Update voll, bricht es ab, ohne die Installation zu ändern. Auf einem Host mit systemd richtet ein einmaliges Update mit diesem Befehl auch `neopbx-docker-update.path` und `neopbx-docker-update.service` für künftige Updates im Browser ein. Asterisk ersetzt es nur, wenn kein Anruf läuft. Zurück zur Version davor auf dem Host:
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh rollback
@@ -72,7 +72,7 @@ Steht auf der Startseite der Verwaltung danach **Dieses Asterisk ist nicht der B
 sudo bash /opt/neopbx/neopbx.sh update --download
 ```
 
-Von einer PostgreSQL-Datenbank behält ein Update keine Kopie. [Sichere sie](/docs/server/backup), bevor du aktualisierst.
+Von einer PostgreSQL-Datenbank behält ein Update keine Kopie. [Erstelle eine native Sicherung](/docs/server/backup#back-up-and-restore-a-native-installation), bevor du aktualisierst.
 
 ## Kubernetes {#kubernetes}
 
@@ -80,7 +80,11 @@ Eine [Kubernetes-Installation](/docs/server/kubernetes) aktualisiert sich nicht 
 
 ## Gespräche während eines Updates {#calls-during-an-update}
 
-Ein Update startet den Server neu, nicht Asterisk, daher gehen laufende Gespräche weiter: Gespräche an Tischtelefonen bleiben bestehen, und Gespräche im Web-Telefon und in den Apps gehen über den SIP-Keeper weiter. Asterisk wird nur ersetzt, wenn kein Gespräch läuft. Laufen Gespräche, behält das VM-Image seinen Asterisk-Build bis zum nächsten Update, und das Docker-Verwaltungsskript erstellt Asterisk nur neu, wenn es sicher ist, dass kein Gespräch läuft. Die Bestätigung auf der Updates-Seite sagt dasselbe.
+Ein Update startet den Server neu, nicht Asterisk. Normale verbundene Gespräche laufen weiter: Gespräche an Tischtelefonen bleiben bestehen, und Gespräche im Web-Telefon und in den Apps gehen über den SIP-Keeper weiter. Wer in einem Menü oder in einem Anrufablauf bei einem Schritt zum Abspielen, für ein Menü, für eine Eingabe oder zum Auflegen ist, hört die Ansage noch einmal von vorn und kann danach seine Tasten drücken.
+
+Ein Gespräch kann während eines Updates trotzdem enden, wenn es sich in einem Anrufablauf bei einem einmaligen Schritt befindet (Anfrage, Nachschlagen, Mail oder Nachricht, Aufzeichnung, Spracherkennung, Frage nach dem Einverständnis, Discord-Kanal oder ein Schritt, der Variablen setzt), in einem verschachtelten Ablauf aus einem anderen Ablauf, in einem Ablauf nach einem weitergeleiteten Gespräch, in einem Testanruf eines Entwurfs oder in einem Ablauf, dessen Variablen mehr als 64 kB belegen. Warte ab, bis solche Gespräche beendet sind, bevor du aktualisierst. Notrufe bleiben immer bestehen. An [entfernten Standorten](/docs/server/remote-sites#update-the-gateway) verlieren Gespräche den Ton, wenn der Server oder das Gateway neu startet.
+
+Asterisk selbst wird nur ersetzt, wenn kein Gespräch läuft (außer mit `--force`, was laufende Gespräche beendet). Laufen Gespräche, behält das VM-Image seinen Asterisk-Build bis zum nächsten Update, und das Docker- und das native Verwaltungsskript ersetzen Asterisk nur, wenn sie sicher wissen, dass kein Gespräch läuft. Die Bestätigung auf der Updates-Seite sagt dasselbe.
 
 ## Eine Version prüfen {#check-a-release}
 

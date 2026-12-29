@@ -7,7 +7,7 @@ icon: policy
 related: /docs/administration/roles, /docs/development/api-reference/audit
 ---
 
-Open **System**, then **Audit log** under **Logs**, to see what happened, when and who did it. For each entry, the table shows the time, actor, action, target and how it happened, for example through the console, an API token or the server command line.
+Open **Admin** → **Settings** → **Logs** → **Audit log** to see what happened, when and who did it. For each entry, the table shows the time, actor, action, target and how it happened, for example through the console, an API token or the server command line.
 
 ![The audit log table with area and date filters](shot:audit-log)
 

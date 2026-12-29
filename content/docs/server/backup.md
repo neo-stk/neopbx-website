@@ -5,11 +5,15 @@ order: 8
 icon: backup
 ---
 
-Open **Settings** → **Backups**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
+Open **Admin** → **Settings** → **Backup and updates**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
 
 ![Backup operations in the console](shot:server-backups)
 
 ## Make and schedule backups
+
+To recover after losing the host, keep an encrypted backup with keys off the server. If the backup has no keys, you also need the original server secret. Keep it separately.
+
+You need `backup.restore` to set a passphrase, download a backup with keys, manage targets, upload a backup or restore one. The owner has this permission by default.
 
 Select **Back up now**. Give the backup a name and, to include keys, a passphrase of at least 12 characters. Store the passphrase separately. Under **Schedule**, choose when to run and how many scheduled backups to keep or when they expire. NeoPBX skips runs while the server is down. Retention for scheduled backups leaves manual and safety backups in place. If a change makes the scheduled backups reach less far back, such as going from daily to hourly while you keep the same number, NeoPBX asks for your password. An API token can't make that change.
 
@@ -37,7 +41,7 @@ To use a new server for the archive and leave the old copies where they are, add
 A copy of a whole server, such as a cloned machine for tests, has the same id as the first one, and so does a server on which you restored its backup. If both use the same target, each takes the other's backups and copies for its own. NeoPBX notices that and removes nothing there, on neither of the two. Both still write their backups and copies. Admin home says **Another server uses** the target, and so does the target in the list.
 
 1. Decide which of the two goes on with the target.
-2. On that server, open **Settings** → **Backups**, go to **Targets** and choose **This server goes on here…** in the target's menu. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
+2. On that server, open **Admin** → **Settings** → **Backup and updates**, go to **Targets** and choose **This server goes on here…** in the target's menu. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
 3. Give the other server a target of its own, or turn its target off.
 
 The server you chose removes old backups again, also those the other one made. The other one removes nothing there until you say the same on it.
@@ -67,7 +71,7 @@ A backup without keys from another server is not in the list. Download it, uploa
 
 A restored database doesn't know the voicemail, faxes, recordings of calls and meetings, prompts, music on hold and chat files that came after the backup. NeoPBX keeps them, on the server and on the backup targets, and Admin home tells people with `backup.view` how many there are. This also works when you put the database back by hand.
 
-Open **Settings** → **Backups** and go to **Files without an entry**. The list appears within a few minutes of the start; a file shows up once it is an hour old.
+Open **Admin** → **Settings** → **Backup and updates** and go to **Files without an entry**. The list appears within a few minutes of the start; a file shows up once it is an hour old.
 
 - **Take back** gives a file its entry again: a message goes to its mailbox as new, a fax to its box, a recording into the list of recordings, a meeting recording to its meeting. The caller or the other side's number isn't known any more. **Take all back** does this for every file whose owner NeoPBX can tell.
 - **Delete** removes a file for good, on the server and on the target.
@@ -85,6 +89,68 @@ You need `backup.restore` to take files back or delete them, to delete recording
 ### What a restore needs
 
 Restore SQLite into SQLite and PostgreSQL into PostgreSQL. Moving an unencrypted backup without keys to a different machine requires the old server secret to read stored credentials. A backed-up settings file is saved separately for comparison so the destination machine keeps its current paths and network settings.
+
+## Back up and restore a native installation
+
+On a [native installation](/docs/server/native-install), run the built-in backup command on the server host while NeoPBX runs. It backs up the database (SQLite or PostgreSQL), custom Asterisk files, uploaded prompts, greetings, music on hold, recordings, voicemail and faxes. With a passphrase of at least 12 characters, it also includes the server secret, certificates and `/etc/neopbx/neopbx.env`.
+
+For PostgreSQL, `pg_dump` of at least the PostgreSQL server's major version must be on `PATH` or in `NEOPBX_POSTGRES_BIN_DIR` in `/etc/neopbx/neopbx.env`. If `pg_dump` is missing or older than the database server, the backup stops with an error before writing an archive.
+
+Do not use a plain `tar` of `/var/lib/neopbx` and the Asterisk folders as your backup on PostgreSQL: that archive finishes without a database dump and leaves the database behind. A plain offline `tar` with the services stopped only covers the default local SQLite layout.
+
+Replace `<passphrase-file>` with a file containing your backup passphrase on one line. Because `neopbx local` runs as the `neopbx` service account, run it with `sudo` and make sure `neopbx` can read `<passphrase-file>` (an ordinary user without `sudo` cannot read `/etc/neopbx/neopbx.env` or `/var/lib/neopbx`).
+
+```bash
+sudo neopbx local backup --passphrase-file <passphrase-file>
+```
+
+If only `root` may read the passphrase file (for example `/root/neopbx-passphrase` with mode `0600`) or write to an `--out` folder such as `/root/backups`, run the server binary directly as `root`. It opens those paths as `root` and drops to the `neopbx` account for the backup work.
+
+```bash
+sudo NEOPBX_ENV_FILE=/etc/neopbx/neopbx.env /opt/neopbx/bin/neopbx-server backup --passphrase-file /root/neopbx-passphrase
+```
+
+The command writes into a temporary work folder inside `/var/lib/neopbx/backups` first and never overwrites an existing archive. If a path has a typo, `pg_dump` is missing or the disk fills up, it stops with an error and removes its temporary files. Copy the finished archive from `/var/lib/neopbx/backups` off the host.
+
+### Check that the database is in the backup
+
+When the backup finishes, the command prints the file path, size and included groups, starting with `database`:
+
+```text
+Wrote /var/lib/neopbx/backups/neopbx-...tar (... bytes): database, ...
+```
+
+Inside the `.tar` archive, `manifest.json` is never encrypted, so you can check it without entering the passphrase. Replace `<backup-file>` with the path the command printed:
+
+```bash
+sudo tar -xOf <backup-file> manifest.json
+```
+
+Confirm that `"contents"` contains `"database"` and that `"database"` shows `"dialect": "postgres"`, `"file": "database/neopbx.sql"` and your `pg_dump` version under `"tool"` (for SQLite it shows `"dialect": "sqlite"`, `"file": "database/neopbx.db"` and `"tool": "vacuum into"`).
+
+### Restore on a native installation
+
+To check and prepare a restore while the server keeps running, pass `--at-next-start` and restart `neopbx-server` afterwards. To restore while stopped, stop only the server (Asterisk keeps running with the emergency failsafe), run the restore, then start the server again. Replace `<backup-file>` and `<passphrase-file>` with your paths.
+
+```bash
+sudo systemctl stop neopbx-server
+sudo neopbx local restore <backup-file> --passphrase-file <passphrase-file> --yes
+sudo systemctl start neopbx-server
+```
+
+If only `root` can read `<backup-file>` or `<passphrase-file>`, run `/opt/neopbx/bin/neopbx-server` directly instead of `neopbx local`:
+
+```bash
+sudo NEOPBX_ENV_FILE=/etc/neopbx/neopbx.env /opt/neopbx/bin/neopbx-server restore <backup-file> --passphrase-file <passphrase-file> --yes
+```
+
+Before replacing an installation with accounts, `restore` checks the archive and makes a safety backup first. If a file name has a typo, the passphrase is wrong or the disk is full, it stops without changing live data; start `neopbx-server` again if you already stopped it. On a PostgreSQL server shared with other databases, if a restore reports a full lock table, set `max_locks_per_transaction = 256` in `postgresql.conf`, restart PostgreSQL and run the restore again (the existing data stays unchanged).
+
+If the server does not start after a restore, check how the last restore ended from the data folder:
+
+```bash
+sudo neopbx local restore --status
+```
 
 ## Keep a standby server
 
@@ -104,10 +170,24 @@ When the standby can't get the backup, its Admin home says so with the date of t
 
 ## Back up a Docker installation with its settings
 
-The Docker manager can include the host's environment file when you set a passphrase. Replace `<passphrase-file>` with the file containing your backup passphrase.
+The Docker manager can include the host's environment file when you set a passphrase. Run it with `sudo` while the server is running. Replace `<passphrase-file>` with the file containing your backup passphrase.
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh backup --passphrase-file <passphrase-file>
+```
+
+It saves the archive in `/opt/neopbx/data/neopbx/backups` (with another data folder, in `neopbx/backups` inside it) and never overwrites an existing archive. Check that the database is in it, with the path the command printed in place of `<backup-file>`:
+
+```bash
+sudo tar -xOf <backup-file> manifest.json
+```
+
+Then copy the archive off the host.
+
+To restore on the Docker host, run the manager script with `sudo`. It stops the server while leaving Asterisk running, makes a safety backup, verifies the archive before replacing data and starts the server again. Replace `<backup-file>` with the archive and `<passphrase-file>` with the file containing its passphrase.
+
+```bash
+sudo bash /opt/neopbx/neopbx-docker.sh restore <backup-file> --passphrase-file <passphrase-file>
 ```
 
 See the [backups command reference](/docs/command-line/reference/backups) for remote commands or the [server's backup instructions](https://github.com/neo-stk/neopbx/blob/main/docs/backup.md#on-the-server) for local restore commands.

@@ -4,7 +4,7 @@ description: Ändere Standardwerte in der Konsole und schlage die Umgebungsvaria
 order: 3
 ---
 
-Öffne **Einstellungen** und dann **Allgemein**, um Servername, Sprache, Zeitzone, Standardformate und die öffentliche Konsolenadresse zu ändern. Auf derselben Seite stellst du den [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) ein.
+Öffne **Einstellungen** → **Server**, um Servername, Sprache, Zeitzone, Standardformate und die öffentliche Konsolenadresse zu ändern. Auf derselben Seite stellst du den [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) ein.
 
 Unter [Darstellung](/docs/server/appearance) änderst du das Aussehen der Konsole, unter [Netzwerk](/docs/server/asterisk#change-the-call-network) die Einstellungen für Anrufe. Unter [Anmeldung](/docs/administration/sign-in) findest du Sitzungen, Sperre, zweiten Faktor und den Zugang zur Konsole nach Adresse.
 
@@ -29,8 +29,10 @@ Die Tabelle zeigt die Standardwerte des Servers. Für Ein und Aus kannst du `on`
 | Variable | Standard | Wirkung |
 |---|---|---|
 | `NEOPBX_ENV_FILE` | Leer | Lädt eine Datei mit Zeilen der Form KEY=value. Bereits gesetzte Variablen haben Vorrang. |
-| `NEOPBX_HOST` | `127.0.0.1` | Adresse für Konsole und API. Im Docker-Image gilt standardmäßig 0.0.0.0. |
-| `NEOPBX_PORT` | `3376` | Port für Konsole und API. |
+| `NEOPBX_HOST` | `127.0.0.1` | Bind-Adresse des Servers. Im Docker-Image und in den Installationsskripten gilt standardmäßig 0.0.0.0. |
+| `NEOPBX_PLAIN_HOST` | Leer | Bind-Adresse für einfaches HTTP auf `NEOPBX_PORT`; folgt ohne Wert `NEOPBX_HOST`. Verwaltete Docker- und native Installationen setzen `127.0.0.1`. |
+| `NEOPBX_PORT` | `3376` | HTTP-Port für Konsole und API. |
+| `NEOPBX_SITES_TUNNEL_PORT` | `443` | UDP-Port für den QUIC-Tunnel entfernter Standort-Gateways (0 schaltet ihn aus; Gateways nutzen dann WebSocket). |
 | `NEOPBX_DATA_DIR` | `/var/lib/neopbx` | Datenverzeichnis. Für normale Benutzer gilt standardmäßig $XDG_DATA_HOME/neopbx oder ~/.local/share/neopbx. |
 | `NEOPBX_DATABASE_URL` | Leer | Eine PostgreSQL-URL oder der Pfad zur SQLite-Datei. Ohne Wert nutzt der Server neopbx.db im Datenverzeichnis. |
 | `NEOPBX_LOG_FORMAT` | `text` | Protokollformat. Verwende text oder json. |
@@ -90,11 +92,12 @@ Die Tabelle zeigt die Standardwerte des Servers. Für Ein und Aus kannst du `on`
 | `NEOPBX_ASTERISK` | `on` | Verbindet den Server mit Asterisk. Verwende off für einen Testserver nur mit Konsole. |
 | `NEOPBX_ASTERISK_CONFIG_DIR` | `/etc/asterisk` | Konfigurationsverzeichnis, das der Server schreibt und Asterisk liest. |
 | `NEOPBX_ASTERISK_ARI_URL` | `http://127.0.0.1:8088` | Lokale HTTP-Adresse des ARI-Ports von Asterisk. |
+| `NEOPBX_ASTERISK_AMI_PORT` | `5038` | TCP-Port des Asterisk Manager Interface (AMI) auf dem ARI-Host (0 schaltet es aus). |
 | `NEOPBX_ASTERISK_SPOOL_DIR` | `/var/spool/asterisk` | Gemeinsamer Spool-Ordner mit Asterisk. |
 | `NEOPBX_ASTERISK_CONTROL` | `/run/asterisk/asterisk.ctl` | Steuersocket zum Neuladen und Neustarten von Asterisk. |
 | `NEOPBX_SIP_PORT` | `5060` | UDP- und TCP-Port für SIP. |
 | `NEOPBX_SIP_TLS_PORT` | `5061` | Vorgesehener Port für SIP über TLS. |
-| `NEOPBX_RTP_PORT_START` | `10000` | Erster UDP-Port für RTP. |
+| `NEOPBX_RTP_PORT_START` | `10082` | Erster UDP-Port für RTP (darf 10080 nicht enthalten). |
 | `NEOPBX_RTP_PORT_END` | `10999` | Letzter UDP-Port für RTP. |
 | `NEOPBX_EXTERNAL_ADDRESS` | Leer | Öffentliche Adresse oder Hostname für Telefone außerhalb der lokalen Netze. |
 | `NEOPBX_LOCAL_NETWORKS` | Leer | Kommagetrennte CIDR-Netze für Telefone, die Asterisk direkt erreichen. |

@@ -22,10 +22,10 @@ sudo bash /opt/neopbx/neopbx-docker.sh logs server --follow
 
 ## Einstellungen und Updates übernehmen {#apply-settings-and-updates}
 
-Ändere Compose-Einstellungen oder [Umgebungsvariablen des Servers](/docs/server/settings) in `/opt/neopbx/.env`. Erstelle aus dem neueren Checkout die Image-Archive wie bei der [Installation des Entwicklungsstands](/docs/getting-started/install#build-and-save-the-images). Ersetze `<images-directory>` samt spitzen Klammern durch den absoluten Pfad zum Ordner mit den Archiven.
+Ändere Compose-Einstellungen oder [Umgebungsvariablen des Servers](/docs/server/settings) in `/opt/neopbx/.env`. Erstelle aus dem neueren Checkout die Image-Archive wie bei der [Installation des Entwicklungsstands](/docs/getting-started/install#build-and-save-the-images). Ersetze `<images-directory>` samt spitzen Klammern durch den absoluten Pfad zum Ordner mit den Archiven. Gib `--load-unchecked-images` für selbst gebaute Images an (bei heruntergeladenen Release-Archiven mit `SHA256SUMS` und `SHA256SUMS.sig` lässt du das Flag weg).
 
 ```bash
-sudo bash install/neopbx-docker.sh update --images-from '<images-directory>'
+sudo bash install/neopbx-docker.sh update --images-from '<images-directory>' --load-unchecked-images
 ```
 
 Das Skript übernimmt die Compose-Datei und das Verwaltungsskript aus dem Checkout. Es behält die alte Compose-Datei als `compose.yml.prev` und ergänzt fehlende Einträge in `.env`. Es lädt die Images und übernimmt die neue Serverkonfiguration oder das neue Server-Image. Bei einem neuen Asterisk-Image erstellt es den Container normalerweise erst neu, wenn es sicher weiß, dass kein Anruf läuft. Ein Update mit `--force` kann Anrufe unterbrechen.
@@ -46,7 +46,9 @@ Docker legt den Asterisk-Steuersocket in einem flüchtigen Volume ab. Der Server
 
 ## Daten sichern {#back-up-the-data}
 
-Stoppe bei der Standardinstallation mit SQLite beide Container, archiviere Einstellungen, Compose-Datei und Daten und starte die Container wieder. Halte das Archiv unter Verschluss. Es enthält Passwort-Hashes und Servergeheimnisse. Nutzt du PostgreSQL oder ein anderes `DATA_ROOT`, sichere auch diese Datenbank oder dieses Datenverzeichnis mit einem konsistenten Stand.
+Für regelmäßige Sicherungen sowie immer dann, wenn du PostgreSQL oder ein eigenes `DATA_ROOT` nutzt, verwende den eingebauten [Docker-Sicherungsbefehl](/docs/server/backup#back-up-a-docker-installation-with-its-settings). Er läuft bei laufendem NeoPBX, enthält den Datenbank-Dump und überschreibt nie ein vorhandenes Archiv.
+
+Für ein Offline-Dateiarchiv der Standardinstallation mit SQLite stoppst du den gesamten Stack (Server, Asterisk und beide SIP-Keeper), archivierst Einstellungen, Compose-Datei und Daten in eine Datei mit Zeitstempel und startest den Stack wieder. Halte das Archiv unter Verschluss. Es enthält Passwort-Hashes und Servergeheimnisse. Bricht `tar` mit einem Fehler ab (zum Beispiel bei voller Platte), starte den Stack wieder und behalte ältere Sicherungen unverändert.
 
 ```bash
 cd /opt/neopbx
@@ -57,11 +59,11 @@ sudo bash neopbx-docker.sh stop
 ```
 
 ```bash
-sudo tar -czf "/root/neopbx-$(date +%F).tar.gz" .env compose.yml data
+sudo tar -czf "/root/neopbx-$(date +%F-%H%M%S).tar.gz" .env compose.yml data
 ```
 
 ```bash
 sudo bash neopbx-docker.sh start
 ```
 
-Für die Wiederherstellung entpackst du das Archiv im Installationsordner auf einem Host mit den passenden Images. Lege das Verwaltungsskript aus dem passenden Checkout neben die Compose-Datei und nutze denselben Startbefehl.
+Für die Wiederherstellung dieses Offline-Archivs entpackst du es in einen leeren Installationsordner auf einem Host mit den passenden Images (nicht ohne Sicherung über eine laufende Installation). Lege das Verwaltungsskript aus dem passenden Checkout neben die Compose-Datei und nutze denselben Startbefehl.

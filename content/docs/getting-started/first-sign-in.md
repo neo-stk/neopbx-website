@@ -22,7 +22,7 @@ On a [native install](/docs/server/native-install), read the password from `/var
 
 Enter the username and password and select **Sign in**. Open your account menu and select **Your account**. Under **Password**, enter the current password and the new one twice, then select **Change password**.
 
-After the change, delete the file the installer created. On Docker, use the path below for the default installation folder. On a native install, delete the file from the native path above.
+After the password change, NeoPBX deletes the installer's password file automatically on both Docker and native installs. Delete it by hand only if automatic removal failed (for example because of file permissions): on Docker at `/opt/neopbx/data/neopbx/first-owner-password`, or on a native install at `/var/lib/neopbx/first-owner-password`.
 
 ```bash
 sudo rm /opt/neopbx/data/neopbx/first-owner-password
@@ -54,4 +54,4 @@ Open the console to reach **Set up your phone system**. Enter the setup code, co
 
 ## Set the defaults
 
-Open **Settings**, then **General**, to choose the server name, default language, time zone and formats. Open **Users** to [add the next account](/docs/administration/users#add-an-account). Set up your [second factor](/docs/administration/sign-in#second-factor) before requiring it for everyone.
+Open **Settings** → **Server** to choose the server name, default language, time zone and formats. Open **People** → **Users** to [add the next account](/docs/administration/users#add-an-account). Set up your [second factor](/docs/administration/sign-in#second-factor) before requiring it for everyone.

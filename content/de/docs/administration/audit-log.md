@@ -5,7 +5,7 @@ description: Finde Änderungen und Anmeldeereignisse und prüfe, wer wann was ge
 order: 7
 ---
 
-Öffne **System** und dann unter **Protokolle** das **Audit-Log**. Dort siehst du, was wann passiert ist und wer es getan hat. Die Tabelle zeigt für jeden Eintrag Zeit, Person, Aktion, Ziel und den Weg, etwa Konsole, API-Token oder Server-Kommandozeile.
+Öffne **Admin** → **Einstellungen** → **Protokolle** → **Audit-Log**. Dort siehst du, was wann passiert ist und wer es getan hat. Die Tabelle zeigt für jeden Eintrag Zeit, Person, Aktion, Ziel und den Weg, etwa Konsole, API-Token oder Server-Kommandozeile.
 
 ![Die Tabelle des Audit-Logs mit Filtern für Bereich und Datum](shot:audit-log)
 

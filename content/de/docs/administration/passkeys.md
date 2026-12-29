@@ -4,7 +4,7 @@ description: Füge einen Passkey oder Sicherheitsschlüssel hinzu, melde dich da
 order: 10
 ---
 
-Öffne die Konsole unter ihrem Hostnamen mit HTTPS, um Passkeys zu nutzen. Ein Passkey gehört zu diesem Hostnamen. Hat ein Administrator unter **Einstellungen** und **Allgemein** eine **Konsolenadresse** gesetzt, öffne die Konsole unter dieser Adresse, wenn du einen Passkey hinzufügst oder nutzt.
+Öffne die Konsole unter ihrem Hostnamen mit HTTPS, um Passkeys zu nutzen. Ein Passkey gehört zu diesem Hostnamen. Hat ein Administrator unter **Einstellungen** → **Server** eine **Konsolenadresse** gesetzt, öffne die Konsole unter dieser Adresse, wenn du einen Passkey hinzufügst oder nutzt.
 
 ## Passkey hinzufügen {#add-a-passkey}
 
@@ -18,7 +18,7 @@ Ist das dein erster zweiter Faktor, zeigt NeoPBX Wiederherstellungscodes. Speich
 
 Wähle auf der Anmeldeseite **Mit Passkey anmelden**. Dein Gerät braucht einen Passkey, den es ohne Benutzernamen findet, und es muss dich prüfen, etwa mit deiner Geräte-PIN oder deinem Fingerabdruck. Wenn du mit einem Passwort beginnst, kannst du im zweiten Schritt **Passkey verwenden** wählen. Falls vorhanden, geht auch ein Authenticator- oder Wiederherstellungscode.
 
-Ein Administrator kann unter **Einstellungen** und **Anmeldung** die Option **Nur mit Passkey anmelden** ausschalten. Dann kannst du einen Passkey weiterhin nach dem Passwort verwenden.
+Ein Administrator kann unter **Einstellungen** → **Anmeldung und Sicherheit** die Option **Nur mit Passkey anmelden** ausschalten. Dann kannst du einen Passkey weiterhin nach dem Passwort verwenden.
 
 ## Schlüssel verwalten {#manage-your-keys}
 

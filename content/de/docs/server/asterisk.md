@@ -9,13 +9,13 @@ NeoPBX schreibt die Konfiguration für Asterisk und verbindet sich auf demselben
 
 ## Verbindung prüfen {#check-the-connection}
 
-Öffne **System** und dann **Asterisk**. Die Seite zeigt den Zustand der Verbindung. Besteht die Verbindung, siehst du die Laufzeit, laufende Anrufe und angemeldete Geräte. Du siehst auch, wann der Server die Konfiguration zuletzt geschrieben hat und ob die Dateien auf der Festplatte dazu passen. **Asterisk ist auf diesem Server ausgeschaltet** bedeutet, dass nur die Konsole läuft, wie im Beispiel unten.
+Öffne **Admin** → **Einstellungen** → **Netzwerk und Zertifikate** → **Telefon-Engine**. Die Seite zeigt den Zustand der Verbindung. Besteht die Verbindung, siehst du die Laufzeit, laufende Anrufe und angemeldete Geräte. Du siehst auch, wann der Server die Konfiguration zuletzt geschrieben hat und ob die Dateien auf der Festplatte dazu passen. **Asterisk ist auf diesem Server ausgeschaltet** bedeutet, dass nur die Konsole läuft, wie im Beispiel unten.
 
 ![Die Asterisk-Seite auf einem Testserver mit ausgeschaltetem Asterisk](shot:phone-system)
 
 ## Netzwerk für Anrufe ändern {#change-the-call-network}
 
-Öffne **Einstellungen** und dann **Netzwerk**, um die SIP-Ports und den UDP-Bereich für Audio und Video einzustellen. Steht der Server hinter NAT, lies [Hinter einem Router](#behind-a-router). Ist eine externe Adresse gesetzt, ergänzt NeoPBX die lokalen Netze für Asterisk um seine eigenen privaten, geteilten, Loopback- und Link-Local-Adressen in IPv4. Damit kann Asterisk externen Gegenstellen die externe Adresse für den Ton ankündigen. Die Ergänzungen siehst du unter **Netzwerk**. NeoPBX erkennt die Adressen im gemeinsamen Netzwerk-Namensraum mit Asterisk. Bindest du SIP an eine bestimmte Adresse, beschränkt sich die automatische Liste auf diese Adresse. Die Standardwerte stehen unter [Ports](/docs/development/ports).
+Öffne **Admin** → **Einstellungen** → **Netzwerk und Zertifikate**, um die SIP-Ports und den UDP-Bereich für Audio und Video einzustellen. Steht der Server hinter NAT, lies [Hinter einem Router](#behind-a-router). Ist eine externe Adresse gesetzt, ergänzt NeoPBX die lokalen Netze für Asterisk um seine eigenen privaten, geteilten, Loopback- und Link-Local-Adressen in IPv4. Damit kann Asterisk externen Gegenstellen die externe Adresse für den Ton ankündigen. Die Ergänzungen siehst du auf derselben Seite. NeoPBX erkennt die Adressen im gemeinsamen Netzwerk-Namensraum mit Asterisk. Bindest du SIP an eine bestimmte Adresse, beschränkt sich die automatische Liste auf diese Adresse. Die Standardwerte stehen unter [Ports](/docs/development/ports).
 
 ![Die Netzwerkeinstellungen für SIP, Audio und Video sowie NAT](shot:call-network)
 
@@ -28,7 +28,7 @@ Beim Speichern schreibt NeoPBX die neue Konfiguration. Änderungen am RTP-Bereic
 Ein Server im Büro hat meist eine private Adresse, und der Router hat die öffentliche. NeoPBX muss Anbietern und Telefonen außerhalb die öffentliche Adresse nennen. Sonst schicken sie den Ton an eine Adresse, die sie nicht erreichen, und Anrufe bleiben stumm.
 
 1. Leite die SIP-Ports und den UDP-Bereich für Audio und Video vom Router an den Server weiter. Sie stehen unter [Ports](/docs/development/ports).
-2. Öffne **Einstellungen**, dann **Netzwerk** und **Weitere Netzwerkeinstellungen**. Trag unter **Externe Adresse** die öffentliche IPv4-Adresse des Routers ein. Wechselt deine öffentliche Adresse, trag einen Hostnamen ein, den dein Router aktuell hält. NeoPBX schlägt den Namen jede Minute nach. Gibt der Name keine Antwort oder führt er zu einer privaten Adresse, behalten Anrufe die letzte Adresse, auch nach einem Neustart. Nach einer neuen Adresse melden sich deine Leitungen neu an.
+2. Öffne **Admin** → **Einstellungen** → **Netzwerk und Zertifikate** und **Weitere Netzwerkeinstellungen**. Trag unter **Externe Adresse** die öffentliche IPv4-Adresse des Routers ein. Wechselt deine öffentliche Adresse, trag einen Hostnamen ein, den dein Router aktuell hält. NeoPBX schlägt den Namen jede Minute nach. Gibt der Name keine Antwort oder führt er zu einer privaten Adresse, behalten Anrufe die letzte Adresse, auch nach einem Neustart. Nach einer neuen Adresse melden sich deine Leitungen neu an.
 3. Füge unter **Lokale Netze** die Netze deiner Telefone hinzu, zum Beispiel `192.168.7.0/24`. Telefone dort bekommen die private Adresse des Servers. Füge auch Netze hinzu, die über ein VPN verbunden sind.
 4. Speichere.
 

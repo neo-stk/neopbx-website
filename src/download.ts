@@ -99,7 +99,7 @@ const WORDS: Record<string, Words> = {
 		serverTitle: 'Server',
 		serverLead: 'The server runs on Debian 12 or 13 and Ubuntu 22.04 or 24.04. The installer checks the release’s signature and every file it uses before it changes anything.',
 		docker: 'With Docker',
-		dockerText: 'Installs the server and Asterisk as two containers in /opt/neopbx, and Docker itself when it is missing.',
+		dockerText: 'Installs the server, Asterisk and two SIP keepers as four containers (from two images) in /opt/neopbx, and Docker itself when it is missing.',
 		native: 'Without Docker',
 		nativeText: 'Installs the server and Asterisk as two systemd services.',
 		vm: 'As a VM image',
@@ -123,7 +123,7 @@ const WORDS: Record<string, Words> = {
 			'windows-x64.msi': 'Windows, for every person (MSI)',
 			'linux-amd64.deb': 'Debian, Ubuntu',
 			'linux-x86_64.rpm': 'Fedora, openSUSE',
-			'linux-x86_64.AppImage': 'Any Linux (AppImage)'
+			'linux-x86_64.AppImage': 'Linux x86-64 (AppImage)'
 		},
 		checkTitle: 'Check a download',
 		check: 'Compare a file’s SHA-256 with <code>sha256sum &lt;file&gt;</code> on Linux or <code>Get-FileHash &lt;file&gt;</code> in PowerShell. The server release’s <code>SHA256SUMS</code> and <code>manifest.json</code> and <code>android-manifest.json</code> of the apps’ release are signed with the release key; {updates} says how to check them.',
@@ -145,7 +145,7 @@ const WORDS: Record<string, Words> = {
 		serverTitle: 'Server',
 		serverLead: 'Der Server läuft unter Debian 12 oder 13 und Ubuntu 22.04 oder 24.04. Der Installer prüft die Signatur der Version und jede Datei, die er verwendet, bevor er etwas ändert.',
 		docker: 'Mit Docker',
-		dockerText: 'Installiert den Server und Asterisk als zwei Container in /opt/neopbx, und Docker selbst, wenn es fehlt.',
+		dockerText: 'Installiert den Server, Asterisk und zwei SIP-Keeper als vier Container (aus zwei Images) in /opt/neopbx, und Docker selbst, wenn es fehlt.',
 		native: 'Ohne Docker',
 		nativeText: 'Installiert den Server und Asterisk als zwei systemd-Dienste.',
 		vm: 'Als VM-Image',
@@ -169,7 +169,7 @@ const WORDS: Record<string, Words> = {
 			'windows-x64.msi': 'Windows, für alle Personen (MSI)',
 			'linux-amd64.deb': 'Debian, Ubuntu',
 			'linux-x86_64.rpm': 'Fedora, openSUSE',
-			'linux-x86_64.AppImage': 'Jedes Linux (AppImage)'
+			'linux-x86_64.AppImage': 'Linux x86-64 (AppImage)'
 		},
 		checkTitle: 'Einen Download prüfen',
 		check: 'Vergleiche die SHA-256 einer Datei mit <code>sha256sum &lt;Datei&gt;</code> unter Linux oder <code>Get-FileHash &lt;Datei&gt;</code> in PowerShell. <code>SHA256SUMS</code> der Server-Version sowie <code>manifest.json</code> und <code>android-manifest.json</code> der App-Version sind mit dem Release-Schlüssel signiert; {updates} beschreibt, wie du sie prüfst.',

@@ -1440,6 +1440,9 @@
 		"when-a-target-doesnt-hold-its-copies",
 		"files-without-an-entry",
 		"when-another-server-uses-the-same-target",
+		"back-up-and-restore-a-native-installation",
+		"check-that-the-database-is-in-the-backup",
+		"restore-on-a-native-installation",
 		"keep-a-standby-server"
 	],
 	"server/certificates": [

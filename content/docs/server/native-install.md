@@ -31,11 +31,11 @@ If you already have the matching binaries, put the server binary, Asterisk archi
 sudo install/install.sh --native --from <artifact-directory>
 ```
 
-The installer starts the server and Asterisk as separate services. Use the password file at `/var/lib/neopbx/first-owner-password` for the [first sign-in](/docs/getting-started/first-sign-in). Native installs start with plain HTTP. [Enable HTTPS or configure a reverse proxy](/docs/server/certificates) before using the console over the network.
+The installer starts the server and Asterisk as separate services. Use the password file at `/var/lib/neopbx/first-owner-password` for the [first sign-in](/docs/getting-started/first-sign-in). A fresh native install serves HTTPS on port 443 with a self-signed certificate, redirects port 80 to HTTPS and binds plain HTTP (port 3376) to loopback (`127.0.0.1`). Older installations keep their existing settings. Set up a trusted certificate or a reverse proxy under [Certificates and HTTPS](/docs/server/certificates).
 
 ## Manage and update the services
 
-Server settings live in `/etc/neopbx/neopbx.env`. Data lives under `/var/lib/neopbx`. After changing the environment file, restart the server.
+Server settings live in `/etc/neopbx/neopbx.env`. Server data lives under `/var/lib/neopbx`. Prompts and music live under `/var/lib/neopbx-media`. Asterisk also uses `/etc/asterisk`, `/var/lib/asterisk` and `/var/spool/asterisk`. Use a [NeoPBX backup](/docs/server/backup) to move to another server. After changing the environment file, restart the server.
 
 ```bash
 sudo systemctl restart neopbx-server
@@ -47,4 +47,4 @@ Use the native manager to see both services, their health and Asterisk's active 
 sudo bash /opt/neopbx/neopbx.sh status
 ```
 
-The manager also supports start, stop, logs, update and rollback. It normally waits for a quiet Asterisk before replacing it. The SQLite update path keeps a copy of the database from before the update. For PostgreSQL, [take a backup](/docs/server/backup) before updating. To go back to the version before, see [Go back on a native install](/docs/server/updates#go-back-on-a-native-install).
+The manager also supports start, stop, logs, update and rollback. It normally waits for a quiet Asterisk before replacing it. The SQLite update path keeps a copy of the database from before the update. For PostgreSQL, [take a native backup](/docs/server/backup#back-up-and-restore-a-native-installation) before updating. To go back to the version before, see [Go back on a native install](/docs/server/updates#go-back-on-a-native-install).

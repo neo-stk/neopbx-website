@@ -30,7 +30,7 @@ neopbx api-tokens current --json
 
 List your API tokens: name, access, expiry, last use.
 
-Tokens are made in the console (account menu, API tokens): a token never makes another one. Listing your own tokens needs no permission; a token without token.create lists only itself; --everyone needs token.manage from a system role.
+Tokens are made in the console (Admin, Settings, Integrations and API, API tokens): a token never makes another one. Listing your own tokens needs no permission; a token without token.create lists only itself; --everyone needs token.manage from a system role.
 
 ```text quoted
 neopbx api-tokens list [flags]

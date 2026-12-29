@@ -17,7 +17,7 @@ The table describes defaults for the parts you can use today. The role editor al
 | Role | Scope | What it can do by default |
 |---|---|---|
 | Owner | Server | Uses every permission, assigns system roles and can manage other owners. |
-| System admin | Server | Manages the server, accounts, departments, roles and audit log. Its default permissions exclude recordings, reports and listening in. |
+| System admin | Server | Manages the server, accounts, departments, roles and audit log. Its default permissions exclude recordings, reports, listening in, `backup.restore` and `server.ssh`. |
 | Manager | Department | Manages accounts, department members and their roles. Can create API tokens and read the audit log in scope. |
 | Group admin | Department | Manages accounts, department settings and members and their roles. Can create API tokens and read the audit log in scope. |
 | Receptionist | Department | Can see accounts and departments in scope. The role also carries permissions for tasks such as setting other people's status. Changing their forwarding takes **Change the forwarding of others**, which this role does not have by default. |

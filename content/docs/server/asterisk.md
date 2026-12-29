@@ -11,13 +11,13 @@ NeoPBX writes Asterisk's configuration and connects to it through the Asterisk R
 
 ## Check the connection
 
-Open **System**, then **Asterisk**. The page shows the link state. When connected, you can see Asterisk's uptime, active calls and registered devices. You can also see when the server last wrote the configuration and whether files on disk match it. **Asterisk is switched off on this server** means the server is running in console-only mode, as in the sample below.
+Open **Admin** → **Settings** → **Network and certificates** → **Phone engine**. The page shows the link state. When connected, you can see Asterisk's uptime, active calls and registered devices. You can also see when the server last wrote the configuration and whether files on disk match it. **Asterisk is switched off on this server** means the server is running in console-only mode, as in the sample below.
 
 ![The Asterisk page on a test server running with Asterisk switched off](shot:phone-system)
 
 ## Change the call network
 
-Open **Settings**, then **Network**, to set SIP ports and the UDP range for audio and video. If the server is behind NAT, see [Behind a router](#behind-a-router). With an external address set, NeoPBX adds its own private, shared, loopback and link-local IPv4 addresses to the local networks Asterisk uses. Asterisk uses those entries to advertise the external address for audio to outside peers. Review the additions in **Network**. NeoPBX detects addresses in the network namespace it shares with Asterisk. A specific SIP bind limits the automatic list to that address. See [Ports](/docs/development/ports) for defaults.
+Open **Admin** → **Settings** → **Network and certificates** to set SIP ports and the UDP range for audio and video. If the server is behind NAT, see [Behind a router](#behind-a-router). With an external address set, NeoPBX adds its own private, shared, loopback and link-local IPv4 addresses to the local networks Asterisk uses. Asterisk uses those entries to advertise the external address for audio to outside peers. Review the additions on that same page. NeoPBX detects addresses in the network namespace it shares with Asterisk. A specific SIP bind limits the automatic list to that address. See [Ports](/docs/development/ports) for defaults.
 
 ![The network settings for SIP, audio and video, and NAT](shot:call-network)
 
@@ -30,7 +30,7 @@ Saving writes the new configuration. RTP range changes take effect after a reloa
 A server in an office usually has a private address, and the router has the public one. NeoPBX has to tell providers and phones outside the public address. Otherwise they send the sound to an address they cannot reach, and calls are silent.
 
 1. Forward the SIP ports and the UDP range for audio and video from the router to the server. [Ports](/docs/development/ports) lists them.
-2. Open **Settings**, then **Network**, and **More network settings**. Enter the router's public IPv4 address in **External address**. If your public address changes, enter a hostname that your router keeps current. NeoPBX looks the name up every minute. If the name gives no answer or a private address, calls keep the last address, also after a restart. After a new address your lines sign in again.
+2. Open **Admin** → **Settings** → **Network and certificates**, then **More network settings**. Enter the router's public IPv4 address in **External address**. If your public address changes, enter a hostname that your router keeps current. NeoPBX looks the name up every minute. If the name gives no answer or a private address, calls keep the last address, also after a restart. After a new address your lines sign in again.
 3. Under **Local networks**, add the networks of your phones, such as `192.168.7.0/24`. Phones there get the server's private address. Add networks connected through a VPN too.
 4. Save.
 

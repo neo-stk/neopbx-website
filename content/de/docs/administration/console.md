@@ -24,9 +24,9 @@ Auf derselben Seite kannst du dein [Passwort](/docs/administration/sign-in#passw
 
 ## Telefonie und Serverwerkzeuge finden {#find-calling-and-server-tools}
 
-In der **Telefonanlage** findest du [Telefone](/docs/server/provisioning), [Hot Desking](/docs/phone-system/hot-desking), [Anrufabläufe](/docs/phone-system/call-flows) und [Wartemusik](/docs/server/prompts#music-on-hold). Unter **Leitungen** stehen die [Brücken](/docs/phone-system/bridges). Unter **Anrufe** findest du [Voicemail](/docs/phone-system/voicemail), [Aufzeichnungen](/docs/phone-system/recording), [Fax](/docs/phone-system/fax), [Berichte](/docs/administration/reports), [Chat](/docs/web-caller/chat) und [Meetings](/docs/web-caller/meetings). Wenn du nur die ersten Einträge eines Bereichs siehst, klappe die weiteren Einträge darunter auf.
+Unter **Admin** findest du unter **Geräte** die [Tischtelefone](/docs/server/provisioning) und [Hot Desking](/docs/phone-system/hot-desking), unter **Eingehende Anrufe** die [Anrufabläufe](/docs/phone-system/call-flows), [Voicemail](/docs/phone-system/voicemail) und [Ansagen und Musik](/docs/server/prompts#music-on-hold) sowie unter **Leitungen** → **Standorte und Verbindungen** die [Brücken](/docs/phone-system/bridges). Unter **Telefon** stehen [Chat](/docs/web-caller/chat), [Meetings](/docs/web-caller/meetings) und [Fax](/docs/phone-system/fax). Unter **Supervisor** findest du laufende Anrufe, [Aufzeichnungen](/docs/phone-system/recording) und [Berichte](/docs/administration/reports).
 
-Unter **System** öffnest du [Sicherheit](/docs/server/security), [Integrationen](/docs/development/webhooks), [API](/docs/development/call-control) oder das [Ereignisprotokoll](/docs/administration/event-log).
+Unter **Admin** → **Einstellungen** öffnest du **Anmeldung und Sicherheit** für [Sicherheit](/docs/server/security), **Integrationen und API** für [Integrationen](/docs/development/webhooks) und [API](/docs/development/call-control) sowie **Protokolle** für [Audit-Log](/docs/administration/audit-log) und [Ereignisprotokoll](/docs/administration/event-log).
 
 ## Wenn Anrufe mit älteren Einstellungen laufen {#older-settings}
 

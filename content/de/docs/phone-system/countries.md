@@ -4,7 +4,7 @@ description: In welchen Ländern ein NeoPBX-Server stehen kann, welche Notrufnum
 order: 26
 ---
 
-Das Land des Servers wählst du unter **Einstellungen** → **Telefonie**. Es legt fest, wie gewählte Nummern gelesen werden, welche Nummern Notrufnummern und Hilfetelefone sind, welche teuren Bereiche abgelehnt werden und welche Töne zu hören sind. Ein [Standort in einem anderen Land](/docs/phone-system/emergency) kann die Notrufnummern dieses Landes haben.
+Das Land des Servers wählst du unter **Einstellungen** → **Server** (unter **Telefonie**). Es legt fest, wie gewählte Nummern gelesen werden, welche Nummern Notrufnummern und Hilfetelefone sind, welche teuren Bereiche abgelehnt werden und welche Töne zu hören sind. Ein [Standort in einem anderen Land](/docs/phone-system/emergency) kann die Notrufnummern dieses Landes haben.
 
 Fehlt dein Land in der Liste, kennt der Server seine Notrufnummern nicht. Wähle dann kein Nachbarland.
 
@@ -41,6 +41,6 @@ Jede Nummer funktioniert so, wie Menschen sie wählen: allein, nach einer Amtsnu
 - **Polen**: 984 bis 987 und 991 bis 999 sind Notrufnummern.
 - **Niederlande**: Unterdrücke deine Rufnummer mit `#31#`, nicht mit `*31*`. Der gesperrte Bereich 0900 enthält auch die Nummer der Polizei ohne Notfall, 0900-8844.
 - **Liechtenstein**: Wähle 0 und die Schweizer Nummer für die Schweiz. Schweizer 0900-, 0901- und 0906-Nummern sind gesperrt.
-- **Vereinigte Staaten**: Wähle zehn Ziffern mit oder ohne die 1, und 011 für andere Länder. 911 geht auch nach einer 9. Anrufe zu 900er-Nummern, 411 und Vorwahlen in der Karibik werden abgelehnt, bis du den Bereich unter **Ausgehende Regeln** → **Abgelehnte Bereiche** entfernst. NeoPBX sendet bei einem Anruf an 911 noch nicht die Meldung vor Ort und den genauen Standort, die die US-Regeln für Telefonanlagen (47 CFR 9.16) verlangen.
+- **Vereinigte Staaten**: Wähle zehn Ziffern mit oder ohne die 1, und 011 für andere Länder. 911 geht auch nach einer 9. Anrufe zu 900er-Nummern, 411 und Vorwahlen in der Karibik werden abgelehnt, bis du den Bereich unter **Leitungen** → **Ausgehende Regeln** → **Abgelehnte Bereiche** entfernst. Lege Adresse und Empfänger jedes Standorts unter **Leitungen** → **Notrufe** (**Wo die Telefone stehen und wer Bescheid bekommt**) fest: Wählt ein Telefon dort 911 (nicht 988), ruft NeoPBX die eingetragenen Personen an, schickt ihnen eine Nachricht in der App und mailt an die eingetragenen Adressen, ohne den Notruf zu verzögern; siehe [Leuten vor Ort Bescheid geben](/docs/phone-system/emergency#tell-people-on-site). Um die hinterlegte Adresse im SIP-Anruf mitzuschicken, aktiviere **Ort bei Notrufen mitschicken** auf einem TCP- oder TLS-Trunk und prüfe es mit deinem Anbieter; siehe [Die Adresse mitschicken](/docs/phone-system/emergency#send-the-address-with-the-call). Diese Einstellungen garantieren für sich allein nicht die Einhaltung von 47 CFR 9.16.
 
 Frag deinen Anbieter, wie du Notrufe auf deiner Leitung testen kannst, bevor du dich darauf verlässt. **Notruf ausprobieren** auf der Seite Notrufe zeigt den Weg ohne Anruf.
