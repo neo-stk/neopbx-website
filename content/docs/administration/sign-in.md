@@ -66,4 +66,4 @@ What belongs to the person alone stays closed:
 - **Voicemail messages and chats:** you don't see them. You can still change greetings, the voicemail PIN, the status and forwarding, but not whether and where the mailbox mails its messages, and you can't delete a mailbox.
 - **Calls:** none is placed for the person, whether from their phone, by click to call, by transferring or adding somebody, or into a conference room or meeting. Emergency numbers stay possible.
 
-The console shows the other person's view with its editing controls hidden. The banner shows whose view you are in. The view lasts 30 minutes and you can extend it once by 15 minutes. Select **Stop** in the banner to go back to your own view. The audit log records who made the switch and why.
+The console shows the other person's view, and the banner shows whose it is. The view lasts 30 minutes and you can extend it once by 15 minutes. Select **Stop** in the banner to go back to your own view. The audit log records who made the switch and why.

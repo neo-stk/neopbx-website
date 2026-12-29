@@ -64,4 +64,4 @@ Was nur der Person gehört, bleibt zu:
 - **Voicemail-Nachrichten und Chats:** Du siehst sie nicht. Begrüßungen, die PIN der Voicemail, den Status und Weiterleitungen kannst du ändern, aber nicht, ob und wohin das Postfach seine Nachrichten mailt. Ein Postfach löschen kannst du auch nicht.
 - **Anrufe:** Für die Person geht keiner raus, weder von ihrem Telefon noch per Click-to-Call, durch Weiterleiten oder Dazuholen oder in einen Konferenzraum oder ein Meeting. Notrufnummern bleiben erreichbar.
 
-Die Konsole zeigt die Ansicht der anderen Person und blendet Bedienelemente zum Ändern aus. Der Hinweis oben zeigt dir, wessen Ansicht du siehst. Die Ansicht endet nach 30 Minuten. Du kannst sie einmal um 15 Minuten verlängern. Wähle im Hinweis **Beenden**, um zu deiner Ansicht zurückzukehren. Das Audit-Log vermerkt, wer gewechselt hat und warum.
+Die Konsole zeigt die Ansicht der anderen Person, und der Hinweis oben sagt, wessen Ansicht es ist. Die Ansicht endet nach 30 Minuten. Du kannst sie einmal um 15 Minuten verlängern. Wähle im Hinweis **Beenden**, um zu deiner Ansicht zurückzukehren. Das Audit-Log vermerkt, wer gewechselt hat und warum.
