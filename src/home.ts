@@ -1,9 +1,11 @@
 // The words of the home page in each language. src/home.html holds the layout, the
 // styles and the script, and names each of these with {{t:key}}. A value is HTML: it may
-// hold markup such as <span class="blue">, and must escape & and < itself. Links into
-// the site start with {{PREFIX}}, which becomes /de for German.
+// hold markup, and must escape & and < itself. Links into the site start with {{PREFIX}},
+// which becomes /de for German.
 //
 // A language that has docs pages needs every key here, or the build fails.
+
+import type { HomeShotName } from './home-shots.ts';
 
 export interface HomeStrings {
 	/** <title>, at most 60 characters */
@@ -13,85 +15,110 @@ export interface HomeStrings {
 	/** The description in the home page's structured data; English uses config.summary */
 	summary?: string;
 	heroTitle: string;
-	heroLead: string;
-	/** The primary button, to the repository on GitHub */
+	/** The primary button, to the download page */
 	download: string;
-	readDocs: string;
-	/** The link to the section on what NeoPBX will be */
-	whatItIs: string;
-	/** The alt text of the mark in the hero */
-	markLabel: string;
-	planTitle: string;
-	planLead: string;
-	factAsterisk: string;
-	factInterfaces: string;
-	factLanguages: string;
-	factLicence: string;
-	statusTitle: string;
-	statusLead: string;
-	statusBody: string;
-	toDownload: string;
-	familyTitle: string;
-	familyLead: string;
-	familyBody: string;
+	/** The steps of a call, from the caller to the transcript: a heading and a sentence each */
+	callTitle: string;
+	callText: string;
+	hoursTitle: string;
+	hoursText: string;
+	flowTitle: string;
+	flowText: string;
+	ringTitle: string;
+	ringText: string;
+	waitTitle: string;
+	waitText: string;
+	answerTitle: string;
+	answerText: string;
+	readTitle: string;
+	readText: string;
+	/** The end of the page: the install command */
+	installTitle: string;
+	installText: string;
 	/** The heading over the short answers (src/answers.ts) */
 	questionsTitle: string;
 	/** The link that skips the header */
 	skip: string;
+	/** What each picture shows, for people who can't see it */
+	alt: Record<HomeShotName, string>;
 }
 
 export const HOME: Record<string, Partial<HomeStrings>> = {
 	en: {
 		title: 'NeoPBX: a phone system you run yourself',
 		description: 'NeoPBX is a phone system you run yourself, with an API, a command line and a web console, on top of Asterisk. Open source under AGPL-3.0.',
-		heroTitle: 'A phone system you <span class="blue">run yourself</span>',
-		heroLead: 'Calls, voicemail, faxes and conference rooms on your own server, on top of Asterisk. With a web console, a web caller and apps for Windows, Linux and Android.',
+		heroTitle: 'A phone system you run yourself',
 		download: 'Download',
-		readDocs: 'Read the docs',
-		whatItIs: 'What it is',
-		markLabel: 'The NeoPBX mark: a rounded square and a circle that overlap, with a phone receiver cut out of the circle',
-		planTitle: 'What NeoPBX <span class="lime">is</span>',
-		planLead: 'A phone system for a company, on your own server. One API is behind the web console, the command line, the apps and your own scripts.',
-		factAsterisk: '<b>On Asterisk:</b> NeoPBX ships its own pinned Asterisk build and talks to it over Asterisk\'s interfaces.',
-		factInterfaces: '<b>API, command line and web console:</b> what you set up in the console, scripts can do too.',
-		factLanguages: '<b>German and English first:</b> prompts in both languages, the German number plan and German provider templates. What differs by country is data, not code.',
-		factLicence: '<b>Open source:</b> under AGPL-3.0, like NeoDesk.',
-		statusTitle: 'Ready to <span class="teal">install</span>',
-		statusLead: 'NeoPBX installs on Debian and Ubuntu with one command, with Docker or without. There is a VM image too.',
-		statusBody: 'It checks for new versions by itself and updates from the web console.',
-		toDownload: 'Go to the download',
-		familyTitle: 'One family with <span class="blue">NeoDesk</span>',
-		familyLead: 'NeoPBX is a product of its own, from the people behind NeoDesk, the remote desktop server. It uses NeoDesk\'s look and rules, so both feel the same.',
-		familyBody: 'Neither needs the other. <a class="teal" href="{{PREFIX}}/docs/project/neodesk-and-asterisk/">NeoDesk and Asterisk</a> in the docs says how they work together.',
+		callTitle: 'Somebody calls',
+		callText: 'Keep your phone numbers. NeoPBX works with any provider that offers SIP.',
+		hoursTitle: 'Are you open?',
+		hoursText: 'Set your opening hours once. When you\'re closed, calls go to voicemail or to whoever is on call.',
+		flowTitle: 'Press 1 for orders',
+		flowText: 'Put your phone menu together on screen, then make a test call before anyone else hears it.',
+		ringTitle: 'Everyone\'s phone rings',
+		ringText: 'Your desk phone rings, and so do your laptop and your mobile. Pick up wherever you are. There are apps for Windows, Linux and Android.',
+		waitTitle: 'Nobody free?',
+		waitText: 'Callers can wait in line, ask to be called back or leave a voicemail.',
+		answerTitle: 'Somebody picks up',
+		answerText: 'Put callers on hold or pass them to a colleague. If someone new needs help, you can listen in and whisper to them.',
+		readTitle: 'Read it afterwards',
+		readText: 'NeoPBX can write down recorded calls and sum them up for you.',
+		installTitle: 'It runs on your own server',
+		installText: 'Works on Debian and Ubuntu, with or without Docker. Prefer a virtual machine? There\'s a <a href="{{PREFIX}}/download/">ready-made image</a>.',
 		questionsTitle: 'Questions',
-		skip: 'Skip to the content'
+		skip: 'Skip to the content',
+		alt: {
+			caller: 'The web caller in a call from the front door, with the door camera and the button that opens the door',
+			numbers: 'Phone numbers in the console, each with its line and where its calls go',
+			hours: 'A rule that sends calls to the support line outside office hours',
+			flow: 'A call flow on the map, with a test call that ran through it',
+			live: 'A live call with the buttons to listen, whisper, join, hold, transfer, park and end it',
+			transcript: 'The transcript of a support call with its summary',
+			appCall: 'The phone app in a call',
+			appRinging: 'The phone app with the same incoming call',
+			appTeam: 'The phone app with the queues, two callers waiting, and who is available',
+			appVoicemail: 'A voicemail with its transcript in the phone app',
+			desktopRinging: 'The desktop app with an incoming call and the buttons to decline and answer'
+		}
 	},
 	de: {
 		title: 'NeoPBX: eine Telefonanlage, die du selbst betreibst',
 		description: 'NeoPBX ist eine Telefonanlage, die du selbst betreibst, mit API, Kommandozeile und Web-Konsole, auf Basis von Asterisk. Open Source unter der AGPL-3.0.',
 		summary:
 			'NeoPBX ist eine Telefonanlage, die du selbst betreibst: ein Go-Server mit Web-Konsole, Web-Telefon und Apps, auf Basis von Asterisk. Hinter der Web-Konsole, der Kommandozeile und den Apps steht dieselbe API. NeoPBX ist Open Source unter der AGPL-3.0.',
-		heroTitle: 'Eine Telefonanlage, die du <span class="blue">selbst betreibst</span>',
-		heroLead: 'Anrufe, Voicemail, Fax und Konferenzräume auf deinem eigenen Server, auf Basis von Asterisk. Mit Web-Konsole, Web-Telefon und Apps für Windows, Linux und Android.',
+		heroTitle: 'Eine Telefonanlage, die du selbst betreibst',
 		download: 'Herunterladen',
-		readDocs: 'Zur Doku',
-		whatItIs: 'Was es ist',
-		markLabel: 'Das Zeichen von NeoPBX: ein abgerundetes Quadrat und ein Kreis, die sich überlappen, mit einem Telefonhörer, der aus dem Kreis ausgeschnitten ist',
-		planTitle: 'Was NeoPBX <span class="lime">ist</span>',
-		planLead: 'Eine Telefonanlage für eine Firma, auf deinem eigenen Server. Hinter der Web-Konsole, der Kommandozeile, den Apps und deinen eigenen Skripten steht dieselbe API.',
-		factAsterisk: '<b>Auf Basis von Asterisk:</b> NeoPBX bringt einen eigenen, fest eingestellten Asterisk-Build mit und spricht über dessen Schnittstellen mit ihm.',
-		factInterfaces: '<b>API, Kommandozeile und Web-Konsole:</b> Was du in der Konsole einrichtest, können auch Skripte.',
-		factLanguages: '<b>Zuerst Deutsch und Englisch:</b> Ansagen in beiden Sprachen, der deutsche Rufnummernplan und Vorlagen für deutsche Anbieter. Was von Land zu Land anders ist, sind Daten, kein Code.',
-		factLicence: '<b>Open Source:</b> unter der AGPL-3.0, wie NeoDesk.',
-		statusTitle: 'Bereit zum <span class="teal">Installieren</span>',
-		statusLead: 'NeoPBX installierst du mit einem Befehl auf Debian und Ubuntu, mit Docker oder ohne. Ein VM-Image gibt es auch.',
-		statusBody: 'Es sucht selbst nach neuen Versionen und aktualisiert sich über die Web-Konsole.',
-		toDownload: 'Zum Download',
-		familyTitle: 'Eine Familie mit <span class="blue">NeoDesk</span>',
-		familyLead: 'NeoPBX ist ein eigenes Produkt der Leute hinter NeoDesk, dem Remote-Desktop-Server. Es nutzt das Aussehen und die Regeln von NeoDesk, damit sich beide gleich anfühlen.',
-		familyBody: 'Keins braucht das andere. <a class="teal" href="{{PREFIX}}/docs/project/neodesk-and-asterisk/">NeoDesk und Asterisk</a> in der Doku beschreibt, wie beide zusammenarbeiten.',
+		callTitle: 'Jemand ruft an',
+		callText: 'Behalte deine Rufnummern. NeoPBX funktioniert mit jedem Anbieter, der SIP anbietet.',
+		hoursTitle: 'Habt ihr offen?',
+		hoursText: 'Trag deine Öffnungszeiten einmal ein. Ist geschlossen, landen Anrufe auf dem Anrufbeantworter oder beim Bereitschaftsdienst.',
+		flowTitle: 'Drück die 1 für Bestellungen',
+		flowText: 'Stell dein Telefonmenü am Bildschirm zusammen und mach einen Testanruf, bevor es jemand anders hört.',
+		ringTitle: 'Bei allen klingelt es',
+		ringText: 'Das Tischtelefon klingelt, der Laptop und das Handy auch. Geh ran, wo du gerade bist. Apps gibt es für Windows, Linux und Android.',
+		waitTitle: 'Niemand frei?',
+		waitText: 'Anrufer können warten, sich zurückrufen lassen oder auf den Anrufbeantworter sprechen.',
+		answerTitle: 'Jemand geht ran',
+		answerText: 'Leg Anrufer in die Warteschleife oder verbinde sie mit Kollegen. Braucht jemand Neues Hilfe, kannst du mithören und leise etwas zuflüstern.',
+		readTitle: 'Später nachlesen',
+		readText: 'NeoPBX kann aufgenommene Gespräche für dich aufschreiben und zusammenfassen.',
+		installTitle: 'Läuft auf deinem eigenen Server',
+		installText: 'Geht auf Debian und Ubuntu, mit oder ohne Docker. Lieber eine virtuelle Maschine? Es gibt ein <a href="{{PREFIX}}/download/">fertiges Image</a>.',
 		questionsTitle: 'Fragen und Antworten',
-		skip: 'Zum Inhalt springen'
+		skip: 'Zum Inhalt springen',
+		alt: {
+			caller: 'Das Web-Telefon im Gespräch mit der Haustür, mit dem Bild der Türkamera und dem Knopf, der die Tür öffnet',
+			numbers: 'Rufnummern in der Konsole, jede mit ihrer Leitung und dem Ziel ihrer Anrufe',
+			hours: 'Eine Regel, die Anrufe außerhalb der Bürozeiten an die Support-Warteschlange schickt',
+			flow: 'Ein Anrufablauf auf der Karte, mit einem Testanruf, der ihn durchlaufen hat',
+			live: 'Ein laufender Anruf mit den Knöpfen zum Mithören, Flüstern, Zuschalten, Halten, Weiterleiten, Parken und Beenden',
+			transcript: 'Das Transkript eines Support-Anrufs mit seiner Zusammenfassung',
+			appCall: 'Die Telefon-App im Gespräch',
+			appRinging: 'Die Telefon-App mit demselben eingehenden Anruf',
+			appTeam: 'Die Telefon-App mit den Warteschlangen, zwei wartenden Anrufern und wer erreichbar ist',
+			appVoicemail: 'Eine Voicemail mit ihrem Transkript in der Telefon-App',
+			desktopRinging: 'Die Desktop-App mit einem eingehenden Anruf und den Knöpfen zum Ablehnen und Annehmen'
+		}
 	}
 };
 
@@ -101,6 +128,7 @@ const KEYS = (Object.keys(HOME.en) as (keyof HomeStrings)[]).filter((k) => k !==
 export function missingHomeStrings(code: string): string[] {
 	const have = HOME[code] ?? {};
 	const missing: string[] = KEYS.filter((k) => !have[k]).map((k) => `home.${k}`);
+	for (const name of Object.keys(HOME.en.alt!) as HomeShotName[]) if (have.alt && !have.alt[name]) missing.push(`home.alt.${name}`);
 	if (code !== 'en' && !have.summary) missing.push('home.summary');
 	return missing;
 }
