@@ -29,7 +29,7 @@ test('the newest published server and desktop releases, apart', () => {
 		{ tag_name: 'v1.0.0-rc.1', draft: false, prerelease: true, published_at: '2026-12-20T10:00:00Z', html_url: 'u1', assets: [asset('install.sh', `sha256:${sha('a')}`)] },
 		{ tag_name: 'v1.0.0', draft: true, prerelease: false, published_at: null, html_url: 'u2', assets: [] },
 		{ tag_name: 'desktop-v1.0.0', draft: false, prerelease: false, published_at: '2026-12-21T10:00:00Z', html_url: 'u3', assets: [asset('manifest.json')] },
-		{ tag_name: 'v0.9.0', draft: false, prerelease: false, published_at: '2026-12-01T10:00:00Z', html_url: 'u4', assets: [] }
+		{ tag_name: 'v1.0.0-beta.1', draft: false, prerelease: true, published_at: '2026-12-01T10:00:00Z', html_url: 'u4', assets: [] }
 	]);
 	assert.equal(r.server?.version, '1.0.0-rc.1');
 	assert.equal(r.server?.prerelease, true);
@@ -37,6 +37,12 @@ test('the newest published server and desktop releases, apart', () => {
 	assert.equal(r.desktop?.version, '1.0.0');
 	assert.equal(r.desktop?.files[0].sha256, '');
 	assert.deepEqual(pickReleases([]), { server: null, desktop: null });
+});
+
+test('a candidate newer than the full release is not the one the site names', () => {
+	const release = (tag_name: string, prerelease: boolean, day: string) => ({ tag_name, draft: false, prerelease, published_at: `2026-12-${day}T10:00:00Z`, html_url: 'u', assets: [] });
+	const r = pickReleases([release('v1.4.0-rc.1', true, '29'), release('v1.3.0', false, '28'), release('v1.2.1', false, '26')]);
+	assert.equal(r.server?.version, '1.3.0');
 });
 
 test('a file without GitHub\'s digest takes its SHA-256 from the release\'s own signed list', () => {
