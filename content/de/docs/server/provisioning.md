@@ -63,6 +63,12 @@ SIP PnP kann nicht lauschen, solange Asterisk auf demselben Host läuft und den 
 
 Wenn du neue Tasten speicherst, fordert NeoPBX bei Telefonen, deren Hersteller Resync-Benachrichtigungen unterstützt, einen neuen Abruf an. Bei anderen Modellen warte auf den nächsten Abruf oder starte das Telefon neu (zum Beispiel Avaya) oder stoße die Provisionierung am Telefon selbst an (zum Beispiel Fanvil).
 
+## Die Taste „Bitte nicht stören“ {#the-do-not-disturb-button}
+
+An Tischtelefonen von Yealink, Grandstream, Snom und ALE setzt die eigene Taste „Bitte nicht stören“ den [Status](/docs/phone-system/statuses) der Person: „Bitte nicht stören“ beim Einschalten, „Erreichbar“ beim Ausschalten. Ändert sich der Status anderswo, bleibt die Taste, wie sie ist.
+
+An Grandstream-Telefonen gehen Sterncodes wie `*72` dann an NeoPBX, und eine Weiterleitung, die jemand im Menü des Telefons eingestellt hat, kann enden. Stelle sie stattdessen in NeoPBX ein, unter **Weiterleitung** oder mit den [Wählcodes](/docs/phone-system/statuses#forward-your-calls-by-dial-code).
+
 ## Telefonbuch auf den Telefonen {#phonebook-on-the-phones}
 
 Nur unterstützte Yealink- und Grandstream-Modelle, deren Konfiguration eine Telefonbuchadresse enthält, können das Telefonbuch automatisch laden. Prüfe die Einstellungen des Modells. Grandstream GHP61x/62x und Türsprechstellen sind ausgenommen. **Telefone laden das Telefonbuch** unter **Geräte**, **Tischtelefone**, **Provisioning-Einstellungen** schaltet es für alle Telefone ein und aus. Auf einem neuen Server ist es an, auf einem, den du von einer Version ohne diese Einstellung aktualisiert hast, aus. Ein Telefon zeigt, was seine Person im Web-Telefon sieht: Kollegen, die Firmentelefonbücher und ihre persönlichen Kontakte. Ein [geteiltes Telefon](/docs/phone-system/hot-desking) zeigt die Kollegen und Firmenkontakte der angemeldeten Person, nie persönliche Kontakte, und nichts, solange niemand angemeldet ist. Ein Telefon, dessen Nebenstelle kein Konto hat, und eine DECT-Basis mit mehreren Mobilteilen zeigen die Nebenstellen und das Firmentelefonbuch ihrer Abteilung.

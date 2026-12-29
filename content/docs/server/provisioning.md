@@ -64,6 +64,12 @@ Open a phone and select **Edit**, then **More settings**. It shows what NeoPBX c
 
 When you save new keys, NeoPBX requests a refresh on phones whose vendor supports resync notifications. On other models, wait for the next fetch or restart the phone (for example Avaya), or start provisioning on the phone itself (for example Fanvil).
 
+## The do not disturb button
+
+On Yealink, Grandstream, Snom and ALE desk phones, the phone's own do not disturb button sets the person's [status](/docs/phone-system/statuses): do not disturb when it is turned on, available when it is turned off. When the status changes elsewhere, the button stays as it is.
+
+On Grandstream phones, star codes such as `*72` then go to NeoPBX, and a call forward somebody set in the phone's own menu may stop. Set it in NeoPBX instead, under **Forwarding** or with the [dial codes](/docs/phone-system/statuses#forward-your-calls-by-dial-code).
+
 ## Phonebook on the phones
 
 Only supported Yealink and Grandstream models whose configuration includes a phonebook address can download the phonebook automatically. Check the model's settings. Grandstream GHP61x/62x and door stations are excluded. **Phones load the phonebook** under **Devices**, **Desk phones**, **Provisioning settings** turns it on and off for all phones. It is on for a new server, and off on one you updated from a version without it. A phone shows what its person sees in the web caller: colleagues, the company phonebooks and their personal contacts. A [shared phone](/docs/phone-system/hot-desking) shows the colleagues and company contacts of whoever is logged in, never personal contacts, and nothing while nobody is logged in. A phone whose extension has no account, or a DECT base with several handsets, shows the extensions and the company phonebook of its department.
