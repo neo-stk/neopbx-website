@@ -14,7 +14,7 @@ Beim Provisionieren erhält das Telefon sein SIP-Konto und unterstützte Einstel
 
 ![Die Telefonliste der Beispielfirma mit Geräten der vier Hersteller](shot:docs-phones)
 
-Zum Ansehen brauchst du `device.view`, zum Anlegen und Ändern `device.edit`. Für Servervorgaben brauchst du `server.config`. Unterstützte Telefone finden die URL über DHCP-Option 66, SIP Plug and Play oder Yealink RPS. Ein Scanner, der die MAC-Adresse wie eine Tastatur eingibt, füllt das Feld aus. Einen Kamerascanner gibt es in der Konsole noch nicht.
+Zum Ansehen brauchst du `device.view`, zum Anlegen und Ändern `device.edit`. Für Servervorgaben brauchst du `server.config`. Schickst du ein Telefon über den Umleitungsdienst, fragt NeoPBX nach deinem Passwort. Das gilt auch, wenn du die MAC-Adresse eines Telefons änderst, das beim Dienst eingetragen ist. Unterstützte Telefone finden die URL über DHCP-Option 66, SIP Plug and Play oder Yealink RPS. Ein Scanner, der die MAC-Adresse wie eine Tastatur eingibt, füllt das Feld aus. Einen Kamerascanner gibt es in der Konsole noch nicht.
 
 Finde das genaue Modell und die Hardware-Revision in den [Telefonbefehlen](/docs/command-line/reference/phones).
 
@@ -43,7 +43,7 @@ Soll ein Telefon an eine andere Telefonanlage, setze es auf Werkseinstellungen z
 
 ## Ein im Netz gefundenes Telefon hinzufügen {#add-a-phone-found-on-the-network}
 
-Ist in den **Provisioning-Einstellungen** **Auf SIP PnP antworten** eingeschaltet, zeigt **Im Netz gefunden** die Telefone, die in den letzten 24 Stunden nach ihrer Adresse gefragt haben. **Telefon hinzufügen** trägt Modell und MAC-Adresse ein. Bevor du es hinzufügst, bekommt ein Telefon nichts, denn im Netz kann sich jeder als Telefon melden. Den Reiter siehst du mit einer Rolle für alle Abteilungen.
+Ist in den **Provisioning-Einstellungen** **Auf SIP PnP antworten** eingeschaltet, zeigt **Im Netz gefunden** die Telefone, die in den letzten 24 Stunden nach ihrer Adresse gefragt haben. **Telefon hinzufügen** trägt Modell und MAC-Adresse ein. Bevor du es hinzufügst, bekommt ein Telefon nichts, denn im Netz kann sich jeder als Telefon melden. Die Liste siehst du nur mit einer Rolle für alle Abteilungen.
 
 ![Im Netz gefundene Telefone, eines davon ist schon hinzugefügt](shot:docs-phones-found)
 

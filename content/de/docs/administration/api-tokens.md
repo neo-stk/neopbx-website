@@ -15,6 +15,15 @@ Wähle **Neues Token** und gib ihm einen Namen, an dem du seinen Einsatz erkenns
 
 Wähle **Alle meine Berechtigungen**, damit das Token den aktuellen Rechten deines Kontos folgt. Mit **Ausgewählte Berechtigungen** begrenzt du es auf ausgewählte Rechte, die du selbst hast. Verliert dein Konto ein Recht, verliert das Token es ebenfalls. Es gelten weiterhin die Rechte deiner Abteilungen und dein Panelzugriff.
 
+Ein Token mit ausgewählten Berechtigungen braucht eine davon, um an deine eigenen Daten zu kommen:
+
+| Was es erreicht | Berechtigungen, eine genügt |
+|---|---|
+| Die Faxpostfächer, die du liest | **Faxe anderer sehen**, **Faxe senden** oder **Faxpostfächer ändern** |
+| Dein persönliches Telefonbuch | **Telefonbuch sehen** oder **Telefonbuch ändern** |
+
+Ohne eine davon sind seine Listen deiner Faxe und persönlichen Kontakte leer. Hat deine Rolle keine der Faxberechtigungen, nimm für Faxe ein Token mit **Alle meine Berechtigungen**. Ein Token, das nur lesen oder keine Faxe senden darf, bekommt deine Adresse für [Fax per Mail](/docs/phone-system/fax/mail-to-fax) ohne ihr Geheimnis.
+
 Lege fest, wann das Token endet. Aktiviere **Nur lesen** für Aufgaben, die nur Daten abrufen. Wähle **Token erstellen** und kopiere das Token, wenn es erscheint. Die Konsole zeigt den vollständigen Wert einmal. Bewahre ihn so auf, dass nur das Skript oder die Person, die ihn nutzt, ihn lesen kann.
 
 ## Ein Token verwenden oder widerrufen {#use-or-revoke-a-token}

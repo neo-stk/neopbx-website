@@ -22,7 +22,7 @@ Solange eine Aufzeichnung angehalten ist, bleibt sie an dieser Stelle stumm, und
 
 ## Aufzeichnungen abspielen und aufbewahren {#play-and-keep-recordings}
 
-Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Für mehrere hakst du sie an: **Herunterladen** packt sie in eine ZIP-Datei (bis etwa 2 GB), **Löschen…** löscht sie nach einer Rückfrage. Sind alle Zeilen einer Seite angehakt, löscht **Alle passenden löschen…** alles, worauf Suche und Filter passen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf, Nachrichten aus einem [Call Flow](/docs/phone-system/call-flows#take-messages) 30 Tage. Mit einer Aufzeichnung wird auch ihre Kopie im Archiv gelöscht; lässt die sich nicht entfernen, bleibt die Aufzeichnung, und NeoPBX sagt es dir. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
+Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Für mehrere hakst du sie an: **Herunterladen** packt sie in eine ZIP-Datei (bis etwa 2 GB), **Löschen…** löscht sie nach einer Rückfrage. Sind alle Zeilen einer Seite angehakt, zählt **Alle passenden löschen…**, worauf Suche und Filter passen, fragt nach und löscht genau die gezählten Aufzeichnungen. Öffne **Einstellungen** → **Aufzeichnung und Sprache**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf, Nachrichten aus einem [Call Flow](/docs/phone-system/call-flows#take-messages) 30 Tage. Mit einer Aufzeichnung wird auch ihre Kopie im Archiv gelöscht; lässt die sich nicht entfernen, bleibt die Aufzeichnung, und NeoPBX sagt es dir. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
 
 Wird der Server beendet, bevor er gespeichert hat, wer in einer Aufzeichnung spricht, findet er die Audiodatei beim nächsten Start wieder und ordnet sie ihrem Anruf zu. Kennt er den Anruf nicht, steht das unter **Admin** → **Start**: Hör dir diese Aufzeichnungen an und lösche, was du nicht brauchst.
 
@@ -41,6 +41,12 @@ Eine Aufzeichnung wird zusammen mit ihrer Kopie im Archiv gelöscht. Lässt sich
 Lässt sich die Kopie nie mehr entfernen, löscht jemand die Aufzeichnung noch einmal, der Aufzeichnungen auf dem ganzen Server löschen darf, normalerweise der Inhaber, und wählt **Löschen und Kopie liegen lassen**. Die Rückfrage nennt das Sicherungsziel und den Ort, an dem die Kopie liegt, auch wenn das Ziel inzwischen woandershin zeigt. Beides steht danach im Audit-Log, damit du später zeigen kannst, was wo liegen geblieben ist.
 
 Liegen die Kopien nicht auf dem Ziel des Archivs, etwa weil sein Laufwerk nicht da ist oder das Ziel jetzt auf einen anderen Server zeigt, löscht NeoPBX keine Kopie und schreibt keine neue. Siehe [Wenn auf einem Ziel die Kopien fehlen](/docs/server/backup#when-a-target-doesnt-hold-its-copies). Lassen sich nur einzelne Aufzeichnungen nicht archivieren, sagt die Admin-Startseite, wie viele es sind, wie alt die älteste ist und woran es liegt.
+
+### Wenn das Ziel des Archivs ausgeschaltet ist {#when-the-archives-target-is-switched-off}
+
+Schaltest du das Sicherungsziel des Archivs unter **Einstellungen** → **Sicherung und Updates** aus, hält das Archiv an, und die Admin-Startseite meldet **Aufzeichnungen werden nicht archiviert**. Aufzeichnungen, die auf das Ziel verschoben würden, bleiben so lange auf dem Server. Was schon auf dem Ziel liegt, lässt sich weiter abspielen und löschen.
+
+Schalte das Ziel wieder ein oder wähle unter **Einstellungen** → **Aufzeichnung und Sprache** bei **Archivieren nach** ein anderes. Wählen kannst du nur ein Ziel, das eingeschaltet ist. Werden auch geplante Sicherungen auf das Ziel kopiert, beginnt das mit dem Einschalten ebenfalls wieder.
 
 ### Wenn das Laufwerk mit den Aufzeichnungen fehlt {#when-the-drive-with-the-recordings-is-away}
 

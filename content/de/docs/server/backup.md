@@ -85,6 +85,22 @@ Zum Übernehmen und Löschen brauchst du `backup.restore`, zum Löschen von Aufz
 
 Stelle SQLite in SQLite und PostgreSQL in PostgreSQL wieder her. Für eine unverschlüsselte Sicherung ohne Schlüssel auf einem anderen Rechner brauchst du das alte Servergeheimnis, um gespeicherte Anmeldedaten zu lesen. Eine gesicherte Einstellungsdatei wird zum Vergleich separat abgelegt. So behält der Zielrechner seine aktuellen Pfade und Netzwerkeinstellungen.
 
+## Einen Standby-Server bereithalten {#keep-a-standby-server}
+
+Ein Standby-Server ist eine zweite NeoPBX-Installation, die übernimmt, wenn die erste ausfällt. Bis dahin nimmt er keine Anrufe an. Er holt die geplanten Sicherungen des aktiven Servers von einem Ziel, das beide erreichen, prüft jede und behält die neueste.
+
+1. Lass auf dem aktiven Server den Zeitplan seine Sicherungen auf ein Ziel kopieren, mit einer Passphrase.
+2. Füge auf dem zweiten Server dasselbe Ziel hinzu. Öffne dann **Einstellungen** → **Sicherung und Updates**, geh zu **Standby-Server** und stelle **Rolle** auf **Standby-Server**. Gib die Adresse des aktiven Servers, das Ziel und die Passphrase ein.
+3. Starte den zweiten Server neu. **Neueste geprüfte Sicherung** zeigt, womit er übernehmen würde.
+
+Stoppe vor einer Übernahme zuerst den alten aktiven Server und wähle dann auf dem Standby-Server **Jetzt übernehmen…**. Er stellt die neueste geprüfte Sicherung wieder her und startet als aktiver Server neu. Was sich seit dieser Sicherung geändert hat, fehlt also. Du brauchst `backup.restore`, und NeoPBX fragt nach deinem Passwort. Mit einem API-Token geht das nicht.
+
+**Selbst übernehmen** ist ab Werk aus. Ist nur das Netz zwischen den beiden gestört, kann der Standby-Server das nicht von einem ausgefallenen Server unterscheiden, und beide wären aktiv. Lass es aus, außer dein Hook-Skript stoppt den alten Server.
+
+Änderst du die Adresse des aktiven Servers oder das Ziel, oder zeigt das Ziel auf einen anderen Ort, verwirft der Standby-Server seine Sicherung. Er sucht sofort eine neue und übernimmt erst, wenn er eine Sicherung aus der neuen Quelle geprüft hat. Sieh nach so einer Änderung bei **Neueste geprüfte Sicherung** nach. Das Ziel kannst du nicht löschen, solange der Standby-Server es nutzt.
+
+Bekommt der Standby-Server die Sicherung nicht, meldet das seine Admin-Startseite mit dem Datum der neuesten geprüften.
+
 ## Eine Docker-Installation mit Einstellungen sichern {#back-up-a-docker-installation-with-its-settings}
 
 Das Docker-Verwaltungsskript kann die Umgebungsdatei des Hosts einbeziehen, wenn du eine Passphrase setzt. Ersetze `<passphrase-file>` durch den Pfad zur Datei mit deiner Sicherungspassphrase.

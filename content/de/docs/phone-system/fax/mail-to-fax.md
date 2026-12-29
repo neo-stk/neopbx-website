@@ -33,6 +33,8 @@ Ohne eins von beiden lässt sich Fax per Mail nicht einschalten.
 - Die ausgehenden Regeln des Absenders gelten wie bei einem Fax aus der Konsole.
 - Eine Person sendet höchstens `max_per_hour` Faxe pro Stunde per Mail (20 ab Werk).
 
+Wandelt der Server gerade andere Dateien in Faxe um, wartet eine Mail, höchstens eine Stunde. Ist der Server dann noch beschäftigt, bekommt der Absender eine Antwort. Kann keine Antwort rausgehen, bleibt die Mail als gelesen im Postfach. Markiere sie als ungelesen, damit NeoPBX es noch einmal versucht.
+
 Automatische Mails, Mailinglisten und Unzustellbarkeitsmeldungen werden übergangen. Jede andere Ablehnung wird per Mail mit dem Grund beantwortet, höchstens einmal pro Stunde und Absender. Das Fax steht in den gesendeten Faxen der Person, und der Sendebericht geht an ihre Adresse.
 
 ## Einstellungen {#settings}

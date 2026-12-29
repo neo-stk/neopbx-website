@@ -22,6 +22,10 @@ Ein Notruf im Web-Telefon oder in einer App geht weiter, bis du oder die Leitste
 
 Hast du inzwischen eine andere Nebenstelle, klingelt der Rückruf auch auf allen Geräten, die du dort hast, selbst wenn deine alte Nebenstelle gelöscht oder ausgeschaltet wurde. Wer deine alte Nebenstelle jetzt hat, lehnt den Anruf nur für sich selbst ab. Hast du dich in der App oder dem Browser, aus dem du angerufen hast, abgemeldet oder wurde dein Konto deaktiviert, klingelt es dort nicht mehr.
 
+Startet der Server neu, während ein Notruf klingelt, bleibt der Anruf bestehen und geht weiter zur nächsten Leitung, wenn eine ausfällt.
+
+Telefone, das Web-Telefon und die Apps erreichen Notrufnummern auch von einer gesperrten Adresse, mit ein paar Einschränkungen. Siehe [Notrufe von einer gesperrten Adresse](/docs/server/security#emergency-calls-from-a-blocked-address).
+
 ## Leuten vor Ort Bescheid geben {#tell-people-on-site}
 
 Öffne **Anrufregeln** → **Notrufe** und geh zu **Wo die Telefone stehen und wer Bescheid bekommt**. Das Hauptbüro und jeder Standort haben dort eine Adresse mit Etage und Raum und unter **Wer Bescheid bekommt** Personen und Mailadressen.

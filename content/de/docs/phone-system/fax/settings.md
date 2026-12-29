@@ -80,6 +80,8 @@ neopbx fax settings-set --archive-target-id 3 --archive-after-days 7 --archive-k
 - PDFs brauchen Poppler (`pdfinfo` und `pdftoppm`) auf dem Server. Das Docker-Image und die native Installation bringen es mit. Ohne Poppler bietet die Konsole nur Bilder an.
 - Ein Empfänger pro Fax.
 - Der Server macht aus zwei Uploads gleichzeitig Seiten. Ein dritter wartet bis zu 30 Sekunden und wird dann abgelehnt; versuch es einen Moment später noch einmal.
+- Eine Datei in Seiten umzuwandeln darf zwei Minuten dauern, plus 15 Sekunden für jede Seite, die **Höchstens Seiten einer Datei** erlaubt: 14,5 Minuten bei 50 Seiten. Ein Bild oder eine Seite eines PDFs darf eine Minute brauchen. Danach wird die Datei abgelehnt.
+- Ein nginx vor NeoPBX gibt ab Werk nach 60 Sekunden auf, und dann wird das Fax nicht gesendet. Erhöhe dort `proxy_read_timeout`, wenn du sehr große Dateien sendest.
 - Empfangene Faxe: höchstens 200 Seiten und etwa 67 MB. Ein empfangenes Fax geht bis etwa 10 MB mit dem PDF als Anhang per Mail; ein größeres sagt, dass man es in der Konsole öffnen soll.
 - Ein Fax darf eine Stunde laufen.
 
@@ -97,4 +99,4 @@ Jede Person mit Nebenstelle hat ein eigenes Faxpostfach, und jede Abteilung hat 
 - Das Postfach einer Person gehört der Person, nicht der Nebenstelle. Wechselt eine Nebenstelle die Hand, beginnt die nächste Person mit einem leeren Postfach, und die vorige behält ihres, solange ihr Konto besteht. Sie kann es ohne Nebenstelle lesen, aber nicht daraus senden.
 - Zum Senden brauchst du eine eigene Nebenstelle. Ihre ausgehenden Regeln bestimmen, welche Nummern du faxen darfst.
 - Damit eine Nummer Faxe annimmt, braucht es `number.edit` in der Abteilung der Nummer. Bei einer Leitung braucht es `number.edit` in jeder Abteilung, die die Leitung nutzen darf.
-- Ein API-Token braucht zusätzlich `fax.send`, um Faxe zu senden, weiterzuleiten oder zu löschen, auch aus einem Postfach, das sein Konto liest.
+- Ein API-Token mit ausgewählten Berechtigungen braucht `fax.view`, `fax.send` oder `fax.edit`, um die Postfächer zu lesen, die sein Konto liest. Ein API-Token braucht zusätzlich `fax.send`, um Faxe zu senden, weiterzuleiten oder zu löschen, auch aus einem Postfach, das sein Konto liest.

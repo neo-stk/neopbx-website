@@ -23,6 +23,10 @@ An emergency call in the web caller or an app goes on until you or the emergency
 
 If you have another extension by then, the call back also rings every device you have there, even if your old extension was deleted or switched off. Whoever has your old extension now can decline the call for themselves only. If you signed out in the app or browser you called from, or your account was switched off, that app or browser no longer rings.
 
+If the server restarts while an emergency call rings, the call stays up and still goes on to the next trunk when one fails.
+
+Phones, the web caller and the apps also reach emergency numbers from an address that is blocked, with some limits. See [Emergency calls from a blocked address](/docs/server/security#emergency-calls-from-a-blocked-address).
+
 ## Tell people on site
 
 Open **Call rules** → **Emergency calls** and go to **Where the phones are and who is told**. The main office and each site have an address there with floor and room, and people and mail addresses under **Who is told**.
