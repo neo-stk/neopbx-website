@@ -4,7 +4,7 @@ description: Ändere Standardwerte in der Konsole und schlage die Umgebungsvaria
 order: 3
 ---
 
-Öffne **Einstellungen** → **Server**, um Servername, Sprache, Zeitzone, Standardformate und die öffentliche Konsolenadresse zu ändern. Auf derselben Seite stellst du den [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) ein.
+Öffne **Einstellungen** → **Server**, um Servername, Sprache, Zeitzone, Standardformate und die öffentliche Konsolenadresse zu ändern. Die Konsolenadresse ändert nur ein Inhaber. Auf derselben Seite stellst du den [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) ein.
 
 Unter [Darstellung](/docs/server/appearance) änderst du das Aussehen der Konsole, unter [Netzwerk](/docs/server/asterisk#change-the-call-network) die Einstellungen für Anrufe. Unter [Anmeldung](/docs/administration/sign-in) findest du Sitzungen, Sperre, zweiten Faktor und den Zugang zur Konsole nach Adresse.
 
@@ -104,4 +104,4 @@ Die Tabelle zeigt die Standardwerte des Servers. Für Ein und Aus kannst du `on`
 
 ## Die Uhr {#the-clock}
 
-Anruflisten, Zertifikate und Anmeldecodes brauchen die richtige Zeit. NeoPBX vergleicht die Uhr des Servers jede Stunde mit einem Zeitserver. Weicht sie mehr als zwei Sekunden ab, steht das unter **Admin** → **Start**, und Inhaber und Systemadministratoren bekommen eine Mail. Die letzte Prüfung siehst du unter **Einstellungen** → **Sicherung und Updates** → **Weitere Systemeinstellungen**.
+Anruflisten, Zertifikate und Anmeldecodes brauchen die richtige Zeit. NeoPBX vergleicht die Uhr des Servers jede Stunde mit einem Zeitserver. Weicht sie mehr als zwei Sekunden ab, steht das unter **Admin** → **Start**, und Inhaber und Systemadministratoren bekommen eine Mail. Die letzte Prüfung siehst du unter **Einstellungen** → **Sicherung und Updates** → **Weitere Systemeinstellungen**. Antwortet kein Zeitserver, verlässt sich ein Server im Container darauf, dass das Betriebssystem die Uhr als abgeglichen meldet.

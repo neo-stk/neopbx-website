@@ -16,22 +16,24 @@ Die Tabelle beschreibt die Standardrechte für die Bereiche, die du heute nutzen
 |---|---|---|
 | Inhaber | Server | Nutzt alle Berechtigungen, vergibt Systemrollen und kann andere Inhaber verwalten. |
 | Systemadmin | Server | Verwaltet Server, Konten, Abteilungen, Rollen und Audit-Log. Aufzeichnungen, Berichte, Mithören, `backup.restore` und `server.ssh` sind von den Standardrechten ausgenommen. |
-| Manager | Abteilung | Verwaltet Konten, Abteilungsmitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
-| Gruppenadmin | Abteilung | Verwaltet Konten, Abteilungseinstellungen, Mitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
+| Manager | Abteilung | Hat alle Rechte eines Gruppenadmins. Sieht außerdem Aufnahmen und Berichte und kann Gespräche mithören. |
+| Gruppenadmin | Abteilung | Verwaltet Konten, Mitglieder und ihre Rollen, Abteilungseinstellungen, Nummern und Anrufregeln. Kann Anrufe anderer annehmen, weiterleiten und beenden, ihren Status setzen und Öffnungszeiten von Hand umschalten. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
 | Rezeption | Abteilung | Kann Konten und Abteilungen im eigenen Bereich sehen. Die Rolle hat auch Rechte für Aufgaben wie das Setzen des Status anderer Personen. Deren Weiterleitung ändert nur, wer **Weiterleitung anderer ändern** hat. Diese Rolle hat das Recht nicht von sich aus. |
 | Benutzer | Abteilung | Nutzt das eigene Konto. Die Rolle hat auch Rechte für Bereiche wie das gemeinsame Telefonbuch. |
 
 Ein Administrator kann Abteilungsrollen unter seinem Rang vergeben und Konten verwalten, die in allen ihren Abteilungen unter seinem Rang liegen. Eine serverweite Berechtigung kann Konten mit niedrigerem Höchstrang erreichen. Der Inhaber kann jede Rolle vergeben. Deine eigene Mitgliedschaft kannst du nicht ändern.
 
+In einer Abteilung kannst du eine Rolle nur vergeben, wenn du dort selbst alle ihre Rechte hast. Rechte, die jeder Benutzer hat, zählen nicht. Kann jemand eine deiner eigenen Rollen nicht vergeben, gib der Person die fehlenden Rechte dazu oder lass die Rolle von einem Inhaber oder Systemadmin vergeben.
+
 ## Eigene Rolle anlegen {#make-a-custom-role}
 
 Wähle **Neue Rolle**, vergib einen Namen und wähle unter **Basiert auf** eine Grundrolle. Sie bestimmt Rang, Geltungsbereich und Obergrenze der Berechtigungen. Wähle in den Details der Rolle die Rechte aus, die sie haben soll. Abteilungsrollen können nur Abteilungsrechte erhalten. Vergib vor dem Löschen einer eigenen Rolle allen Konten mit dieser Rolle eine andere.
 
-Du kannst auch die Berechtigungen vorgegebener Rollen innerhalb ihrer Grenzen ändern. Die Rolle Inhaber ist fest.
+Du kannst auch die Berechtigungen vorgegebener Rollen innerhalb ihrer Grenzen ändern. Die Rolle Inhaber ist fest. Nimmst du einer Rolle ein Recht, gilt das nur für diese Rolle: Die Rollen darüber behalten es, bis du es auch dort wegnimmst.
 
 ## Personen, die Türen öffnen {#people-who-open-doors}
 
-Wenn die Nebenstelle einer Person eine Tür öffnet oder die Person Türen einrichten darf, brauchst du für Folgendes auch **Türen einrichten und festlegen, wer sie öffnen darf**: Passwortlink, App-Einladung, andere E-Mail-Adresse, andere Anmeldequelle, Ausschalten des zweiten Faktors und **Anmelden als**. Manager haben das Recht nicht von sich aus. Ein Inhaber oder Systemadmin hilft diesen Personen oder gibt Managern das Recht.
+Wenn die Nebenstelle einer Person eine Tür öffnet oder die Person Türen einrichten darf, brauchst du für Folgendes auch **Türen einrichten und festlegen, wer sie öffnen darf**: Passwortlink, App-Einladung, andere E-Mail-Adresse, andere Anmeldequelle, Ausschalten des zweiten Faktors und **Anmelden als**. Manager haben das Recht nicht von sich aus. Ein Inhaber oder Systemadmin hilft diesen Personen oder gibt Managern das Recht. Auch wer [als jemand anderes angemeldet](/docs/administration/sign-in#sign-in-as-another-account) ist, braucht dieses Recht, um zu ändern, wohin die Nebenstelle einer Tür führt.
 
 ## Panelzugriff {#panel-access}
 

@@ -13,7 +13,7 @@ Open **Lines** → **Emergency calls**. Under **The server's emergency route**, 
 
 NeoPBX tries the department's selected trunk first, then the server's selected trunk, then other enabled trunks. Among the remaining trunks, it tries those that can carry the configured caller ID first. A failed attempt can move the call to the next trunk, even if the previous one returned busy or refused the call.
 
-An emergency call also leaves a trunk that only rings. After 30 seconds without an answer, NeoPBX tries the next trunk. Change the time with **Ring time per line in seconds** on the Emergency calls page, from 15 to 120 seconds. An answer is never cut off, also one that arrives as the time runs out. The call does not end while a trunk that only rang is left: once every trunk has been tried, it goes back to the ones it left, in their order, and the last of them rings without the 30-second limit. A trunk that refused the call or failed is not tried again. The failsafe below works the same way.
+An emergency call also leaves a trunk that only rings. After 30 seconds without an answer, NeoPBX tries the next trunk. Change the time with **Ring time per line in seconds** on the Emergency calls page, from 15 to 120 seconds. An answer is never cut off, also one that arrives as the time runs out. When a provider's server sends nothing back at all, NeoPBX goes on after 4 seconds, or 8 over TCP and TLS. It checks that trunk every 10 seconds while another one rings, and gives it the call again once it answers. The call does not end while a trunk that only rang is left: once every trunk has been tried, it goes back to the ones it left, in their order, and the last of them rings without the 30-second limit. A trunk that refused the call or failed is not tried again. The failsafe below works the same way.
 
 The first caller ID set at device, extension, department or server level takes precedence, in that order. If none is set, NeoPBX uses each attempted trunk's main number. A fallback trunk that cannot carry the configured caller ID can present its own number.
 
@@ -24,6 +24,8 @@ An emergency call in the web caller or an app goes on until you or the emergency
 If you have another extension by then, the call back also rings every device you have there, even if your old extension was deleted or switched off. Whoever has your old extension now can decline the call for themselves only. If you signed out in the app or browser you called from, or your account was switched off, that app or browser no longer rings.
 
 If the server restarts while an emergency call rings, the call stays up and still goes on to the next trunk when one fails.
+
+When the phone app or the desktop app has no connection, an emergency call that goes through NeoPBX is on the screen at once. The app shows how long it still waits for the connection, up to 20 seconds, and that the call has not gone out yet. Use another phone if you can. **Hang up** ends the wait, and nothing goes out afterwards. If the server gives no answer to an emergency call, the app says after 5 seconds that it may not have gone out.
 
 Phones, the web caller and the apps also reach emergency numbers from an address that is blocked, with some limits. See [Emergency calls from a blocked address](/docs/server/security#emergency-calls-from-a-blocked-address).
 

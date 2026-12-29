@@ -6,7 +6,7 @@ icon: hub
 related: /docs/administration/sign-in, /docs/administration/roles, /docs/development/api-reference/identity
 ---
 
-Open **Settings** to connect an OpenID Connect provider under **Single sign-on**, or an LDAP directory or Active Directory under **Directory**. You need permission to change integrations. Local accounts still use their NeoPBX passwords.
+Open **Settings** to connect an OpenID Connect provider under **Single sign-on**, or an LDAP directory or Active Directory under **Directory**. You need permission to change integrations. Only an owner changes where sign-ins go: the addresses of a provider, the connection to the directory and, while a group gives a system role, how groups are read. System admins see these settings and test them. Local accounts still use their NeoPBX passwords.
 
 ## Connect an OpenID Connect provider
 
@@ -75,6 +75,8 @@ Without a sync, a person's name, mail address and roles follow the directory onl
 
 The sync searches the directory with the service account, so it needs a **Base DN** and doesn't work with a **Direct bind DN**. The service account must be able to read the groups.
 
+When you change the server, port, security or certificate check, enter the **Service account password** again. The same goes for a provider's **Client secret** when you change its **Issuer URL** or **Token endpoint**.
+
 ![The settings of the directory sync, with Sync now below them](shot:directory-sync)
 
 **Sync now** first shows how many accounts would change, and starts once you confirm. The sync never disables or deletes an account, and never changes a local account. It changes nothing at all when:
@@ -110,3 +112,5 @@ To move one account by hand, open the person and choose **Change sign-in methodâ
 Set a default department and role for people whose groups don't match a rule. In the **Group map**, pick the group and the role it gives. Department roles also need a department. Provider rules use group names from the configured **Groups claim**. LDAP rules can match by group name, CN or full DN.
 
 With group rules in place, each sign-in recalculates those roles and removes memberships that no longer match. NeoPBX uses the highest matching role in each department. In [multi-company mode](/docs/administration/departments#multi-company-mode) it keeps only one department. The owner can configure system role rules. The owner role itself is never assigned by a group.
+
+Microsoft Entra ID doesn't name the groups of somebody who is in more than 200. That person keeps the roles they have, also when they left a group, and the audit log names them (`account.roles_kept`). Change their roles by hand then. When a provider suddenly sends no groups for a person and their roles would change, NeoPBX refuses the sign-in. Check the provider's scopes. If the person is in no group there on purpose, take their roles away under **People**. An owner always gets in.

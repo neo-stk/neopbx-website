@@ -21,7 +21,9 @@ Wenn die gewählte Quelle kein gültiges Zertifikat für den öffentlichen Host 
 
 ## Direktes HTTPS einschalten {#enable-direct-https}
 
-Leite den öffentlichen DNS-Namen, etwa pbx.example.com, auf den Server. Das Docker-Installationsskript aktiviert HTTPS. Setze bei einer nativen Installation `NEOPBX_HTTPS=on` und starte den Server neu. Trage den passenden öffentlichen Host ein und verwende denselben Host für die öffentliche Konsolenadresse. Der Standardport für HTTPS ist 443. Port 80 kann auf HTTPS umleiten und ACME-Anfragen für HTTP-01 beantworten.
+Leite den öffentlichen DNS-Namen, etwa pbx.example.com, auf den Server. Das Docker-Installationsskript aktiviert HTTPS. Setze bei einer nativen Installation `NEOPBX_HTTPS=on` und starte den Server neu. Trage den passenden öffentlichen Host ein und verwende denselben Host für die öffentliche Konsolenadresse. Der Standardport für HTTPS ist 443. Port 80 kann auf HTTPS umleiten und ACME-Anfragen für HTTP-01 beantworten. Den Hostnamen des Zertifikats ändert nur ein Inhaber.
+
+Beginnt die Konsolenadresse mit https, öffne die Konsole und das Web-Telefon nur noch dort. Auf einer Seite, die über einfaches HTTP unter demselben Namen offen ist, verbinden sich weder Live-Anzeigen noch Anrufe.
 
 Wähle für ACME HTTP-01 oder TLS-ALPN-01 und mach den passenden Port für die Zertifizierungsstelle erreichbar. Probiere die Einrichtung zuerst mit dem Staging-Verzeichnis aus, bevor du im regulären Verzeichnis von Let's Encrypt bestellst.
 

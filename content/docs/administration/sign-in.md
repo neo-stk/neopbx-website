@@ -31,7 +31,7 @@ Under **Lockout**, set the number of wrong passwords and the length of the locko
 
 ### Too many wrong codes {#too-many-wrong-codes}
 
-After 20 wrong codes within an hour, each after the right password, codes from the authenticator app are refused for an hour from every address. Passkeys and recovery codes still work, and whoever is signed in stays signed in. The person, the owners and the system administrators get a mail.
+After 20 wrong codes within an hour, each after the right password, codes from the authenticator app are refused for an hour from every address. Passkeys and recovery codes still work, and whoever is signed in stays signed in. The person, the owners and the system administrators get a mail. After 60 wrong codes within seven days, each further wrong one does the same.
 
 Somebody then knows the password, so change it. If the person has neither a passkey nor a recovery code and cannot wait, reset the password on the server. For the default Docker installation, run the following command on the host.
 
@@ -60,5 +60,10 @@ sudo docker exec -u neopbx neopbx-server neopbx-server console-allow-from clear
 In **Users**, open the action menu for an account you can manage and select **Sign in as…**. This action needs the system permission to impersonate an account. Enter a reason and confirm with your own password and second factor if you use one.
 
 You have only the rights that both of you have. A system admin who may not listen to recordings doesn't hear them as a manager either. The banner names what is left out.
+
+What belongs to the person alone stays closed:
+
+- **Voicemail messages and chats:** you don't see them. You can still change greetings, the voicemail PIN, the status and forwarding, but not whether and where the mailbox mails its messages, and you can't delete a mailbox.
+- **Calls:** none is placed for the person, whether from their phone, by click to call, by transferring or adding somebody, or into a conference room or meeting. Emergency numbers stay possible.
 
 The console shows the other person's view with its editing controls hidden. The banner shows whose view you are in. The view lasts 30 minutes and you can extend it once by 15 minutes. Select **Stop** in the banner to go back to your own view. The audit log records who made the switch and why.

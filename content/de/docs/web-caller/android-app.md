@@ -31,7 +31,7 @@ Die App hat noch keinen Push-Dienst. Sie bleibt stattdessen mit deiner Telefonan
 
 Ein Gespräch geht weiter, wenn das Telefon von WLAN zu mobilen Daten wechselt oder zurück. Kurz kann es still sein.
 
-Bist du beim Netzwechsel stumm, hört dich die andere Seite danach vielleicht nicht, wenn du **Stumm** ausschaltest. Halte das Gespräch und setze es fort, dann hört sie dich wieder.
+Warst du dabei stumm und hört dich die andere Seite nicht, wenn du **Stumm** ausschaltest, läuft in der Telefonanlage noch ein älteres Asterisk. Halte das Gespräch und setze es fort, dann hört sie dich wieder. Ein Administrator [spielt das neue ein](/docs/server/updates#the-native-install-and-the-vm-image).
 
 ## Updates {#updates}
 

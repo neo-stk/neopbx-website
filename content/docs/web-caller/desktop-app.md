@@ -27,7 +27,7 @@ If the app does not connect because of the server's certificate, it says why: th
 
 ## When the computer changes its network
 
-A call goes on when the computer changes its network, for example when you unplug the cable and go on over Wi-Fi. Sometimes its sound doesn't come back. Then hang up and call again.
+A call goes on when the computer changes its network, for example when you unplug the cable and go on over Wi-Fi. You may hear nothing for a moment.
 
 ## Phone links
 

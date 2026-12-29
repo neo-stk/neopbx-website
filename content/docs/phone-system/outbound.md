@@ -13,7 +13,7 @@ Outbound rules match the number someone dialled and choose a trunk. The order of
 
 Open **Call rules**, choose **Outbound** and select **Add outbound rule**. Match by prefix, number length, originating extension or department. You can remove digits from the beginning of the dialled number and add a prefix before sending it. Choose up to five trunks or [bridges](/docs/phone-system/bridges) in the order NeoPBX should try them.
 
-NeoPBX uses the first matching rule with an eligible trunk. It can skip a trunk that is off, has outbound calling switched off or is unavailable to the department. If every trunk on a rule is skipped, it checks the next rule. At call time NeoPBX also checks registration and call limits. A provider failure can move a call to the next trunk. A busy number or a refusal ends the attempt.
+NeoPBX uses the first matching rule with an eligible trunk. It can skip a trunk that is off, has outbound calling switched off or is unavailable to the department. If every trunk on a rule is skipped, it checks the next rule. At call time NeoPBX also checks registration and call limits. A provider failure can move a call to the next trunk. When a provider's server sends nothing back at all, that takes 4 seconds, or 8 over TCP and TLS. A busy number or a refusal ends the attempt.
 
 ## Choose the number people see
 

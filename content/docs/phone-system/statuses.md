@@ -33,6 +33,8 @@ Exceptions run before the rules for the current status. Use them for a particula
 
 Turn on **Ring here again when nobody answers there** on an exception to get the call back when its destination does not take it.
 
+In the phone app and the desktop app you find the same under **Settings**, **Forwarding**: the rules of each status, the exceptions with office hours, and every place a call can go to.
+
 ## Forward your calls by dial code
 
 For a day out of the office, forward your calls from your phone. These forwards hold in every status until you switch them off:
@@ -43,7 +45,7 @@ For a day out of the office, forward your calls from your phone. These forwards 
 | `*61*` and the number | the calls nobody answers | `#61` |
 | `*68*` and the number | the calls while you're busy, and those you decline | `#68` |
 
-The code without a number takes the one you used last. On a phone whose `#` key dials, use the code with your own number to switch the forward off, for example `*21*201` at extension 201.
+The code without a number takes the one you used last. On a phone whose `#` key dials, use the code with your own number to switch the forward off, for example `*21*201` at extension 201. Or an administrator changes the switch-off codes to ones without `#` under **Dial codes**: `*21` can stand beside `*21*` and a number.
 
 Calls to a ring group or a queue go on ringing your devices. On a phone without a person, such as in a meeting room, the codes forward to an extension only. An administrator can set an outside number for it in the console.
 

@@ -10,7 +10,7 @@ NeoPBX kann Passwortlinks und Sicherheitshinweise per Mail verschicken. Öffne *
 
 Gib unter **Mailserver** bei **Hostname** die Adresse ein und wähle die **Verbindung**. Lässt du den Port leer, verwendet NeoPBX 587 für STARTTLS, 465 für TLS und 25 für ein unverschlüsseltes lokales Relay. Verwende Benutzernamen und Passwort aus deinem SMTP-Server, wenn er sie verlangt. Die SMTP-Anmeldung braucht eine verschlüsselte Verbindung.
 
-Setze unter **Absender** die **Absenderadresse** und bei Bedarf den **Absendernamen**. Speichere die Einstellungen. NeoPBX behält das gespeicherte Passwort, wenn du das Feld leer lässt. Wenn du Host, Port oder Benutzernamen änderst, gib das neue Passwort ein oder entferne das alte.
+Setze unter **Absender** die **Absenderadresse** und bei Bedarf den **Absendernamen**. Speichere die Einstellungen. Nur ein Inhaber kann den Mailserver ändern; Systemadmins können Testmails senden. NeoPBX behält das gespeicherte Passwort, wenn du das Feld leer lässt. Wenn du Host, Port oder Benutzernamen änderst, gib das neue Passwort ein oder entferne das alte.
 
 ![Die Einstellungen für Mailserver und Absender auf dem Testserver mit Beispieldaten](shot:mail-settings)
 

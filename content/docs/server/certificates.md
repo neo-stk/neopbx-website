@@ -22,7 +22,9 @@ If the selected source cannot supply a valid certificate for the public host, Ne
 
 ## Enable direct HTTPS
 
-Point DNS for your public name, such as pbx.example.com, at the server. The Docker installer enables HTTPS. For a native install, set `NEOPBX_HTTPS=on` and restart the server. Enter the matching public host and use the same host for the public console URL. The default HTTPS port is 443. Port 80 can redirect to HTTPS and answer ACME HTTP-01 challenges.
+Point DNS for your public name, such as pbx.example.com, at the server. The Docker installer enables HTTPS. For a native install, set `NEOPBX_HTTPS=on` and restart the server. Enter the matching public host and use the same host for the public console URL. The default HTTPS port is 443. Port 80 can redirect to HTTPS and answer ACME HTTP-01 challenges. Only an owner changes the certificate's host name.
+
+Once the console address starts with https, open the console and the web caller only there. On a page opened over plain HTTP at the same name, live updates and calls don't connect.
 
 For ACME, choose HTTP-01 or TLS-ALPN-01 and make the corresponding port reachable by the certificate authority. Use the staging directory to check setup before ordering from Let's Encrypt's live directory.
 

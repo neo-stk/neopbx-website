@@ -18,22 +18,24 @@ The table describes defaults for the parts you can use today. The role editor al
 |---|---|---|
 | Owner | Server | Uses every permission, assigns system roles and can manage other owners. |
 | System admin | Server | Manages the server, accounts, departments, roles and audit log. Its default permissions exclude recordings, reports, listening in, `backup.restore` and `server.ssh`. |
-| Manager | Department | Manages accounts, department members and their roles. Can create API tokens and read the audit log in scope. |
-| Group admin | Department | Manages accounts, department settings and members and their roles. Can create API tokens and read the audit log in scope. |
+| Manager | Department | Has all the rights of a group admin. Can also see recordings and reports and listen in on calls. |
+| Group admin | Department | Manages accounts, members and their roles, department settings, numbers and call rules. Can pick up, transfer and end calls of others, set their status and switch office hours by hand. Can create API tokens and read the audit log in scope. |
 | Receptionist | Department | Can see accounts and departments in scope. The role also carries permissions for tasks such as setting other people's status. Changing their forwarding takes **Change the forwarding of others**, which this role does not have by default. |
 | User | Department | Uses their own account. The role also carries permissions for areas such as the shared phonebook. |
 
 An administrator can give a department role below their own rank and manage accounts below them in every department the other account belongs to. A system-wide permission can reach accounts with a lower top rank. The owner can assign any role. You cannot change your own membership.
 
+In a department, you can give a role only when you hold all its rights there yourself. The rights every user has don't count. If somebody can't give one of your own roles, add the missing rights to theirs, or let an owner or system admin give it.
+
 ## Make a custom role
 
 Select **New role**, give it a name and choose **Based on**. The base determines the new role's rank, scope and maximum set of permissions. Select the permissions to grant in the role's details. Department roles can only grant department permissions. To delete a custom role, first move every account that holds it to another role.
 
-You can also change the permissions of built-in roles within their limits. The owner role is fixed.
+You can also change the permissions of built-in roles within their limits. The owner role is fixed. A right you take from a role holds for that role only: the roles above it keep it until you take it there too.
 
 ## People who open doors
 
-For a person whose extension opens a door, or who may set up doors, these actions also take **Set up doors and who may open them**: a password link, an app invitation, another email address, another sign-in source, turning off the second factor and **Sign in as**. Managers do not have it by default. An owner or system admin helps these people, or gives managers the permission.
+For a person whose extension opens a door, or who may set up doors, these actions also take **Set up doors and who may open them**: a password link, an app invitation, another email address, another sign-in source, turning off the second factor and **Sign in as**. Managers do not have it by default. An owner or system admin helps these people, or gives managers the permission. An admin who is [signed in as somebody](/docs/administration/sign-in#sign-in-as-another-account) needs this permission too to change where a door's extension leads.
 
 ## Panel access
 

@@ -26,7 +26,7 @@ Verbindet sich die App wegen des Zertifikats nicht, nennt sie den Grund: Es ist 
 
 ## Wenn der Computer das Netz wechselt {#when-the-computer-changes-its-network}
 
-Ein Gespräch geht weiter, wenn der Computer das Netz wechselt, etwa wenn du das Kabel ziehst und über WLAN weitertelefonierst. Manchmal kommt der Ton nicht zurück. Leg dann auf und ruf noch einmal an.
+Ein Gespräch geht weiter, wenn der Computer das Netz wechselt, etwa wenn du das Kabel ziehst und über WLAN weitertelefonierst. Einen Moment lang hörst du vielleicht nichts.
 
 ## Telefonlinks {#phone-links}
 

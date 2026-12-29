@@ -32,6 +32,8 @@ Ausnahmen gelten vor den Regeln für den aktuellen Status. Nutze sie für ein be
 
 Mit **Hier wieder klingeln, wenn dort niemand abnimmt** kommt ein Anruf zu dir zurück, wenn ihn am Ziel der Ausnahme niemand annimmt.
 
+In der Telefon-App und der Desktop-App findest du dasselbe unter **Einstellungen**, **Weiterleitung**: die Regeln jedes Status, die Ausnahmen mit Geschäftszeiten und alle Ziele, zu denen ein Anruf gehen kann.
+
 ## Anrufe mit einem Code umleiten {#forward-your-calls-by-dial-code}
 
 Bist du einen Tag nicht im Büro, leitest du deine Anrufe am Telefon um. Diese Umleitungen gelten in jedem Status, bis du sie ausschaltest:
@@ -42,7 +44,7 @@ Bist du einen Tag nicht im Büro, leitest du deine Anrufe am Telefon um. Diese U
 | `*61*` und die Nummer | nicht angenommene Anrufe | `#61` |
 | `*68*` und die Nummer | Anrufe, während du telefonierst, und solche, die du ablehnst | `#68` |
 
-Ohne Nummer nimmt der Code die zuletzt benutzte. An einem Telefon, dessen Taste `#` wählt, schaltest du die Umleitung mit dem Code und deiner eigenen Nummer aus, an Nebenstelle 201 zum Beispiel mit `*21*201`.
+Ohne Nummer nimmt der Code die zuletzt benutzte. An einem Telefon, dessen Taste `#` wählt, schaltest du die Umleitung mit dem Code und deiner eigenen Nummer aus, an Nebenstelle 201 zum Beispiel mit `*21*201`. Oder ein Administrator legt unter **Wählcodes** Codes ohne `#` zum Ausschalten fest: `*21` kann neben `*21*` und einer Nummer stehen.
 
 Anrufe an eine Ringgruppe oder eine Warteschlange klingeln weiter an deinen Geräten. An einem Telefon ohne Person, etwa im Besprechungsraum, leiten die Codes nur an eine Nebenstelle um. Eine externe Nummer kann eine Administratorin oder ein Administrator dafür in der Konsole einstellen.
 

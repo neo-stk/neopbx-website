@@ -140,7 +140,7 @@ Ein Anruf, der anderswo weitergeht, tut das ohne ein Wort. Einer, der nirgendwoh
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 
-Mit `discord.view` siehst du die Kanäle einer Abteilung, mit `discord.edit` änderst du sie. Einen Bot zu verbinden braucht `integration.edit` und eine frische Anmeldung. Wer `discord.view` nicht hat, sieht trotzdem die Kanäle, die er von seiner eigenen Nebenstelle wählen darf, nur mit Nummer und Name. Die Telefon-App und das Auto nutzen diese Liste.
+Mit `discord.view` siehst du die Kanäle einer Abteilung, mit `discord.edit` änderst du sie. Einen Bot zu verbinden braucht `integration.edit` und eine frische Anmeldung. Mit [mehreren Firmen auf einem Server](/docs/administration/departments#multi-company-mode) braucht auch der erste Kanal einer Firma in einem Discord-Server `integration.edit`. Danach sehen die eigenen Admins der Firma dort die Sprachkanäle und Rollen und fügen weitere Kanäle hinzu. Wer `discord.view` nicht hat, sieht trotzdem die Kanäle, die er von seiner eigenen Nebenstelle wählen darf, nur mit Nummer und Name. Die Telefon-App und das Auto nutzen diese Liste.
 
 Bot und Kanal richtest du auch auf der Kommandozeile ein. Lies den Token des Bots aus einer Datei über die Standardeingabe, damit er nicht in der Befehlszeile und im Verlauf der Shell landet:
 

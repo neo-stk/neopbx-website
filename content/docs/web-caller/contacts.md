@@ -17,7 +17,7 @@ Select somebody to open their page. You can call each of their numbers from ther
 
 Select **New contact** and enter a person's name or a company and at least one number. You can save one number per type, such as work or mobile. To change a contact, open it and select **Edit**. If you want a number of your own for a colleague, choose **Save contact** in the menu beside the star.
 
-The field at the top and the transfer search use both phonebooks. For an outside caller, NeoPBX looks for the number in your personal book first, then in the company book.
+The field at the top and the transfer search use both phonebooks. For an outside caller, NeoPBX looks for the number in your personal book first, then in the company book. A contact you save or change shows its name in **Calls** at once, also on calls from before.
 
 ## Find contacts in your CRM
 

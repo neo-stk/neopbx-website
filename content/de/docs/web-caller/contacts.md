@@ -16,7 +16,7 @@ Wähle jemanden aus, um die Seite dieser Person zu öffnen. Von dort kannst du j
 
 Wähle **Neuer Kontakt**. Gib einen Namen oder eine Firma und mindestens eine Nummer ein. Du kannst pro Art eine Nummer speichern, etwa für Arbeit oder Mobiltelefon. Willst du einen Kontakt ändern, öffne ihn und wähle **Bearbeiten**. Möchtest du zu einem Kollegen eine eigene Nummer festhalten, wähle im Menü neben dem Stern **Kontakt speichern**.
 
-Das Feld oben und die Suche beim Weiterleiten nutzen beide Telefonbücher. Bei einem Anruf von außen sucht NeoPBX die Rufnummer zuerst im persönlichen und danach im Firmentelefonbuch.
+Das Feld oben und die Suche beim Weiterleiten nutzen beide Telefonbücher. Bei einem Anruf von außen sucht NeoPBX die Rufnummer zuerst im persönlichen und danach im Firmentelefonbuch. Speicherst oder änderst du einen Kontakt, steht sein Name sofort unter **Anrufe**, auch bei früheren Anrufen.
 
 ## Kontakte in deinem CRM finden {#find-contacts-in-your-crm}
 

@@ -12,7 +12,7 @@ NeoPBX can email password links and account security notices. Open **Settings** 
 
 Under **Mail server**, enter the **Host name** and choose the **Connection**. With the port left empty, NeoPBX uses 587 for STARTTLS, 465 for TLS, and 25 for an unencrypted local relay. Use the username and password from your SMTP server if it requires them. SMTP authentication requires an encrypted connection.
 
-Under **Sender**, set the **Sender address** and optionally the **Sender name**. Save the settings. NeoPBX keeps the stored password when you leave it blank. If you change the host, port or username, enter the new password again or remove the old one.
+Under **Sender**, set the **Sender address** and optionally the **Sender name**. Save the settings. Only an owner can change the mail server; system admins can send test mails. NeoPBX keeps the stored password when you leave it blank. If you change the host, port or username, enter the new password again or remove the old one.
 
 ![The mail server and sender settings on the seeded test server](shot:mail-settings)
 

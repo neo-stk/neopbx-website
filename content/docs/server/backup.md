@@ -13,7 +13,7 @@ Open **Admin** → **Settings** → **Backup and updates**. A backup includes th
 
 To recover after losing the host, keep an encrypted backup with keys off the server. If the backup has no keys, you also need the original server secret. Keep it separately.
 
-You need `backup.restore` to set a passphrase, download a backup with keys, manage targets, upload a backup or restore one. The owner has this permission by default.
+You need `backup.restore` to set a passphrase, download a backup with keys, manage targets, upload a backup or restore one. The owner has this permission by default. The console asks for your password before it makes a backup with a passphrase, before you add or change a target, and before you change the passphrase or the targets of the schedule.
 
 Select **Back up now**. Give the backup a name and, to include keys, a passphrase of at least 12 characters. Store the passphrase separately. Under **Schedule**, choose when to run and how many scheduled backups to keep or when they expire. NeoPBX skips runs while the server is down. Retention for scheduled backups leaves manual and safety backups in place. If a change makes the scheduled backups reach less far back, such as going from daily to hourly while you keep the same number, NeoPBX asks for your password. An API token can't make that change.
 
@@ -51,6 +51,8 @@ After you moved to a new machine with a backup, or a standby server took over, d
 ## Restore a backup
 
 Choose the backup from the list or select **Upload backup…**. In the backup's menu choose the restore action and enter the passphrase if required. NeoPBX verifies the file and makes a safety backup before replacing data on a server with accounts. The console restore restarts the server. Everyone signs in again using the accounts and passwords in the backup.
+
+What you ended since the backup stays ended when you restore on the same server: API tokens you revoked, accounts you disabled and passkeys you removed. Accounts you deleted come back disabled. The audit log names them (`backup.restored`). On another server, or with a very old backup, only revoked tokens and disabled accounts stay that way, so look through the accounts afterwards.
 
 If an uploaded backup has no passphrase and no signature this server can check, NeoPBX can't tell whether somebody changed it. It warns you and asks for the backup's name, or its id when it has none. Restore it only if you trust the place it came from. After five wrong passphrases you wait 15 minutes, for backups on the server and on targets together.
 
@@ -156,17 +158,19 @@ sudo neopbx local restore --status
 
 A standby server is a second NeoPBX install that takes over when the first one is gone. It takes no calls until then. It fetches the active server's scheduled backups from a target both can reach, checks each one and keeps the newest.
 
-1. On the active server, let the schedule copy its backups to a target, with a passphrase.
+1. On the active server, let the schedule copy its backups to a target, with a passphrase. The standby takes only backups its own saved passphrase opens.
 2. On the second server, add the same target. Then open **Settings** → **Backup and updates**, go to **Standby server** and set **Role** to **Standby server**. Enter the address of the active server, the target and the passphrase.
 3. Restart the second server. **Newest checked backup** shows what it would take over with.
 
 To take over, stop the old active server first and choose **Take over now…** on the standby. It restores the newest checked backup and restarts as the active server, so what changed since that backup is missing. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
 
-**Take over by itself** is off by default. When only the network between the two is broken, the standby can't tell that from a server that is gone, and both would be active. Leave it off unless your hook script stops the old server.
+**Take over by itself** is off by default. When only the network between the two is broken, the standby can't tell that from a server that is gone, and both would be active. Leave it off unless your hook script stops the old server. The hook runs once the backup, the database and the disk are checked. When an automatic takeover fails, NeoPBX tries again after 1, 2, 4, 8 and then every 10 minutes.
 
 When you change the address of the active server or the target, or point the target at another place, the standby drops the backup it has. It looks for a new one at once and doesn't take over until it has checked a backup from the new source. Look at **Newest checked backup** after such a change. You can't delete the target while the standby uses it.
 
-When the standby can't get the backup, its Admin home says so with the date of the newest checked one.
+When a backup on the target doesn't pass the check, the standby goes on with the one before it, and its Admin home names the file and the reason. While it has no checked backup, it can't take over, and the event log and the alert mail say so every day. You can't delete the backup it would take over with.
+
+After a takeover, the old active server can become the new standby with the data folder it has. Turn its backup schedule off first. The new active server removes no old backups on the targets until you [say there that it goes on](#when-another-server-uses-the-same-target).
 
 ## Back up a Docker installation with its settings
 

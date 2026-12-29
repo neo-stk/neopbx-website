@@ -29,7 +29,7 @@ Unter **Sperre** legst du die Zahl falscher Passwörter und die Dauer der Sperre
 
 ### Zu viele falsche Codes {#too-many-wrong-codes}
 
-Nach 20 falschen Codes innerhalb einer Stunde, jeweils nach dem richtigen Passwort, werden Codes aus der Authenticator-App eine Stunde lang von jeder Adresse abgelehnt. Passkeys und Wiederherstellungscodes funktionieren weiter, und wer angemeldet ist, bleibt es. Die Person, die Besitzer und die Systemadministratoren bekommen eine E-Mail.
+Nach 20 falschen Codes innerhalb einer Stunde, jeweils nach dem richtigen Passwort, werden Codes aus der Authenticator-App eine Stunde lang von jeder Adresse abgelehnt. Passkeys und Wiederherstellungscodes funktionieren weiter, und wer angemeldet ist, bleibt es. Die Person, die Besitzer und die Systemadministratoren bekommen eine E-Mail. Nach 60 falschen Codes innerhalb von sieben Tagen gilt das bei jedem weiteren falschen.
 
 Dann kennt jemand das Passwort, also ändere es. Hat die Person weder einen Passkey noch einen Wiederherstellungscode und kann nicht warten, setz das Passwort auf dem Server zurück. Bei der normalen Docker-Installation führst du dazu auf dem Host diesen Befehl aus.
 
@@ -58,5 +58,10 @@ sudo docker exec -u neopbx neopbx-server neopbx-server console-allow-from clear
 Öffne unter **Benutzer** das Aktionsmenü für ein Konto, das du verwalten darfst. Wähle **Anmelden als…**. Dafür brauchst du die Systemberechtigung zur Anmeldung als anderes Konto. Gib einen Grund an und bestätige mit deinem eigenen Passwort und deinem zweiten Faktor, falls du einen nutzt.
 
 Du hast nur die Rechte, die ihr beide habt. Wer als Systemadmin keine Aufnahmen hören darf, hört sie auch in der Ansicht einer Managerin nicht. Der Hinweis oben nennt, was fehlt.
+
+Was nur der Person gehört, bleibt zu:
+
+- **Voicemail-Nachrichten und Chats:** Du siehst sie nicht. Begrüßungen, die PIN der Voicemail, den Status und Weiterleitungen kannst du ändern, aber nicht, ob und wohin das Postfach seine Nachrichten mailt. Ein Postfach löschen kannst du auch nicht.
+- **Anrufe:** Für die Person geht keiner raus, weder von ihrem Telefon noch per Click-to-Call, durch Weiterleiten oder Dazuholen oder in einen Konferenzraum oder ein Meeting. Notrufnummern bleiben erreichbar.
 
 Die Konsole zeigt die Ansicht der anderen Person und blendet Bedienelemente zum Ändern aus. Der Hinweis oben zeigt dir, wessen Ansicht du siehst. Die Ansicht endet nach 30 Minuten. Du kannst sie einmal um 15 Minuten verlängern. Wähle im Hinweis **Beenden**, um zu deiner Ansicht zurückzukehren. Das Audit-Log vermerkt, wer gewechselt hat und warum.

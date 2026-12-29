@@ -36,6 +36,6 @@ Select people in the list and choose **Change…** to disable or enable them, or
 
 ## Change access
 
-In an account's details, use **Add to department** or the department row's **Change role…** action. Only an owner can grant or remove a **System role**. The account's [panel access](/docs/administration/roles#panel-access) can narrow what its roles allow.
+In an account's details, use **Add to department** or the department row's **Change role…** action. Only an owner can grant or remove a **System role**. With its first system role an account loses the API tokens it had, and so does a system admin who becomes an owner. Make new ones for its scripts. The account's [panel access](/docs/administration/roles#panel-access) can narrow what its roles allow.
 
-Use **Disable…** to stop sign-ins and dismiss the account's existing sessions immediately. Its API tokens stop working while the account is disabled. Use **Delete…** to remove the account and its sessions and tokens permanently. The server protects the last active owner.
+Use **Disable…** to stop sign-ins and dismiss the account's existing sessions immediately. Its API tokens stop working while the account is disabled. Its desk phones and SIP phones still ring, but can only call emergency numbers. Its PINs for shared phones and voicemail stop working, and its forwards go on. If a phone of somebody who left should call as before, take the account off its extension. Use **Delete…** to remove the account and its sessions and tokens permanently. The server protects the last active owner.

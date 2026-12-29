@@ -5,7 +5,7 @@ order: 8
 seoTitle: Single Sign-on und Verzeichnisdienst - NeoPBX-Doku
 ---
 
-Öffne **Einstellungen**. Unter **Single Sign-on** verbindest du einen OpenID-Connect-Anbieter. Unter **Verzeichnisdienst** richtest du einen LDAP-Verzeichnisdienst oder Active Directory ein. Du brauchst die Berechtigung, Integrationen zu ändern. Lokale Konten verwenden weiterhin ihr NeoPBX-Passwort.
+Öffne **Einstellungen**. Unter **Single Sign-on** verbindest du einen OpenID-Connect-Anbieter. Unter **Verzeichnisdienst** richtest du einen LDAP-Verzeichnisdienst oder Active Directory ein. Du brauchst die Berechtigung, Integrationen zu ändern. Wohin Anmeldungen gehen, ändert nur ein Inhaber: die Adressen eines Anbieters, die Verbindung zum Verzeichnis und, solange eine Gruppe eine Systemrolle vergibt, wie Gruppen gelesen werden. Systemadmins sehen diese Einstellungen und können sie testen. Lokale Konten verwenden weiterhin ihr NeoPBX-Passwort.
 
 ## OpenID-Connect-Anbieter verbinden {#connect-an-openid-connect-provider}
 
@@ -74,6 +74,8 @@ Ohne Abgleich folgen Name, E-Mail-Adresse und Rollen einer Person dem Verzeichni
 
 Der Abgleich durchsucht das Verzeichnis mit dem Dienstkonto. Er braucht deshalb eine **Basis-DN** und geht nicht mit einer **DN für direkte Bindung**. Das Dienstkonto muss die Gruppen lesen dürfen.
 
+Änderst du Server, Port, Sicherheit oder die Zertifikatsprüfung, gib das **Passwort des Dienstkontos** noch einmal ein. Dasselbe gilt für das **Client-Secret** eines Anbieters, wenn du seine **Issuer-URL** oder den **Token-Endpunkt** änderst.
+
 ![Die Einstellungen des Verzeichnisabgleichs, darunter Jetzt abgleichen](shot:directory-sync)
 
 **Jetzt abgleichen…** zeigt zuerst, wie viele Konten sich ändern würden, und beginnt nach deiner Bestätigung. Der Abgleich deaktiviert und löscht nie ein Konto und ändert nie ein lokales Konto. Er ändert gar nichts, wenn:
@@ -109,3 +111,5 @@ Um ein einzelnes Konto von Hand umzuziehen, öffne die Person und wähle **Anmel
 Lege Standardabteilung und Standardrolle für Personen fest, auf deren Gruppen keine Regel passt. Wähle in der **Gruppenzuordnung** die Gruppe und die Rolle, die sie vergibt. Abteilungsrollen brauchen auch eine Abteilung. Regeln für Anbieter verwenden die Gruppennamen aus dem eingestellten **Gruppen-Claim**. LDAP-Regeln können mit Gruppenname, CN oder voller DN abgleichen.
 
 Sind Gruppenregeln eingerichtet, berechnet NeoPBX diese Rollen bei jeder Anmeldung neu und entfernt Mitgliedschaften, die nicht mehr passen. Pro Abteilung gilt die höchste passende Rolle. Im [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) bleibt eine Abteilung. Der Inhaber kann Regeln für Systemrollen einrichten. Die Rolle Inhaber selbst wird nie über eine Gruppe vergeben.
+
+Microsoft Entra ID nennt die Gruppen einer Person nicht, wenn sie in mehr als 200 ist. Sie behält dann ihre Rollen, auch wenn sie eine Gruppe verlassen hat, und das Audit-Log nennt sie (`account.roles_kept`). Ändere ihre Rollen in dem Fall von Hand. Schickt ein Anbieter für eine Person plötzlich keine Gruppen mehr und würden sich dadurch ihre Rollen ändern, lehnt NeoPBX die Anmeldung ab. Prüfe dann die Scopes beim Anbieter. Ist die Person dort mit Absicht in keiner Gruppe, nimm ihr die Rollen unter **Personen** weg. Ein Inhaber kommt immer hinein.

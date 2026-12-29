@@ -23,10 +23,11 @@ A token with chosen permissions needs one of these to reach what is yours:
 |---|---|
 | The fax boxes you read | **See faxes of others**, **Send faxes** or **Change fax boxes** |
 | Your personal phonebook | **See the phonebook** or **Change the phonebook** |
+| Your chats | **See shared chats** or **Change chat, live chat and SMS settings** |
 
-Without one of them, its lists of your faxes and personal contacts are empty. If your role has none of the fax permissions, use a token with **All my permissions** for faxes. A token that is read only or may not send faxes gets your [mail to fax](/docs/phone-system/fax/mail-to-fax) address without its secret.
+Without one of them, its lists of your faxes, personal contacts and chats are empty, and it can't write in a chat. If your role has none of the fax permissions, use a token with **All my permissions** for faxes. A token that is read only or may not send faxes gets your [mail to fax](/docs/phone-system/fax/mail-to-fax) address without its secret.
 
-Set when it ends. Turn on **Read only** for tasks that only need to fetch data. Select **Create token** and copy the token when it appears. The console shows the whole token once. Keep it where only the script or person using it can read it.
+Set when it ends. Turn on **Read only** for tasks that only need to fetch data. Select **Create token**, confirm with your password and copy the token when it appears. The console shows the whole token once. Keep it where only the script or person using it can read it.
 
 ## Use or revoke a token
 

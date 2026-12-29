@@ -32,7 +32,7 @@ The app has no push service yet. It stays connected to your phone system instead
 
 A call goes on when the phone changes from Wi-Fi to mobile data or back. You may hear nothing for a moment.
 
-If you're muted while the network changes, the other side may not hear you after you turn **Mute** off. Put the call on hold and resume it, then they hear you again.
+If you were muted meanwhile and the other side doesn't hear you after you turn **Mute** off, the phone system still runs an older Asterisk. Put the call on hold and resume it, then they hear you again. An administrator [puts the new one in](/docs/server/updates#the-native-install-and-the-vm-image).
 
 ## Updates
 
