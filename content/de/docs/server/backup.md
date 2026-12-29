@@ -89,12 +89,82 @@ Zum Übernehmen und Löschen brauchst du `backup.restore`, zum Löschen von Aufz
 
 Stelle SQLite in SQLite und PostgreSQL in PostgreSQL wieder her. Für eine unverschlüsselte Sicherung ohne Schlüssel auf einem anderen Rechner brauchst du das alte Servergeheimnis, um gespeicherte Anmeldedaten zu lesen. Eine gesicherte Einstellungsdatei wird zum Vergleich separat abgelegt. So behält der Zielrechner seine aktuellen Pfade und Netzwerkeinstellungen.
 
+## Eine native Installation sichern und wiederherstellen {#back-up-and-restore-a-native-installation}
+
+Bei einer [nativen Installation](/docs/server/native-install) führst du den eingebauten Sicherungsbefehl auf dem Server aus, während NeoPBX läuft. Er sichert die Datenbank (SQLite oder PostgreSQL), eigene Asterisk-Dateien, hochgeladene Ansagen, Begrüßungen, Wartemusik, Aufzeichnungen, Voicemail und Faxe. Mit einer Passphrase ab 12 Zeichen enthält das Archiv außerdem das Servergeheimnis, Zertifikate und `/etc/neopbx/neopbx.env`.
+
+Für PostgreSQL muss `pg_dump` mindestens in der Hauptversion des PostgreSQL-Servers in `PATH` liegen oder in `NEOPBX_POSTGRES_BIN_DIR` in `/etc/neopbx/neopbx.env` stehen. Fehlt `pg_dump` oder ist es älter als der Datenbankserver, bricht die Sicherung mit einem Fehler ab, bevor ein Archiv entsteht.
+
+Verwende bei PostgreSQL kein einfaches `tar` von `/var/lib/neopbx` und den Asterisk-Ordnern als Sicherung: Dieses Archiv endet ohne Datenbank-Dump und lässt die Datenbank zurück. Ein einfaches Offline-`tar` bei gestoppten Diensten erfasst nur die lokale Standardinstallation mit SQLite.
+
+Ersetze `<passphrase-file>` durch eine Datei mit deiner Sicherungspassphrase in einer Zeile. Da `neopbx local` als Dienstkonto `neopbx` läuft, starte den Befehl mit `sudo` und stelle sicher, dass `neopbx` `<passphrase-file>` lesen darf (ein normaler Benutzer ohne `sudo` kann `/etc/neopbx/neopbx.env` und `/var/lib/neopbx` nicht lesen).
+
+```bash
+sudo neopbx local backup --passphrase-file <passphrase-file>
+```
+
+Darf nur `root` die Passphrase-Datei lesen (zum Beispiel `/root/neopbx-passphrase` mit Modus `0600`) oder in einen `--out`-Ordner wie `/root/backups` schreiben, starte das Serverprogramm direkt als `root`. Es öffnet diese Pfade als `root` und wechselt für die Sicherung auf das Konto `neopbx`.
+
+```bash
+sudo NEOPBX_ENV_FILE=/etc/neopbx/neopbx.env /opt/neopbx/bin/neopbx-server backup --passphrase-file /root/neopbx-passphrase
+```
+
+Der Befehl schreibt zuerst in einen vorübergehenden Arbeitsordner in `/var/lib/neopbx/backups` und überschreibt nie ein vorhandenes Archiv. Enthält ein Pfad einen Tippfehler, fehlt `pg_dump` oder läuft die Platte voll, bricht er mit einem Fehler ab und räumt seine vorübergehenden Dateien auf. Kopiere das fertige Archiv aus `/var/lib/neopbx/backups` auf ein anderes Gerät.
+
+### Prüfen, ob die Datenbank in der Sicherung ist {#check-that-the-database-is-in-the-backup}
+
+Am Ende gibt der Befehl Pfad, Größe und enthaltene Gruppen aus, beginnend mit `database`:
+
+```text
+Wrote /var/lib/neopbx/backups/neopbx-...tar (... bytes): database, ...
+```
+
+Im `.tar`-Archiv ist `manifest.json` nie verschlüsselt. Du kannst es ohne Passphrase prüfen. Ersetze `<backup-file>` durch den ausgegebenen Pfad:
+
+```bash
+sudo tar -xOf <backup-file> manifest.json
+```
+
+Prüfe, dass `"contents"` den Eintrag `"database"` enthält und `"database"` bei PostgreSQL `"dialect": "postgres"`, `"file": "database/neopbx.sql"` sowie deine `pg_dump`-Version unter `"tool"` zeigt (bei SQLite stehen dort `"dialect": "sqlite"`, `"file": "database/neopbx.db"` und `"tool": "vacuum into"`).
+
+### Auf einer nativen Installation wiederherstellen {#restore-on-a-native-installation}
+
+Um eine Wiederherstellung bei laufendem Server zu prüfen und vorzubereiten, ergänze `--at-next-start` und starte `neopbx-server` danach neu. Für eine Wiederherstellung bei gestopptem Server stoppst du nur den Server (Asterisk läuft mit dem Notruf-Ausweichweg weiter), spielst die Sicherung ein und startest den Server wieder. Ersetze `<backup-file>` und `<passphrase-file>` durch deine Pfade.
+
+```bash
+sudo systemctl stop neopbx-server
+sudo neopbx local restore <backup-file> --passphrase-file <passphrase-file> --yes
+sudo systemctl start neopbx-server
+```
+
+Darf nur `root` `<backup-file>` oder `<passphrase-file>` lesen, rufe `/opt/neopbx/bin/neopbx-server` direkt statt `neopbx local` auf:
+
+```bash
+sudo NEOPBX_ENV_FILE=/etc/neopbx/neopbx.env /opt/neopbx/bin/neopbx-server restore <backup-file> --passphrase-file <passphrase-file> --yes
+```
+
+Bevor eine Installation mit Konten ersetzt wird, prüft `restore` das Archiv und legt zuerst eine Sicherheitskopie an. Enthält ein Dateiname einen Tippfehler, stimmt die Passphrase nicht oder ist die Platte voll, bricht `restore` ab, ohne laufende Daten zu ändern. Starte `neopbx-server` danach wieder, falls du ihn schon gestoppt hast. Meldet eine Wiederherstellung auf einem PostgreSQL-Server mit weiteren Datenbanken eine volle Lock-Tabelle, setze `max_locks_per_transaction = 256` in `postgresql.conf`, starte PostgreSQL neu und starte die Wiederherstellung erneut (die bisherigen Daten bleiben unverändert).
+
+Startet der Server nach einer Wiederherstellung nicht, prüfe den Stand der letzten Wiederherstellung direkt über den Datenordner:
+
+```bash
+sudo neopbx local restore --status
+```
+
 ## Eine Docker-Installation mit Einstellungen sichern {#back-up-a-docker-installation-with-its-settings}
 
-Das Docker-Verwaltungsskript kann die Umgebungsdatei des Hosts einbeziehen, wenn du eine Passphrase setzt. Ersetze `<passphrase-file>` durch den Pfad zur Datei mit deiner Sicherungspassphrase.
+Das Docker-Verwaltungsskript kann die Umgebungsdatei des Hosts einbeziehen, wenn du eine Passphrase setzt. Führe es mit `sudo` aus, während der Server läuft. Ersetze `<passphrase-file>` durch den Pfad zur Datei mit deiner Sicherungspassphrase.
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh backup --passphrase-file <passphrase-file>
+```
+
+Es speichert das Archiv unter `/opt/neopbx/data/neopbx/backups` (oder `<DATA_ROOT>/neopbx/backups`) und überschreibt nie ein vorhandenes Archiv. Du kannst `manifest.json` genauso mit `sudo tar -xOf <backup-file> manifest.json` prüfen, um sicherzugehen, dass die Datenbank darin ist, und das Archiv danach auf ein anderes Gerät kopieren.
+
+Zum Wiederherstellen auf dem Docker-Host rufst du das Verwaltungsskript mit `sudo` auf. Es stoppt den Server, lässt Asterisk weiterlaufen, erstellt eine Sicherheitskopie, prüft das Archiv vor dem Ersetzen der Daten und startet den Server wieder.
+
+```bash
+sudo bash /opt/neopbx/neopbx-docker.sh restore <backup-file> --passphrase-file <passphrase-file>
 ```
 
 Für Befehle über die API siehe die [Befehlsreferenz für Sicherungen](/docs/command-line/reference/backups). Lokale Befehle zur Wiederherstellung stehen in den [Sicherungsanweisungen des Servers](https://github.com/neo-stk/neopbx/blob/main/docs/backup.md#on-the-server).

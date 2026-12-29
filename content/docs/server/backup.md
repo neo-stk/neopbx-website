@@ -90,12 +90,82 @@ You need `backup.restore` to take files back or delete them, to delete recording
 
 Restore SQLite into SQLite and PostgreSQL into PostgreSQL. Moving an unencrypted backup without keys to a different machine requires the old server secret to read stored credentials. A backed-up settings file is saved separately for comparison so the destination machine keeps its current paths and network settings.
 
+## Back up and restore a native installation
+
+On a [native installation](/docs/server/native-install), run the built-in backup command on the server host while NeoPBX runs. It backs up the database (SQLite or PostgreSQL), custom Asterisk files, uploaded prompts, greetings, music on hold, recordings, voicemail and faxes. With a passphrase of at least 12 characters, it also includes the server secret, certificates and `/etc/neopbx/neopbx.env`.
+
+For PostgreSQL, `pg_dump` of at least the PostgreSQL server's major version must be on `PATH` or in `NEOPBX_POSTGRES_BIN_DIR` in `/etc/neopbx/neopbx.env`. If `pg_dump` is missing or older than the database server, the backup stops with an error before writing an archive.
+
+Do not use a plain `tar` of `/var/lib/neopbx` and the Asterisk folders as your backup on PostgreSQL: that archive finishes without a database dump and leaves the database behind. A plain offline `tar` with the services stopped only covers the default local SQLite layout.
+
+Replace `<passphrase-file>` with a file containing your backup passphrase on one line. Because `neopbx local` runs as the `neopbx` service account, run it with `sudo` and make sure `neopbx` can read `<passphrase-file>` (an ordinary user without `sudo` cannot read `/etc/neopbx/neopbx.env` or `/var/lib/neopbx`).
+
+```bash
+sudo neopbx local backup --passphrase-file <passphrase-file>
+```
+
+If only `root` may read the passphrase file (for example `/root/neopbx-passphrase` with mode `0600`) or write to an `--out` folder such as `/root/backups`, run the server binary directly as `root`. It opens those paths as `root` and drops to the `neopbx` account for the backup work.
+
+```bash
+sudo NEOPBX_ENV_FILE=/etc/neopbx/neopbx.env /opt/neopbx/bin/neopbx-server backup --passphrase-file /root/neopbx-passphrase
+```
+
+The command writes into a temporary work folder inside `/var/lib/neopbx/backups` first and never overwrites an existing archive. If a path has a typo, `pg_dump` is missing or the disk fills up, it stops with an error and removes its temporary files. Copy the finished archive from `/var/lib/neopbx/backups` off the host.
+
+### Check that the database is in the backup
+
+When the backup finishes, the command prints the file path, size and included groups, starting with `database`:
+
+```text
+Wrote /var/lib/neopbx/backups/neopbx-...tar (... bytes): database, ...
+```
+
+Inside the `.tar` archive, `manifest.json` is never encrypted, so you can check it without entering the passphrase. Replace `<backup-file>` with the path the command printed:
+
+```bash
+sudo tar -xOf <backup-file> manifest.json
+```
+
+Confirm that `"contents"` contains `"database"` and that `"database"` shows `"dialect": "postgres"`, `"file": "database/neopbx.sql"` and your `pg_dump` version under `"tool"` (for SQLite it shows `"dialect": "sqlite"`, `"file": "database/neopbx.db"` and `"tool": "vacuum into"`).
+
+### Restore on a native installation
+
+To check and prepare a restore while the server keeps running, pass `--at-next-start` and restart `neopbx-server` afterwards. To restore while stopped, stop only the server (Asterisk keeps running with the emergency failsafe), run the restore, then start the server again. Replace `<backup-file>` and `<passphrase-file>` with your paths.
+
+```bash
+sudo systemctl stop neopbx-server
+sudo neopbx local restore <backup-file> --passphrase-file <passphrase-file> --yes
+sudo systemctl start neopbx-server
+```
+
+If only `root` can read `<backup-file>` or `<passphrase-file>`, run `/opt/neopbx/bin/neopbx-server` directly instead of `neopbx local`:
+
+```bash
+sudo NEOPBX_ENV_FILE=/etc/neopbx/neopbx.env /opt/neopbx/bin/neopbx-server restore <backup-file> --passphrase-file <passphrase-file> --yes
+```
+
+Before replacing an installation with accounts, `restore` checks the archive and makes a safety backup first. If a file name has a typo, the passphrase is wrong or the disk is full, it stops without changing live data; start `neopbx-server` again if you already stopped it. On a PostgreSQL server shared with other databases, if a restore reports a full lock table, set `max_locks_per_transaction = 256` in `postgresql.conf`, restart PostgreSQL and run the restore again (the existing data stays unchanged).
+
+If the server does not start after a restore, check how the last restore ended from the data folder:
+
+```bash
+sudo neopbx local restore --status
+```
+
 ## Back up a Docker installation with its settings
 
-The Docker manager can include the host's environment file when you set a passphrase. Replace `<passphrase-file>` with the file containing your backup passphrase.
+The Docker manager can include the host's environment file when you set a passphrase. Run it with `sudo` while the server is running. Replace `<passphrase-file>` with the file containing your backup passphrase.
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh backup --passphrase-file <passphrase-file>
+```
+
+It saves the archive in `/opt/neopbx/data/neopbx/backups` (or `<DATA_ROOT>/neopbx/backups`) and never overwrites an existing archive. You can inspect `manifest.json` with `sudo tar -xOf <backup-file> manifest.json` in the same way to verify that the database is in it, then copy the archive off the host.
+
+To restore on the Docker host, run the manager script with `sudo`. It stops the server while leaving Asterisk running, makes a safety backup, verifies the archive before replacing data and starts the server again.
+
+```bash
+sudo bash /opt/neopbx/neopbx-docker.sh restore <backup-file> --passphrase-file <passphrase-file>
 ```
 
 See the [backups command reference](/docs/command-line/reference/backups) for remote commands or the [server's backup instructions](https://github.com/neo-stk/neopbx/blob/main/docs/backup.md#on-the-server) for local restore commands.
