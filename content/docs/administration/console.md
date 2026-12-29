@@ -26,9 +26,9 @@ The same page lets you change your [password](/docs/administration/sign-in#passw
 
 ## Find calling and server tools
 
-**Phone system** includes [Phones](/docs/server/provisioning), [Hot desking](/docs/phone-system/hot-desking), [Call flows](/docs/phone-system/call-flows) and [Music on hold](/docs/server/prompts#music-on-hold). **Lines** includes [Bridges](/docs/phone-system/bridges). Under **Calls**, look for [Voicemail](/docs/phone-system/voicemail), [Recordings](/docs/phone-system/recording), [Fax](/docs/phone-system/fax), [Reports](/docs/administration/reports), [Chat](/docs/web-caller/chat) and [Meetings](/docs/web-caller/meetings). Use **Show more** if a section lists only its first pages.
+In **Admin**, open **Devices** for [Desk phones](/docs/server/provisioning) and [Hot desking](/docs/phone-system/hot-desking), **Incoming calls** for [Call flows](/docs/phone-system/call-flows), [Voicemail](/docs/phone-system/voicemail) and [Announcements and music](/docs/server/prompts#music-on-hold), and **Lines** → **Sites and links** for [Bridges](/docs/phone-system/bridges). Under **Phone**, look for [Chat](/docs/web-caller/chat), [Meetings](/docs/web-caller/meetings) and [Fax](/docs/phone-system/fax). **Supervisor** holds live calls, [Recordings](/docs/phone-system/recording) and [Reports](/docs/administration/reports).
 
-Under **System**, open [Security](/docs/server/security), [Integrations](/docs/development/webhooks), [API](/docs/development/call-control) or [Event log](/docs/administration/event-log).
+Under **Admin** → **Settings**, open **Sign-in and security** for [Security](/docs/server/security), **Integrations and API** for [Integrations](/docs/development/webhooks) and [API](/docs/development/call-control), and **Logs** for the [Audit log](/docs/administration/audit-log) and [Event log](/docs/administration/event-log).
 
 ## When calls run on older settings {#older-settings}
 
