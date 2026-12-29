@@ -32,7 +32,7 @@ If you already have the matching binaries, put the server binary, Asterisk archi
 sudo install/install.sh --native --from <artifact-directory>
 ```
 
-The installer starts the server and Asterisk as separate services. Use the password file at `/var/lib/neopbx/first-owner-password` for the [first sign-in](/docs/getting-started/first-sign-in). Native installs start with plain HTTP. [Enable HTTPS or configure a reverse proxy](/docs/server/certificates) before using the console over the network.
+The installer starts the server and Asterisk as separate services. Use the password file at `/var/lib/neopbx/first-owner-password` for the [first sign-in](/docs/getting-started/first-sign-in). A fresh native install serves HTTPS on port 443 with a self-signed certificate, redirects port 80 to HTTPS and binds plain HTTP (port 3376) to loopback (`127.0.0.1`). Older installations keep their existing settings. Set up a trusted certificate or a reverse proxy under [Certificates and HTTPS](/docs/server/certificates).
 
 ## Manage and update the services
 

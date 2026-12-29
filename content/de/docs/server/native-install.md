@@ -31,7 +31,7 @@ Wenn du die passenden Dateien schon hast, lege Serverprogramm, Asterisk-Archiv u
 sudo install/install.sh --native --from <artifact-directory>
 ```
 
-Das Skript startet Server und Asterisk als getrennte Dienste. Verwende die Passwortdatei unter `/var/lib/neopbx/first-owner-password` für die [erste Anmeldung](/docs/getting-started/first-sign-in). Eine native Installation startet mit HTTP. [Schalte HTTPS ein oder richte einen Reverse Proxy ein](/docs/server/certificates), bevor du die Konsole über das Netz verwendest.
+Das Skript startet Server und Asterisk als getrennte Dienste. Verwende die Passwortdatei unter `/var/lib/neopbx/first-owner-password` für die [erste Anmeldung](/docs/getting-started/first-sign-in). Eine neue native Installation stellt HTTPS auf Port 443 mit einem selbst signierten Zertifikat bereit, leitet Port 80 auf HTTPS weiter und bindet einfaches HTTP (Port 3376) an Loopback (`127.0.0.1`). Ältere Installationen behalten ihre bisherigen Einstellungen. Ein vertrauenswürdiges Zertifikat oder einen Reverse Proxy richtest du unter [Zertifikate und HTTPS](/docs/server/certificates) ein.
 
 ## Dienste verwalten und aktualisieren {#manage-and-update-the-services}
 
