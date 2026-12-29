@@ -5,11 +5,11 @@ order: 17
 icon: lan
 ---
 
-Ein entfernter Standort ist ein Büro, dessen Tischtelefone NeoPBX über ein kleines Gateway im Büronetz erreichen. Das Gateway baut eine einzige Verbindung zu deinem Server auf. Das Büro braucht deshalb keine Portweiterleitung und keine öffentliche Adresse. Es läuft auf einem Raspberry Pi 3B oder neuer oder auf jedem kleinen Linux-Rechner.
+Ein entfernter Standort ist ein Büro, dessen Tischtelefone NeoPBX über ein kleines Gateway im Büronetz erreichen. Das Gateway baut eine einzige Verbindung zu deinem Server auf. Das Büro braucht deshalb keine Portweiterleitung und keine öffentliche Adresse. Es läuft unter Linux mit `systemd` auf `amd64`, `arm64` oder `armv7`, zum Beispiel unter Debian 12 oder 13, Ubuntu 22.04 oder 24.04 oder Raspberry Pi OS auf einem Raspberry Pi 3B oder neuer.
 
 ## Standort und Gateway hinzufügen {#add-a-site-and-its-gateway}
 
-1. Öffne **Leitungen**, dann **Standorte**, und wähle **Standort hinzufügen**. Lege das Land für Notrufnummern und Töne fest.
+1. Öffne **Leitungen** → **Standorte und Verbindungen** und wähle **Standort hinzufügen**. Lege das Land für Notrufnummern und Töne fest.
 2. Wähle auf der Seite des Standorts **Gateway koppeln**. NeoPBX zeigt eine Zeile, die das Gateway installiert und koppelt. Der Code darin gilt einmal und 24 Stunden lang.
 3. Führe diese Zeile auf dem Rechner im Büro aus.
 4. Wähle die Geräte des Standorts. Das Gateway leitet nur Anfragen dieser Geräte weiter.

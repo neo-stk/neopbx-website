@@ -5,11 +5,11 @@ order: 17
 icon: lan
 ---
 
-A remote site is an office whose desk phones reach NeoPBX through a small gateway on the office network. The gateway opens one connection to your server, so the office needs no port forwarding and no public address. It runs on a Raspberry Pi 3B or newer, or on any small Linux machine.
+A remote site is an office whose desk phones reach NeoPBX through a small gateway on the office network. The gateway opens one connection to your server, so the office needs no port forwarding and no public address. It runs on Linux with `systemd` on `amd64`, `arm64` or `armv7`, for example Debian 12 or 13, Ubuntu 22.04 or 24.04, or Raspberry Pi OS on a Raspberry Pi 3B or newer.
 
 ## Add a site and its gateway
 
-1. Open **Lines**, then **Sites**, and select **Add site**. Choose the country for emergency numbers and tones.
+1. Open **Lines** → **Sites and links**, and select **Add site**. Choose the country for emergency numbers and tones.
 2. On the site's page, select **Pair a gateway**. NeoPBX shows a line that installs and pairs the gateway. The code in it works once, within 24 hours.
 3. Run that line on the machine in the office.
 4. Choose the devices of the site. The gateway passes on requests of these devices only.
