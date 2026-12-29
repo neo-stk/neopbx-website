@@ -6,7 +6,7 @@ icon: settings
 related: /docs/server/docker-maintenance, /docs/administration/sign-in
 ---
 
-Open **Settings**, then **General**, to change the server name, language, time zone and default formats and public console address. The same page controls [multi-company mode](/docs/administration/departments#multi-company-mode).
+Open **Settings** → **Server** to change the server name, language, time zone and default formats and public console address. The same page controls [multi-company mode](/docs/administration/departments#multi-company-mode).
 
 Use [Appearance](/docs/server/appearance) for the look of the console, [Network](/docs/server/asterisk#change-the-call-network) for calls and [Sign-in](/docs/administration/sign-in) for sessions, lockout, the second factor and access to the console by address.
 
@@ -31,8 +31,10 @@ The table shows server defaults. For true and false settings, you can use `on` a
 | Variable | Default | What it does |
 |---|---|---|
 | `NEOPBX_ENV_FILE` | Empty | Loads a file of KEY=value lines. Already-set variables take precedence. |
-| `NEOPBX_HOST` | `127.0.0.1` | Console and API bind address. The Docker image defaults to 0.0.0.0. |
-| `NEOPBX_PORT` | `3376` | Console and API port. |
+| `NEOPBX_HOST` | `127.0.0.1` | Server bind address. The Docker image and installers default to 0.0.0.0. |
+| `NEOPBX_PLAIN_HOST` | Empty | Bind address for plain HTTP on `NEOPBX_PORT`; follows `NEOPBX_HOST` when empty. Managed Docker and native installs set `127.0.0.1`. |
+| `NEOPBX_PORT` | `3376` | Console and API plain HTTP port. |
+| `NEOPBX_SITES_TUNNEL_PORT` | `443` | UDP port for the remote site gateways' QUIC tunnel (0 disables it; gateways fall back to WebSocket). |
 | `NEOPBX_DATA_DIR` | `/var/lib/neopbx` | Data directory. When running as a regular user, the default is $XDG_DATA_HOME/neopbx or ~/.local/share/neopbx. |
 | `NEOPBX_DATABASE_URL` | Empty | A PostgreSQL URL or a SQLite path. With no value, uses neopbx.db in the data directory. |
 | `NEOPBX_LOG_FORMAT` | `text` | Log format. Set text or json. |
@@ -92,11 +94,12 @@ The table shows server defaults. For true and false settings, you can use `on` a
 | `NEOPBX_ASTERISK` | `on` | Connect to Asterisk. Use off for a console-only test server. |
 | `NEOPBX_ASTERISK_CONFIG_DIR` | `/etc/asterisk` | Configuration directory that the server writes and Asterisk reads. |
 | `NEOPBX_ASTERISK_ARI_URL` | `http://127.0.0.1:8088` | Loopback HTTP address of Asterisk's ARI listener. |
+| `NEOPBX_ASTERISK_AMI_PORT` | `5038` | TCP port of Asterisk's manager interface (AMI) on the ARI host (0 disables it). |
 | `NEOPBX_ASTERISK_SPOOL_DIR` | `/var/spool/asterisk` | Spool directory shared with Asterisk. |
 | `NEOPBX_ASTERISK_CONTROL` | `/run/asterisk/asterisk.ctl` | Control socket for reloading and restarting Asterisk. |
 | `NEOPBX_SIP_PORT` | `5060` | UDP and TCP port for SIP. |
 | `NEOPBX_SIP_TLS_PORT` | `5061` | Port reserved for SIP over TLS. |
-| `NEOPBX_RTP_PORT_START` | `10000` | First UDP port for RTP. |
+| `NEOPBX_RTP_PORT_START` | `10082` | First UDP port for RTP (must not include 10080). |
 | `NEOPBX_RTP_PORT_END` | `10999` | Last UDP port for RTP. |
 | `NEOPBX_EXTERNAL_ADDRESS` | Empty | Public address or hostname for phones outside the local networks. |
 | `NEOPBX_LOCAL_NETWORKS` | Empty | Comma-separated CIDR networks for phones that reach Asterisk directly. |
