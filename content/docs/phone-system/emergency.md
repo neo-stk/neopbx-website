@@ -27,7 +27,7 @@ If you have another extension by then, the call back also rings every device you
 
 Open **Lines** → **Emergency calls** and go to **Where the phones are and who is told**. The main office and each site have an address there with floor and room, and people and mail addresses under **Who is told**.
 
-When a phone there dials an emergency number, the people are called and get a message in the app, and the addresses get a mail. Each says who called, from which phone, where it is and the number to call back. The emergency call never waits for any of it. The caller is not notified about their own call. Somebody who is on an emergency call themselves gets only the message, and someone already rung about the same caller is not rung again for two minutes. Help lines such as 988 tell nobody.
+When a phone there dials an emergency number, the people are called and get a message in the app, and the addresses get a mail. Each says who called, from which phone, where it is and the number to call back. The emergency call never waits for any of it. The caller gets no call and no message about their own call. Somebody who is on an emergency call themselves gets only the message, and someone already rung about the same caller is not rung again for two minutes. Help lines such as 988 tell nobody.
 
 Under **Phones with a place of their own**, give a phone its floor and room, or an address if it is not at its site. An app or the web caller goes where its person goes. Without an address of its own here, it has no known place.
 
