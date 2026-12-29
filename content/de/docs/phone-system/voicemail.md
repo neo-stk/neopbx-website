@@ -16,7 +16,7 @@ Jede Nebenstelle hat eine Mailbox. Eine geteilte Mailbox eignet sich, wenn mehre
 
 ## Nachrichten abhören {#listen-to-messages}
 
-Öffne unter **Voicemail** den Reiter **Nachrichten** und wähle eine Zeile. Beim Abspielen wird die Nachricht als abgehört markiert. **Weiterleiten…** schickt eine Kopie an eine andere Mailbox. Wähle `*97`, um das Abhörmenü zu öffnen. An einem anderen Telefon oder über eine Rufnummer für das Abhörmenü gibst du Mailboxnummer und PIN ein, jeweils gefolgt von der Rautetaste. Die PIN legst du unter **Einstellungen** fest. Ein Tischtelefon mit Nachrichtenlampe kann neue Nachrichten anzeigen.
+Öffne unter **Voicemail** den Reiter **Nachrichten** und wähle eine Zeile. Beim Abspielen wird die Nachricht als abgehört markiert. **Weiterleiten…** schickt eine Kopie an eine andere Mailbox. Wähle `*97` für die eigene Mailbox dieses Telefons. Um eine andere Mailbox zu wählen, rufe eine Rufnummer an, die auf das Abhörmenü geleitet ist, und gib Mailboxnummer und PIN ein, jeweils gefolgt von der Rautetaste. Die PIN legst du unter **Einstellungen** fest. Ein Tischtelefon mit Nachrichtenlampe kann neue Nachrichten anzeigen.
 
 Anrufer hören die Ansage und sprechen nach dem Signalton. Mit der Rautetaste überspringen sie die Ansage. Mit der Sterntaste erreichen sie die eingestellte Vermittlung. Eine volle Mailbox nimmt keine weiteren Nachrichten an. Ist der [Mailversand](/docs/server/mail) eingerichtet, verschickt **Mail bei neuen Nachrichten** einen Link oder die Aufnahme. Für zu große Anhänge kommt ein Link.
 
