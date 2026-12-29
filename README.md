@@ -80,8 +80,9 @@ a11y-test.ts         checks accessibility in a headless browser: axe-core, keybo
 
 ## The version
 
-The build reads the newest published release of neo-stk/neopbx from the
-GitHub API, pre-releases included (`GITHUB_TOKEN` raises the rate limit).
+The build reads the newest full release of neo-stk/neopbx from the GitHub
+API, and a pre-release only while there is no full one (`GITHUB_TOKEN`
+raises the rate limit).
 While there is none, the site is built for "no release": the docs index says
 no version, the home page's structured data has no version, download or
 offer, and any page that names a NeoPBX version fails the build.
