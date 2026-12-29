@@ -83,6 +83,10 @@ A mail step you add after a recording has the message attached. To change that, 
 - You need the permission to see recordings (`recording.view`) in the flow's department, besides changing call flows.
 - A file larger than the limit for voicemail mails stays on the server, and the mail says so.
 
+## Send calls to Discord
+
+The step **Connect to Discord** connects the caller with the people in a Discord voice channel. The call can join at once, or ring in Discord until somebody answers there. The flow goes on by how it ended: nobody there, not reachable, declined, sent on and more. [Discord voice channels](/docs/phone-system/discord#send-a-call-from-a-call-flow) describes every way.
+
 ## Try it before it is live {#try-it-before-it-is-live}
 
 Select **Try it**. The editor saves the draft and starts a call against a simulated phone system. Nothing reaches a phone, a provider or a mail server. You are the caller:

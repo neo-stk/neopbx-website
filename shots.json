@@ -3195,6 +3195,248 @@
           "wait": 400
         }
       ]
+    },
+    {
+      "name": "docs-discord-step",
+      "path": "/call-flows",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "[data-key=\"step:start\"]"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Show as a map\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[data-key^=\"add:\"] >> nth=2"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "click": "role=dialog >> text=\"Connect to Discord\""
+        },
+        {
+          "waitFor": "section.panel >> text=\"When a call comes\""
+        },
+        {
+          "select": [
+            "role=combobox[name=/^Discord channel/]",
+            "Support voice chat (853)"
+          ]
+        },
+        {
+          "select": [
+            "role=combobox[name=\"When a call comes\"]",
+            "Ring first"
+          ]
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "clip": "section.panel",
+      "viewport": {
+        "width": 1440,
+        "height": 620
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-discord-step-de",
+      "path": "/call-flows",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "[data-key=\"step:start\"]"
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "clickIf": "role=button[name=\"Als Karte zeigen\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[data-key^=\"add:\"] >> nth=2"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "click": "role=dialog >> text=\"Mit Discord verbinden\""
+        },
+        {
+          "waitFor": "section.panel >> text=\"Wenn ein Anruf kommt\""
+        },
+        {
+          "select": [
+            "role=combobox[name=/^Discord-Kanal/]",
+            "Support voice chat (853)"
+          ]
+        },
+        {
+          "select": [
+            "role=combobox[name=\"Wenn ein Anruf kommt\"]",
+            "Erst klingeln"
+          ]
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "clip": "section.panel",
+      "viewport": {
+        "width": 1440,
+        "height": 620
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-discord-channel",
+      "path": "/admin/messaging/discord",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "text=Support voice chat"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "click": "role=button[name=\"Actions for Support voice chat\"]"
+        },
+        {
+          "click": "role=menuitem[name=\"Change\"]"
+        },
+        {
+          "waitFor": "summary:has-text(\"What happens in Discord\")"
+        },
+        {
+          "click": "summary:has-text(\"What happens in Discord\")"
+        },
+        {
+          "waitFor": "text=\"Sound when a call rings\""
+        },
+        {
+          "wait": 300
+        },
+        {
+          "wait": 700
+        }
+      ],
+      "clip": "details.disclosure:has-text(\"What happens in Discord\")",
+      "pad": 12,
+      "viewport": {
+        "width": 1440,
+        "height": 2900
+      },
+      "scale": 2
+    },
+    {
+      "name": "docs-discord-channel-de",
+      "path": "/admin/messaging/discord",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "steps": [
+        {
+          "waitFor": "text=Support voice chat"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "clickIf": ".toast-close"
+        },
+        {
+          "click": "role=button[name=\"Aktionen für Support voice chat\"]"
+        },
+        {
+          "click": "role=menuitem[name=\"Ändern\"]"
+        },
+        {
+          "waitFor": "summary:has-text(\"Was in Discord passiert\")"
+        },
+        {
+          "click": "summary:has-text(\"Was in Discord passiert\")"
+        },
+        {
+          "waitFor": "text=\"Ton, wenn ein Anruf klingelt\""
+        },
+        {
+          "wait": 300
+        },
+        {
+          "wait": 700
+        }
+      ],
+      "clip": "details.disclosure:has-text(\"Was in Discord passiert\")",
+      "pad": 12,
+      "viewport": {
+        "width": 1440,
+        "height": 2900
+      },
+      "scale": 2
     }
   ]
 }

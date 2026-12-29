@@ -18,7 +18,7 @@ Für eine gesprochene Nachricht sucht NeoPBX eine Sprache, in der alle benötigt
 
 ![Ansagen mit ihren Sprachen und wo sie laufen](shot:announcements)
 
-Wähle die Ansage mit ihrem Namen in einer [Warteschlange](/docs/phone-system/queues), der [digitalen Rezeption](/docs/phone-system/receptionists), einem [Call Flow](/docs/phone-system/call-flows) oder für einen [Feiertag](/docs/phone-system/office-hours) aus. Solange sie dort läuft, kannst du sie nicht löschen. Eine Ansage gehört zu einer Abteilung. Mit mehreren Firmen kann nur diese Firma sie verwenden.
+Wähle die Ansage mit ihrem Namen in einer [Warteschlange](/docs/phone-system/queues), der [digitalen Rezeption](/docs/phone-system/receptionists), einem [Call Flow](/docs/phone-system/call-flows), einem [Discord-Kanal](/docs/phone-system/discord) oder für einen [Feiertag](/docs/phone-system/office-hours) aus. Solange sie dort läuft, kannst du sie nicht löschen. Eine Ansage gehört zu einer Abteilung. Mit mehreren Firmen kann nur diese Firma sie verwenden.
 
 Auf der Kommandozeile zeigt sie `neopbx announcements list`.
 
