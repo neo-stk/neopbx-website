@@ -31,6 +31,8 @@ content/anchors.json the heading ids every build has seen
 content/screenshots/<name>-dark.png, <name>-light.png
 src/home.html        the landing page: layout, styles and script
 src/home.ts          the landing page's words in each language
+src/home-shots.ts    the landing page's pictures: parts of the docs' screenshots, and the apps' in content/home
+public/install       the script behind https://neopbx.org/install
 src/answers.ts       the short answers under "Questions" and in llms.txt
 src/agents.ts        the tools for AI agents that llms.txt lists, once they exist
 src/og.ts            the link preview images

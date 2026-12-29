@@ -38,10 +38,11 @@ import { apiReference, operations as apiOperations, REFERENCE as API_REFERENCE }
 import type { OpenAPI } from './src/openapi.ts';
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
 import type { HomeStrings } from './src/home.ts';
+import { HOME_SHOTS, type HomeShot, type HomeShotName } from './src/home-shots.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
 import { esc, link, swatch } from './src/brand-shared.ts';
-import { releaseBlocks, blockHeadings, pickReleases, addSums, isFullRelease, type Releases } from './src/release.ts';
+import { releaseBlocks, blockHeadings, pickReleases, addSums, type Releases } from './src/release.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const at = (...p: string[]) => path.join(root, ...p);
@@ -107,6 +108,21 @@ async function webpOf(file: string): Promise<Buffer> {
 	fs.mkdirSync(path.dirname(cached), { recursive: true });
 	fs.writeFileSync(cached, out);
 	return out;
+}
+/** A picture of the home page: the part of its screenshot as WebP, and its size. Both themes have to be the same size. */
+async function homeShot(name: string, { file, box }: HomeShot) {
+	const made = [];
+	for (const theme of ['light', 'dark']) {
+		const image = sharp(at(`${file}-${theme}.png`));
+		if (box) image.extract({ left: box[0], top: box[1], width: box[2], height: box[3] });
+		const { data, info } = await image.webp({ lossless: true, effort: 4 }).toBuffer({ resolveWithObject: true });
+		const to = `img/home/${name}-${theme}.webp`;
+		write(to, data);
+		made.push({ src: `/${to}?v=${hashOf(data)}`, width: info.width, height: info.height });
+	}
+	const [light, dark] = made;
+	if (light.width !== dark.width || light.height !== dark.height) problems.push(`${file}: the light and the dark picture differ in size`);
+	return { light: light.src, dark: dark.src, width: light.width, height: light.height };
 }
 
 /** A PNG's width and height, from its IHDR chunk. */
@@ -740,8 +756,6 @@ async function build() {
 			continue;
 		}
 		const t = stringsOf(locale.code);
-		// The footer says "in development" until the first full release; a candidate is not one
-		if (isFullRelease(version)) t.footer = t.footerReleased;
 		const sections: Section[] = config.sections
 			.map((s) => ({ ...s, ...(locale.default ? {} : { description: undefined, ...t.sections?.[s.slug] }), items: inSidebarOrder(pages.filter((p) => p.section === s.slug)) }))
 			.filter((s) => s.items.length);
@@ -1007,6 +1021,7 @@ async function build() {
 	for (const f of fs.readdirSync(at('public/img')).filter((f) => f.endsWith('.png'))) write(`img/${f.replace(/\.png$/, '.webp')}`, await webpOf(at('public/img', f)));
 	// The home page of every language: the layout from src/home.html, the words from src/home.ts
 	const homeTemplate = read(at('src/home.html'));
+	const homeShots = Object.fromEntries(await Promise.all(Object.entries(HOME_SHOTS).map(async ([name, shot]) => [name, await homeShot(name, shot)] as const)));
 	let llmsAnswers: Answer[] = [];
 	for (const site of sites) {
 		const { locale } = site;
@@ -1054,9 +1069,20 @@ async function build() {
 		const chrome = chromeOf(shared, '/', (p) => p);
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
-			.replace('{{HEADER}}', siteHeader(chrome))
+			// The header stands on the lime field in both themes, so its logo is the one in one colour
+			.replace('{{HEADER}}', siteHeader(chrome).replace(/\/img\/logo-on-(?:dark|light)\.svg/g, '/brand/files/svg/logo-mono-on-light.svg'))
 			.replace('{{FOOTER}}', siteFooter(chrome))
-			.replace(/\{\{t:(\w+)\}\}/g, (m, key: keyof HomeStrings) => h[key] ?? m)
+			.replace(/\{\{t:(\w+)\}\}/g, (m, key: Exclude<keyof HomeStrings, 'alt'>) => h[key] ?? m)
+			.replace(/\{\{shot:(\w+)\}\}/g, (m, name: HomeShotName) => {
+				const s = homeShots[name];
+				if (!s) return m;
+				// The first window's pictures load at once, the others when they come near
+				const lazy = name === 'caller' || name === 'appCall' ? '' : ' loading="lazy" decoding="async"';
+				return `<picture><source media="(prefers-color-scheme: dark)" srcset="${s.dark}"><img src="${s.light}" width="${s.width}" height="${s.height}" alt="${esc(h.alt[name])}"${lazy}></picture>`;
+			})
+			.replace('{{COPY}}', esc(site.t.copy))
+			.replace('{{COPIED}}', esc(site.t.copied))
+			.replace('{{COPY_FAILED}}', esc(site.t.copyFailed))
 			.replace('{{REPO}}', config.repo)
 			.replace(
 				'{{SOCIAL}}',
@@ -1102,7 +1128,7 @@ async function build() {
 
 	// For search engines: every page in every language, dated by the last commit of its file,
 	// a list by the newest of its pages
-	const homeUpdated = newest([updatedOf(at('src/home.html')), updatedOf(at('src/home.ts'))]);
+	const homeUpdated = newest([updatedOf(at('src/home.html')), updatedOf(at('src/home.ts')), updatedOf(at('src/home-shots.ts'))]);
 	const urls_: [string, string][] = [
 		...sites.flatMap((site): [string, string][] => [
 			[`${site.locale.prefix}/`, homeUpdated],
