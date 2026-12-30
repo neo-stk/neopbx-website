@@ -108,25 +108,26 @@ The input JSON holds the caller number and department ID. Return UTF-8 JSON with
 
 Every permission a plugin requests must come from the built-in allowlist. Unknown permissions are refused on install, and sensitive permissions such as `call.control`, `call.dial`, `recording.view`, `network.outbound` and `chat.edit` require step-up sign-in when an administrator grants them.
 
-A plugin can never request or touch emergency calls, emergency call-backs, server secrets, sign-in credentials, roles, firewall settings, raw Asterisk access or audit log deletion.
+A plugin can never request or touch emergency calls, emergency call-backs, help-line calls, server secrets, sign-in credentials, roles, firewall settings, raw Asterisk access or audit log deletion.
 
 | Operation | Required permission | Notes |
 |---|---|---|
-| `kv.get`, `kv.set`, `kv.delete`, `kv.list` | `storage.kv` | Private per-plugin key-value store with bounded entry count and size. |
-| `http.request` | `network.outbound` | Restricted to administrator-approved HTTPS hosts and optional sealed secrets. |
+| `kv.get`, `kv.set`, `kv.delete`, `kv.list` | `storage.kv` | Private per-plugin key-value store with bounded entry count, size and 20 writes per second per plugin. |
+| `http.request` | `network.outbound` | Restricted to administrator-approved host and port pairs (default port 443) and optional sealed secrets. |
 | `departments.list` | `department.view` | Lists departments the plugin is assigned to. |
 | `extensions.list`, `extensions.get` | `extension.view` | Extension names and numbers without sign-in data, IP addresses or emergency locations. |
 | `phonebook.search`, `phonebook.get` | `phonebook.view` | Company phonebook only, never personal contacts. |
 | `phonebook.upsert`, `phonebook.delete` | `phonebook.edit` | Modifies company phonebook entries. |
 | `calls.list`, `calls.get` | `call.view` | Same scope as the call log API, excluding hidden numbers and emergency calls. |
-| `calls.dial` | `call.dial` | Signed-in person only, checked against outbound limits and allowed countries. |
-| `calls.hold`, `calls.transfer`, `calls.hangup` | `call.control` | Signed-in person only, non-emergency calls only. |
+| `calls.dial` | `call.dial` | Signed-in person only; returns a one-time confirmation request carried out only after the person confirms in the console dialog, checked against ASCII-only digits, country, site, outside-line prefix and help-line rules. |
+| `calls.hold` | `call.control` | Hold or resume without a dialog, only on the signed-in person's own non-emergency, non-help-line call. |
+| `calls.transfer`, `calls.hangup` | `call.control` | Signed-in person only; returns a one-time confirmation request carried out only after the person confirms in the console dialog, never on or to an emergency or help-line call. |
 | `recordings.list` | `recording.view` | Signed-in person only, limited to recordings that person may hear. |
 | `voicemail.list` | `voicemail.view` | Signed-in person only, limited to voicemails that person may access. |
 | `chat.send` | `chat.edit` | Posts to internal NeoPBX team chats under the plugin's own name, marked as a plugin. |
 | `log.emit` | None | Writes sanitized single-line log entries subject to a per-minute rate limit. |
 
-Outbound HTTP requests inject sealed secrets only into requests targeting the exact host they were configured for, never follow a secret across a redirect and blank the secret value from the response body before the plugin reads it.
+Outbound HTTP requests inject sealed secrets only into requests targeting the exact host and port they were configured for, never follow a secret across a redirect and blank the secret value from the response body before the plugin reads it. Help-line calls, emergency calls and emergency call-backs never emit plugin events.
 
 ## Console pages and web caller panels
 
@@ -169,7 +170,7 @@ Available SDK methods:
 
 - `window.neopbx.ready(fn)` runs once the console finishes the bridge handshake and passes plugin metadata, surface and initial caller context.
 - `window.neopbx.invoke(fn, input)` calls an exported WebAssembly function in your plugin on behalf of the signed-in user. The server attaches the plugin ID itself and enforces the intersection of the user's rights and the plugin's granted permissions.
-- `window.neopbx.dial(number)` asks the console to open a confirmation dialog showing the normalized number and your plugin's name. Emergency numbers are refused.
+- `window.neopbx.dial(number)` checks the number on the server against ASCII-only digits, country, site, outside-line prefix and help-line rules first, then opens a console confirmation dialog showing the sanitized number and your plugin's name. Emergency numbers and help lines are refused before the dialog opens and again when the call is placed, and confirmed calls carry the plugin mark in the audit log.
 - `window.neopbx.notify(text)` shows a rate-limited plain-text notice tagged with your plugin's name without stealing focus.
 - `window.neopbx.navigate(slot)` navigates to another console slot declared by your own plugin.
 
@@ -179,7 +180,7 @@ Files under `ui/` are served from `/plugin-ui/` without a session cookie so the 
 
 ### Frame isolation and browser limits
 
-Plugin frames run with a strict Content Security Policy (`default-src 'none'`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, `object-src 'none'`, `frame-src 'none'`, `webrtc 'block'`) and `Origin-Agent-Cluster: ?1`. The console itself sets `X-Frame-Options: DENY` and refuses to load inside a plugin frame.
+Plugin HTML, SVG and XML documents under `/plugin-ui/` carry `Content-Security-Policy` with `sandbox allow-scripts` (plus `script-src 'none'` on SVG and XML), `default-src 'none'`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, `object-src 'none'`, `frame-src 'none'`, `webrtc 'block'`, `X-Content-Type-Options: nosniff` and `Origin-Agent-Cluster: ?1`. Opening a plugin document directly in a browser tab still keeps it on an opaque origin (`null`), unable to reach the console API or an opener window. The console itself sets `X-Frame-Options: DENY` and refuses to load inside a plugin frame.
 
 In Chromium-based browsers, `Origin-Agent-Cluster: ?1` isolates a plugin panel into its own renderer process so an infinite loop in a plugin leaves the web caller's Hang up and emergency controls responsive. Because Firefox and Safari do not guarantee separate-thread isolation for sandboxed frames, web caller panels do not mount there, while console pages remain available. No plugin panel mounts or stays mounted during an emergency call, and panels are marked `inert` while a call is ringing.
 

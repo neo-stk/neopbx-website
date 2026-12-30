@@ -39,7 +39,8 @@ neopbx-server theme status
 Öffne **Einstellungen** und dann **Plugins**, um ein Plugin hochzuladen oder zu installieren. Vor dem Einschalten zeigt NeoPBX jedes angeforderte Recht in einem klaren Satz an, sensible Rechte zuerst:
 
 - Sensible Rechte (`call.control`, `call.dial`, `call.listen`, `recording.view`, `recording.delete`, `transcript.view`, `network.outbound`, `fax.send`, `chat.edit`) erfordern beim Erteilen eine erneute Bestätigung.
-- Plugins mit `network.outbound` zeigen bei der Freigabe die genaue Liste ihrer Ziel-Hosts. Geheimnisse für ausgehende Anfragen liegen verschlüsselt auf dem Server und werden nur an genau den Host gesendet, für den sie eingetragen wurden.
+- Plugins mit `network.outbound` zeigen bei der Freigabe die genaue Liste ihrer Ziel-Hosts. Jeder Host wird zusammen mit seinem Port freigegeben (standardmäßig Port 443, sofern du keinen anderen angibst). Geheimnisse für ausgehende Anfragen liegen verschlüsselt auf dem Server und werden nur an genau den Host und Port gesendet, für den sie eingetragen wurden.
+- Wählen, Weiterleiten und Auflegen durch ein Plugin laufen nie automatisch; die angemeldete Person bestätigt jede einzelne Anfrage einmalig im Konsolendialog. Halten und Fortsetzen gelten nur für das eigene Nicht-Notruf- und Nicht-Hilfetelefon-Gespräch dieser Person.
 - Fordert ein Update neue Rechte oder neue Ziel-Hosts an, bleibt das Plugin ausgeschaltet, bis ein Administrator die Änderungen freigibt.
 - Handelt ein Plugin im Auftrag einer angemeldeten Person, erhält es nie mehr Zugriff als die Schnittmenge aus der Rolle dieser Person und den freigegebenen Plugin-Rechten.
 

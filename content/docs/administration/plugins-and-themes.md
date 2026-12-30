@@ -41,7 +41,8 @@ neopbx-server theme status
 Open **Settings**, then **Plugins**, to upload or install a plugin package. Before enabling a plugin, NeoPBX lists every requested permission in plain language with sensitive permissions first:
 
 - Sensitive permissions (`call.control`, `call.dial`, `call.listen`, `recording.view`, `recording.delete`, `transcript.view`, `network.outbound`, `fax.send`, `chat.edit`) require step-up sign-in confirmation before they can be granted.
-- Plugins that request `network.outbound` show their exact allowed host list during approval. Outbound secrets are stored encrypted on the server and are injected only on requests to the exact host they were configured for.
+- Plugins that request `network.outbound` show their exact allowed host list during approval. Each host is approved with its port (port 443 by default unless you enter another). Outbound secrets are stored encrypted on the server and are injected only on requests to the exact host and port they were configured for.
+- Dial, transfer and hang-up actions requested by a plugin never run automatically; the signed-in person must confirm each one-time request in a console dialog, while hold and resume apply only to the signed-in person's own non-emergency, non-help-line call.
 - When a plugin update asks for any new permission or new outbound host, the plugin stays switched off until an administrator reviews and approves the new scope.
 - A plugin acting for a signed-in user never receives more access than the intersection of that person's own role and the plugin's granted permissions.
 

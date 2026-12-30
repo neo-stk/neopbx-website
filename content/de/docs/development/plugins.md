@@ -106,25 +106,26 @@ Das Eingabe-JSON enthält Rufnummer und Abteilungs-ID. Gib innerhalb der Frist v
 
 Jedes angeforderte Recht muss aus der festen Positivliste stammen. Unbekannte Rechte werden beim Installieren abgewiesen. Sensible Rechte wie `call.control`, `call.dial`, `recording.view`, `network.outbound` und `chat.edit` erfordern eine erneute Bestätigung beim Erteilen.
 
-Ein Plugin darf nie Notrufe, Rückrufe von Notrufstellen, Server-Geheimnisse, Anmeldedaten, Rollen, Firewall-Regeln, direkten Asterisk-Zugriff oder das Löschen des Audit-Logs anfordern oder berühren.
+Ein Plugin darf nie Notrufe, Rückrufe von Notrufstellen, Hilfetelefon-Anrufe, Server-Geheimnisse, Anmeldedaten, Rollen, Firewall-Regeln, direkten Asterisk-Zugriff oder das Löschen des Audit-Logs anfordern oder berühren.
 
 | Aufruf | Erforderliches Recht | Hinweise |
 |---|---|---|
-| `kv.get`, `kv.set`, `kv.delete`, `kv.list` | `storage.kv` | Eigener Schlüssel-Wert-Speicher pro Plugin mit begrenzter Anzahl und Größe. |
-| `http.request` | `network.outbound` | Nur an freigegebene HTTPS-Hosts, optional mit versiegelten Geheimnissen. |
+| `kv.get`, `kv.set`, `kv.delete`, `kv.list` | `storage.kv` | Eigener Schlüssel-Wert-Speicher pro Plugin mit begrenzter Anzahl, Größe und 20 Schreibzugriffen pro Sekunde. |
+| `http.request` | `network.outbound` | Nur an freigegebene Host-und-Port-Paare (Standardport 443), optional mit versiegelten Geheimnissen. |
 | `departments.list` | `department.view` | Listet die Abteilungen auf, denen das Plugin zugewiesen ist. |
 | `extensions.list`, `extensions.get` | `extension.view` | Nebenstellennummern und Namen ohne Anmeldedaten, IP-Adressen oder Notrufstandorte. |
 | `phonebook.search`, `phonebook.get` | `phonebook.view` | Nur Firmen-Telefonbuch, nie persönliche Kontakte. |
 | `phonebook.upsert`, `phonebook.delete` | `phonebook.edit` | Ändert Einträge im Firmen-Telefonbuch. |
 | `calls.list`, `calls.get` | `call.view` | Gleicher Umfang wie die Anruflisten-API, ohne unterdrückte Nummern und Notrufe. |
-| `calls.dial` | `call.dial` | Nur für eine angemeldete Person, geprüft gegen Wahlregeln und erlaubte Länder. |
-| `calls.hold`, `calls.transfer`, `calls.hangup` | `call.control` | Nur für eine angemeldete Person und nie bei Notrufen. |
+| `calls.dial` | `call.dial` | Nur für eine angemeldete Person; liefert eine einmalige Bestätigungsanfrage, die erst nach Zustimmung im Konsolendialog ausgeführt wird, geprüft gegen ASCII-Ziffern, Land, Standort, Amtsvorwahl und Hilfetelefone. |
+| `calls.hold` | `call.control` | Halten und Fortsetzen ohne Dialog, ausschließlich beim eigenen Nicht-Notruf- und Nicht-Hilfetelefon-Gespräch der angemeldeten Person. |
+| `calls.transfer`, `calls.hangup` | `call.control` | Nur für eine angemeldete Person; liefert eine einmalige Bestätigungsanfrage für den Konsolendialog, nie bei oder zu Notrufen oder Hilfetelefonen. |
 | `recordings.list` | `recording.view` | Nur für eine angemeldete Person und nur für Aufnahmen, die sie hören darf. |
 | `voicemail.list` | `voicemail.view` | Nur für eine angemeldete Person und nur für deren freigegebene Sprachnachrichten. |
 | `chat.send` | `chat.edit` | Sendet im Namen des Plugins in interne NeoPBX-Teamchats, sichtbar als Plugin gekennzeichnet. |
 | `log.emit` | Keines | Schreibt bereinigte einzeilige Log-Einträge mit Minuten-Limit. |
 
-Ausgehende HTTP-Anfragen fügen versiegelte Geheimnisse nur für genau den Host ein, für den sie hinterlegt wurden, leiten sie nie über Weiterleitungen weiter und entfernen den geheimen Wert aus der Antwort, bevor das Plugin sie sieht.
+Ausgehende HTTP-Anfragen fügen versiegelte Geheimnisse nur für genau den Host und Port ein, für den sie hinterlegt wurden, leiten sie nie über Weiterleitungen weiter und entfernen den geheimen Wert aus der Antwort, bevor das Plugin sie sieht. Für Hilfetelefone, Notrufe und Rückrufe von Notrufstellen werden keinerlei Plugin-Ereignisse ausgelöst.
 
 ## Konsolenseiten und Web-Telefon-Panels {#console-pages-and-web-caller-panels}
 
@@ -167,7 +168,7 @@ Verfügbare SDK-Funktionen:
 
 - `window.neopbx.ready(fn)` läuft nach dem Verbindungsaufbau und liefert Plugin-Metadaten, Oberfläche und anfänglichen Anrufer-Kontext.
 - `window.neopbx.invoke(fn, input)` ruft eine exportierte WebAssembly-Funktion im Namen der angemeldeten Person auf. Der Server setzt die Plugin-ID selbst und prüft die Schnittmenge aus den Rechten der Person und des Plugins.
-- `window.neopbx.dial(number)` öffnet einen Bestätigungsdialog der Konsole mit der normalisierten Nummer und dem Plugin-Namen. Notrufnummern werden abgelehnt.
+- `window.neopbx.dial(number)` prüft die Nummer zuerst auf dem Server gegen ASCII-Ziffern, Land, Standort, Amtsvorwahl und Hilfetelefone und öffnet dann einen Bestätigungsdialog der Konsole mit der bereinigten Nummer und dem Plugin-Namen. Notrufe und Hilfetelefone werden vor dem Dialog und erneut beim Wählen abgewiesen; bestätigte Anrufe tragen im Audit-Log die Kennzeichnung des Plugins.
 - `window.neopbx.notify(text)` zeigt eine ratenbegrenzte Textmeldung mit Plugin-Namen ohne den Fokus zu übernehmen.
 - `window.neopbx.navigate(slot)` wechselt zu einem anderen Konsolen-Slot desselben Plugins.
 
@@ -177,7 +178,7 @@ Dateien unter `ui/` werden über `/plugin-ui/` ohne Sitzungs-Cookie ausgeliefert
 
 ### Frame-Isolation und Browser-Grenzen {#frame-isolation-and-browser-limits}
 
-Plugin-Frames laufen mit strenger Content Security Policy (`default-src 'none'`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, `object-src 'none'`, `frame-src 'none'`, `webrtc 'block'`) und `Origin-Agent-Cluster: ?1`. Die Konsole selbst sendet `X-Frame-Options: DENY` und lädt nie in einem Plugin-Frame.
+HTML-, SVG- und XML-Dateien unter `/plugin-ui/` liefern eine Content Security Policy mit `sandbox allow-scripts` (bei SVG und XML zusätzlich `script-src 'none'`), `default-src 'none'`, `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, `object-src 'none'`, `frame-src 'none'`, `webrtc 'block'`, `X-Content-Type-Options: nosniff` und `Origin-Agent-Cluster: ?1`. Selbst beim direkten Öffnen in einem Browser-Tab bleibt die Seite auf einer isolierten Herkunft (`null`) ohne Zugriff auf die Konsolen-API oder das öffnende Fenster. Die Konsole selbst sendet `X-Frame-Options: DENY` und lädt nie in einem Plugin-Frame.
 
 In Chromium-basierten Browsern trennt `Origin-Agent-Cluster: ?1` das Plugin-Panel in einen eigenen Renderer-Prozess, sodass Auflegen und Notrufe auch bei einer Endlosschleife im Plugin bedienbar bleiben. Da Firefox und Safari keine getrennte Thread-Isolation für Sandbox-Frames garantieren, werden Web-Telefon-Panels dort nicht eingebunden, während Konsolenseiten nutzbar bleiben. Während eines Notrufs wird kein Plugin-Panel eingebunden oder offengehalten, und während ein Anruf klingelt bleibt ein Panel mit `inert` gesperrt.
 
