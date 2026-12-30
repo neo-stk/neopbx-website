@@ -8,7 +8,7 @@ Mit der API zur Anrufsteuerung kannst du aus einer anderen Anwendung auf Anrufe 
 
 ## Routingpunkt einrichten {#set-up-a-route-point}
 
-1. Öffne **API** und gehe zu **Routingpunkte**. Wähle **Routingpunkt hinzufügen** und gib Name, Abteilung und eine freie interne Nummer ein.
+1. Öffne **Admin** → **Einstellungen** → **Integrationen und API** → **API** und gehe zu **Routingpunkte**. Wähle **Routingpunkt hinzufügen** und gib Name, Abteilung und eine freie interne Nummer ein.
 2. Lege die Wartezeit und das Ausweichziel fest. Speichere und wähle den Routingpunkt als Ziel einer eingehenden Rufnummer, einer Anrufregel, eines Sprachmenüs oder einer Weiterleitung.
 3. Gib der Anwendung ein [API-Token](/docs/administration/api-tokens). Sie kann das Ereignis `route_point.call_offered` über den Ereignis-Socket oder einen [Webhook](/docs/development/webhooks) empfangen und den wartenden Anruf weiterleiten oder abweisen. Unter **API** stehen die Adressen des Servers.
 

@@ -5,7 +5,7 @@ description: Lege Regeln für Passwort und zweiten Faktor fest, verwalte Sitzung
 order: 5
 ---
 
-Melde dich mit Benutzernamen und Passwort, einem [Passkey](/docs/administration/passkeys) oder deinem [Identitätsanbieter oder Verzeichnisdienst](/docs/administration/identity) an. Die Optionen hängen von den Servereinstellungen ab. Die Regeln für den Server findest du unter **Einstellungen** im Reiter **Anmeldung**. Bei einer Änderung kann die Konsole erneut nach deinem Passwort und zweiten Faktor fragen.
+Melde dich mit Benutzernamen und Passwort, einem [Passkey](/docs/administration/passkeys) oder deinem [Identitätsanbieter oder Verzeichnisdienst](/docs/administration/identity) an. Die Optionen hängen von den Servereinstellungen ab. Die Regeln für den Server findest du unter **Einstellungen** → **Anmeldung und Sicherheit**. Bei einer Änderung kann die Konsole erneut nach deinem Passwort und zweiten Faktor fragen.
 
 ![Die Einstellungen für Sitzungen, Sperre und Netzzugriff bei der Anmeldung](shot:sign-in-settings)
 
@@ -21,11 +21,11 @@ Gehe in **Dein Konto** zu **Zweiter Faktor** und wähle **Einrichten**. Scanne d
 
 Gib bei der Anmeldung einen Code aus der App oder einen Wiederherstellungscode ein. Dafür hast du fünf Minuten und bis zu fünf Versuche. Jeder Code funktioniert einmal. Hast du sowohl die App als auch die Wiederherstellungscodes verloren, bitte einen Administrator, der dein Konto verwalten darf, den Faktor zu entfernen.
 
-Schalte unter **Einstellungen** und **Anmeldung** die Option **Zweiten Faktor verlangen** ein, um den zweiten Faktor zur Pflicht zu machen. Lokale Konten und LDAP-Konten ohne Faktor müssen bei der nächsten Anmeldung einen einrichten. Ein Passkey zählt als zweiter Faktor. Für OpenID-Connect-Konten gelten die Regeln ihres Anbieters.
+Schalte unter **Einstellungen** → **Anmeldung und Sicherheit** die Option **Zweiten Faktor verlangen** ein, um den zweiten Faktor zur Pflicht zu machen. Lokale Konten und LDAP-Konten ohne Faktor müssen bei der nächsten Anmeldung einen einrichten. Ein Passkey zählt als zweiter Faktor. Für OpenID-Connect-Konten gelten die Regeln ihres Anbieters.
 
 ## Sperre {#lockout}
 
-Unter **Sperre** legst du die Zahl falscher Passwörter und die Dauer der Sperre fest. Standardmäßig sperren zehn Fehlversuche für dasselbe Konto von derselben Adresse diese Kombination für 15 Minuten. Dreißig Fehlversuche von einer Adresse im selben Zeitraum sperren von dort die Anmeldung für alle Konten. Bei IPv6 zählen die ersten 64 Bit der Adresse. Der Server begrenzt zusätzlich die Rate der Anmeldeversuche.
+Öffne unter **Einstellungen** → **Anmeldung und Sicherheit** den Abschnitt **Mehr** und suche **Sperre**, um die Zahl falscher Passwörter und die Dauer der Sperre festzulegen. Standardmäßig sperren zehn Fehlversuche für dasselbe Konto von derselben Adresse diese Kombination für 15 Minuten. Dreißig Fehlversuche von einer Adresse im selben Zeitraum sperren von dort die Anmeldung für alle Konten. Bei IPv6 zählen die ersten 64 Bit der Adresse. Der Server begrenzt zusätzlich die Rate der Anmeldeversuche.
 
 ### Zu viele falsche Codes {#too-many-wrong-codes}
 
@@ -45,7 +45,7 @@ Normale Sitzungen enden standardmäßig nach 30 Minuten ohne Aktivität oder 12 
 
 ## Erlaubte Netze {#network-allow-list}
 
-Öffne unter **Einstellungen** den Reiter **Anmeldung**. Unter **Netzwerk** findest du **Konsole erlaubt von**. Füge einzelne IP-Adressen oder Netze in CIDR-Schreibweise hinzu. Eine leere Liste lässt alle Adressen zu. Die Konsole prüft, ob die neue Liste deine aktuelle Adresse enthält.
+Öffne **Einstellungen** → **Anmeldung und Sicherheit**, klappe **Mehr** auf und suche unter **Wer die Konsole öffnen darf** nach **Konsole erlaubt von**. Füge einzelne IP-Adressen oder Netze in CIDR-Schreibweise hinzu. Eine leere Liste lässt alle Adressen zu. Die Konsole prüft, ob die neue Liste deine aktuelle Adresse enthält.
 
 Die Liste gilt für die Konsole und die API, einschließlich der Anmeldung. Statusprüfung, OpenAPI-Dokument und Metriken haben eigene Zugriffsregeln. Falls du nach einer Änderung am Netz ausgesperrt bist, leere die Liste auf dem Server. Bei einer Docker-Standardinstallation führst du diesen Befehl auf dem Host aus.
 
@@ -62,6 +62,6 @@ Du hast nur die Rechte, die ihr beide habt. Wer als Systemadmin keine Aufnahmen 
 Was nur der Person gehört, bleibt zu:
 
 - **Voicemail-Nachrichten und Chats:** Du siehst sie nicht. Begrüßungen, die PIN der Voicemail, den Status und Weiterleitungen kannst du ändern, aber nicht, ob und wohin das Postfach seine Nachrichten mailt. Ein Postfach löschen kannst du auch nicht.
-- **Anrufe:** Für die Person geht keiner raus, weder von ihrem Telefon noch per Click-to-Call, durch Weiterleiten oder Dazuholen oder in einen Konferenzraum oder ein Meeting. Notrufnummern bleiben erreichbar.
+- **Anrufe:** Für die Person geht keiner raus, weder von ihrem Telefon noch per Click-to-Call, durch Weiterleiten oder Dazuholen oder in einen Konferenzraum oder ein Meeting. Notrufnummern bleiben von den Telefonen der Person aus erreichbar. Das Web-Telefon ruft in dieser Ansicht niemanden an, auch keinen Notruf.
 
 Die Konsole zeigt die Ansicht der anderen Person, und der Hinweis oben sagt, wessen Ansicht es ist. Die Ansicht endet nach 30 Minuten. Du kannst sie einmal um 15 Minuten verlängern. Wähle im Hinweis **Beenden**, um zu deiner Ansicht zurückzukehren. Das Audit-Log vermerkt, wer gewechselt hat und warum.

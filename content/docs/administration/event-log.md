@@ -9,11 +9,11 @@ The event log records server events such as Asterisk connection changes and fail
 
 ## Find and export events
 
-1. Open **Event log**. Filter by level, source, a search term or a date range.
+1. Open **Admin** → **Settings** → **Logs** → **Event log**. Filter by level, source, a search term or a date range.
 2. Use **Export CSV** to save the events that match those filters.
-3. To change how long the server keeps logs, open **Retention**. To remove events, use **Purge event log…** and confirm the request and your identity.
+3. To change how long the server keeps logs, open **How long logs are kept**. To remove events, use **Purge event log…** and confirm the request and your identity.
 
-Events here describe server activity. For the steps of an individual call, open its [call log entry](/docs/phone-system/call-log). The event log offers no email alerts.
+Events here describe server activity. For the steps of an individual call, open its [call log entry](/docs/phone-system/call-log). To get email notices for selected event topics, configure **System notifications** under **Admin** → **Settings** → **Backup and updates** → **More system settings**.
 
 ## Permissions and command line
 

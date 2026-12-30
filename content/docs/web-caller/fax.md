@@ -58,7 +58,7 @@ Open the fax, choose **More** and **Forward by mail…**, and enter the addresse
 
 ## Send a fax by mail
 
-If your administrator turned on [mail to fax](/docs/phone-system/fax/mail-to-fax), the sender says **You can also send by mail**. Your address is under **Settings**, **Fax**, with your fax number. Write to it with the fax number in place of `<number>` and attach the document. **Copy** copies the address. **Make a new address** ends the old one at once, if someone else has learned it.
+If your administrator turned on [mail to fax](/docs/phone-system/fax/mail-to-fax), the sender says **You can also send by mail**. Your address is under **Settings** → **Fax**, with your fax number and any other boxes you read. Write to it with the fax number in place of `<number>` and attach the document. **Copy** copies the address. **Make a new address** ends the old one at once, if someone else has learned it.
 
 ![The Fax part of the settings](shot:docs-fax-settings-caller)
 

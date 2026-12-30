@@ -11,14 +11,14 @@ Jede Nebenstelle hat eine Mailbox. Eine geteilte Mailbox eignet sich, wenn mehre
 ## Eine Mailbox einrichten {#set-up-a-mailbox}
 
 1. Öffne **Voicemail** und wähle deine **Mailbox**. Aktiviere unter **Einstellungen** die Option **Anrufer können Nachrichten hinterlassen**. Mit **Unbeantwortete Anrufe annehmen** springt die Mailbox ein, wenn niemand abhebt.
-2. Öffne **Ansagen**. Wähle bei **Nicht erreichbar** oder **Im Gespräch** die Aktion **Hochladen…**, **Mit dem Mikrofon aufnehmen…** oder **Am Telefon aufnehmen**. Für das Mikrofon musst du die Konsole über HTTPS öffnen: Wähle **Aufnahme starten**, sprich, wähle **Stopp**, hör dir die Aufnahme an und wähle **Speichern**. Soll im Urlaub eine andere Ansage laufen, nimm **Vorübergehend** auf und aktiviere unter **Einstellungen** die Option **Vorübergehende Ansage abspielen**.
+2. Öffne **Ansagen**. Wähle bei **Nicht erreichbar** oder **Im Gespräch** die Aktion **Hochladen…**, **Mit dem Mikrofon aufnehmen…** oder **Am Telefon aufnehmen**. Für das Mikrofon musst du die Konsole über HTTPS öffnen: Wähle **Aufnahme starten**, sprich, wähle **Stopp**, hör dir die Aufnahme an und wähle **Speichern**. Soll im Urlaub eine andere Ansage laufen, nimm **Vorübergehend** auf und aktiviere unter **Einstellungen** die Option **Vorübergehende Ansage abspielen**. Ist ihr Ende vorbei und du schaltest sie wieder ein oder nimmst sie neu auf, läuft sie, bis du sie ausschaltest oder ein neues Ende setzt.
 3. Für eine geteilte Mailbox öffnest du **Mailboxen** und wählst **Geteilte Mailbox anlegen**. Vergib eine freie **Nummer**, wähle die **Abteilung** und füge unter **Wer sie abhört** Nebenstellen hinzu. Wähle die Mailbox als Ziel **Voicemail** bei einer Rufnummer, einer eingehenden Regel, einem Menü oder einer Weiterleitung.
 
 ## Nachrichten abhören {#listen-to-messages}
 
 Öffne unter **Voicemail** den Reiter **Nachrichten** und wähle eine Zeile. Beim Abspielen wird die Nachricht als abgehört markiert. **Weiterleiten…** schickt eine Kopie an eine andere Mailbox. Wähle `*97` für die eigene Mailbox dieses Telefons. Um eine andere Mailbox zu wählen, rufe eine Rufnummer an, die auf das Abhörmenü geleitet ist, und gib Mailboxnummer und PIN ein, jeweils gefolgt von der Rautetaste. Die PIN legst du unter **Einstellungen** fest. Ein Tischtelefon mit Nachrichtenlampe kann neue Nachrichten anzeigen.
 
-Anrufer hören die Ansage und sprechen nach dem Signalton. Mit der Rautetaste überspringen sie die Ansage. Mit der Sterntaste erreichen sie die eingestellte Vermittlung. Eine volle Mailbox nimmt keine weiteren Nachrichten an. Ist der [Mailversand](/docs/server/mail) eingerichtet, verschickt **Mail bei neuen Nachrichten** einen Link oder die Aufnahme. Für zu große Anhänge kommt ein Link.
+Anrufer hören die Ansage und sprechen nach dem Signalton. Mit der Rautetaste überspringen sie die Ansage. Mit der Sterntaste erreichen sie die eingestellte Vermittlung. Eine volle Mailbox nimmt keine weiteren Nachrichten an. Ist der [Mailversand](/docs/server/mail) eingerichtet, verschickt **Mail bei neuen Nachrichten** einen Link oder die Aufnahme. Ist die Aufnahme zu groß oder nicht lesbar, enthält die Mail stattdessen einen Link, und die Nachricht bleibt in der Mailbox, auch bei **Eine Mail mit der Aufnahme, danach löschen**.
 
 ## Transkripte der Nachrichten {#transcripts-of-messages}
 

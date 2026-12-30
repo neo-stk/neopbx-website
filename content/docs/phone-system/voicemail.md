@@ -12,14 +12,14 @@ Each extension has a mailbox. Use a shared mailbox when several people need to l
 ## Set up a mailbox
 
 1. Open **Voicemail** and select your **Mailbox**. In **Settings**, turn on **Callers can leave messages**. Turn on **Take calls nobody answers** to use the mailbox as the fallback for unanswered calls.
-2. Open **Greetings**. For **Not available** or **On a call**, choose **Upload…**, **Record with the microphone…** or **Record by phone**. The microphone needs a console opened over HTTPS: select **Start recording**, speak, select **Stop**, listen to it and select **Save**. To replace both greetings for a holiday, record **For a while**, then turn on **Play the temporary greeting** in **Settings**.
+2. Open **Greetings**. For **Not available** or **On a call**, choose **Upload…**, **Record with the microphone…** or **Record by phone**. The microphone needs a console opened over HTTPS: select **Start recording**, speak, select **Stop**, listen to it and select **Save**. To replace both greetings for a holiday, record **For a while**, then turn on **Play the temporary greeting** in **Settings**. Once its end time has passed, turning it on again or recording it anew makes it play until you turn it off, unless you set a new end.
 3. For a shared mailbox, open **Mailboxes** and select **Add shared mailbox**. Set a free **Number**, choose the **Department** and add extensions under **Who listens to it**. Pick the mailbox as the **Voicemail** destination on a number, inbound rule, menu or forwarding rule.
 
 ## Listen to messages
 
 In **Voicemail**, open **Messages** and select a row to play it. Playing marks it as heard. **Forward…** sends a copy to another mailbox. Use `*97` for this phone's own mailbox. To choose another box, call a number routed to the voicemail menu, then enter the mailbox number and PIN, each followed by the pound key. Set the PIN in **Settings**. A desk phone with a message lamp can signal new messages.
 
-Callers hear the greeting and record after the tone. They can skip the greeting with the pound key or use the star key to reach the configured operator. A full mailbox stops accepting messages. If [mail](/docs/server/mail) is configured, **Mail about new messages** can send a link or the audio. Oversized attachments go as links.
+Callers hear the greeting and record after the tone. They can skip the greeting with the pound key or use the star key to reach the configured operator. A full mailbox stops accepting messages. If [mail](/docs/server/mail) is configured, **Mail about new messages** can send a link or the audio. When the recording is too large or cannot be read, the mail has a link instead, and the message stays in the mailbox, also with **A mail with the recording, then delete it**.
 
 ## Transcripts of messages
 

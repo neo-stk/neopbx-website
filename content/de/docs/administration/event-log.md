@@ -8,11 +8,11 @@ Das Ereignisprotokoll zeigt Vorgänge auf dem Server, etwa Änderungen der Aster
 
 ## Ereignisse finden und exportieren {#find-and-export-events}
 
-1. Öffne **Ereignisprotokoll**. Filtere nach Stufe, Quelle, einem Suchbegriff oder dem Zeitraum.
+1. Öffne **Admin** → **Einstellungen** → **Protokolle** → **Ereignisprotokoll**. Filtere nach Stufe, Quelle, einem Suchbegriff oder dem Zeitraum.
 2. Wähle **CSV exportieren**, um die passenden Ereignisse zu speichern.
-3. Unter **Aufbewahrung** änderst du, wie lange der Server die Protokolle behält. Zum Löschen wählst du **Ereignisprotokoll leeren…** und bestätigst die Aktion und deine Identität.
+3. Öffne **Wie lange Protokolle aufbewahrt werden**, um zu ändern, wie lange der Server die Protokolle behält. Zum Löschen wählst du **Ereignisprotokoll leeren…** und bestätigst die Aktion und deine Identität.
 
-Hier findest du Ereignisse des Servers. Die einzelnen Schritte eines Gesprächs siehst du in seinem [Eintrag in der Anrufliste](/docs/phone-system/call-log). Das Ereignisprotokoll verschickt keine Warnungen per Mail.
+Hier findest du Ereignisse des Servers. Die einzelnen Schritte eines Gesprächs siehst du in seinem [Eintrag in der Anrufliste](/docs/phone-system/call-log). Benachrichtigungen per Mail zu ausgewählten Ereignisbereichen richtest du unter **Admin** → **Einstellungen** → **Sicherung und Updates** → **Weitere Systemeinstellungen** bei **Systembenachrichtigungen** ein.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 

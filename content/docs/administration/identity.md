@@ -6,7 +6,7 @@ icon: hub
 related: /docs/administration/sign-in, /docs/administration/roles, /docs/development/api-reference/identity
 ---
 
-Open **Settings** to connect an OpenID Connect provider under **Single sign-on**, or an LDAP directory or Active Directory under **Directory**. You need permission to change integrations. Only an owner changes where sign-ins go: the addresses of a provider, the connection to the directory and, while a group gives a system role, how groups are read. System admins see these settings and test them. Local accounts still use their NeoPBX passwords.
+Open **Settings** → **Sign-in and security** to connect an OpenID Connect provider under **Single sign-on**, or an LDAP directory or Active Directory under **Directory**. You need permission to change integrations. Only an owner changes where sign-ins go: the addresses of a provider, the connection to the directory and, while a group gives a system role, how groups are read. System admins see these settings and test them. Local accounts still use their NeoPBX passwords.
 
 ## Connect an OpenID Connect provider
 
@@ -61,8 +61,8 @@ neopbx oidc set-icon 1 --file icon.svg
 
 ## Connect an LDAP directory
 
-1. Under **Directory**, enter the **Host**, **Port** and **Security** setting. Use **StartTLS** or **LDAPS** to encrypt the connection. For a certificate signed by a private authority, enter its PEM certificate under **CA certificate**. For a server on a private network, add its address or range under **Allowed private networks**.
-2. Under **Search**, set the **Base DN** and **User filter** so a username finds one entry. Use `{username}` for the entered name. Set the **Service account DN** and **Service account password** if the directory requires authentication for the search. If the username alone determines the user's DN, you can configure a **Direct bind DN** instead.
+1. Under **Directory**, enter the **Host**, **Port** and **Security** setting. Use **StartTLS** or **LDAPS** to encrypt the connection. Open **More directory settings** to enter a private authority's PEM certificate under **CA certificate** or a private network address or range under **Allowed private networks**.
+2. Under **Search** in **More directory settings**, set the **Base DN** and **User filter** so a username finds one entry. Use `{username}` for the entered name. Set the **Service account DN** and **Service account password** if the directory requires authentication for the search. If the username alone determines the user's DN, you can configure a **Direct bind DN** instead.
 3. Select **Test connection**. Fill in **Username to look up** to check that the search also finds the person and their groups. Set the default account role and department, then turn on **Sign in with the directory** and save.
 
 ![The connection settings for the Fernhill IT example directory](shot:directory)
@@ -71,7 +71,7 @@ People enter their directory username and password in the regular sign-in form. 
 
 ## Keep directory accounts up to date
 
-Without a sync, a person's name, mail address and roles follow the directory only when that person signs in. Under **Directory**, **Accounts and roles**, set **Update accounts from the directory every (hours)** to update everyone on a schedule. Turn on **Create accounts ahead of the first sign-in** if people should be in NeoPBX before they sign in, for example to give them an extension. The sync then makes an account for every person the **User filter** finds.
+Without a sync, a person's name, mail address and roles follow the directory only when that person signs in. Under **Directory** → **More directory settings** → **Accounts and roles**, set **Update accounts from the directory every (hours)** to update everyone on a schedule. Turn on **Create accounts ahead of the first sign-in** if people should be in NeoPBX before they sign in, for example to give them an extension. The sync then makes an account for every person the **User filter** finds.
 
 The sync searches the directory with the service account, so it needs a **Base DN** and doesn't work with a **Direct bind DN**. The service account must be able to read the groups.
 
@@ -79,11 +79,11 @@ When you change the server, port, security or certificate check, enter the **Ser
 
 ![The settings of the directory sync, with Sync now below them](shot:directory-sync)
 
-**Sync now** first shows how many accounts would change, and starts once you confirm. The sync never disables or deletes an account, and never changes a local account. It changes nothing at all when:
+**Sync now…** first shows how many accounts would change, and starts once you confirm. The sync never disables or deletes an account, and never changes a local account. It changes nothing at all when:
 
 - the directory doesn't answer or refuses the search
 - the directory finds nobody, or misses as many linked accounts as **Hold back from (%)** says
-- the roles of that many accounts would change at once. If you changed the group map on purpose, use **Sync now** and confirm.
+- the roles of that many accounts would change at once. If you changed the group map on purpose, use **Sync now…** and confirm.
 
 The settings say what the last sync did or why it held back, and administrators get a notification when it holds back.
 

@@ -26,7 +26,7 @@ The gateway connects over TLS, on UDP port 443 or on the port of the web console
 
 After a break the gateway connects again by itself. Calls go on if it is back within two minutes. While the connection is down, phones at the site cannot call, and that includes emergency calls. Give the site [a line of its own for them](#emergency-calls-without-the-server), or keep a mobile phone there.
 
-When the server restarts, a site is back about a second after the server, and its phones ring right away. If the server is gone without a clean stop, as after a power cut, a phone at a site without a line of its own can take up to about 30 seconds to say that a call does not go through. Hang up and dial again until it does.
+When the server restarts, a site is back about a second after the server, and its phones ring right away. Calls stay up. They are silent for a few seconds, then both sides hear each other again. If the server is gone without a clean stop, as after a power cut, a phone at a site without a line of its own can take up to about 30 seconds to say that a call does not go through. Hang up and dial again until it does.
 
 ## Emergency calls without the server
 
@@ -68,7 +68,7 @@ Update the server first, then run this on the gateway's machine:
 curl -fsSL https://raw.githubusercontent.com/neo-stk/neopbx/v{{VERSION}}/install/sbc/install.sh | sudo sh -s -- --version {{VERSION}}
 ```
 
-The gateway stays paired. Do both while nobody at the site is on the phone, because calls there lose their sound when the server or the gateway restarts.
+The gateway stays paired. Do this while nobody at the site is on the phone: when the gateway restarts, calls there lose their sound until somebody puts the call on hold and resumes it.
 
 An older gateway keeps working, but when many calls come at once, emergency calls get their sound first only with 1.2.1 or newer on both sides.
 

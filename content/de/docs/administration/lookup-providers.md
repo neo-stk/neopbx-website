@@ -53,7 +53,7 @@ Der Anbieter sieht nur ein Konto, nämlich das, mit dem sich der Server anmeldet
 
 Eine Person kann einen Anbieter 200-mal pro Stunde durchsuchen, höchstens 30-mal pro Minute. Danach sagt das Web-Telefon, wann es wieder geht. Die Zahl änderst du im Formular des Anbieters unter **Suchen pro Person und Stunde**, von 10 bis 5000, zum Beispiel wenn dein CRM weniger Anfragen erlaubt. Wer trotz der Grenze weitersucht, steht im Audit-Log. Die Namen von Anrufern zählen nicht mit und sind nie begrenzt.
 
-Manager, Gruppenadministratoren und Empfang haben beide Berechtigungen von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
+Manager, Gruppenadmins und Rezeption haben beide Berechtigungen von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
 
 ## Sehen, wer ein Chat-Besucher ist {#show-who-a-chat-visitor-is}
 

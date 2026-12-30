@@ -5,7 +5,7 @@ order: 8
 seoTitle: Single Sign-on und Verzeichnisdienst - NeoPBX-Doku
 ---
 
-Öffne **Einstellungen**. Unter **Single Sign-on** verbindest du einen OpenID-Connect-Anbieter. Unter **Verzeichnisdienst** richtest du einen LDAP-Verzeichnisdienst oder Active Directory ein. Du brauchst die Berechtigung, Integrationen zu ändern. Wohin Anmeldungen gehen, ändert nur ein Inhaber: die Adressen eines Anbieters, die Verbindung zum Verzeichnis und, solange eine Gruppe eine Systemrolle vergibt, wie Gruppen gelesen werden. Systemadmins sehen diese Einstellungen und können sie testen. Lokale Konten verwenden weiterhin ihr NeoPBX-Passwort.
+Öffne **Einstellungen** → **Anmeldung und Sicherheit**. Unter **Single Sign-on** verbindest du einen OpenID-Connect-Anbieter. Unter **Verzeichnisdienst** richtest du einen LDAP-Verzeichnisdienst oder Active Directory ein. Du brauchst die Berechtigung, Integrationen zu ändern. Wohin Anmeldungen gehen, ändert nur ein Inhaber: die Adressen eines Anbieters, die Verbindung zum Verzeichnis und, solange eine Gruppe eine Systemrolle vergibt, wie Gruppen gelesen werden. Systemadmins sehen diese Einstellungen und können sie testen. Lokale Konten verwenden weiterhin ihr NeoPBX-Passwort.
 
 ## OpenID-Connect-Anbieter verbinden {#connect-an-openid-connect-provider}
 
@@ -60,8 +60,8 @@ neopbx oidc set-icon 1 --file icon.svg
 
 ## LDAP-Verzeichnisdienst verbinden {#connect-an-ldap-directory}
 
-1. Gib unter **Verzeichnisdienst** den **Host**, den **Port** und die Einstellung für **Sicherheit** an. Verschlüssle die Verbindung mit **StartTLS** oder **LDAPS**. Stammt das Zertifikat von einer privaten Zertifizierungsstelle, füge ihr PEM-Zertifikat unter **CA-Zertifikat** ein. Liegt der Server in einem privaten Netz, füge seine Adresse oder den Bereich unter **Erlaubte private Netze** hinzu.
-2. Setze unter **Suche** die **Basis-DN** und den **Benutzerfilter** so, dass ein Benutzername genau einen Eintrag findet. `{username}` steht für den eingegebenen Namen. Wenn das Verzeichnis für die Suche eine Anmeldung verlangt, setze **DN des Dienstkontos** und **Passwort des Dienstkontos**. Lässt sich die DN des Benutzers direkt aus dem Benutzernamen ableiten, kannst du eine **DN für direkte Bindung** angeben.
+1. Gib unter **Verzeichnisdienst** den **LDAP-Server**, den **Port** und die Einstellung für **Sicherheit** an. Verschlüssle die Verbindung mit **StartTLS** oder **LDAPS**. Öffne **Weitere Verzeichniseinstellungen**, wenn du unter **CA-Zertifikat** das PEM-Zertifikat einer privaten Zertifizierungsstelle oder unter **Erlaubte private Netze** eine Adresse oder einen Bereich in einem privaten Netz eintragen willst.
+2. Setze dort unter **Suche** die **Basis-DN** und den **Benutzerfilter** so, dass ein Benutzername genau einen Eintrag findet. `{username}` steht für den eingegebenen Namen. Wenn das Verzeichnis für die Suche eine Anmeldung verlangt, setze **DN des Dienstkontos** und **Passwort des Dienstkontos**. Lässt sich die DN des Benutzers direkt aus dem Benutzernamen ableiten, kannst du eine **DN für direkte Bindung** angeben.
 3. Wähle **Verbindung testen**. Fülle **Gesuchter Benutzername** aus, wenn du auch prüfen willst, ob die Suche die Person und ihre Gruppen findet. Lege Standardrolle und Standardabteilung fest. Aktiviere dann **Mit dem Verzeichnisdienst anmelden** und speichere.
 
 ![Die Verbindungseinstellungen des Beispielverzeichnisses von Fernhill IT](shot:directory)
@@ -70,7 +70,7 @@ Benutzer geben ihren Benutzernamen und ihr Passwort aus dem Verzeichnisdienst im
 
 ## Verzeichniskonten aktuell halten {#keep-directory-accounts-up-to-date}
 
-Ohne Abgleich folgen Name, E-Mail-Adresse und Rollen einer Person dem Verzeichnis nur, wenn sie sich anmeldet. Setze unter **Verzeichnisdienst**, **Konten und Rollen** den Wert **Konten aus dem Verzeichnis abgleichen alle (Stunden)**, damit NeoPBX alle regelmäßig aktualisiert. Schalte **Konten schon vor der ersten Anmeldung anlegen** ein, wenn Personen schon vorher in NeoPBX stehen sollen, etwa um ihnen eine Nebenstelle zu geben. Der Abgleich legt dann für jede Person, die der **Benutzerfilter** findet, ein Konto an.
+Ohne Abgleich folgen Name, E-Mail-Adresse und Rollen einer Person dem Verzeichnis nur, wenn sie sich anmeldet. Setze unter **Verzeichnisdienst** → **Weitere Verzeichniseinstellungen** → **Konten und Rollen** den Wert **Konten aus dem Verzeichnis abgleichen alle (Stunden)**, damit NeoPBX alle regelmäßig aktualisiert. Schalte **Konten schon vor der ersten Anmeldung anlegen** ein, wenn Personen schon vorher in NeoPBX stehen sollen, etwa um ihnen eine Nebenstelle zu geben. Der Abgleich legt dann für jede Person, die der **Benutzerfilter** findet, ein Konto an.
 
 Der Abgleich durchsucht das Verzeichnis mit dem Dienstkonto. Er braucht deshalb eine **Basis-DN** und geht nicht mit einer **DN für direkte Bindung**. Das Dienstkonto muss die Gruppen lesen dürfen.
 

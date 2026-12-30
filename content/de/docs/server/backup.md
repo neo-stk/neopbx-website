@@ -4,7 +4,7 @@ description: Erstelle, plane und kopiere Sicherungen und stelle sie auf einer pa
 order: 8
 ---
 
-Öffne **Admin** → **Einstellungen** → **Sicherung und Updates**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk, hochgeladene Ansagen, hochgeladene Begrüßungen von Menüs und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
+Öffne **Admin** → **Einstellungen** → **Sicherung und Updates**. Eine Sicherung enthält die Datenbank, eigene Asterisk-Dateien bei eingeschaltetem Asterisk oder auf einem Standby-Server, hochgeladene Ansagen, hochgeladene Begrüßungen von Menüs und hochgeladene Wartemusik. Auch Aufzeichnungen von Gesprächen und Meetings, Voicemail und Faxe sind darin, wenn du sie nicht weglässt. Mit einer Passphrase kann sie auch das Servergeheimnis, Zertifikate und die Einstellungsdatei enthalten, wenn der Server diese Datei lesen kann.
 
 ![Der Zeitplan für Sicherungen in der Konsole](shot:server-backups)
 
@@ -163,13 +163,32 @@ Ein Standby-Server ist eine zweite NeoPBX-Installation, die übernimmt, wenn die
 
 Stoppe vor einer Übernahme zuerst den alten aktiven Server und wähle dann auf dem Standby-Server **Jetzt übernehmen…**. Er stellt die neueste geprüfte Sicherung wieder her und startet als aktiver Server neu. Was sich seit dieser Sicherung geändert hat, fehlt also. Du brauchst `backup.restore`, und NeoPBX fragt nach deinem Passwort. Mit einem API-Token geht das nicht.
 
-**Selbst übernehmen** ist ab Werk aus. Ist nur das Netz zwischen den beiden gestört, kann der Standby-Server das nicht von einem ausgefallenen Server unterscheiden, und beide wären aktiv. Lass es aus, außer dein Hook-Skript stoppt den alten Server. Der Hook läuft erst, wenn die Sicherung, die Datenbank und die Platte geprüft sind. Scheitert eine automatische Übernahme, versucht NeoPBX es nach 1, 2, 4, 8 und dann alle 10 Minuten wieder.
+**Selbst übernehmen** ist ab Werk aus. Ist nur das Netz zwischen den beiden gestört, kann der Standby-Server das nicht von einem ausgefallenen Server unterscheiden, und beide wären aktiv. Lass es aus, außer dein Hook-Skript stoppt den alten Server. Der Hook läuft erst, wenn die Sicherung, die Datenbank und die Platte geprüft sind, und höchstens zwei Minuten. Scheitert eine automatische Übernahme, versucht NeoPBX es nach 1, 2, 4, 8 und dann alle 10 Minuten wieder. Einen Hook, der durchgelaufen ist, startet es nicht noch einmal. Die Admin-Startseite sagt dann, dass der alte Server nicht daneben laufen darf. Hast du die Adresse selbst zurückgeholt, schalte **Selbst übernehmen** aus.
 
 Änderst du die Adresse des aktiven Servers oder das Ziel, oder zeigt das Ziel auf einen anderen Ort, verwirft der Standby-Server seine Sicherung. Er sucht sofort eine neue und übernimmt erst, wenn er eine Sicherung aus der neuen Quelle geprüft hat. Sieh nach so einer Änderung bei **Neueste geprüfte Sicherung** nach. Das Ziel kannst du nicht löschen, solange der Standby-Server es nutzt.
 
 Besteht eine Sicherung auf dem Ziel die Prüfung nicht, macht der Standby-Server mit der davor weiter, und seine Admin-Startseite nennt die Datei und den Grund. Ohne geprüfte Sicherung kann er nicht übernehmen, und das Ereignisprotokoll und die Warnmail sagen das jeden Tag. Die Sicherung, mit der er übernehmen würde, kannst du nicht löschen.
 
-Nach einer Übernahme kann der alte aktive Server mit seinem Datenordner zum neuen Standby-Server werden. Schalte vorher seinen Sicherungszeitplan aus. Der neue aktive Server löscht auf den Zielen keine alten Sicherungen, bis du [dort sagst, dass er weitermacht](#when-another-server-uses-the-same-target).
+Nach einer Übernahme kann der alte aktive Server mit seinem Datenordner zum neuen Standby-Server werden:
+
+1. Lass ihn vom Netz oder stoppe sein Asterisk. Sonst melden sich seine Leitungen neben denen des neuen Servers an. Mit Docker:
+
+   ```bash
+   docker stop neopbx-asterisk
+   ```
+
+   Bei einer nativen Installation:
+
+   ```bash
+   sudo systemctl stop neopbx-asterisk
+   ```
+
+2. Schalte seinen Sicherungszeitplan aus und setze **Rolle** auf **Standby-Server**.
+3. Starte den Server neu und danach Asterisk wieder. Seine Leitungen meldet er selbst ab. Registrierungen, die du in `custom/` eingetragen hast, nimmst du von Hand heraus.
+
+Ist der Standby-Server eine Kopie des ganzen Rechners, lösche vorher die Datei `server-id` im Datenordner der Kopie.
+
+Der neue aktive Server löscht auf den Zielen keine alten Sicherungen, bis du [dort sagst, dass er weitermacht](#when-another-server-uses-the-same-target).
 
 ## Eine Docker-Installation mit Einstellungen sichern {#back-up-a-docker-installation-with-its-settings}
 

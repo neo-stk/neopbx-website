@@ -5,7 +5,7 @@ order: 8
 icon: backup
 ---
 
-Open **Admin** → **Settings** → **Backup and updates**. A backup includes the database, custom Asterisk files when Asterisk is enabled, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
+Open **Admin** → **Settings** → **Backup and updates**. A backup includes the database, custom Asterisk files when Asterisk is enabled or on a standby server, uploaded prompts, uploaded greetings of menus and uploaded music on hold. Recordings of calls and meetings, voicemail and faxes are in it too, unless you leave them out. If you give the backup a passphrase, it can also include the server secret, certificates and the settings file when the server can read it.
 
 ![The backup schedule in the console](shot:server-backups)
 
@@ -164,13 +164,32 @@ A standby server is a second NeoPBX install that takes over when the first one i
 
 To take over, stop the old active server first and choose **Take over now…** on the standby. It restores the newest checked backup and restarts as the active server, so what changed since that backup is missing. You need `backup.restore`, and NeoPBX asks for your password. An API token can't do it.
 
-**Take over by itself** is off by default. When only the network between the two is broken, the standby can't tell that from a server that is gone, and both would be active. Leave it off unless your hook script stops the old server. The hook runs once the backup, the database and the disk are checked. When an automatic takeover fails, NeoPBX tries again after 1, 2, 4, 8 and then every 10 minutes.
+**Take over by itself** is off by default. When only the network between the two is broken, the standby can't tell that from a server that is gone, and both would be active. Leave it off unless your hook script stops the old server. The hook runs once the backup, the database and the disk are checked, for two minutes at most. When an automatic takeover fails, NeoPBX tries again after 1, 2, 4, 8 and then every 10 minutes. It doesn't run a hook again that went through. Admin home then says that the old server must not run beside this one. If you moved the address back yourself, turn **Take over by itself** off.
 
 When you change the address of the active server or the target, or point the target at another place, the standby drops the backup it has. It looks for a new one at once and doesn't take over until it has checked a backup from the new source. Look at **Newest checked backup** after such a change. You can't delete the target while the standby uses it.
 
 When a backup on the target doesn't pass the check, the standby goes on with the one before it, and its Admin home names the file and the reason. While it has no checked backup, it can't take over, and the event log and the alert mail say so every day. You can't delete the backup it would take over with.
 
-After a takeover, the old active server can become the new standby with the data folder it has. Turn its backup schedule off first. The new active server removes no old backups on the targets until you [say there that it goes on](#when-another-server-uses-the-same-target).
+After a takeover, the old active server can become the new standby with the data folder it has:
+
+1. Keep it off the network, or stop its Asterisk. Otherwise its lines sign in beside the new server's. With Docker:
+
+   ```bash
+   docker stop neopbx-asterisk
+   ```
+
+   On a native install:
+
+   ```bash
+   sudo systemctl stop neopbx-asterisk
+   ```
+
+2. Turn its backup schedule off and set **Role** to **Standby server**.
+3. Restart the server, then start Asterisk again. It signs its lines out by itself. Registrations you added in `custom/` you take out by hand.
+
+If the standby is a copy of the whole machine, delete the file `server-id` in the copy's data folder first.
+
+The new active server removes no old backups on the targets until you [say there that it goes on](#when-another-server-uses-the-same-target).
 
 ## Back up a Docker installation with its settings
 

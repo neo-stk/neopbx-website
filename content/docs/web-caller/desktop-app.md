@@ -19,7 +19,7 @@ If the app does not connect because of the server's certificate, it says why: th
 
 ## Calls while you work in other programs
 
-- **Tray:** closing the window keeps the app running in the tray. The first time it asks whether you want that; **Keep running when closed** in **Settings** changes it later. The menu shows whether you are ready to call, sets your status, calls one of the last three people back and has **Show NeoPBX**, **Settings…** and **Quit**. On GNOME the tray needs the AppIndicator extension. Without a tray, closing the window ends the app.
+- **Tray:** closing the window keeps the app running in the tray. The first time it asks whether you want that; **Keep running when closed** in **Settings** changes it later. The menu shows whether you are ready to call, sets your status, calls one of the last three people back and has **Show NeoPBX**, **Settings…** and **Quit**. On GNOME the tray needs the AppIndicator extension. Without a tray, closing the window ends the app. During an emergency call the app doesn't quit until you hang up.
 - **Incoming calls:** while the app is in the tray, a small window at the edge of the screen shows who calls, with **Decline** and **Answer**. While its window is open behind others, Linux shows a notification with the same two buttons, and on Windows the button in the taskbar flashes.
 - **Start at sign-in** in **Settings** starts the app in the tray when you sign in to the computer.
 - **Dock to the screen edge** keeps a narrow strip with your favourites at the edge of the screen, on Windows and on Linux with X11.

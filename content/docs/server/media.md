@@ -9,7 +9,7 @@ Media settings control the formats and network options NeoPBX offers when a devi
 
 ## Set defaults and overrides
 
-1. Open **Settings**, then **Media**. In the group for your device type or trunks, enable the codecs you want to offer. Use the arrows to set their order.
+1. Open **Settings** → **Network and certificates** and open **More media settings**. In the group for your device type or trunks, enable the codecs you want to offer. Use the arrows to set their order.
 2. Set SRTP for audio, TLS for SIP and the DTMF mode for keypad tones. Match the options your phones and provider support. Use G.711 first on an adapter that carries fax.
 3. Set NAT options, ICE servers and the tone zone for the tones callers hear. Under the device and trunk overrides, add only exceptions to the group settings. Save and confirm your identity.
 

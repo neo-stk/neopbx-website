@@ -21,7 +21,7 @@ Eine Warteschlange nimmt Anrufe an und spielt Musik, während sie die Anrufe Age
 | Drei auf einmal | Bietet den Anruf drei Agenten nach Listenreihenfolge oder zufällig an. |
 | Nach Kompetenz | Verwendet innerhalb einer Stufe gleichzeitiges Klingeln, zufälligen Start, Rundlauf oder die wenigsten Annahmen. Weitere Stufen können abhängig von Verfügbarkeit oder Zeit hinzukommen. |
 
-Unter **Meine Warteschlangen** melden sich Agenten je Warteschlange an. Eine Pause gilt in allen ihren Warteschlangen. Wer telefoniert, Pause macht oder einen Anruf nachbearbeitet, wird übersprungen. Du kannst eine automatische Abmeldung nach mehreren verpassten Angeboten in Folge einstellen.
+Unter **Meine Warteschlangen** melden sich Agenten je Warteschlange an. Eine Pause gilt in allen ihren Warteschlangen. Wer telefoniert, Pause macht oder einen Anruf nachbearbeitet, wird übersprungen. Die Nachbearbeitung beginnt, wenn das Gespräch endet oder der Agent es weiterleitet oder parkt. Wer ein Gespräch der Warteschlange auf ein anderes Gerät oder aufs Handy holt, bleibt besetzt, bis es endet. Du kannst eine automatische Abmeldung nach mehreren verpassten Angeboten in Folge einstellen.
 
 ## Den Namen der Warteschlange auf klingelnden Telefonen zeigen {#show-the-queues-name-on-ringing-phones}
 

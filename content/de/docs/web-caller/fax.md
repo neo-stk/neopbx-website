@@ -56,7 +56,7 @@ Ein Fax unterwegs sagt in der Liste und im geöffneten Fax, wo es steht: „Wart
 
 ## Ein Fax per Mail senden {#send-a-fax-by-mail}
 
-Hat deine Administration [Fax per Mail](/docs/phone-system/fax/mail-to-fax) eingeschaltet, sagt das Sendeformular **Du kannst auch per Mail senden**. Deine Adresse steht unter **Einstellungen**, **Fax**, zusammen mit deiner Faxnummer. Schreib an sie mit der Faxnummer an Stelle von `<number>` und häng das Dokument an. **Kopieren** kopiert die Adresse. **Neue Adresse erstellen** beendet die alte sofort, falls jemand anderes sie kennt.
+Hat deine Administration [Fax per Mail](/docs/phone-system/fax/mail-to-fax) eingeschaltet, sagt das Sendeformular **Du kannst auch per Mail senden**. Deine Adresse steht unter **Einstellungen** → **Fax**, zusammen mit deiner Faxnummer und den anderen Faxpostfächern, die du liest. Schreib an sie mit der Faxnummer an Stelle von `<number>` und häng das Dokument an. **Kopieren** kopiert die Adresse. **Neue Adresse erstellen** beendet die alte sofort, falls jemand anderes sie kennt.
 
 ![Der Teil Fax in den Einstellungen](shot:docs-fax-settings-caller-de)
 

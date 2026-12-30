@@ -5,13 +5,13 @@ order: 6
 icon: support_agent
 ---
 
-Open **My status** to tell colleagues whether you're available, away or in do not disturb. You can rename the two additional statuses, which start as Lunch and Business trip. Add a message or an end time if you want the status to change back automatically. Being on a call is a separate line state.
+Open **Status and forwarding** to tell colleagues whether you're available, away or in do not disturb. You can rename the two additional statuses, which start as Lunch and Business trip. Add a message or an end time if you want the status to change back automatically. Being on a call is a separate line state.
 
 ![Your own status with its message and end](shot:calling-status)
 
 ## Decide what rings
 
-On **My status**, open the settings for the status you want to change. You can set the ring time, allow another call while you're talking, ring your mobile alongside other devices, and control ring group calls or queue logins. Do not disturb sends calls straight to the no-answer rule.
+On **Status and forwarding**, open the settings for the status you want to change. You can set the ring time, allow another call while you're talking, ring your mobile alongside other devices, and control ring group calls or queue logins. Do not disturb sends calls straight to the no-answer rule. On many desk phones, the phone's own [do not disturb button](/docs/server/provisioning#the-do-not-disturb-button) sets the status too.
 
 **Notify the apps of incoming calls** decides whether a call wakes your phone app or reaches a browser without an open phone tab. When it is off, that holds for calls to you, to a ring group and to a queue. Devices that are connected ring as before.
 

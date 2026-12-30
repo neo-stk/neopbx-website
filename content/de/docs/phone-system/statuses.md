@@ -4,13 +4,13 @@ description: Setze deinen Status und lege fest, wann Geräte klingeln und wohin 
 order: 6
 ---
 
-Unter **Mein Status** zeigst du anderen, ob du erreichbar, abwesend oder auf „Bitte nicht stören“ bist. Die beiden zusätzlichen Status heißen zunächst Mittagspause und Dienstreise. Du kannst sie umbenennen. Füge eine Nachricht oder ein Ende hinzu, wenn der Status automatisch zurückwechseln soll. Ein laufendes Gespräch ist ein eigener Leitungszustand.
+Unter **Status und Weiterleitung** zeigst du anderen, ob du erreichbar, abwesend oder auf „Bitte nicht stören“ bist. Die beiden zusätzlichen Status heißen zunächst Mittagspause und Dienstreise. Du kannst sie umbenennen. Füge eine Nachricht oder ein Ende hinzu, wenn der Status automatisch zurückwechseln soll. Ein laufendes Gespräch ist ein eigener Leitungszustand.
 
 ![Der eigene Status mit Nachricht und Ende](shot:calling-status)
 
 ## Festlegen, was klingelt {#decide-what-rings}
 
-Öffne unter **Mein Status** die Einstellungen des Status, den du ändern möchtest. Du kannst die Klingeldauer festlegen, Anklopfen zulassen, dein Mobiltelefon zusätzlich klingeln lassen und Anrufe aus Ringgruppen oder die Anmeldung in Warteschlangen steuern. Bei „Bitte nicht stören“ greift sofort die Regel für unbeantwortete Anrufe.
+Öffne unter **Status und Weiterleitung** die Einstellungen des Status, den du ändern möchtest. Du kannst die Klingeldauer festlegen, Anklopfen zulassen, dein Mobiltelefon zusätzlich klingeln lassen und Anrufe aus Ringgruppen oder die Anmeldung in Warteschlangen steuern. Bei „Bitte nicht stören“ greift sofort die Regel für unbeantwortete Anrufe. An vielen Tischtelefonen setzt auch die eigene [Taste „Bitte nicht stören“](/docs/server/provisioning#the-do-not-disturb-button) den Status.
 
 **Die Apps über eingehende Anrufe benachrichtigen** legt fest, ob ein Anruf deine Telefon-App weckt oder einen Browser ohne offenen Telefon-Tab erreicht. Ist das aus, gilt es für Anrufe an dich, an eine Ringgruppe und an eine Warteschlange. Verbundene Geräte klingeln wie bisher.
 

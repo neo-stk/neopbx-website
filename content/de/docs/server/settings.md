@@ -98,10 +98,10 @@ Die Tabelle zeigt die Standardwerte des Servers. Für Ein und Aus kannst du `on`
 | `NEOPBX_SIP_PORT` | `5060` | UDP- und TCP-Port für SIP. |
 | `NEOPBX_SIP_TLS_PORT` | `5061` | Vorgesehener Port für SIP über TLS. |
 | `NEOPBX_RTP_PORT_START` | `10082` | Erster UDP-Port für RTP (darf 10080 nicht enthalten). |
-| `NEOPBX_RTP_PORT_END` | `10999` | Letzter UDP-Port für RTP. |
+| `NEOPBX_RTP_PORT_END` | `10999` | Letzter UDP-Port für RTP. Der voreingestellte Bereich reicht für rund 229 Anrufe gleichzeitig. Mit einem höheren letzten Port gehen mehr. |
 | `NEOPBX_EXTERNAL_ADDRESS` | Leer | Öffentliche Adresse oder Hostname für Telefone außerhalb der lokalen Netze. |
 | `NEOPBX_LOCAL_NETWORKS` | Leer | Kommagetrennte CIDR-Netze für Telefone, die Asterisk direkt erreichen. |
 
 ## Die Uhr {#the-clock}
 
-Anruflisten, Zertifikate und Anmeldecodes brauchen die richtige Zeit. NeoPBX vergleicht die Uhr des Servers jede Stunde mit einem Zeitserver. Weicht sie mehr als zwei Sekunden ab, steht das unter **Admin** → **Start**, und Inhaber und Systemadministratoren bekommen eine Mail. Die letzte Prüfung siehst du unter **Einstellungen** → **Sicherung und Updates** → **Weitere Systemeinstellungen**. Antwortet kein Zeitserver, verlässt sich ein Server im Container darauf, dass das Betriebssystem die Uhr als abgeglichen meldet.
+Anruflisten, Zertifikate und Anmeldecodes brauchen die richtige Zeit. NeoPBX vergleicht die Uhr des Servers jede Stunde mit einem Zeitserver. Weicht sie mehr als zwei Sekunden ab, steht das unter **Admin** → **Start**, und Inhaber und Systemadministratoren bekommen eine Mail. Die letzte Prüfung siehst du unter **Einstellungen** → **Sicherung und Updates** → **Weitere Systemeinstellungen**. Antwortet kein Zeitserver, verlässt sich NeoPBX darauf, dass das Betriebssystem die Uhr als richtig meldet.

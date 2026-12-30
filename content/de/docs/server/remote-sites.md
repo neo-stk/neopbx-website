@@ -26,7 +26,7 @@ Das Gateway verbindet sich über TLS, auf dem UDP-Port 443 oder, wo UDP gesperrt
 
 Nach einem Abbruch verbindet sich das Gateway von selbst neu. Gespräche laufen weiter, wenn es innerhalb von zwei Minuten zurück ist. Solange die Verbindung fehlt, können die Telefone am Standort niemanden anrufen, auch nicht den Notruf. Gib dem Standort [eine eigene Leitung dafür](#emergency-calls-without-the-server) oder halte dort ein Mobiltelefon bereit.
 
-Startet der Server neu, ist ein Standort etwa eine Sekunde nach dem Server wieder da, und seine Telefone klingeln sofort. Fällt der Server ohne sauberes Beenden aus, etwa bei einem Stromausfall, kann es an einem Standort ohne eigene Leitung bis zu rund 30 Sekunden dauern, bis ein Telefon meldet, dass ein Anruf nicht durchgeht. Leg auf und wähl neu, bis es klappt.
+Startet der Server neu, ist ein Standort etwa eine Sekunde nach dem Server wieder da, und seine Telefone klingeln sofort. Gespräche bleiben bestehen. Ein paar Sekunden ist es still, dann hören sich beide Seiten wieder. Fällt der Server ohne sauberes Beenden aus, etwa bei einem Stromausfall, kann es an einem Standort ohne eigene Leitung bis zu rund 30 Sekunden dauern, bis ein Telefon meldet, dass ein Anruf nicht durchgeht. Leg auf und wähl neu, bis es klappt.
 
 ## Notrufe ohne den Server {#emergency-calls-without-the-server}
 
@@ -68,7 +68,7 @@ Aktualisiere zuerst den Server. Führe dann auf dem Rechner des Gateways aus:
 curl -fsSL https://raw.githubusercontent.com/neo-stk/neopbx/v{{VERSION}}/install/sbc/install.sh | sudo sh -s -- --version {{VERSION}}
 ```
 
-Das Gateway bleibt gekoppelt. Mach beides, wenn am Standort niemand telefoniert, denn Gespräche dort verlieren den Ton, wenn der Server oder das Gateway neu startet.
+Das Gateway bleibt gekoppelt. Mach das, wenn am Standort niemand telefoniert: Startet das Gateway neu, sind Gespräche dort stumm, bis jemand das Gespräch hält und fortsetzt.
 
 Ein älteres Gateway funktioniert weiter. Kommen viele Anrufe auf einmal, bekommen Notrufe ihren Ton aber nur dann zuerst, wenn Server und Gateway mindestens 1.2.1 haben.
 

@@ -9,9 +9,9 @@ Use the call control API to act on calls from another application. A route point
 
 ## Set up a route point
 
-1. Open **API** and go to **Route points**. Select **Add route point** and enter a name, department and free internal number.
+1. Open **Admin** → **Settings** → **Integrations and API** → **API** and go to **Route points**. Select **Add route point** and enter a name, department and free internal number.
 2. Set a timeout and fallback. Save, then select the route point as the destination of an inbound number, call rule, menu key or forwarding rule.
-3. Give the application an [API token](/docs/administration/api-tokens). It can listen for `route_point.call_offered` on the events socket or receive it through a [webhook](/docs/development/webhooks), then route or reject the waiting call. The **API** page gives the server's endpoint addresses.
+3. Give the application an [API token](/docs/administration/api-tokens). It can listen for `route_point.call_offered` on the events socket or receive it through a [webhook](/docs/development/webhooks), then route or reject the waiting call. The **API** section gives the server's endpoint addresses.
 
 The caller hears ringing while the application decides. After 1 to 300 seconds, depending on the timeout, NeoPBX uses the fallback or ends an unanswered call. If the caller hangs up or the call already left the route point, another routing request returns HTTP 409.
 
