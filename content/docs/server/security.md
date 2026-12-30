@@ -60,7 +60,7 @@ If a phone or an address stays over a limit for a minute, **Home** names it. The
 
 ## Limit outside calls
 
-Open **Call limits** and set limits for the server or individual departments. Limits can stop new outside calls when a threshold is reached. Emergency calls are exempt. Use **Passwords** to review password rules and flagged accounts.
+Open **Settings** → **Sign-in and security** and go to **Limits of outside calls**. The minutes per day and the limits of single departments are under **More call limits**. Limits can stop new outside calls when a threshold is reached. Emergency calls are exempt. **Password rules** on the same page has the rules for passwords, and **More password rules** lists flagged accounts.
 
 ## Permissions and command line
 

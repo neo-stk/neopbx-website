@@ -59,7 +59,7 @@ Bleibt ein Telefon oder eine Adresse eine Minute lang über einer Grenze, steht 
 
 ## Externe Anrufe begrenzen {#limit-outside-calls}
 
-Öffne **Anrufgrenzen** und setze Grenzen für den Server oder einzelne Abteilungen. Ist eine Grenze erreicht, kann NeoPBX neue externe Anrufe ablehnen. Notrufe sind ausgenommen. Unter **Passwörter** findest du die Passwortregeln und markierte Konten.
+Öffne **Einstellungen** → **Anmeldung und Sicherheit** und geh zu **Grenzen für externe Anrufe**. Die Minuten pro Tag und die Grenzen einzelner Abteilungen stehen unter **Weitere Anrufbegrenzungen**. Ist eine Grenze erreicht, kann NeoPBX neue externe Anrufe ablehnen. Notrufe sind ausgenommen. Auf derselben Seite stehen die **Passwortregeln** und unter **Weitere Passwortregeln** die markierten Konten.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}
 

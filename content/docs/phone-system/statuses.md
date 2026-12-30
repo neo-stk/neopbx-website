@@ -17,7 +17,7 @@ On **Status and forwarding**, open the settings for the status you want to chang
 
 ## After an emergency call
 
-The emergency service may call back. For an hour after an emergency call, calls from outside to the caller's department ring every device of the person they are for: desk phones, the phone app and browsers. That also holds in do not disturb, in a status that rings no device and for members of a ring group. If nobody answers, the no-answer rule applies as usual.
+The emergency service may call back. For an hour after an emergency call, calls from outside to the caller's department ring every device of the person they are for: desk phones, the phone app and browsers. That also holds in do not disturb, in a status that rings no device and for members of a ring group. The calls also get through when the line is at its call limit or takes no incoming calls, but not on a line that is switched off. If nobody answers, the no-answer rule applies as usual.
 
 NeoPBX can't tell the emergency service from other callers. So for that hour, **every** outside call to the department rings through do not disturb. If the emergency call showed the server's emergency number or the main number of a trunk, this applies to everyone. Calls from colleagues still follow your status. A queue doesn't ring agents who are logged out, and do not disturb logs you out by default. Don't let the number shown for emergency calls lead only to a queue.
 

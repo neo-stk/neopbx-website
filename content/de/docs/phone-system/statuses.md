@@ -16,7 +16,7 @@ Unter **Status und Weiterleitung** zeigst du anderen, ob du erreichbar, abwesend
 
 ## Nach einem Notruf {#after-an-emergency-call}
 
-Die Leitstelle kann zurückrufen. Bis eine Stunde nach einem Notruf klingelt deshalb bei Anrufen von außen an die Abteilung des Anrufers jedes Gerät der angerufenen Person: Tischtelefon, Telefon-App und Browser. Das gilt auch bei „Bitte nicht stören“, in einem Status, der kein Gerät klingeln lässt, und für Mitglieder einer Ringgruppe. Nimmt niemand ab, greift wie sonst die Regel für unbeantwortete Anrufe.
+Die Leitstelle kann zurückrufen. Bis eine Stunde nach einem Notruf klingelt deshalb bei Anrufen von außen an die Abteilung des Anrufers jedes Gerät der angerufenen Person: Tischtelefon, Telefon-App und Browser. Das gilt auch bei „Bitte nicht stören“, in einem Status, der kein Gerät klingeln lässt, und für Mitglieder einer Ringgruppe. Die Anrufe kommen auch durch, wenn die Leitung ihre Anrufgrenze erreicht hat oder keine eingehenden Anrufe annimmt, aber nicht auf einer ausgeschalteten Leitung. Nimmt niemand ab, greift wie sonst die Regel für unbeantwortete Anrufe.
 
 NeoPBX kann die Leitstelle nicht von anderen Anrufern unterscheiden. In dieser Stunde klingelt also **jeder** Anruf von außen an die Abteilung trotz „Bitte nicht stören“. Hat der Notruf die Notruf-Rufnummer des Servers oder die Hauptnummer eines Trunks gezeigt, gilt das für alle. Anrufe von Kollegen richten sich weiter nach deinem Status. Eine Warteschlange lässt es bei abgemeldeten Agenten nicht klingeln, und „Bitte nicht stören“ meldet dich normalerweise ab. Lass die bei Notrufen gezeigte Nummer deshalb nicht nur in eine Warteschlange führen.
 
