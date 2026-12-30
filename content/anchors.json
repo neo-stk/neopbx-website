@@ -56,6 +56,14 @@
 		"manage-your-keys",
 		"remove-another-persons-passkey"
 	],
+	"administration/plugins-and-themes": [
+		"package-trust-and-signed-directories",
+		"install-and-assign-themes",
+		"install-plugins-and-review-permissions",
+		"isolation-and-resource-limits",
+		"emergency-stop-and-status",
+		"backups-and-restores"
+	],
 	"administration/provider-check": [
 		"what-neopbx-asks-for",
 		"test-it",
@@ -1131,8 +1139,26 @@
 		"rules",
 		"glossary"
 	],
+	"development/plugins": [
+		"package-layout",
+		"manifest-format",
+		"webassembly-abi",
+		"caller-lookup",
+		"host-operations-and-permissions",
+		"console-pages-and-web-caller-panels",
+		"frame-isolation-and-browser-limits",
+		"validate-sign-and-distribute"
+	],
 	"development/ports": [
 		"what-stays-inside"
+	],
+	"development/themes": [
+		"package-layout",
+		"manifest-structure",
+		"surfaces-and-contrast-checks",
+		"bundled-assets-and-fonts",
+		"scoped-custom-css",
+		"validate-pack-and-sign"
 	],
 	"development/webhooks": [
 		"add-a-webhook",
