@@ -5,7 +5,7 @@ order: 8
 seoTitle: Single Sign-on und Verzeichnisdienst - NeoPBX-Doku
 ---
 
-Öffne **Einstellungen**. Unter **Single Sign-on** verbindest du einen OpenID-Connect-Anbieter. Unter **Verzeichnisdienst** richtest du einen LDAP-Verzeichnisdienst oder Active Directory ein. Du brauchst die Berechtigung, Integrationen zu ändern. Lokale Konten verwenden weiterhin ihr NeoPBX-Passwort.
+Öffne **Einstellungen** → **Anmeldung und Sicherheit**. Unter **Single Sign-on** verbindest du einen OpenID-Connect-Anbieter. Unter **Verzeichnisdienst** richtest du einen LDAP-Verzeichnisdienst oder Active Directory ein. Du brauchst die Berechtigung, Integrationen zu ändern. Wohin Anmeldungen gehen, ändert nur ein Inhaber: die Adressen eines Anbieters, die Verbindung zum Verzeichnis und, solange eine Gruppe eine Systemrolle vergibt, wie Gruppen gelesen werden. Systemadmins sehen diese Einstellungen und können sie testen. Lokale Konten verwenden weiterhin ihr NeoPBX-Passwort.
 
 ## OpenID-Connect-Anbieter verbinden {#connect-an-openid-connect-provider}
 
@@ -60,8 +60,8 @@ neopbx oidc set-icon 1 --file icon.svg
 
 ## LDAP-Verzeichnisdienst verbinden {#connect-an-ldap-directory}
 
-1. Gib unter **Verzeichnisdienst** den **Host**, den **Port** und die Einstellung für **Sicherheit** an. Verschlüssle die Verbindung mit **StartTLS** oder **LDAPS**. Stammt das Zertifikat von einer privaten Zertifizierungsstelle, füge ihr PEM-Zertifikat unter **CA-Zertifikat** ein. Liegt der Server in einem privaten Netz, füge seine Adresse oder den Bereich unter **Erlaubte private Netze** hinzu.
-2. Setze unter **Suche** die **Basis-DN** und den **Benutzerfilter** so, dass ein Benutzername genau einen Eintrag findet. `{username}` steht für den eingegebenen Namen. Wenn das Verzeichnis für die Suche eine Anmeldung verlangt, setze **DN des Dienstkontos** und **Passwort des Dienstkontos**. Lässt sich die DN des Benutzers direkt aus dem Benutzernamen ableiten, kannst du eine **DN für direkte Bindung** angeben.
+1. Gib unter **Verzeichnisdienst** den **LDAP-Server**, den **Port** und die Einstellung für **Sicherheit** an. Verschlüssle die Verbindung mit **StartTLS** oder **LDAPS**. Öffne **Weitere Verzeichniseinstellungen**, wenn du unter **CA-Zertifikat** das PEM-Zertifikat einer privaten Zertifizierungsstelle oder unter **Erlaubte private Netze** eine Adresse oder einen Bereich in einem privaten Netz eintragen willst.
+2. Setze dort unter **Suche** die **Basis-DN** und den **Benutzerfilter** so, dass ein Benutzername genau einen Eintrag findet. `{username}` steht für den eingegebenen Namen. Wenn das Verzeichnis für die Suche eine Anmeldung verlangt, setze **DN des Dienstkontos** und **Passwort des Dienstkontos**. Lässt sich die DN des Benutzers direkt aus dem Benutzernamen ableiten, kannst du eine **DN für direkte Bindung** angeben.
 3. Wähle **Verbindung testen**. Fülle **Gesuchter Benutzername** aus, wenn du auch prüfen willst, ob die Suche die Person und ihre Gruppen findet. Lege Standardrolle und Standardabteilung fest. Aktiviere dann **Mit dem Verzeichnisdienst anmelden** und speichere.
 
 ![Die Verbindungseinstellungen des Beispielverzeichnisses von Fernhill IT](shot:directory)
@@ -70,9 +70,11 @@ Benutzer geben ihren Benutzernamen und ihr Passwort aus dem Verzeichnisdienst im
 
 ## Verzeichniskonten aktuell halten {#keep-directory-accounts-up-to-date}
 
-Ohne Abgleich folgen Name, E-Mail-Adresse und Rollen einer Person dem Verzeichnis nur, wenn sie sich anmeldet. Setze unter **Verzeichnisdienst**, **Konten und Rollen** den Wert **Konten aus dem Verzeichnis abgleichen alle (Stunden)**, damit NeoPBX alle regelmäßig aktualisiert. Schalte **Konten schon vor der ersten Anmeldung anlegen** ein, wenn Personen schon vorher in NeoPBX stehen sollen, etwa um ihnen eine Nebenstelle zu geben. Der Abgleich legt dann für jede Person, die der **Benutzerfilter** findet, ein Konto an.
+Ohne Abgleich folgen Name, E-Mail-Adresse und Rollen einer Person dem Verzeichnis nur, wenn sie sich anmeldet. Setze unter **Verzeichnisdienst** → **Weitere Verzeichniseinstellungen** → **Konten und Rollen** den Wert **Konten aus dem Verzeichnis abgleichen alle (Stunden)**, damit NeoPBX alle regelmäßig aktualisiert. Schalte **Konten schon vor der ersten Anmeldung anlegen** ein, wenn Personen schon vorher in NeoPBX stehen sollen, etwa um ihnen eine Nebenstelle zu geben. Der Abgleich legt dann für jede Person, die der **Benutzerfilter** findet, ein Konto an.
 
 Der Abgleich durchsucht das Verzeichnis mit dem Dienstkonto. Er braucht deshalb eine **Basis-DN** und geht nicht mit einer **DN für direkte Bindung**. Das Dienstkonto muss die Gruppen lesen dürfen.
+
+Änderst du Server, Port, Sicherheit oder die Zertifikatsprüfung, gib das **Passwort des Dienstkontos** noch einmal ein. Dasselbe gilt für das **Client-Secret** eines Anbieters, wenn du seine **Issuer-URL** oder den **Token-Endpunkt** änderst.
 
 ![Die Einstellungen des Verzeichnisabgleichs, darunter Jetzt abgleichen](shot:directory-sync)
 
@@ -109,3 +111,5 @@ Um ein einzelnes Konto von Hand umzuziehen, öffne die Person und wähle **Anmel
 Lege Standardabteilung und Standardrolle für Personen fest, auf deren Gruppen keine Regel passt. Wähle in der **Gruppenzuordnung** die Gruppe und die Rolle, die sie vergibt. Abteilungsrollen brauchen auch eine Abteilung. Regeln für Anbieter verwenden die Gruppennamen aus dem eingestellten **Gruppen-Claim**. LDAP-Regeln können mit Gruppenname, CN oder voller DN abgleichen.
 
 Sind Gruppenregeln eingerichtet, berechnet NeoPBX diese Rollen bei jeder Anmeldung neu und entfernt Mitgliedschaften, die nicht mehr passen. Pro Abteilung gilt die höchste passende Rolle. Im [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) bleibt eine Abteilung. Der Inhaber kann Regeln für Systemrollen einrichten. Die Rolle Inhaber selbst wird nie über eine Gruppe vergeben.
+
+Microsoft Entra ID nennt die Gruppen einer Person nicht, wenn sie in mehr als 200 ist. Sie behält dann ihre Rollen, auch wenn sie eine Gruppe verlassen hat, und das Audit-Log nennt sie (`account.roles_kept`). Ändere ihre Rollen in dem Fall von Hand. Schickt ein Anbieter für eine Person plötzlich keine Gruppen mehr und würden sich dadurch ihre Rollen ändern, lehnt NeoPBX die Anmeldung ab. Prüfe dann die Scopes beim Anbieter. Ist die Person dort mit Absicht in keiner Gruppe, nimm ihr die Rollen unter **Personen** weg. Ein Inhaber kommt immer hinein.

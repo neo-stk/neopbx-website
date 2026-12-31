@@ -40,11 +40,15 @@ The manager requires `sudo`. It checks the release's files with the release key 
 sudo bash /opt/neopbx/neopbx-docker.sh rollback
 ```
 
+It works with SQLite and PostgreSQL. Voicemail, faxes and recordings that came in while the update began are kept.
+
+Going back signs everybody out, in Docker and on a native install. Phone apps ring again once their people have signed in, so tell them before you go back. API tokens you revoked and accounts you disabled since stay that way.
+
 ## The native install and the VM image
 
 Choose **Install &lt;version&gt;** on the Updates page. The server hands the update to a system service, which downloads the release, checks it, swaps the server and goes back to the version before if the new one does not start. The VM image also updates its system packages and backs up the data first.
 
-An update from the console leaves the running Asterisk of a native install alone. The newest Asterisk build came with 1.3.0, and 1.4.0 uses it too. If yours is older, Admin Home says **This Asterisk is not the build this server expects**. Put the new one in at a quiet moment, because calls end when Asterisk is replaced:
+An update from the console leaves the running Asterisk of a native install alone. When a version brings a new Asterisk build, Admin Home says **This Asterisk is not the build this server expects** after the update. Calls work meanwhile, but fixes in the new build are missing. Put the new one in at a quiet moment, because calls end when Asterisk is replaced:
 
 ```bash
 sudo bash /opt/neopbx/neopbx.sh update --download

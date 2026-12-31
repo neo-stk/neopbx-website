@@ -899,9 +899,12 @@
 		"neopbx-sites-discovered",
 		"neopbx-sites-list",
 		"neopbx-sites-phones",
+		"neopbx-sites-remove-emergency-line",
 		"neopbx-sites-set-devices",
+		"neopbx-sites-set-emergency-line",
 		"neopbx-sites-show",
 		"neopbx-sites-status",
+		"neopbx-sites-test-emergency-line",
 		"neopbx-sites-unpair",
 		"neopbx-sites-update"
 	],
@@ -1171,7 +1174,8 @@
 		"flow-settings-secrets-import-and-export",
 		"place-steps-by-hand",
 		"words-conditions-and-copies",
-		"send-calls-to-discord"
+		"send-calls-to-discord",
+		"numbers-filled-in"
 	],
 	"phone-system/call-log": [
 		"find-a-past-call",
@@ -1494,7 +1498,8 @@
 		"let-phones-check-the-servers-certificate",
 		"when-a-dect-base-has-not-fetched-its-settings",
 		"let-phones-prove-who-they-are",
-		"when-a-phone-asks-for-its-url-again"
+		"when-a-phone-asks-for-its-url-again",
+		"the-do-not-disturb-button"
 	],
 	"server/real-network-test": [
 		"configure-a-test-trunk",
@@ -1506,7 +1511,8 @@
 		"connect-the-phones",
 		"the-connection-to-the-server",
 		"command-line",
-		"update-the-gateway"
+		"update-the-gateway",
+		"emergency-calls-without-the-server"
 	],
 	"server/security": [
 		"set-addresses-and-automatic-blocks",
@@ -1535,7 +1541,12 @@
 	],
 	"web-caller/calls": [
 		"make-or-answer-a-call",
-		"transfer-a-call"
+		"transfer-a-call",
+		"look-through-your-calls",
+		"during-a-call",
+		"move-a-call-to-another-device",
+		"on-a-phone",
+		"listen-to-voicemail"
 	],
 	"web-caller/chat": [
 		"message-colleagues",
@@ -1591,6 +1602,7 @@
 	],
 	"web-caller/settings": [
 		"choose-and-test-audio-devices",
-		"install-the-web-app"
+		"install-the-web-app",
+		"the-other-settings"
 	]
 }

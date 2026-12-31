@@ -4,7 +4,7 @@ description: Wähle eine Zertifikatsquelle für HTTPS und SIP über TLS und rich
 order: 9
 ---
 
-NeoPBX verwendet sein Zertifikat für den eingebauten HTTPS-Listener und für SIP über TLS in Asterisk. Unter **Einstellungen** → **Zertifikate** siehst du das verwendete Zertifikat, seine Namen und wann es abläuft.
+NeoPBX verwendet sein Zertifikat für den eingebauten HTTPS-Listener und für SIP über TLS in Asterisk. Unter **Einstellungen** → **Netzwerk und Zertifikate** siehst du das verwendete Zertifikat, seine Namen und wann es abläuft.
 
 ![Die Einstellungen für die Zertifikatsquelle in der Konsole](shot:server-certificates)
 
@@ -21,7 +21,9 @@ Wenn die gewählte Quelle kein gültiges Zertifikat für den öffentlichen Host 
 
 ## Direktes HTTPS einschalten {#enable-direct-https}
 
-Leite den öffentlichen DNS-Namen, etwa pbx.example.com, auf den Server. Das Docker-Installationsskript aktiviert HTTPS. Setze bei einer nativen Installation `NEOPBX_HTTPS=on` und starte den Server neu. Trage den passenden öffentlichen Host ein und verwende denselben Host für die öffentliche Konsolenadresse. Der Standardport für HTTPS ist 443. Port 80 kann auf HTTPS umleiten und ACME-Anfragen für HTTP-01 beantworten.
+Leite den öffentlichen DNS-Namen, etwa pbx.example.com, auf den Server. Das Docker-Installationsskript aktiviert HTTPS. Setze bei einer nativen Installation `NEOPBX_HTTPS=on` und starte den Server neu. Trage den passenden öffentlichen Host ein und verwende denselben Host für die öffentliche Konsolenadresse. Der Standardport für HTTPS ist 443. Port 80 kann auf HTTPS umleiten und ACME-Anfragen für HTTP-01 beantworten. Den Hostnamen des Zertifikats ändert nur ein Inhaber.
+
+Beginnt die Konsolenadresse mit https, öffne die Konsole und das Web-Telefon nur noch dort. Auf einer Seite, die über einfaches HTTP unter demselben Namen offen ist, verbinden sich weder Live-Anzeigen noch Anrufe.
 
 Wähle für ACME HTTP-01 oder TLS-ALPN-01 und mach den passenden Port für die Zertifizierungsstelle erreichbar. Probiere die Einrichtung zuerst mit dem Staging-Verzeichnis aus, bevor du im regulären Verzeichnis von Let's Encrypt bestellst.
 
@@ -37,7 +39,7 @@ Das eigene Zertifikat des Servers signiert eine Zertifizierungsstelle, die der S
 
 Ein Tischtelefon lehnt einen Server ab, dessen Zertifikat es nicht prüfen kann. Deshalb wartet ein Zertifikat einer anderen Stelle, oder eines ohne den Hostnamen deiner Telefone, nachdem du es ausgewählt, hochgeladen oder bestellt hast. NeoPBX verwendet das alte weiter, auch für Browser und Apps, gibt den Telefonen, was sie für das neue brauchen, und fordert sie auf, es abzurufen. Sobald jedes Telefon bereit ist, wird das neue Zertifikat von selbst verwendet. Lass die Telefone in dieser Zeit eingeschaltet. Eine gewöhnliche Erneuerung wartet nicht.
 
-**Einstellungen** → **Zertifikate** zeigt die Telefone, die noch nicht bereit sind, den Grund und wann jedes zuletzt seine Einstellungen abgerufen hat. Dort steht auch, an welchem Tag das neue Zertifikat spätestens zum Einsatz kommt. **Admin** → **Start** zählt sie.
+**Einstellungen** → **Netzwerk und Zertifikate** zeigt die Telefone, die noch nicht bereit sind, den Grund und wann jedes zuletzt seine Einstellungen abgerufen hat. Dort steht auch, an welchem Tag das neue Zertifikat spätestens zum Einsatz kommt. **Admin** → **Start** zählt sie.
 
 | Grund | Was du tust |
 |---|---|

@@ -35,6 +35,8 @@ Ohne eins von beiden lässt sich Fax per Mail nicht einschalten.
 
 Wandelt der Server gerade andere Dateien in Faxe um, wartet eine Mail, höchstens eine Stunde. Ist der Server dann noch beschäftigt, bekommt der Absender eine Antwort. Kann keine Antwort rausgehen, bleibt die Mail als gelesen im Postfach. Markiere sie als ungelesen, damit NeoPBX es noch einmal versucht.
 
+Geht beim Umwandeln auf dem Server etwas schief, versucht er die Mail eine Stunde lang wieder. Danach legt er sie beiseite: Sie bleibt als gelesen im Postfach, auch wenn `delete` an ist. Der Absender bekommt eine Mail, wenn der Server eine schicken kann, und im Audit-Log steht ein Eintrag.
+
 Automatische Mails, Mailinglisten und Unzustellbarkeitsmeldungen werden übergangen. Jede andere Ablehnung wird per Mail mit dem Grund beantwortet, höchstens einmal pro Stunde und Absender. Das Fax steht in den gesendeten Faxen der Person, und der Sendebericht geht an ihre Adresse.
 
 ## Einstellungen {#settings}

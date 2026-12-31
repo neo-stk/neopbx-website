@@ -18,7 +18,7 @@ Filtere nach Nummer, Datum, Anrufrichtung oder Ergebnis. Je nach Zugriff kannst 
 
 Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kann bis zu 100.000 Anrufe enthalten.
 
-Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen**, **Telefonie**, **Weitere Anrufeinstellungen** mit **Anrufe aufbewahren (Tage)**; 0 behält jeden Anruf. Weniger Tage löschen ältere Anrufe endgültig, deshalb fragt NeoPBX nach deinem Passwort. Ein API-Token kann die Tage nur erhöhen.
+Anrufe bleiben 365 Tage in der Liste. Das änderst du unter **Einstellungen** → **Server**, öffne **Weitere Anrufeinstellungen** und stelle unter **Anrufjournal** **Anrufe aufbewahren (Tage)** ein; 0 behält jeden Anruf. Weniger Tage löschen ältere Anrufe endgültig, deshalb fragt NeoPBX nach deinem Passwort. Ein API-Token kann die Tage nur erhöhen.
 
 ## Wenn die Gegenseite weg ist {#when-the-other-side-is-gone}
 

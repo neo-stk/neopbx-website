@@ -7,7 +7,7 @@ icon: swap_vert
 
 The switchboard puts extension status and waiting calls on one page. Reception staff can take waiting calls or send them to a colleague.
 
-![The switchboard with extension states and waiting calls](shot:docs-switchboard)
+![The live page with active and parked calls, queues and agents](shot:docs-switchboard)
 
 ## Take or transfer a call
 

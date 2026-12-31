@@ -22,7 +22,7 @@ Open **Queues** and select **Add queue**. Assign a department, internal number a
 | Three at a time | Offers to groups of three in list order or at random. |
 | By skill | Applies ring all, random-start hunting, round robin or fewest answered within a skill level. You can move to other levels based on availability or time. |
 
-Agents sign in separately to each queue under **My queues**. A break applies across their queues. The queue skips agents who are busy, on break or wrapping up. You can set it to sign an agent out after consecutive missed offers.
+Agents sign in separately to each queue under **My queues**. A break applies across their queues. The queue skips agents who are busy, on break or wrapping up. Wrap-up starts when the call ends, or when the agent transfers or parks it. An agent who moves a queue call to another device or their mobile stays busy until it ends. You can set the queue to sign an agent out after consecutive missed offers.
 
 ## Show the queue's name on ringing phones
 

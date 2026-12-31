@@ -6,7 +6,7 @@ icon: settings
 related: /docs/server/docker-maintenance, /docs/administration/sign-in
 ---
 
-Open **Settings** → **Server** to change the server name, language, time zone and default formats and public console address. The same page controls [multi-company mode](/docs/administration/departments#multi-company-mode).
+Open **Settings** → **Server** to change the server name, language, time zone and default formats and public console address. Only an owner changes the console address. The same page controls [multi-company mode](/docs/administration/departments#multi-company-mode).
 
 Use [Appearance](/docs/server/appearance) for the look of the console, [Network](/docs/server/asterisk#change-the-call-network) for calls and [Sign-in](/docs/administration/sign-in) for sessions, lockout, the second factor and access to the console by address.
 
@@ -100,10 +100,10 @@ The table shows server defaults. For true and false settings, you can use `on` a
 | `NEOPBX_SIP_PORT` | `5060` | UDP and TCP port for SIP. |
 | `NEOPBX_SIP_TLS_PORT` | `5061` | Port reserved for SIP over TLS. |
 | `NEOPBX_RTP_PORT_START` | `10082` | First UDP port for RTP (must not include 10080). |
-| `NEOPBX_RTP_PORT_END` | `10999` | Last UDP port for RTP. |
+| `NEOPBX_RTP_PORT_END` | `10999` | Last UDP port for RTP. The default range is enough for about 229 calls at once. A higher last port allows more. |
 | `NEOPBX_EXTERNAL_ADDRESS` | Empty | Public address or hostname for phones outside the local networks. |
 | `NEOPBX_LOCAL_NETWORKS` | Empty | Comma-separated CIDR networks for phones that reach Asterisk directly. |
 
 ## The clock
 
-Call records, certificates and sign-in codes need the right time. NeoPBX compares the server's clock with a time server every hour. A clock that is more than two seconds off shows on **Admin** → **Home** and is mailed to owners and system admins. Under **Settings** → **Backup and updates** → **More system settings** you see the last check.
+Call records, certificates and sign-in codes need the right time. NeoPBX compares the server's clock with a time server every hour. A clock that is more than two seconds off shows on **Admin** → **Home** and is mailed to owners and system admins. Under **Settings** → **Backup and updates** → **More system settings** you see the last check. When no time server answers, NeoPBX takes the operating system's word that the clock is right.

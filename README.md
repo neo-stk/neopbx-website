@@ -64,6 +64,7 @@ build.ts             the generator
 deploy.sh            builds for beta or production and uploads to the web server
 shots.json           the console screenshots: page, steps to reach the state
 shots.ts             takes every screenshot in light and dark from a running console
+shots-people.ts      signs in colleagues for the web caller's screenshots
 openapi-sync.ts      copies the OpenAPI description from a checkout of the product
 cli-reference.ts     writes the command reference from the product's clidocs output
 test/                unit tests (npm test)
@@ -475,11 +476,30 @@ Screenshots come from a running NeoPBX console and are in
    `NP_ADMIN_PASSWORD_FILE` at `e2e_password` in its secrets folder. The
    default account is `e2e_owner`; `NP_ADMIN_USER` selects another account.
    Use `localhost` in the address so the browser can show passkey controls.
+   Three groups of shots need more than the plain stack:
+
+   - The web caller (`web-caller-…`, `lookup-search`) needs a stack with a
+     [real Asterisk](https://github.com/neo-stk/neopbx/blob/main/docs/test-stack.md#with-a-real-asterisk)
+     and `node shots-people.ts` running beside it with the same two
+     variables. It signs in the colleagues who are free, on a call and
+     ringing in the pictures. `web-caller-take-fax` is the caller's demo
+     line, which only a web build with the component kit has.
+   - The fax shots need a stack without a real Asterisk, which would try to
+     send the seeded faxes. `docs-fax-progress` needs one with the
+     [simulated Asterisk](https://github.com/neo-stk/neopbx/blob/main/docs/test-stack.md#a-simulated-asterisk)
+     and a fax of 40 pages on its way to "Nordlicht Logistik", and
+     `docs-fax-settings-caller` needs mail to fax switched on.
+   - `door-call` comes from the product's browser call tests: run
+     `doors.spec` with `-calls.shots <folder>`.
+
 3. Put it on the page with the name, without the theme:
 
    ```markdown
    ![The list of extensions with their status](shot:extensions)
    ```
+
+   A picture of a phone's screen gets the screen's size as its title:
+   `![alt](shot:web-caller-mobile "390x844")`.
 
 The page shows the version that fits the reader's theme. The alt text says
 what the picture shows, in one sentence. A shot that would show a secret puts a

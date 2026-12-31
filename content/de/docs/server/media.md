@@ -8,7 +8,7 @@ Die Medieneinstellungen bestimmen, welche Formate und Netzwerkoptionen NeoPBX be
 
 ## Vorgaben und Ausnahmen einstellen {#set-defaults-and-overrides}
 
-1. Öffne **Einstellungen** und dann **Medien**. Aktiviere in der Gruppe für deinen Gerätetyp oder für Trunks die gewünschten Codecs. Mit den Pfeilen stellst du die Reihenfolge ein.
+1. Öffne **Einstellungen** → **Netzwerk und Zertifikate** und klappe **Weitere Medieneinstellungen** auf. Aktiviere in der Gruppe für deinen Gerätetyp oder für Trunks die gewünschten Codecs. Mit den Pfeilen stellst du die Reihenfolge ein.
 2. Stelle SRTP für den Ton, TLS für SIP und den DTMF-Modus für Tastentöne ein. Richte dich nach den Möglichkeiten deiner Telefone und Anbieter. Setze bei einem Faxadapter G.711 an die erste Stelle.
 3. Lege NAT-Optionen, ICE-Server und die Ländertöne fest, die Anrufer hören. Lege bei einzelnen Geräten und Trunks nur Abweichungen von der Gruppe fest. Speichere und bestätige deine Identität.
 

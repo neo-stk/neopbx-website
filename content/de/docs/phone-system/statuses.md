@@ -4,19 +4,19 @@ description: Setze deinen Status und lege fest, wann Geräte klingeln und wohin 
 order: 6
 ---
 
-Unter **Mein Status** zeigst du anderen, ob du erreichbar, abwesend oder auf „Bitte nicht stören“ bist. Die beiden zusätzlichen Status heißen zunächst Mittagspause und Dienstreise. Du kannst sie umbenennen. Füge eine Nachricht oder ein Ende hinzu, wenn der Status automatisch zurückwechseln soll. Ein laufendes Gespräch ist ein eigener Leitungszustand.
+Unter **Status und Weiterleitung** zeigst du anderen, ob du erreichbar, abwesend oder auf „Bitte nicht stören“ bist. Die beiden zusätzlichen Status heißen zunächst Mittagspause und Dienstreise. Du kannst sie umbenennen. Füge eine Nachricht oder ein Ende hinzu, wenn der Status automatisch zurückwechseln soll. Ein laufendes Gespräch ist ein eigener Leitungszustand.
 
-![Nebenstellen mit ihrem aktuellen Status](shot:calling-status)
+![Der eigene Status mit Nachricht und Ende](shot:calling-status)
 
 ## Festlegen, was klingelt {#decide-what-rings}
 
-Öffne unter **Mein Status** die Einstellungen des Status, den du ändern möchtest. Du kannst die Klingeldauer festlegen, Anklopfen zulassen, dein Mobiltelefon zusätzlich klingeln lassen und Anrufe aus Ringgruppen oder die Anmeldung in Warteschlangen steuern. Bei „Bitte nicht stören“ greift sofort die Regel für unbeantwortete Anrufe.
+Öffne unter **Status und Weiterleitung** die Einstellungen des Status, den du ändern möchtest. Du kannst die Klingeldauer festlegen, Anklopfen zulassen, dein Mobiltelefon zusätzlich klingeln lassen und Anrufe aus Ringgruppen oder die Anmeldung in Warteschlangen steuern. Bei „Bitte nicht stören“ greift sofort die Regel für unbeantwortete Anrufe. An vielen Tischtelefonen setzt auch die eigene [Taste „Bitte nicht stören“](/docs/server/provisioning#the-do-not-disturb-button) den Status.
 
 **Die Apps über eingehende Anrufe benachrichtigen** legt fest, ob ein Anruf deine Telefon-App weckt oder einen Browser ohne offenen Telefon-Tab erreicht. Ist das aus, gilt es für Anrufe an dich, an eine Ringgruppe und an eine Warteschlange. Verbundene Geräte klingeln wie bisher.
 
 ## Nach einem Notruf {#after-an-emergency-call}
 
-Die Leitstelle kann zurückrufen. Bis eine Stunde nach einem Notruf klingelt deshalb bei Anrufen von außen an die Abteilung des Anrufers jedes Gerät der angerufenen Person: Tischtelefon, Telefon-App und Browser. Das gilt auch bei „Bitte nicht stören“, in einem Status, der kein Gerät klingeln lässt, und für Mitglieder einer Ringgruppe. Nimmt niemand ab, greift wie sonst die Regel für unbeantwortete Anrufe.
+Die Leitstelle kann zurückrufen. Bis eine Stunde nach einem Notruf klingelt deshalb bei Anrufen von außen an die Abteilung des Anrufers jedes Gerät der angerufenen Person: Tischtelefon, Telefon-App und Browser. Das gilt auch bei „Bitte nicht stören“, in einem Status, der kein Gerät klingeln lässt, und für Mitglieder einer Ringgruppe. Die Anrufe kommen auch durch, wenn die Leitung ihre Anrufgrenze erreicht hat oder keine eingehenden Anrufe annimmt, aber nicht auf einer ausgeschalteten Leitung. Nimmt niemand ab, greift wie sonst die Regel für unbeantwortete Anrufe.
 
 NeoPBX kann die Leitstelle nicht von anderen Anrufern unterscheiden. In dieser Stunde klingelt also **jeder** Anruf von außen an die Abteilung trotz „Bitte nicht stören“. Hat der Notruf die Notruf-Rufnummer des Servers oder die Hauptnummer eines Trunks gezeigt, gilt das für alle. Anrufe von Kollegen richten sich weiter nach deinem Status. Eine Warteschlange lässt es bei abgemeldeten Agenten nicht klingeln, und „Bitte nicht stören“ meldet dich normalerweise ab. Lass die bei Notrufen gezeigte Nummer deshalb nicht nur in eine Warteschlange führen.
 
@@ -32,6 +32,8 @@ Ausnahmen gelten vor den Regeln für den aktuellen Status. Nutze sie für ein be
 
 Mit **Hier wieder klingeln, wenn dort niemand abnimmt** kommt ein Anruf zu dir zurück, wenn ihn am Ziel der Ausnahme niemand annimmt.
 
+In der Telefon-App und der Desktop-App findest du dasselbe unter **Einstellungen**, **Weiterleitung**: die Regeln jedes Status, die Ausnahmen mit Geschäftszeiten und alle Ziele, zu denen ein Anruf gehen kann.
+
 ## Anrufe mit einem Code umleiten {#forward-your-calls-by-dial-code}
 
 Bist du einen Tag nicht im Büro, leitest du deine Anrufe am Telefon um. Diese Umleitungen gelten in jedem Status, bis du sie ausschaltest:
@@ -42,7 +44,7 @@ Bist du einen Tag nicht im Büro, leitest du deine Anrufe am Telefon um. Diese U
 | `*61*` und die Nummer | nicht angenommene Anrufe | `#61` |
 | `*68*` und die Nummer | Anrufe, während du telefonierst, und solche, die du ablehnst | `#68` |
 
-Ohne Nummer nimmt der Code die zuletzt benutzte. An einem Telefon, dessen Taste `#` wählt, schaltest du die Umleitung mit dem Code und deiner eigenen Nummer aus, an Nebenstelle 201 zum Beispiel mit `*21*201`.
+Ohne Nummer nimmt der Code die zuletzt benutzte. An einem Telefon, dessen Taste `#` wählt, schaltest du die Umleitung mit dem Code und deiner eigenen Nummer aus, an Nebenstelle 201 zum Beispiel mit `*21*201`. Oder ein Administrator legt unter **Wählcodes** Codes ohne `#` zum Ausschalten fest: `*21` kann neben `*21*` und einer Nummer stehen.
 
 Anrufe an eine Ringgruppe oder eine Warteschlange klingeln weiter an deinen Geräten. An einem Telefon ohne Person, etwa im Besprechungsraum, leiten die Codes nur an eine Nebenstelle um. Eine externe Nummer kann eine Administratorin oder ein Administrator dafür in der Konsole einstellen.
 

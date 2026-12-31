@@ -12,7 +12,7 @@ Hot desking lets several people use the same physical phone. While someone is si
 ## Share a phone
 
 1. Open **Hot desking** and select **Share a phone**. Choose a desk phone, analogue adapter or SIP device. Set a daily logout time if needed.
-2. Select **Who may log in…**. Turn on **May log in at shared phones** for the extensions that should use shared phones. Ask each person to set a **PIN for shared phones** on **My status**.
+2. Select **Who may log in…**. Turn on **May log in at shared phones** for the extensions that should use shared phones. Ask each person to set a **PIN for shared phones** on **Status and forwarding**.
 3. At the phone, dial the hot desking code and the extension, for example `*77*201`. Enter the PIN followed by the pound key. To log out, dial `*77*` by itself while signed in.
 
 You can also log a colleague in from the console, without their PIN: choose **Log someone in…** in the phone's menu on the **Hot desking** page. That needs `device.edit` in the phone's department and in the colleague's.

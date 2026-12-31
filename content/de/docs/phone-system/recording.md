@@ -68,7 +68,7 @@ Frühere Versionen gaben einer Aufzeichnung kein Löschdatum, wenn der Server w�
 
 ## Aufzeichnungen in Text umwandeln {#turn-recordings-into-text}
 
-Öffne unter **Einstellungen** den Punkt **Sprache und Transkripte** und schalte **Aufzeichnungen transkribieren** ein. Neue Aufzeichnungen bekommen dann ein Transkript, das beim Anruf unter dem Player steht. Ab Werk sind Transkripte aus. Mit der lokalen Engine bleibt der Ton auf deinem Server.
+Öffne **Einstellungen** → **Aufzeichnung und Sprache**, geh zu **Transkripte** und schalte **Aufzeichnungen transkribieren** ein. Neue Aufzeichnungen bekommen dann ein Transkript, das beim Anruf unter dem Player steht. Ab Werk sind Transkripte aus. Mit der lokalen Engine bleibt der Ton auf deinem Server.
 
 Eine Warteschlange oder Nebenstelle kann vom Server abweichen. Bearbeite sie und stelle **Transkripte der Aufzeichnungen** auf **Wie auf dem Server**, **Ein** oder **Aus**. Sind an einem Anruf mehrere beteiligt, schlägt ein **Aus** jedes **Ein**. Zum Einschalten brauchst du zusätzlich `server.config`. Nach dem Ausschalten entstehen keine neuen Transkripte; die vorhandenen bleiben, bis ihre Aufzeichnungen gelöscht werden.
 

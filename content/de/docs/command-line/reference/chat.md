@@ -616,7 +616,7 @@ neopbx chat sms-number-update <id> [flags]
 
 | Flag | What it is |
 |---|---|
-| `--destination JSON` | where its messages go, as JSON: {"kind":"ring_group","id":"2"} |
+| `--destination JSON` | where its messages go, as JSON: {"kind":"ring_group","id":"2"}, or null for none |
 | `--enabled` | the number takes SMS |
 | `--notice-after N` | minutes an SMS conversation waits with nobody taking or answering it before its supervisors get a mail, 1 to 1440; 0 sends none (the default) |
 | `--schedule SCHEDULE` | the office hours the number follows (a schedule's id); empty for none, always open |

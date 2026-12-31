@@ -36,6 +36,8 @@ Mail to fax cannot be turned on without one of the two.
 
 When the server is busy turning other files into faxes, a mail waits, for up to an hour. If the server is still busy then, the sender gets an answer. If no answer can go out, the mail stays in the mailbox, marked as read. Mark it as unread to have it tried again.
 
+When something on the server fails while it makes the fax, it tries the mail again for an hour. After that it sets the mail aside: the mail stays in the mailbox, marked as read, also with `delete` on. The sender gets a mail if the server can send one, and the audit log has an entry.
+
 Automatic mails, mailing lists and bounces are ignored. Every other refusal is answered by mail with the reason, at most once an hour per sender. The fax shows in the person's sent faxes, and the delivery report goes to their address.
 
 ## Settings

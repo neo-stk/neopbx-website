@@ -26,7 +26,7 @@ Das Update legt ein Faxpostfach für jede Person mit Nebenstelle an und für jed
 
 ## Ein Ort für Fax in der Konsole {#one-place-for-fax-in-the-console}
 
-Faxe und Postfächer stehen unter **Supervisor**, **Anrufe**, auf den Seiten **Faxe** und **Faxpostfächer**. Die alte Seite für Faxnummern unter **Eingehende Anrufe** gibt es nicht mehr: Ihre Adresse führt zu **Faxpostfächer**, und eine Nummer, eine Leitung und eine Person haben je einen Faxschalter auf ihrer eigenen Seite; siehe [Eine Nummer Faxe annehmen lassen](/docs/phone-system/fax#let-a-number-take-faxes). Die Faxeinstellungen bleiben unter **Einstellungen**, **Mail und Fax**. Ihre Faxe lesen und senden die Leute im Reiter Fax des Web-Telefons.
+Faxe und Postfächer stehen unter **Supervisor**, **Anrufe**, auf den Seiten **Faxe** und **Faxpostfächer**. Die alte Seite für Faxnummern unter **Eingehende Anrufe** gibt es nicht mehr: Ihre Adresse führt zu **Faxpostfächer**, und eine Nummer, eine Leitung und eine Person haben je einen Faxschalter auf ihrer eigenen Seite; siehe [Eine Nummer Faxe annehmen lassen](/docs/phone-system/fax#let-a-number-take-faxes). Die Faxeinstellungen bleiben unter **Einstellungen**, **Mail und Fax**. Ihre Faxe lesen und senden die Leute im Web-Telefon unter **Fax**.
 
 ## Faxanrufe zählen als Faxe {#fax-calls-count-as-faxes}
 

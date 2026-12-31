@@ -142,7 +142,7 @@ A call that goes on somewhere else does so without a word. One that has nowhere 
 
 ## Permissions and command line
 
-Use `discord.view` to see the channels of a department and `discord.edit` to change them. Connecting a bot needs `integration.edit` and a fresh sign-in. A person without `discord.view` still sees the channels they may dial from their own extension, with number and name only. The phone app and the car use that list.
+Use `discord.view` to see the channels of a department and `discord.edit` to change them. Connecting a bot needs `integration.edit` and a fresh sign-in. With [several companies on one server](/docs/administration/departments#multi-company-mode), a company's first channel in a Discord server needs `integration.edit` too. After that the company's own admins see its voice channels and roles there and add more. A person without `discord.view` still sees the channels they may dial from their own extension, with number and name only. The phone app and the car use that list.
 
 Set up a bot and a channel from the command line. Put the bot's token in a file and read it from standard input, so it stays out of the command line and the shell history:
 

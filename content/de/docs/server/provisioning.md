@@ -8,7 +8,7 @@ Beim Provisionieren erhält das Telefon sein SIP-Konto und unterstützte Einstel
 
 ## Telefon zuweisen und URL abrufen {#assign-a-phone-and-get-its-url}
 
-1. Öffne **Telefone** und wähle **Telefon hinzufügen**. Wähle Hersteller und Modell. Gib die MAC-Adresse ein und weise das Telefon einer Nebenstelle und einem vorhandenen Tischtelefon-Gerät zu oder lege dafür eines an.
+1. Öffne **Geräte** → **Tischtelefone** und wähle **Telefon hinzufügen**. Wähle Hersteller und Modell. Gib die MAC-Adresse ein und weise das Telefon einer Nebenstelle und einem vorhandenen Tischtelefon-Gerät zu oder lege dafür eines an.
 2. Öffne das gespeicherte Telefon. Wähle **URL und QR-Code zeigen** und bestätige deine Identität. Trage die Provisionierungs-URL am Telefon ein. Sie gibt Zugriff auf die SIP-Konfiguration. Halte sie vertraulich und hinterlege am Telefon die neue URL, falls du sie änderst.
 3. Prüfe im **Abrufprotokoll** die Anfragen des Telefons und auf der Nebenstellenseite seine Registrierung. Unter **Unterstützte Telefone** siehst du die Funktionen je Modell. Unter **Provisioning-Einstellungen** stellst du Serveradresse, Regeln für den ersten Abruf, Zertifikate und unterstützte Suchverfahren ein.
 
@@ -34,6 +34,7 @@ Ein Telefon, das über DHCP oder SIP PnP eingerichtet ist, bekommt seine URL nur
 - nach dem Zurücksetzen auf Werkseinstellungen
 - nach **Neue URL erzeugen**
 - nachdem du das Telefon einem anderen Gerät zugewiesen hast
+- nachdem du die MAC-Adresse des Telefons geändert hast
 
 Ein Telefon, das auf sein Fenster wartet, steht auf der **Startseite** unter **Handlungsbedarf**. Nach einer neuen URL suchen die meisten Telefone erst, wenn sie auf Werkseinstellungen zurückgesetzt sind. Du kannst die neue URL auch am Telefon eingeben.
 
@@ -56,18 +57,36 @@ SIP PnP kann nicht lauschen, solange Asterisk auf demselben Host läuft und den 
 | Einstellung | Was du wissen solltest |
 |---|---|
 | Nebenstellentaste während eines Gesprächs | Verbindet sofort oder ruft erst an. Die Provisioning-Einstellungen legen es für alle Telefone fest. |
-| Adresse des Telefonbuchs | Bei unterstützten Yealink- und Grandstream-Modellen leer lassen für das Telefonbuch von NeoPBX ([siehe unten](#phonebook-on-the-phones)), oder die Adresse eines anderen im Format des Herstellers. |
+| Adresse des Telefonbuchs | Bei unterstützten Yealink-, Grandstream-, Snom-, Mitel- und AudioCodes-Modellen leer lassen für das Telefonbuch von NeoPBX ([siehe unten](#phonebook-on-the-phones)), oder die Adresse eines anderen im Format des Herstellers. |
 | Adresse der Firmware | Auf diesem Server, oder über https beim Hersteller des Telefons oder bei einem Host unter **Firmware-Hosts** in den Einstellungen der Provisionierung. Das Telefon installiert, was es dort findet. |
 | Protokollserver | Muss in den Netzen des Servers liegen, denn das Protokoll enthält die angerufenen Nummern. **Protokollserver außerhalb des Netzes erlauben** in den Provisioning-Einstellungen hebt das auf. |
 | Durchsagegruppen | Pro Zeile eine Multicast-Adresse mit Port, dann ein Name. |
 
 Wenn du neue Tasten speicherst, fordert NeoPBX bei Telefonen, deren Hersteller Resync-Benachrichtigungen unterstützt, einen neuen Abruf an. Bei anderen Modellen warte auf den nächsten Abruf oder starte das Telefon neu (zum Beispiel Avaya) oder stoße die Provisionierung am Telefon selbst an (zum Beispiel Fanvil).
 
+## Die Taste „Bitte nicht stören“ {#the-do-not-disturb-button}
+
+An Tischtelefonen von Yealink, Grandstream, Snom und ALE setzt die eigene Taste „Bitte nicht stören“ den [Status](/docs/phone-system/statuses) der Person: „Bitte nicht stören“ beim Einschalten, „Erreichbar“ beim Ausschalten. Ändert sich der Status anderswo, bleibt die Taste, wie sie ist. Hat jemand den Wählcode eines der beiden Status ausgeschaltet, wirkt die Taste nur am Telefon. NeoPBX folgt hier den Anleitungen der Hersteller, an echten Telefonen hat es noch niemand ausprobiert.
+
+An Grandstream-Telefonen gehen Sterncodes wie `*72` dann an NeoPBX, und eine Weiterleitung, die jemand im Menü des Telefons eingestellt hat, kann enden. Stelle sie stattdessen in NeoPBX ein, unter **Weiterleitung** oder mit den [Wählcodes](/docs/phone-system/statuses#forward-your-calls-by-dial-code).
+
 ## Telefonbuch auf den Telefonen {#phonebook-on-the-phones}
 
-Nur unterstützte Yealink- und Grandstream-Modelle, deren Konfiguration eine Telefonbuchadresse enthält, können das Telefonbuch automatisch laden. Prüfe die Einstellungen des Modells. Grandstream GHP61x/62x und Türsprechstellen sind ausgenommen. **Telefone laden das Telefonbuch** unter **Geräte**, **Tischtelefone**, **Provisioning-Einstellungen** schaltet es für alle Telefone ein und aus. Auf einem neuen Server ist es an, auf einem, den du von einer Version ohne diese Einstellung aktualisiert hast, aus. Ein Telefon zeigt, was seine Person im Web-Telefon sieht: Kollegen, die Firmentelefonbücher und ihre persönlichen Kontakte. Ein [geteiltes Telefon](/docs/phone-system/hot-desking) zeigt die Kollegen und Firmenkontakte der angemeldeten Person, nie persönliche Kontakte, und nichts, solange niemand angemeldet ist. Ein Telefon, dessen Nebenstelle kein Konto hat, und eine DECT-Basis mit mehreren Mobilteilen zeigen die Nebenstellen und das Firmentelefonbuch ihrer Abteilung.
+Diese Telefone laden das Telefonbuch selbst:
 
-Im Telefonbuch verborgene Nebenstellen und Faxnummern fehlen. Ein Telefon bekommt höchstens 2000 Kontakte und fragt alle sechs Stunden neu nach, ein geteiltes Telefon von Yealink jede Stunde, eines von Grandstream alle fünf Minuten (GXV33xx: alle zwei Stunden). Meldet sich jemand an oder ab oder bekommt eine Nebenstelle eine andere Person, sagt der Server dem Telefon, dass es seine Einstellungen neu laden soll. Ein Yealink-Telefon hat danach ein anderes Telefonbuch oder keines. Ein Grandstream-Telefon zeigt die alte Liste vielleicht noch, bis es wieder nachfragt.
+| Telefone | Kontakte höchstens | Sie fragen wieder nach |
+|---|---|---|
+| Yealink | 2.000 | alle sechs Stunden, ein geteiltes Telefon jede Stunde |
+| Grandstream, nicht GHP61x und GHP62x | 2.000 | alle sechs Stunden, ein geteiltes Telefon alle fünf Minuten (GXV33xx: alle zwei Stunden) |
+| Snom-Tischtelefone ab Firmware 10.1.178.0, nicht D120, D305, D345, D375, D725, D745 und D765 | 1.000 | alle sechs Stunden, ein geteiltes Telefon jede Stunde |
+| Mitel 6800 und 6900 | 2.000 | beim Start und einmal am Tag |
+| AudioCodes 400HD, nicht als geteiltes Telefon | 700 | beim Start und so oft, wie das Telefon seine Einstellungen prüft |
+
+Snom, Mitel und AudioCodes folgen den Anleitungen der Hersteller und sind noch nicht an echten Telefonen ausprobiert. An einem Snom-Telefon ersetzt die Liste das eigene Verzeichnis des Telefons, und Einträge, die jemand am Telefon eingetippt hat, gehen verloren. Um sie zu behalten, gib diesem Telefon unter **Weitere Einstellungen** eine eigene **Adresse des Telefonbuchs**.
+
+**Telefone laden das Telefonbuch** unter **Geräte**, **Tischtelefone**, **Provisioning-Einstellungen** schaltet es für alle Telefone ein und aus. Auf einem neuen Server ist es an, auf einem, den du von einer Version ohne diese Einstellung aktualisiert hast, aus. Ein Telefon zeigt, was seine Person im Web-Telefon sieht: Kollegen, die Firmentelefonbücher und ihre persönlichen Kontakte. Ein [geteiltes Telefon](/docs/phone-system/hot-desking) zeigt die Kollegen und Firmenkontakte der angemeldeten Person, nie persönliche Kontakte, und nichts, solange niemand angemeldet ist. Ein Telefon, dessen Nebenstelle kein Konto hat, und eine DECT-Basis mit mehreren Mobilteilen zeigen die Nebenstellen und das Firmentelefonbuch ihrer Abteilung.
+
+Im Telefonbuch verborgene Nebenstellen und Faxnummern fehlen. Gibt es mehr Kontakte, als ein Telefon nimmt, kommen die Nebenstellen zuerst. Meldet sich jemand an oder ab oder bekommt eine Nebenstelle eine andere Person, sagt der Server dem Telefon, dass es seine Einstellungen neu laden soll. Ein Yealink- oder Mitel-Telefon hat danach ein anderes Telefonbuch oder keines. Ein Grandstream- oder Snom-Telefon zeigt die alte Liste vielleicht noch, bis es wieder nachfragt.
 
 Nur das Telefon selbst kann sein Telefonbuch laden, über https und mit denselben Prüfungen wie bei seinen Einstellungen.
 
@@ -131,7 +150,7 @@ Die Prüfung der Algo-Geräte folgt Algos Handbuch und ist noch nicht an einem e
 | Anbieter | Was du am Telefon prüfen solltest |
 |---|---|
 | Yealink | Prüfe, wie das Gerät die MAC-Adresse sendet und ob es die neue URL nach dem ersten Neustart abruft. Die RPS-Signatur wurde gegen die Beispiele des Anbieters geprüft. Antworten eines echten RPS-Kontos sind noch offen. Die Gerätezertifikate von Yealink kann NeoPBX noch nicht prüfen. |
-| Snom | Prüfe User-Agent, MAC-Ersetzung, optionales SRTP und die verwendeten Tastentypen. Der Treiber lässt die Einstellungen für entferntes Telefonbuch und Multicast-Durchsagen aus. NeoPBX prüft unterstützte Snom-Gerätezertifikate. Ältere SHA-1-Ketten bestehen die Prüfung nicht. |
+| Snom | Prüfe User-Agent, MAC-Ersetzung, optionales SRTP, Fernadressbuch und die verwendeten Tastentypen. Der Treiber lässt die Einstellungen für Multicast-Durchsagen aus. NeoPBX prüft unterstützte Snom-Gerätezertifikate. Ältere SHA-1-Ketten bestehen die Prüfung nicht. |
 | Fanvil | Die Kontodatei pro MAC-Adresse ist umgesetzt. Prüfe den genauen User-Agent und die Dateiabrufe für die Hardware-Revision. Die Zuordnung der XML-Felder, der automatische Wechsel auf die Geräte-URL sowie Signale für Abruf und Neustart brauchen noch Bestätigung. |
 | Grandstream | Prüfe User-Agent, Wechsel auf die Geräte-URL beim ersten Kontakt, Codec-Einstellungen, NOTIFY-Authentifizierung, Durchsagen und Erweiterungstasten mit der vorgesehenen Firmware. Die Dateiabrufe hängen von der Firmware ab. Der Katalog umfasst nur die aufgeführten Modelle und Revisionen. |
 

@@ -38,11 +38,15 @@ Das Verwaltungsskript braucht `sudo`. Es prüft die Dateien der Version mit dem 
 sudo bash /opt/neopbx/neopbx-docker.sh rollback
 ```
 
+Das geht mit SQLite und PostgreSQL. Voicemail, Faxe und Aufnahmen, die beim Start des Updates ankamen, bleiben erhalten.
+
+Der Weg zurück meldet alle ab, bei Docker und bei einer nativen Installation. Telefon-Apps klingeln erst wieder, wenn sich ihre Nutzer angemeldet haben. Sag ihnen vorher Bescheid. Widerrufene API-Token und deaktivierte Konten bleiben es.
+
 ## Die native Installation und das VM-Image {#the-native-install-and-the-vm-image}
 
 Wähle auf der Updates-Seite **&lt;Version&gt; installieren**. Der Server übergibt das Update an einen Systemdienst, der die Version herunterlädt, prüft, den Server austauscht und zur Version davor zurückkehrt, wenn die neue nicht startet. Das VM-Image aktualisiert dabei auch seine Systempakete und sichert vorher die Daten.
 
-Ein Update aus der Konsole lässt das laufende Asterisk einer nativen Installation in Ruhe. Der neueste Asterisk-Build kam mit 1.3.0, und 1.4.0 nutzt ihn auch. Ist deiner älter, meldet die Admin-Startseite **Dieses Asterisk ist nicht der Build, den dieser Server erwartet**. Spiele den neuen in einem ruhigen Moment ein, denn Gespräche enden, wenn Asterisk ersetzt wird:
+Ein Update aus der Konsole lässt das laufende Asterisk einer nativen Installation in Ruhe. Bringt eine Version einen neuen Asterisk-Build mit, meldet die Admin-Startseite nach dem Update **Dieses Asterisk ist nicht der Build, den dieser Server erwartet**. Anrufe gehen weiter, aber Korrekturen aus dem neuen Build fehlen. Spiele den neuen in einem ruhigen Moment ein, denn Gespräche enden, wenn Asterisk ersetzt wird:
 
 ```bash
 sudo bash /opt/neopbx/neopbx.sh update --download

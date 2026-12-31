@@ -47,13 +47,13 @@ Dafür braucht der Anbieter einen Widerrufs-Endpunkt (RFC 7009). Trage ihn unter
 
 ## Den Anbieter im Web-Telefon durchsuchen {#search-the-provider-in-the-web-caller}
 
-Wer die Berechtigungen `lookup.search` und `phonebook.view` hat, findet die Kontakte des Anbieters bei der Suche unter **Kontakte** und im Suchfeld oben. Dieselben beiden Berechtigungen brauchst du, um dort einen Kontakt anzulegen. Mehr dazu unter [Kontakte und Telefonbücher](/docs/web-caller/contacts).
+Wer die Berechtigungen `lookup.search` und `phonebook.view` hat, findet die Kontakte des Anbieters über das Feld oben im Web-Telefon. Dieselben beiden Berechtigungen brauchst du, um dort einen Kontakt anzulegen. Mehr dazu unter [Kontakte und Telefonbücher](/docs/web-caller/contacts).
 
 Der Anbieter sieht nur ein Konto, nämlich das, mit dem sich der Server anmeldet. Alle, die ihn durchsuchen dürfen, finden deshalb jeden Kontakt, den dieses Konto lesen kann, auch solche, die der Anbieter ihnen selbst nicht zeigen würde. Gib dem Server ein Konto, das nur sieht, was alle sehen dürfen. Du kannst einen Anbieter auch auf Abteilungen begrenzen. Im Mehrfirmenbetrieb gilt er nur für die Abteilungen, die du auswählst.
 
 Eine Person kann einen Anbieter 200-mal pro Stunde durchsuchen, höchstens 30-mal pro Minute. Danach sagt das Web-Telefon, wann es wieder geht. Die Zahl änderst du im Formular des Anbieters unter **Suchen pro Person und Stunde**, von 10 bis 5000, zum Beispiel wenn dein CRM weniger Anfragen erlaubt. Wer trotz der Grenze weitersucht, steht im Audit-Log. Die Namen von Anrufern zählen nicht mit und sind nie begrenzt.
 
-Manager, Gruppenadministratoren und Empfang haben beide Berechtigungen von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
+Manager, Gruppenadmins und Rezeption haben beide Berechtigungen von Anfang an. Das änderst du unter [Rollen](/docs/administration/roles).
 
 ## Sehen, wer ein Chat-Besucher ist {#show-who-a-chat-visitor-is}
 

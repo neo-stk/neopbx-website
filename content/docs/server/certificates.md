@@ -5,7 +5,7 @@ order: 9
 icon: verified_user
 ---
 
-NeoPBX uses its certificate for the built-in HTTPS listener and for SIP over TLS in Asterisk. Open **Settings** → **Certificates** to see which certificate is in use, its names and when it expires.
+NeoPBX uses its certificate for the built-in HTTPS listener and for SIP over TLS in Asterisk. Open **Settings** → **Network and certificates** to see which certificate is in use, its names and when it expires.
 
 ![Certificate source settings in the console](shot:server-certificates)
 
@@ -22,7 +22,9 @@ If the selected source cannot supply a valid certificate for the public host, Ne
 
 ## Enable direct HTTPS
 
-Point DNS for your public name, such as pbx.example.com, at the server. The Docker installer enables HTTPS. For a native install, set `NEOPBX_HTTPS=on` and restart the server. Enter the matching public host and use the same host for the public console URL. The default HTTPS port is 443. Port 80 can redirect to HTTPS and answer ACME HTTP-01 challenges.
+Point DNS for your public name, such as pbx.example.com, at the server. The Docker installer enables HTTPS. For a native install, set `NEOPBX_HTTPS=on` and restart the server. Enter the matching public host and use the same host for the public console URL. The default HTTPS port is 443. Port 80 can redirect to HTTPS and answer ACME HTTP-01 challenges. Only an owner changes the certificate's host name.
+
+Once the console address starts with https, open the console and the web caller only there. On a page opened over plain HTTP at the same name, live updates and calls don't connect.
 
 For ACME, choose HTTP-01 or TLS-ALPN-01 and make the corresponding port reachable by the certificate authority. Use the staging directory to check setup before ordering from Let's Encrypt's live directory.
 
@@ -38,7 +40,7 @@ The server's own certificate is signed by an authority the server keeps in its d
 
 A desk phone refuses a server whose certificate it cannot check. So a certificate from another authority, or one without the host name your phones use, waits after you choose, upload or order it. NeoPBX goes on with the old one, also for browsers and apps, hands the phones what they need for the new one and asks them to fetch it. As soon as every phone is ready, the new certificate comes into use by itself. Leave the phones switched on during that time. An ordinary renewal does not wait.
 
-**Settings** → **Certificates** lists the phones that are not ready, the reason and when each last fetched its settings, and says on which day the new certificate comes into use at the latest. **Admin** → **Home** counts them.
+**Settings** → **Network and certificates** lists the phones that are not ready, the reason and when each last fetched its settings, and says on which day the new certificate comes into use at the latest. **Admin** → **Home** counts them.
 
 | Reason | What to do |
 |---|---|

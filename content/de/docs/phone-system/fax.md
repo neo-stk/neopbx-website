@@ -32,8 +32,8 @@ Ein Faxgerät ohne Rufton erreicht das Sprachziel. Wer abhebt, wählt **Als Fax 
 
 ## Wohin Faxe gehen {#where-faxes-go}
 
-- Eine Person liest ihr eigenes Postfach im Reiter **Fax** des Web-Telefons. Niemand sonst liest es.
-- Abteilungs- und Team-Postfächer stehen im Reiter **Fax** ihrer Mitglieder und unter **Supervisor**, **Anrufe**, **Faxe** für alle mit `fax.view` oder `fax.edit` in der Abteilung. Die Liste dort funktioniert wie im Web-Telefon, mit dem Leser, dem Sendeformular und dem Fortschritt. **Auswählen** neben der Suche markiert mehrere Faxe; **Löschen…** löscht sie, **Fertig** beendet die Auswahl.
+- Eine Person liest ihr eigenes Postfach im Web-Telefon unter **Fax**. Niemand sonst liest es.
+- Abteilungs- und Team-Postfächer stehen dort bei ihren Mitgliedern und unter **Supervisor**, **Anrufe**, **Faxe** für alle mit `fax.view` oder `fax.edit` in der Abteilung. Die Liste dort funktioniert wie im Web-Telefon, mit dem Leser, dem Sendeformular und dem Fortschritt. **Auswählen** neben der Suche markiert mehrere Faxe; **Löschen…** löscht sie, **Fertig** beendet die Auswahl.
 - Ist der [Mailversand](/docs/server/mail) eingerichtet, mailt ein Postfach empfangene Faxe auch als PDF an seine Mailadressen.
 
 ## Postfächer {#boxes}

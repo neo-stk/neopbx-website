@@ -19,7 +19,7 @@ Open **Admin** → **Settings** → **Network and certificates** → **Phone eng
 
 Open **Admin** → **Settings** → **Network and certificates** to set SIP ports and the UDP range for audio and video. If the server is behind NAT, see [Behind a router](#behind-a-router). With an external address set, NeoPBX adds its own private, shared, loopback and link-local IPv4 addresses to the local networks Asterisk uses. Asterisk uses those entries to advertise the external address for audio to outside peers. Review the additions on that same page. NeoPBX detects addresses in the network namespace it shares with Asterisk. A specific SIP bind limits the automatic list to that address. See [Ports](/docs/development/ports) for defaults.
 
-![The network settings for SIP, audio and video, and NAT](shot:call-network)
+![The network settings for IPv6 and phones outside the office](shot:call-network)
 
 SIP and audio run over IPv4. To let phones reach the server over IPv6 too, open **More network settings** and set **SIP and audio over IPv6** to **On**, or to **On when the server has a public IPv6 address**. Lines stay on IPv4 unless their provider needs IPv6. See [IPv4 or IPv6](/docs/phone-system/trunks#ipv4-or-ipv6). The setting is refused while `NEOPBX_SIP_BIND` limits SIP to one address.
 

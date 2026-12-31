@@ -1,5 +1,5 @@
 {
-  "about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A shot is {name, path, steps}. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, drag [target, pixels right, pixels down], waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. A shot may set its own viewport. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then.",
+  "about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A shot is {name, path, steps}. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, drag [target, pixels right, pixels down], waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. A shot may set its own viewport, and touch for a finger instead of a mouse. The shots of the web caller need the colleagues of shots-people.ts. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then.",
   "base": "http://localhost:3376",
   "viewport": {
     "width": 1280,
@@ -87,21 +87,35 @@
     },
     {
       "name": "sign-in-settings",
-      "path": "/settings?tab=signin",
+      "path": "/admin/settings/security",
       "steps": [
         {
-          "waitFor": "#session-idle"
+          "click": "details#signin-more > summary"
+        },
+        {
+          "waitFor": "#network-group"
+        },
+        {
+          "fill": [
+            "#lockout-group input >> nth=2",
+            "30"
+          ]
+        },
+        {
+          "wait": 600
         },
         {
           "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            "Changed, not saved",
             ""
           ]
         }
       ],
+      "clip": "#signin-more",
+      "pad": 8,
       "viewport": {
         "width": 1280,
-        "height": 1040
+        "height": 4200
       }
     },
     {
@@ -139,56 +153,66 @@
     },
     {
       "name": "appearance",
-      "path": "/settings?tab=appearance",
+      "path": "/admin/settings/server",
       "steps": [
         {
-          "waitFor": "text=Theme and colours"
+          "waitFor": "#theme-group"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "wait": 600
         }
       ],
+      "clip": "#theme-group",
+      "pad": 8,
       "viewport": {
         "width": 1280,
-        "height": 1040
+        "height": 4200
       }
     },
     {
       "name": "call-network",
-      "path": "/settings?tab=network",
+      "path": "/admin/settings/network",
       "steps": [
         {
-          "waitFor": "text=Audio and video"
+          "click": "details#network-more > summary"
+        },
+        {
+          "waitFor": "#nat-group"
         },
         {
           "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
+            "(?:\\d{1,3}\\.){3}\\d{1,3}/32(?:,? (?:and )?(?:\\d{1,3}\\.){3}\\d{1,3}/32)*",
+            "192.0.2.10/32"
           ]
+        },
+        {
+          "wait": 600
         }
       ],
+      "clip": "#network-more",
+      "pad": 8,
       "viewport": {
         "width": 1280,
-        "height": 1040
+        "height": 4200
       }
     },
     {
       "name": "phone-system",
-      "path": "/phone-system",
+      "path": "/admin/settings/network",
       "steps": [
         {
           "waitFor": "text=Asterisk is switched off on this server"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "wait": 600
         }
-      ]
+      ],
+      "clip": "section[aria-labelledby=link-title]",
+      "pad": 8,
+      "viewport": {
+        "width": 1280,
+        "height": 4200
+      }
     },
     {
       "name": "single-sign-on",
@@ -214,15 +238,24 @@
             "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
             ""
           ]
+        },
+        {
+          "replaceText": [
+            "127\\.0\\.0\\.1",
+            "directory.fernhill.example"
+          ]
         }
       ]
     },
     {
       "name": "directory",
-      "path": "/settings?tab=directory",
+      "path": "/admin/settings/security",
       "steps": [
         {
           "waitFor": "#ldap-host"
+        },
+        {
+          "wait": 600
         },
         {
           "replaceText": [
@@ -235,14 +268,14 @@
             "-----BEGIN CERTIFICATE-----[\\s\\S]*?-----END CERTIFICATE-----",
             "Example CA certificate"
           ]
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
         }
-      ]
+      ],
+      "clip": "#directory-sync",
+      "pad": 8,
+      "viewport": {
+        "width": 1280,
+        "height": 4200
+      }
     },
     {
       "name": "directory-sync",
@@ -404,18 +437,21 @@
     },
     {
       "name": "calling-status",
-      "path": "/statuses",
+      "path": "/phone/status",
       "steps": [
         {
-          "waitFor": "role=heading[name=\"Statuses\"]"
+          "waitFor": "main h2"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "wait": 1500
         }
-      ]
+      ],
+      "clip": "main section >> nth=0",
+      "pad": 8,
+      "viewport": {
+        "width": 1280,
+        "height": 4200
+      }
     },
     {
       "name": "calling-ring-groups",
@@ -502,23 +538,582 @@
       }
     },
     {
-      "name": "web-caller-phone",
-      "path": "/phone",
+      "name": "web-caller-calls",
+      "path": "/phone/recent",
       "steps": [
         {
-          "waitFor": "role=main >> role=button[name=\"5\"]"
+          "waitFor": ".np-call-button, .np-tabbar"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
+          "wait": 2500
+        },
+        {
+          "click": ".np-row:has-text(\"Jonas Weber\")"
+        },
+        {
+          "wait": 1200
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-calls-de",
+      "path": "/phone/recent",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": ".np-row:has-text(\"Jonas Weber\")"
+        },
+        {
+          "wait": 1200
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-team",
+      "path": "/phone/team",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": ".np-row:has-text(\"Mira Novak\")"
+        },
+        {
+          "waitFor": "article >> text=Pick up"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-team-de",
+      "path": "/phone/team",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": ".np-row:has-text(\"Mira Novak\")"
+        },
+        {
+          "waitFor": "article >> text=Heranholen"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-call",
+      "path": "/phone/team",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "fill": [
+            ".np-top input",
+            "201"
           ]
+        },
+        {
+          "click": ".np-call-button"
+        },
+        {
+          "waitFor": ".np-callbar [role=timer]"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "click": ".np-row:has-text(\"Lea Brandt\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "article .np-transfer"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-call-de",
+      "path": "/phone/team",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "fill": [
+            ".np-top input",
+            "201"
+          ]
+        },
+        {
+          "click": ".np-call-button"
+        },
+        {
+          "waitFor": ".np-callbar [role=timer]"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "click": ".np-row:has-text(\"Lea Brandt\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "article .np-transfer"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-mobile",
+      "path": "/phone/team",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "fill": [
+            ".np-top input",
+            "201"
+          ]
+        },
+        {
+          "click": ".np-top .hit .call"
+        },
+        {
+          "waitFor": ".np-call [role=timer]"
+        },
+        {
+          "wait": 3000
         }
       ],
       "viewport": {
-        "width": 960,
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "scale": 2
+    },
+    {
+      "name": "web-caller-mobile-de",
+      "path": "/phone/team",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "fill": [
+            ".np-top input",
+            "201"
+          ]
+        },
+        {
+          "click": ".np-top .hit .call"
+        },
+        {
+          "waitFor": ".np-call [role=timer]"
+        },
+        {
+          "wait": 3000
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "scale": 2
+    },
+    {
+      "name": "web-caller-take-fax",
+      "path": "/phone?demo=active",
+      "steps": [
+        {
+          "wait": 2500
+        },
+        {
+          "waitFor": ".np-call [role=timer]"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "scale": 2
+    },
+    {
+      "name": "web-caller-take-fax-de",
+      "path": "/phone?demo=active",
+      "steps": [
+        {
+          "wait": 2500
+        },
+        {
+          "waitFor": ".np-call [role=timer]"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "scale": 2
+    },
+    {
+      "name": "web-caller-contacts",
+      "path": "/phone/contacts",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": ".np-row:has-text(\"Sophie Albers\")"
+        },
+        {
+          "wait": 1200
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
         "height": 800
-      }
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-contacts-de",
+      "path": "/phone/contacts",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": ".np-row:has-text(\"Sophie Albers\")"
+        },
+        {
+          "wait": 1200
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-settings",
+      "path": "/phone/settings/sound",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "web-caller-settings-de",
+      "path": "/phone/settings/sound",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2
+    },
+    {
+      "name": "lookup-search",
+      "path": "/phone/recent",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "fill": [
+            ".np-top input",
+            "hartmann"
+          ]
+        },
+        {
+          "waitFor": ".hit:has-text(\"NeoDesk\")"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2,
+      "keepFocus": true
+    },
+    {
+      "name": "lookup-search-de",
+      "path": "/phone/recent",
+      "steps": [
+        {
+          "waitFor": ".np-call-button, .np-tabbar"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "fill": [
+            ".np-top input",
+            "hartmann"
+          ]
+        },
+        {
+          "waitFor": ".hit:has-text(\"NeoDesk\")"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1366,
+        "height": 800
+      },
+      "scale": 2,
+      "keepFocus": true
     },
     {
       "name": "phonebook-console",
@@ -532,42 +1127,6 @@
         "width": 1440,
         "height": 900
       }
-    },
-    {
-      "name": "web-caller-contacts",
-      "path": "/phone/contacts",
-      "steps": [
-        {
-          "waitFor": "role=tab[name=\"Company\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
-        },
-        {
-          "click": "role=tab[name=\"Company\"]"
-        },
-        {
-          "waitFor": "text=Fernhill Supplies"
-        }
-      ]
-    },
-    {
-      "name": "web-caller-settings",
-      "path": "/phone/settings",
-      "steps": [
-        {
-          "waitFor": "role=heading[name=\"Audio\"]"
-        },
-        {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
-        }
-      ]
     },
     {
       "name": "server-target-backups",
@@ -591,33 +1150,39 @@
     },
     {
       "name": "server-backups",
-      "path": "/settings?tab=backups",
+      "path": "/admin/settings/backup",
       "steps": [
         {
-          "waitFor": "role=heading[name=\"Backups\"]"
+          "waitFor": "#backups-list"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "wait": 600
         }
-      ]
+      ],
+      "clip": "#backup-schedule",
+      "pad": 8,
+      "viewport": {
+        "width": 1280,
+        "height": 4200
+      }
     },
     {
       "name": "server-certificates",
-      "path": "/settings?tab=certificates",
+      "path": "/admin/settings/network",
       "steps": [
         {
-          "waitFor": "role=heading[name=\"Source\"]"
+          "waitFor": "#certificate-source"
         },
         {
-          "replaceText": [
-            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
-            ""
-          ]
+          "wait": 600
         }
-      ]
+      ],
+      "clip": "#certificate-source",
+      "pad": 8,
+      "viewport": {
+        "width": 1280,
+        "height": 4200
+      }
     },
     {
       "name": "call-records",
@@ -812,38 +1377,6 @@
       ]
     },
     {
-      "name": "lookup-search",
-      "path": "/phone/contacts",
-      "viewport": {
-        "width": 1280,
-        "height": 800
-      },
-      "scale": 2,
-      "steps": [
-        {
-          "waitFor": "main"
-        },
-        {
-          "wait": 1200
-        },
-        {
-          "clickIf": "button:has-text(\"Start\")"
-        },
-        {
-          "fill": [
-            "role=searchbox[name=\"Search contacts\"]",
-            "vogel"
-          ]
-        },
-        {
-          "waitFor": "text=Nora Vogel"
-        },
-        {
-          "wait": 600
-        }
-      ]
-    },
-    {
       "name": "voicemail-archive",
       "path": "/admin/incoming-calls/voicemail?tab=settings",
       "viewport": {
@@ -893,27 +1426,39 @@
     },
     {
       "name": "docs-recording-rules",
-      "path": "/recording-rules",
+      "path": "/admin/settings/recording",
       "steps": [
         {
-          "waitFor": "main h1"
+          "waitFor": "#recording-rules table tbody tr >> nth=0"
         },
         {
           "wait": 600
         }
-      ]
+      ],
+      "clip": "#recording-rules",
+      "pad": 8,
+      "viewport": {
+        "width": 1800,
+        "height": 4200
+      }
     },
     {
       "name": "docs-parking",
-      "path": "/parking",
+      "path": "/supervisor/live",
       "steps": [
         {
-          "waitFor": "main h1"
+          "waitFor": "section[aria-labelledby=sec-parked]"
         },
         {
           "wait": 600
         }
-      ]
+      ],
+      "clip": "section[aria-labelledby=sec-parked]",
+      "pad": 8,
+      "viewport": {
+        "width": 1280,
+        "height": 4200
+      }
     },
     {
       "name": "docs-fax",
@@ -1071,7 +1616,7 @@
     },
     {
       "name": "docs-switchboard",
-      "path": "/switchboard",
+      "path": "/supervisor/live",
       "steps": [
         {
           "waitFor": "main h1"
@@ -1083,10 +1628,10 @@
     },
     {
       "name": "docs-integrations",
-      "path": "/integrations",
+      "path": "/admin/settings/integrations",
       "steps": [
         {
-          "waitFor": "main h1"
+          "waitFor": "#webhooks table tbody tr >> nth=0"
         },
         {
           "wait": 600
@@ -1103,7 +1648,13 @@
             "192.0.2.15"
           ]
         }
-      ]
+      ],
+      "clip": "#webhooks",
+      "pad": 8,
+      "viewport": {
+        "width": 1280,
+        "height": 4200
+      }
     },
     {
       "name": "docs-flows",
@@ -1557,7 +2108,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Start\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -1570,10 +2121,10 @@
         }
       ],
       "clip": {
-        "x": 389,
-        "y": 117,
-        "width": 1051,
-        "height": 600
+        "x": 216,
+        "y": 76,
+        "width": 1224,
+        "height": 680
       },
       "api": [
         [
@@ -1601,7 +2152,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Start\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -1661,7 +2212,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Start\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -1686,6 +2237,9 @@
         },
         {
           "wait": 3500
+        },
+        {
+          "waitFor": "[role=dialog] button:has(img)"
         },
         {
           "click": "[role=dialog] button:has(img)"
@@ -1721,23 +2275,23 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Start\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
         },
         {
-          "click": "text=Nordlicht Logistik"
+          "click": ".np-row:has-text(\"Nordlicht Logistik\")"
         },
         {
           "wait": 1500
         }
       ],
       "clip": {
-        "x": 389,
-        "y": 117,
-        "width": 1051,
-        "height": 600
+        "x": 216,
+        "y": 76,
+        "width": 1224,
+        "height": 680
       },
       "api": [
         [
@@ -1765,7 +2319,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Start\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -1778,10 +2332,10 @@
         }
       ],
       "clip": {
-        "x": 389,
-        "y": 117,
-        "width": 1051,
-        "height": 600
+        "x": 216,
+        "y": 76,
+        "width": 1224,
+        "height": 680
       },
       "api": [
         [
@@ -1800,7 +2354,7 @@
     },
     {
       "name": "docs-fax-settings-caller",
-      "path": "/phone/settings",
+      "path": "/phone/settings/fax",
       "steps": [
         {
           "waitFor": "main"
@@ -1809,13 +2363,10 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Start\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
-        },
-        {
-          "scroll": "#fax"
         },
         {
           "wait": 600
@@ -1827,8 +2378,8 @@
           ]
         }
       ],
-      "clip": "#fax",
-      "pad": 12,
+      "clip": ".topic",
+      "pad": 0,
       "api": [
         [
           "PATCH",
@@ -1855,7 +2406,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Starten\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -1868,10 +2419,10 @@
         }
       ],
       "clip": {
-        "x": 389,
-        "y": 117,
-        "width": 1051,
-        "height": 600
+        "x": 216,
+        "y": 76,
+        "width": 1224,
+        "height": 680
       },
       "api": [
         [
@@ -1899,7 +2450,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Starten\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -1959,7 +2510,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Starten\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -1984,6 +2535,9 @@
         },
         {
           "wait": 3500
+        },
+        {
+          "waitFor": "[role=dialog] button:has(img)"
         },
         {
           "click": "[role=dialog] button:has(img)"
@@ -2019,23 +2573,23 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Starten\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
         },
         {
-          "click": "text=Nordlicht Logistik"
+          "click": ".np-row:has-text(\"Nordlicht Logistik\")"
         },
         {
           "wait": 1500
         }
       ],
       "clip": {
-        "x": 389,
-        "y": 117,
-        "width": 1051,
-        "height": 600
+        "x": 216,
+        "y": 76,
+        "width": 1224,
+        "height": 680
       },
       "api": [
         [
@@ -2063,7 +2617,7 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Starten\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
@@ -2076,10 +2630,10 @@
         }
       ],
       "clip": {
-        "x": 389,
-        "y": 117,
-        "width": 1051,
-        "height": 600
+        "x": 216,
+        "y": 76,
+        "width": 1224,
+        "height": 680
       },
       "api": [
         [
@@ -2098,7 +2652,7 @@
     },
     {
       "name": "docs-fax-settings-caller-de",
-      "path": "/phone/settings",
+      "path": "/phone/settings/fax",
       "steps": [
         {
           "waitFor": "main"
@@ -2107,13 +2661,10 @@
           "wait": 1200
         },
         {
-          "clickIf": "button:has-text(\"Starten\")"
+          "clickIf": ".np-strip button"
         },
         {
           "wait": 1200
-        },
-        {
-          "scroll": "#fax"
         },
         {
           "wait": 600
@@ -2125,8 +2676,8 @@
           ]
         }
       ],
-      "clip": "#fax",
-      "pad": 12,
+      "clip": ".topic",
+      "pad": 0,
       "api": [
         [
           "PATCH",

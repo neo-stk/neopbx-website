@@ -6,7 +6,7 @@ order: 23
 
 In der Vermittlung siehst du den Status der Nebenstellen und die wartenden Anrufe auf einer Seite. Am Empfang kannst du wartende Gespräche annehmen oder an Kollegen weitergeben.
 
-![Die Vermittlung mit Nebenstellen und wartenden Anrufen](shot:docs-switchboard)
+![Die Live-Seite mit laufenden und geparkten Anrufen, Warteschlangen und Agenten](shot:docs-switchboard)
 
 ## Anruf übernehmen oder vermitteln {#take-or-transfer-a-call}
 

@@ -9,7 +9,7 @@ Provisioning gives a phone its SIP account and supported settings over HTTPS. Ma
 
 ## Assign a phone and get its URL
 
-1. Open **Phones** and select **Add phone**. Choose the vendor and model. Enter the phone's MAC address, select an extension and select one of its desk phone devices or create one.
+1. Open **Devices** → **Desk phones** and select **Add phone**. Choose the vendor and model. Enter the phone's MAC address, select an extension and select one of its desk phone devices or create one.
 2. Open the saved phone. Select **Show URL and QR code** and confirm your identity. Enter the provisioning URL in the phone's settings. The URL gives access to the SIP configuration. Keep it private and update the phone if you create a new URL.
 3. Under **Fetch log**, check the phone's requests and look on the extension's page for registration. Use **Supported phones** to check model features. Use **Provisioning settings** to set the server address for phones, first-contact rules, certificates and supported discovery options.
 
@@ -35,6 +35,7 @@ Open the phone and select **Open the window**:
 - after a factory reset
 - after **Get a new URL**
 - after you move the phone to another device
+- after you change the phone's MAC address
 
 A phone that waits for its window is on **Home** under **Needs attention**. After a new URL most phones look for it only after a factory reset. You can also enter the new URL on the phone.
 
@@ -57,18 +58,36 @@ Open a phone and select **Edit**, then **More settings**. It shows what NeoPBX c
 | Setting | What to know |
 |---|---|
 | Extension key pressed during a call | Transfers at once, or calls first. The provisioning settings hold the choice for every phone. |
-| Phone book address | On supported Yealink and Grandstream models, leave it empty for NeoPBX's own phonebook ([below](#phonebook-on-the-phones)), or enter the address of another one in the vendor's format. |
+| Phone book address | On supported Yealink, Grandstream, Snom, Mitel and AudioCodes models, leave it empty for NeoPBX's own phonebook ([below](#phonebook-on-the-phones)), or enter the address of another one in the vendor's format. |
 | Firmware address | On this server, or over https at the phone's maker or a host under **Firmware hosts** in the provisioning settings. The phone installs what it finds there. |
 | Log server | Has to be in the server's networks, because a phone's log holds the numbers it calls. **Allow log servers outside the network** in the provisioning settings lifts that. |
 | Paging groups | One multicast address with its port per line, then a name. |
 
 When you save new keys, NeoPBX requests a refresh on phones whose vendor supports resync notifications. On other models, wait for the next fetch or restart the phone (for example Avaya), or start provisioning on the phone itself (for example Fanvil).
 
+## The do not disturb button
+
+On Yealink, Grandstream, Snom and ALE desk phones, the phone's own do not disturb button sets the person's [status](/docs/phone-system/statuses): do not disturb when it is turned on, available when it is turned off. When the status changes elsewhere, the button stays as it is. If an administrator switched off the dial code of one of the two statuses, the button changes only the phone. NeoPBX follows the makers' guides here; nobody has tried it on real phones yet.
+
+On Grandstream phones, star codes such as `*72` then go to NeoPBX, and a call forward somebody set in the phone's own menu may stop. Set it in NeoPBX instead, under **Forwarding** or with the [dial codes](/docs/phone-system/statuses#forward-your-calls-by-dial-code).
+
 ## Phonebook on the phones
 
-Only supported Yealink and Grandstream models whose configuration includes a phonebook address can download the phonebook automatically. Check the model's settings. Grandstream GHP61x/62x and door stations are excluded. **Phones load the phonebook** under **Devices**, **Desk phones**, **Provisioning settings** turns it on and off for all phones. It is on for a new server, and off on one you updated from a version without it. A phone shows what its person sees in the web caller: colleagues, the company phonebooks and their personal contacts. A [shared phone](/docs/phone-system/hot-desking) shows the colleagues and company contacts of whoever is logged in, never personal contacts, and nothing while nobody is logged in. A phone whose extension has no account, or a DECT base with several handsets, shows the extensions and the company phonebook of its department.
+These phones load the phonebook by themselves:
 
-Extensions hidden in the phonebook stay out, and so do fax numbers. A phone gets at most 2000 contacts and asks for them again every six hours, a shared Yealink phone every hour and a shared Grandstream phone every five minutes (GXV33xx: every two hours). When somebody logs in or out, or an extension gets another person, the server tells the phone to load its settings again. A Yealink phone then has another phonebook, or none. A Grandstream phone may show the list from before until it asks again.
+| Phones | Contacts at most | They ask again |
+|---|---|---|
+| Yealink | 2,000 | every six hours, a shared phone every hour |
+| Grandstream, not GHP61x and GHP62x | 2,000 | every six hours, a shared phone every five minutes (GXV33xx: every two hours) |
+| Snom desk phones with firmware 10.1.178.0 or newer, not D120, D305, D345, D375, D725, D745 and D765 | 1,000 | every six hours, a shared phone every hour |
+| Mitel 6800 and 6900 | 2,000 | at a start and once a day |
+| AudioCodes 400HD, not as a shared phone | 700 | at a start, and as often as the phone checks its settings |
+
+Snom, Mitel and AudioCodes follow the makers' guides and have not been tried on real phones yet. On a Snom phone the list replaces the phone's own directory, and entries somebody typed in at the phone are deleted. To keep them, give that phone a **Phone book address** of its own under **More settings**.
+
+**Phones load the phonebook** under **Devices**, **Desk phones**, **Provisioning settings** turns it on and off for all phones. It is on for a new server, and off on one you updated from a version without it. A phone shows what its person sees in the web caller: colleagues, the company phonebooks and their personal contacts. A [shared phone](/docs/phone-system/hot-desking) shows the colleagues and company contacts of whoever is logged in, never personal contacts, and nothing while nobody is logged in. A phone whose extension has no account, or a DECT base with several handsets, shows the extensions and the company phonebook of its department.
+
+Extensions hidden in the phonebook stay out, and so do fax numbers. If there are more contacts than a phone takes, the extensions come first. When somebody logs in or out, or an extension gets another person, the server tells the phone to load its settings again. A Yealink or Mitel phone then has another phonebook, or none. A Grandstream or Snom phone may show the list from before until it asks again.
 
 Only the phone itself can load its phonebook, over https and with the same checks as for its settings.
 
@@ -132,7 +151,7 @@ A change of one handset needs a new file for the whole base. The base's page say
 | Vendor | What to check on your phone |
 |---|---|
 | Yealink | Confirm how the phone sends its MAC address and whether it fetches the new URL after the bootstrap reboot. Signing for RPS was checked against the vendor examples. Responses from a real RPS account still need confirmation. NeoPBX cannot check Yealink's device certificates yet. |
-| Snom | Confirm the User-Agent, MAC substitution, optional SRTP and the programmable key types you use. The driver omits remote phonebook and multicast paging settings. NeoPBX checks supported Snom device certificates, but older SHA-1 chains fail validation. |
+| Snom | Confirm the User-Agent, MAC substitution, optional SRTP, remote phonebook and the programmable key types you use. The driver omits multicast paging settings. NeoPBX checks supported Snom device certificates, but older SHA-1 chains fail validation. |
 | Fanvil | The per-MAC account file is implemented. Confirm exact User-Agent and file requests for the hardware revision. Parameter mappings for XML, automatic relocation and resync or reboot events still need confirmation. |
 | Grandstream | Confirm User-Agent, first-contact switching, codec settings, NOTIFY authentication, paging and expansion keys on the intended firmware. File probes vary by firmware and the catalog covers only listed models and revisions. |
 

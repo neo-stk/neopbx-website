@@ -15,6 +15,6 @@ order: 3
 
 ## Mehrfirmenbetrieb {#multi-company-mode}
 
-Öffne **Einstellungen** → **Server** und suche **Mehrfirmenbetrieb**. Ist er an, steht jede Abteilung für eine Firma. Ein Konto kann höchstens einer Abteilung angehören. Nummernbereiche dürfen sich nicht überschneiden. Löse bestehende Mehrfachmitgliedschaften und Überschneidungen auf, bevor du den Modus einschaltest.
+Öffne **Einstellungen** → **Server** → **Weitere allgemeine Einstellungen** und suche **Mehrfirmenbetrieb** unter **Firmen**. Ist er an, steht jede Abteilung für eine Firma. Ein Konto kann höchstens einer Abteilung angehören. Nummernbereiche dürfen sich nicht überschneiden. Löse bestehende Mehrfachmitgliedschaften und Überschneidungen auf, bevor du den Modus einschaltest.
 
-Der Server speichert die Nummernbereiche und prüft sie auf Überschneidungen. Die gemeinsame Suche nach Konten richtet sich weiterhin nach deinen Berechtigungen. Ein Telefonbuch pro Firma und Grenzen für Nebenstellen und Leitungen kommen mit den Telefoniefunktionen.
+Im Mehrfirmenbetrieb bleiben Präsenz, Firmentelefonbücher, Chats, Nebenstellen, Leitungen, Mailboxen, Faxpostfächer, Berichte und Standorte innerhalb ihrer Firma. Die Suche nach Konten richtet sich weiterhin nach deinen Berechtigungen.

@@ -34,6 +34,6 @@ Wähle Personen in der Liste aus und dann **Ändern…**, um sie zu deaktivieren
 
 ## Zugriff ändern {#change-access}
 
-Wähle in den Kontodetails **Zu Abteilung hinzufügen** oder in der Zeile einer Abteilung **Rolle ändern…**. Nur ein Inhaber darf eine **Systemrolle** vergeben oder entziehen. Der [Panelzugriff](/docs/administration/roles#panel-access) des Kontos kann die Rechte seiner Rollen einschränken.
+Wähle in den Kontodetails **Zu Abteilung hinzufügen** oder in der Zeile einer Abteilung **Rolle ändern…**. Nur ein Inhaber darf eine **Systemrolle** vergeben oder entziehen. Mit seiner ersten Systemrolle verliert ein Konto die API-Token, die es hatte, ebenso ein Systemadmin, der Inhaber wird. Erstelle für seine Skripte neue. Der [Panelzugriff](/docs/administration/roles#panel-access) des Kontos kann die Rechte seiner Rollen einschränken.
 
-Mit **Deaktivieren…** sperrst du die Anmeldung und beendest sofort alle Sitzungen des Kontos. Seine API-Token funktionieren während der Sperre nicht. Mit **Löschen…** entfernst du das Konto samt Sitzungen und Token endgültig. Der Server schützt den letzten aktiven Inhaber.
+Mit **Deaktivieren…** sperrst du die Anmeldung und beendest sofort alle Sitzungen des Kontos. Seine API-Token funktionieren während der Sperre nicht. Seine Tischtelefone und SIP-Telefone klingeln weiter, können aber nur noch Notrufnummern anrufen. Seine PINs für gemeinsame Telefone und die Voicemail gelten nicht mehr, seine Weiterleitungen schon. Soll das Telefon einer Person, die nicht mehr da ist, wie bisher anrufen, nimm das Konto von der Nebenstelle. Mit **Löschen…** entfernst du das Konto samt Sitzungen und Token endgültig. Der Server schützt den letzten aktiven Inhaber.

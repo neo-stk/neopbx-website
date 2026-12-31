@@ -11,9 +11,9 @@ A webhook sends selected NeoPBX events to an HTTP endpoint. Use one to tell anot
 
 ## Add a webhook
 
-1. Open **Integrations** and select **Add webhook**. Set a name and a receiver URL, such as https://example.com/pbx/events. Choose a department or leave it empty for server-wide events.
+1. Open **Admin** → **Settings** → **Integrations and API** and select **Add webhook**. Set a name and a receiver URL, such as https://example.com/pbx/events. Choose a department or leave it empty for server-wide events.
 2. Select the event types and enable the webhook. If your receiver is on a private network, add its address range to the allowed networks.
-3. Select **Add** and copy the signing secret to the receiver. The console shows it once. In the row menu choose **Send test**, then inspect the delivery log. Find event payload examples on the **API** page.
+3. Select **Add** and copy the signing secret to the receiver. The console shows it once. In the row menu choose **Send test**, then inspect the delivery log. Find event payload examples under **API** → **Events** on the same page.
 
 Your receiver should verify the signature against the raw request, process each event ID once and return a successful HTTP status promptly. The [webhook protocol](/docs/development/api-reference/webhooks) lists the API routes. The [signature instructions](https://github.com/neo-stk/neopbx/blob/main/docs/webhooks.md#checking-the-signature) show the headers and signed bytes.
 

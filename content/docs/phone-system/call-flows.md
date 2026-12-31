@@ -57,6 +57,12 @@ A step keeps its distance from its own place, so the rest of the flow goes on ar
 
 A step you drag from the side onto free room stands there unconnected, under **Steps no call reaches**. Drag a line onto it when you are ready.
 
+### Numbers filled in during the call {#numbers-filled-in}
+
+**Put the call through** and **Call someone** also take a number that is only known during the call, such as `{{digits}}`, the digits the caller entered. **May reach** then says how far it goes: **Internal numbers only** or **Outside numbers too**.
+
+A step whose number comes from the caller reaches internal numbers until you choose, and **Admin** → **Home** names the flow. With outside numbers allowed, the call goes to countries whose number plan NeoPBX has. For any other country, name it under **Allowed countries** in **Limits of outside calls**. Premium, shared-cost and personal numbers stay closed to callers.
+
 ### Words, conditions and copies
 
 **What it says** takes the words the caller should hear. While you type, the editor offers the prompts the server has recordings of. Other words are spoken by [text to speech](/docs/server/prompts).
