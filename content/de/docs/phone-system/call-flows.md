@@ -54,6 +54,12 @@ Ein Schritt behält den Abstand zu seinem eigenen Platz. Der Rest des Flows ordn
 
 Ein Schritt, den du von der Seite auf eine freie Stelle ziehst, steht dort ohne Verbindung unter **Schritte, die kein Anruf erreicht**. Zieh eine Linie auf ihn, wenn du so weit bist.
 
+### Nummern, die sich erst im Anruf ergeben {#numbers-filled-in}
+
+**Den Anruf durchstellen** und **Jemanden anrufen** nehmen auch eine Nummer, die erst während des Anrufs feststeht, zum Beispiel `{{digits}}`, die Ziffern, die der Anrufer eingegeben hat. **Darf erreichen** legt dann fest, wie weit der Schritt kommt: **Nur interne Nummern** oder **Auch externe Nummern**.
+
+Ein Schritt, dessen Nummer vom Anrufer kommt, erreicht nur interne Nummern, bis du etwas auswählst. **Admin** → **Start** nennt den Flow. Erlaubst du externe Nummern, geht der Anruf in Länder, deren Rufnummernplan NeoPBX kennt. Jedes andere Land trägst du unter **Erlaubte Länder** in **Grenzen für externe Anrufe** ein. Premium-, Service- und persönliche Nummern bleiben für Anrufer gesperrt.
+
 ### Worte, Bedingungen und Kopien {#words-conditions-and-copies}
 
 Bei dem, was ein Schritt sagt, schreibst du die Worte, die der Anrufer hören soll. Beim Tippen bietet der Editor die Ansagen an, von denen der Server Aufnahmen hat. Andere Worte spricht die [Sprachausgabe](/docs/server/prompts).
