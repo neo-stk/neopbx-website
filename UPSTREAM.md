@@ -1,7 +1,7 @@
 # Upstream
 
 This site generator is a copy of NeoDesk's website generator from
-[neo-stk/website](https://github.com/neo-stk/website) at commit
+[neo-stk/neodesk-website](https://github.com/neo-stk/neodesk-website) at commit
 `29ae7ca` ("docs: show the Windows notification of an unattended session from
 NeoDesk Companion #134"). It was copied once and is not kept in sync; a later
 diff against that commit shows what moved.
